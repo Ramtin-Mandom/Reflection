@@ -7,6 +7,12 @@ contexts and reflection approach, stop a reply, End session (the same commit to 
 PC), undo that commit's changes and continue a finished session. It can read contexts and active goals, tick
 milestones, and change two settings: the default approach for new sessions and the local model.
 
+It also acts on the cards a routed reply leaves (goal and context changes, notes, notices: accept, dismiss or
+close; a note's text can be edited and a new goal given contexts first; other adjustments stay on the PC; a
+message for Dot is only shown), renames sessions, adds goals, milestones, notes and contexts, edits contexts and
+completes goals whose milestones are all met. Deleting, exports, backups and every setting that holds credentials
+stay on the PC.
+
 The phone and the PC window are one user's two views of the same chat: when the phone talks in a session,
 the PC switches to it. A session's route (local or remote-assisted) works as on the PC: for a remote turn the PC
 builds the request and, when it needs review (`remote_request.needs_review`), hands the exact request to the
@@ -19,11 +25,15 @@ already in progress).
 """
 import json
 
-from app import approaches, goals_repo, providers, safety, session_commit, yapping
+from datetime import date
+
+from app import approaches, contexts_repo, goals_repo, proposals, providers, safety, session_commit, yapping
 from app import sessions_repo as srepo
 from app.domain import Depth, Feeling
 
 MAX_MESSAGE = 8000
+MAX_TEXT = 4000                   # a note, a context's text, a goal's outcome
+REQUESTED = "You asked for this."
 
 
 class PhoneApi:
@@ -87,7 +97,90 @@ class PhoneApi:
                             "style": yapping.resolve(s.get("yap_style")).id if s.get("mode") == "yapping" else None,
                             "route": s.get("route") or "local"},
                 "turns": turns, "busy": self._busy(sid), "review": review, "commit": commit,
-                "remote": self._remote_view(sid)}
+                "remote": self._remote_view(sid), "cards": self._cards(sid)}
+
+    # ------------------------------------------------------------------ cards under replies
+    def _cards(self, sid):
+        """The pending cards of a session (and messages for Dot, which stay shown), as the PC shows them."""
+        ctl = self.ctl
+        out = []
+        for p in proposals.list_chat_proposals(ctl.conn_for(sid), sid, ("pending", "accepted")):
+            if p["status"] != "pending" and p["kind"] != proposals.DOT_KIND:
+                continue
+            info = ctl.describe_proposal(p)
+            kind, pl = p["kind"], p["payload"]
+            requested = pl.get("reason") == REQUESTED
+            card = {"id": p["id"], "turn_id": p["turn_id"], "kind": kind, "title": info["title"],
+                    "detail": info["detail"], "stale": bool(info["stale"]), "requested": requested,
+                    "why": pl["reason"] if pl.get("reason") and not requested else "",
+                    "accept": None, "dismiss": None, "confirm": None, "editable_text": None,
+                    "needs_contexts": False, "dot_state": None}
+            if kind == proposals.DOT_KIND:
+                card["dot_state"] = ctl.dot_card_state(p) or ("not_set_up" if ctl.dot_destination() is None
+                                                              else "not_sent")
+                if p["status"] == "pending" and card["dot_state"] in ("not_sent", "not_set_up"):
+                    card["dismiss"] = "Dismiss"
+            elif kind in proposals.CARD_KINDS:
+                card["accept"] = "OK"
+            else:
+                card["accept"], card["dismiss"] = self._card_labels(kind, pl, requested)
+                if kind == "goal_delete":
+                    card["confirm"] = f"{info['title']}?\n\n{info['detail']}"
+                if kind == "goal_note":
+                    card["editable_text"] = pl.get("text", "")
+                if kind == "goal_new" and not pl.get("context_ids"):
+                    card["needs_contexts"] = True
+            out.append(card)
+        return out
+
+    @staticmethod
+    def _card_labels(kind, pl, requested):
+        accept = {"context_update": "Add to context", "goal_new": "Accept", "goal_update": "Accept change",
+                  "goal_complete": "Complete goal", "goal_delete": "Delete goal…", "goal_note": "Save note"}.get(kind)
+        if kind == "milestone_status":
+            accept = "Confirm" if pl.get("status") == "met" else "Mark not done"
+        elif kind == "goal_status":
+            accept = {"active": "Resume goal", "paused": "Pause goal", "closed": "Close goal"}.get(pl.get("status"))
+        dismiss = "Not yet" if kind == "milestone_status" and pl.get("status") == "met" else (
+            "Cancel" if requested else "Dismiss")
+        return accept, dismiss
+
+    def card_action(self, sid, card_id, action, text=None, context_ids=None):
+        """Accepts, dismisses or closes a card under a reply of this session, as its buttons do on the PC.
+        A note can be saved with edited text, and a new goal without contexts gets them here. Returns
+        {"goal_ready": a goal whose milestones are now all met, or None}."""
+        self._saved(sid)
+        if action not in ("accept", "dismiss"):
+            raise ValueError("The action is accept or dismiss.")
+        ctl = self.ctl
+        row = proposals.get_chat_proposal(ctl.conn_for(sid), card_id) if isinstance(card_id, str) else None
+        if row is None or row["session_id"] != sid:
+            raise KeyError(card_id)
+        if row["status"] != "pending":
+            raise ValueError("This card was already handled.")
+        kind = row["kind"]
+        payload = None
+        if text is not None:
+            if kind != "goal_note" or action != "accept":
+                raise ValueError("Only a note's text can be edited.")
+            payload = {**row["payload"], "text": self._text(text, "The note", required=True)}
+        if context_ids is not None:
+            if kind != "goal_new" or action != "accept":
+                raise ValueError("Only a new goal's contexts can be chosen here.")
+            ids = self._context_ids(context_ids)
+            if not ids:
+                raise ValueError("Choose at least one context for this goal.")
+            payload = {**row["payload"], "context_ids": ids}
+        if kind == proposals.DOT_KIND and action == "accept":
+            raise ValueError("A message for Dot is sent from the PC.")
+        if ctl.current.id != sid:
+            self._idle()
+            self._make_current(sid)
+        if action == "dismiss" or kind in proposals.CARD_KINDS:
+            ctl.dismiss_proposal(card_id)
+            return {"goal_ready": None}
+        result = ctl.accept_proposal(card_id, payload)
+        return {"goal_ready": result.get("goal_ready")}
 
     def _remote_view(self, sid):
         """Where a remote-assisted turn of this session stands: preparing, waiting for the phone's review
@@ -290,6 +383,13 @@ class PhoneApi:
             self.ctl.set_route(route)              # ValueError with the reason when remote can't be used
         return {}
 
+    def rename(self, sid, title):
+        self._saved(sid)
+        if not isinstance(title, str) or not title.strip():
+            raise ValueError("Give the session a name.")
+        self.ctl.rename(sid, title.strip()[:120])
+        return {"title": title.strip()[:120]}
+
     def undo(self, sid):
         """Reverses the latest commit's changes to contexts and goals; the summary stays."""
         self._saved(sid)
@@ -343,8 +443,8 @@ class PhoneApi:
     # ------------------------------------------------------------------ contexts and goals
     def planning(self):
         ctl = self.ctl
-        contexts = [{"id": c["id"], "name": c["name"], "body": c["body"], "updated_utc": c["updated_utc"]}
-                    for c in ctl.contexts()]
+        contexts = [{"id": c["id"], "name": c["name"], "body": c["body"], "updated_utc": c["updated_utc"],
+                     "version": c["version"]} for c in ctl.contexts()]
         goals = []
         for d in ctl.goal_details(ctl.goals(include_closed=False)):
             g = d["goal"]
@@ -356,7 +456,9 @@ class PhoneApi:
                 "notes": [{"id": n["id"], "kind": n["kind"], "note": n["note"], "date": n["entry_date"]}
                           for n in d["notes"]],
                 "progress": {k: d["summary"][k] for k in ("met", "total", "all_met", "label")}})
-        return {"contexts": contexts, "goals": goals}
+        achievements = [{"id": g["id"], "title": g["text"], "outcome": g["outcome"],
+                         "completed_utc": g["completed_utc"]} for g in ctl.achievements()]
+        return {"contexts": contexts, "goals": goals, "achievements": achievements}
 
     def set_milestone(self, milestone_id, met):
         if not isinstance(met, bool):
@@ -366,6 +468,78 @@ class PhoneApi:
             raise KeyError(milestone_id)
         summary = self.ctl.set_milestone_status(milestone_id, "met" if met else "open")
         return {k: summary[k] for k in ("met", "total", "all_met", "label")}
+
+    @staticmethod
+    def _text(value, what, required=False, limit=MAX_TEXT):
+        if value is None and not required:
+            return ""
+        if not isinstance(value, str) or (required and not value.strip()):
+            raise ValueError(f"{what} can't be empty.")
+        if len(value) > limit:
+            raise ValueError(f"{what} can be up to {limit} characters.")
+        return value.strip()
+
+    def _open_goal(self, goal_id):
+        g = self.ctl.goal(goal_id) if isinstance(goal_id, str) else None
+        if g is None:
+            raise KeyError(goal_id)
+        if g["status"] == "completed":
+            raise ValueError("This goal is in Achievements.")
+        return g
+
+    def add_goal(self, title, outcome=None, context_ids=None, milestones=None):
+        title = self._text(title, "The goal", required=True, limit=200)
+        outcome = self._text(outcome, "The outcome")
+        ids = self._context_ids(context_ids if context_ids is not None else [])
+        if not ids:
+            raise ValueError("Choose at least one context for this goal.")
+        if milestones is None:
+            milestones = []
+        if not isinstance(milestones, list) or not all(isinstance(m, dict) for m in milestones):
+            raise ValueError("Milestones must be a list.")
+        clean = [{"title": self._text(m.get("title"), "A milestone", required=True, limit=200),
+                  "criteria": self._text(m.get("criteria"), "How you'll know it's done", limit=400)}
+                 for m in milestones]
+        return {"goal_id": self.ctl.add_goal(title, ids, outcome=outcome, milestones=clean)}
+
+    def add_milestone(self, goal_id, title, criteria=None):
+        self._open_goal(goal_id)
+        mid = self.ctl.add_milestone(goal_id, self._text(title, "A milestone", required=True, limit=200),
+                                     self._text(criteria, "How you'll know it's done", limit=400))
+        return {"milestone_id": mid}
+
+    def add_note(self, goal_id, kind, text):
+        self._open_goal(goal_id)
+        if kind not in proposals.NOTE_KINDS:
+            raise ValueError("A note is a note, progress or a setback.")
+        pid = self.ctl.record_progress(goal_id, kind, self._text(text, "The note", required=True),
+                                       date.today().isoformat())
+        return {"note_id": pid}
+
+    def complete_goal(self, goal_id):
+        self._open_goal(goal_id)
+        self.ctl.complete_goal(goal_id)          # ValueError unless every milestone is met
+        return {}
+
+    def add_context(self, name, body=None):
+        if not isinstance(name, str):
+            raise ValueError("A context needs a name.")
+        return {"context_id": self.ctl.create_context(name, self._text(body, "The context's text"))}
+
+    def edit_context(self, context_id, name=None, body=None, version=None):
+        """Saves a context edited on the phone, refused when it changed on the PC since it was fetched."""
+        if not isinstance(context_id, str) or self.ctl.context(context_id) is None:
+            raise KeyError(context_id)
+        if not isinstance(version, int) or isinstance(version, bool):
+            raise ValueError("Say which version of the context was edited.")
+        if name is not None and not isinstance(name, str):
+            raise ValueError("A context needs a name.")
+        body = None if body is None else self._text(body, "The context's text")
+        try:
+            new = self.ctl.update_context(context_id, name, body, expected_version=version)
+        except contexts_repo.ContextConflict:
+            raise RuntimeError("This context changed on the PC. Reload it and edit it again.") from None
+        return {"version": new}
 
     def continue_session(self, sid):
         s = self._saved(sid)

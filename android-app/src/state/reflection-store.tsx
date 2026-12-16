@@ -41,6 +41,9 @@ type Store = {
 
   planning: pc.PcPlanning | null;
   refreshPlanning: () => Promise<void>;
+  /** Runs a change to goals or contexts on the PC, then reloads them. False when the PC refused it (see
+   * `error`). */
+  changePlanning: (fn: (c: pc.PcConnection) => Promise<unknown>) => Promise<boolean>;
 
   /** Approaches, the default approach and the local model, from the PC. */
   settings: pc.PcSettings | null;
@@ -71,6 +74,14 @@ type Store = {
   undo: () => void;
   continueSession: () => void;
   toggleMilestone: (milestoneId: string, met: boolean) => void;
+  /** Accepts or dismisses a card under a reply in the session on Talk. Resolves to whether it worked and,
+   * when every milestone of a goal is now met, that goal's ID. */
+  cardAction: (
+    cardId: string,
+    action: 'accept' | 'dismiss',
+    extra?: { text?: string; context_ids?: string[] },
+  ) => Promise<{ ok: boolean; goalReady: string | null }>;
+  renameSession: (title: string) => Promise<boolean>;
 };
 
 const StoreContext = createContext<Store | null>(null);
@@ -135,6 +146,23 @@ export function ReflectionProvider({ children }: { children: ReactNode }) {
       fail(e);
     }
   }, [connection, fail]);
+
+  const changePlanning = useCallback(
+    async (fn: (c: pc.PcConnection) => Promise<unknown>) => {
+      if (!connection) return false;
+      setError('');
+      try {
+        await fn(connection);
+        await refreshPlanning();
+        return true;
+      } catch (e) {
+        fail(e);
+        void refreshPlanning();
+        return false;
+      }
+    },
+    [connection, fail, refreshPlanning],
+  );
 
   const refreshSettings = useCallback(async () => {
     if (!connection) return;
@@ -284,6 +312,7 @@ export function ReflectionProvider({ children }: { children: ReactNode }) {
       newSession,
       planning,
       refreshPlanning,
+      changePlanning,
       settings,
       refreshSettings,
       saveSettings,
@@ -353,6 +382,30 @@ export function ReflectionProvider({ children }: { children: ReactNode }) {
             void refreshPlanning();
           });
       },
+      cardAction: async (cardId, action, extra = {}) => {
+        if (!connection || !activeId) return { ok: false, goalReady: null };
+        setError('');
+        try {
+          const r = await pc.cardAction(connection, activeId, cardId, action, extra);
+          if (action === 'accept') void refreshPlanning();
+          return { ok: true, goalReady: r.goal_ready };
+        } catch (e) {
+          fail(e);
+          return { ok: false, goalReady: null };
+        }
+      },
+      renameSession: async (title) => {
+        if (!connection || !activeId) return false;
+        setError('');
+        try {
+          await pc.renameSession(connection, activeId, title);
+          setView((v) => (v && v.session.id === activeId ? { ...v, session: { ...v.session, title: title.trim() } } : v));
+          return true;
+        } catch (e) {
+          fail(e);
+          return false;
+        }
+      },
     }),
     [
       connection,
@@ -365,6 +418,7 @@ export function ReflectionProvider({ children }: { children: ReactNode }) {
       newSession,
       planning,
       refreshPlanning,
+      changePlanning,
       settings,
       refreshSettings,
       saveSettings,

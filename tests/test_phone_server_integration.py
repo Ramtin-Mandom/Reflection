@@ -669,3 +669,119 @@ def test_window_leaves_phone_remote_reviews_to_the_phone(window):
     app.on_event(Event("remote_review", "", {"origin": "pc"}))
     app.root.update()
     assert opened == ["review"]
+
+
+# ---------------------------------------------------------------- cards, goals and contexts from the phone
+
+def _cards(phone, ctl, sid, cards):
+    """Cards under the session's last reply, as a routed reply leaves them."""
+    from app import proposals
+
+    def add():
+        reply = [t for t in ctl.turns(sid) if t["role"] == "assistant"][-1]["id"]
+        return proposals.save_chat_proposals(ctl.conn_for(sid), sid, reply, cards)
+    return phone.on_ui(add)
+
+
+def test_cards_under_replies_are_shown_and_handled_on_the_phone(world):
+    phone, ctl, _, _ = world
+    study = phone.on_ui(lambda: ctl.create_context("Study", "Second year."))
+    gid = phone.on_ui(lambda: ctl.add_goal("Practice", [study], milestones=[{"title": "Open the sheet"}]))
+    mid = phone.on_ui(lambda: ctl.milestones(gid))[0]["id"]
+    sid = saved_session(phone, ctl)
+    note, met, new, notice = _cards(phone, ctl, sid, [
+        {"kind": "goal_note", "payload": {"goal_id": gid, "note_kind": "progress", "text": "Did one",
+                                          "reason": "You mentioned it."}},
+        {"kind": "milestone_status", "payload": {"goal_id": gid, "milestone_id": mid, "status": "met"}},
+        {"kind": "goal_new", "payload": {"title": "Sleep earlier", "outcome": "", "context_ids": [],
+                                         "milestones": [], "reason": "You asked for this."}},
+        {"kind": "notice", "payload": {"title": "No goal matched", "text": "Say which one."}}])
+    phone.login()
+    view = phone.call("GET", f"/api/sessions/{sid}")[1]
+    cards = {c["id"]: c for c in view["cards"]}
+    assert cards[note]["accept"] == "Save note" and cards[note]["editable_text"] == "Did one"
+    assert cards[note]["why"] == "You mentioned it."
+    assert cards[met]["accept"] == "Confirm" and cards[met]["dismiss"] == "Not yet"
+    assert cards[new]["needs_contexts"] is True and cards[new]["requested"] and cards[new]["dismiss"] == "Cancel"
+    assert cards[notice]["accept"] == "OK" and cards[notice]["dismiss"] is None
+
+    path = f"/api/sessions/{sid}/cards/"
+    assert phone.call("POST", path + note, {"action": "accept", "text": "Did two"})[0] == 200
+    assert phone.on_ui(lambda: ctl.progress(gid))[0]["note"] == "Did two"
+    status, body, _ = phone.call("POST", path + met, {"action": "accept"})
+    assert status == 200 and body["goal_ready"] == gid
+    assert phone.call("POST", path + new, {"action": "accept"})[0] == 400          # no context yet
+    assert phone.call("POST", path + new, {"action": "accept", "context_ids": [study]})[0] == 200
+    assert "Sleep earlier" in [g["text"] for g in phone.on_ui(lambda: ctl.goals())]
+    assert phone.call("POST", path + notice, {"action": "accept"})[0] == 200
+    assert phone.call("GET", f"/api/sessions/{sid}")[1]["cards"] == []
+    assert phone.call("POST", path + note, {"action": "dismiss"})[0] == 400        # already handled
+    assert phone.call("POST", path + "no-such-card", {"action": "accept"})[0] == 404
+    assert phone.call("POST", path + note, {"action": "maybe"})[0] == 400
+
+
+def test_dismissing_a_card_saves_nothing(world):
+    phone, ctl, _, _ = world
+    study = phone.on_ui(lambda: ctl.create_context("Study", "Second year."))
+    gid = phone.on_ui(lambda: ctl.add_goal("Practice", [study]))
+    sid = saved_session(phone, ctl)
+    (note,) = _cards(phone, ctl, sid, [{"kind": "goal_note", "payload": {"goal_id": gid, "note_kind": "note",
+                                                                         "text": "Maybe"}}])
+    phone.login()
+    assert phone.call("POST", f"/api/sessions/{sid}/cards/{note}", {"action": "dismiss", "text": "x"})[0] == 400
+    assert phone.call("POST", f"/api/sessions/{sid}/cards/{note}", {"action": "dismiss"})[0] == 200
+    assert phone.on_ui(lambda: ctl.progress(gid)) == []
+
+
+def test_rename_session_from_the_phone(world):
+    phone, ctl, _, _ = world
+    sid = saved_session(phone, ctl)
+    phone.login()
+    assert phone.call("POST", f"/api/sessions/{sid}/rename", {"title": "  Practice day "})[0] == 200
+    assert [s["title"] for s in phone.call("GET", "/api/sessions")[1]["sessions"]] == ["Practice day"]
+    assert phone.call("POST", f"/api/sessions/{sid}/rename", {"title": " "})[0] == 400
+    assert phone.call("POST", "/api/sessions/nope/rename", {"title": "x"})[0] == 404
+
+
+def test_goals_milestones_notes_and_achievements_from_the_phone(world):
+    phone, ctl, _, _ = world
+    study = phone.on_ui(lambda: ctl.create_context("Study", ""))
+    phone.login()
+    assert phone.call("POST", "/api/goals", {"title": "Practice", "context_ids": []})[0] == 400
+    assert phone.call("POST", "/api/goals", {"title": " ", "context_ids": [study]})[0] == 400
+    status, body, _ = phone.call("POST", "/api/goals", {"title": "Practice", "outcome": "Ready",
+                                                        "context_ids": [study],
+                                                        "milestones": [{"title": "Open the sheet"}]})
+    assert status == 200
+    gid = body["goal_id"]
+    assert phone.call("POST", f"/api/goals/{gid}/milestones", {"title": "Book the exam",
+                                                               "criteria": "Booked"})[0] == 200
+    assert phone.call("POST", f"/api/goals/{gid}/notes", {"kind": "progress", "text": "Started"})[0] == 200
+    assert phone.call("POST", f"/api/goals/{gid}/notes", {"kind": "rant", "text": "x"})[0] == 400
+    assert phone.call("POST", f"/api/goals/{gid}/complete", {})[0] == 400      # milestones not met
+    goal = phone.call("GET", "/api/planning")[1]["goals"][0]
+    assert [m["title"] for m in goal["milestones"]] == ["Open the sheet", "Book the exam"]
+    assert goal["notes"][0]["note"] == "Started"
+    for m in goal["milestones"]:
+        phone.call("POST", f"/api/milestones/{m['id']}", {"met": True})
+    assert phone.call("POST", f"/api/goals/{gid}/complete", {})[0] == 200
+    plan = phone.call("GET", "/api/planning")[1]
+    assert plan["goals"] == [] and [a["title"] for a in plan["achievements"]] == ["Practice"]
+    assert phone.call("POST", f"/api/goals/{gid}/notes", {"kind": "note", "text": "x"})[0] == 400
+    assert phone.call("POST", "/api/goals/nope/milestones", {"title": "x"})[0] == 404
+
+
+def test_contexts_from_the_phone_with_edit_conflicts(world):
+    phone, ctl, _, _ = world
+    phone.login()
+    status, body, _ = phone.call("POST", "/api/contexts", {"name": "Study", "body": "Second year."})
+    assert status == 200
+    cid = body["context_id"]
+    assert phone.call("POST", "/api/contexts", {"name": "Study"})[0] == 400       # name taken
+    ctx = phone.call("GET", "/api/planning")[1]["contexts"][0]
+    status, body, _ = phone.call("POST", f"/api/contexts/{cid}", {"body": "Third year.",
+                                                                 "version": ctx["version"]})
+    assert status == 200 and phone.on_ui(lambda: ctl.context(cid))["body"] == "Third year."
+    assert phone.call("POST", f"/api/contexts/{cid}", {"body": "Old", "version": ctx["version"]})[0] == 409
+    assert phone.call("POST", f"/api/contexts/{cid}", {"body": "No version"})[0] == 400
+    assert phone.call("POST", "/api/contexts/nope", {"body": "x", "version": 1})[0] == 404

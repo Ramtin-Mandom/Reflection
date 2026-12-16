@@ -136,9 +136,9 @@ If the answer leaves out the message for Dot, your own words that asked for it a
 ## Phone access
 
 Use Reflection from the phone app (`android-app/`) while everything stays on this computer. After logging in, the phone works on the PC's data:
-- **Talk**: chat with the local model, with feeling, depth, reflection approach and contexts under **Session options**, and **End session**.
+- **Talk**: chat with the local model, with feeling, depth, reflection approach and contexts under **Session options**, **Rename session**, and **End session**. Goal-change cards under a reply work as on the PC: accept, dismiss or close them; a note can be edited before saving, and a new goal suggested without a context gets one here. Adjusting a goal change (**Adjust…**) and sending a message for Dot again stay on the PC; the phone shows where Dot's message stands.
 - **Sessions**: your saved sessions by name. Open one to continue it on Talk, or start a **New session**.
-- **Goals**: your active goals and contexts. Tick a milestone to mark it met.
+- **Goals**: your active goals, Achievements and contexts. Tick a milestone to mark it met; when every milestone is met, the phone offers **Complete goal**. **New goal**, **Add milestone**, **Add note** (progress, note or setback), **New context** and **Edit** on a context save on the PC. If the context changed on the PC while you edited it, the phone says so and you edit it again.
 - **Summary**: what End session saved, with **Undo changes to contexts and goals**, **Continue session** and **New session**.
 - **Settings**: the PC's default reflection approach for new sessions, the local model (one of those installed in Ollama on the PC), and **Log out**.
 
@@ -154,7 +154,7 @@ Good to know:
 - The connection is plain HTTP, so use it on your own Wi-Fi. From elsewhere, put the PC and the phone on an encrypted private network such as [Tailscale](https://tailscale.com) and use the PC's Tailscale address. Don't forward the port on your router.
 - The phone sees saved sessions only; session-only chats stay on the PC.
 - **Remote models from the phone.** Under Session options → **Replies from**, choose **Local model on your PC** or **Remote** (the provider chosen on the PC under Settings → Providers). For a remote turn, the PC builds the request exactly as it does for its own messages. When it needs your review (the first send, or when it would include something new), the request appears on the phone: leave out any context, goal or earlier-conversation block, then **Send** or **Cancel**. Cancel returns the message to the composer, and nothing is sent. Then the PC sends the request to Claude or Codex and the reply appears as usual. The PC window doesn't open its own review for requests from the phone.
-- Goal-change cards, completing a goal, and editing goals or contexts happen on the PC. So do the settings that hold credentials or touch files: Phone access, Send to Dot, remote providers, export, backup and restore.
+- Deleting sessions, goals, milestones, notes and contexts happens on the PC, as do adjusting a suggested goal change and pausing or editing a goal. So do the settings that hold credentials or touch files: Phone access, Send to Dot, remote providers, export, backup and restore.
 - When the phone talks in a session, the PC window switches to that session, so both show the same chat. One reply is prepared at a time across the PC and the phone.
 
 **Check it yourself:** start the phone server, log in from the phone on the same Wi-Fi, open a session on the Sessions tab, send a message on Talk and wait for the reply. The PC window shows the same turns. Then **End session** on the phone. The summary appears on the Summary tab, and the session shows as saved on the PC with its context updates. Tick a milestone on Goals, and the PC's progress panel shows it.

@@ -5,9 +5,9 @@ Reflection on a phone, built with Expo (SDK 58), TypeScript and Expo Router. It 
 ## Screens
 
 - **Login**: the PC address the desktop app shows (for example `192.168.1.20:8765`), the username and the password.
-- **Talk**: the session in progress. A new session starts with a choice of **Formal** or **Yapping** (topics for fun: a style instead of a feeling and an approach, and **Close session** writes nothing). In a formal session, pick a feeling (Depressed, Tired, Lost, Sad, Ready) and write; the PC answers. **Session options** sets where replies come from (the local model or the remote provider), the depth (Light, Standard, Deep), the reflection approach or yapping style, and the session's contexts. A remote send that needs review shows the exact request first, with **Send** and **Cancel**, and any context, goal or earlier-conversation block can be left out. **Stop** stops a reply, **End session** commits it on the PC, and **Help** opens the help card. The transcript follows the PC with long polling, so a reply or a change made on the PC shows up by itself.
+- **Talk**: the session in progress. A new session starts with a choice of **Formal** or **Yapping** (topics for fun: a style instead of a feeling and an approach, and **Close session** writes nothing). In a formal session, pick a feeling (Depressed, Tired, Lost, Sad, Ready) and write; the PC answers. **Session options** sets where replies come from (the local model or the remote provider), the depth (Light, Standard, Deep), the reflection approach or yapping style, and the session's contexts. A remote send that needs review shows the exact request first, with **Send** and **Cancel**, and any context, goal or earlier-conversation block can be left out. Cards under a reply (a goal or context change, a note, a notice) have the same buttons as on the PC; a note can be edited before saving, and a new goal without a context gets one chosen here. A message for Dot shows where it stands. **Rename session** is under Session options. **Stop** stops a reply, **End session** commits it on the PC, and **Help** opens the help card. The transcript follows the PC with long polling, so a reply or a change made on the PC shows up by itself.
 - **Sessions**: the PC's saved sessions by name. Tap one to continue it on Talk, or choose **New session**.
-- **Goals**: active goals with their milestones (tap to mark met or not met), latest note and contexts, and each context's text.
+- **Goals**: active goals with their milestones (tap to mark met or not met), latest note and contexts; **New goal**, **Add milestone**, **Add note** and **Complete goal** once every milestone is met; Achievements; and contexts with **New context** and **Edit**. Deleting stays on the PC.
 - **Summary**: End session for the session on Talk, then the summary the PC wrote and what changed, with **Undo changes to contexts and goals**, **Continue session** and **New session**.
 - **Settings**: the PC's default reflection approach and local model, the remote provider's status, the account, and **Log out**.
 
@@ -68,6 +68,7 @@ npx expo-doctor
 - `src/pc/client.ts` requests to the PC's phone server
 - `src/state/reflection-store.tsx` the login, the session on Talk (followed by long polling) and the fetched goals, in memory
 - `src/screens/` screen bodies
-- `src/components/` button, chip, feeling picker, tab bar
+- `src/components/` button, chip, text field, feeling picker, card under a reply (`proposal-card.tsx`), tab bar
+- `src/utils/confirm.ts` a yes/no question (Android dialog, or the browser's in the web build)
 - `src/data/settings.ts` feelings and depths
 - `src/utils/safety.ts` the danger check and help text

@@ -557,6 +557,8 @@ class AppWindow:
                 conv.refresh(keep_input=True)          # new turns, or the session ended or continued
             self.sessions.refresh()
             self.progress_panel.refresh()               # a milestone ticked or a commit undone
+            if self.page_name in ("goals", "contexts", "achievements"):
+                self.pages[self.page_name].refresh()   # a goal, note or context added or changed on the phone
         self._phone_job = self.root.after(PHONE_POLL_MS, self._phone_poll)
 
     # ================================================================ closing

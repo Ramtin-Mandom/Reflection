@@ -67,7 +67,9 @@ The server threads never touch the controller. Each request is handed to the UI 
 - sending a message (switching the PC to that session first and saving its composer draft);
 - changing a session's feeling, depth, reflection approach and contexts;
 - Stop, End session, Undo of the commit's changes, and continuing a finished session;
-- reading contexts and active goals (`GET /api/planning`), and ticking milestones;
+- reading contexts, active goals and Achievements (`GET /api/planning`), ticking milestones, adding goals, milestones, notes and contexts, completing a goal whose milestones are all met, and editing a context with the version the phone read (a context changed on the PC since is refused with 409, through `update_context`'s `expected_version`);
+- renaming a session;
+- the cards a routed reply left (`cards` in the session view, described with `describe_proposal` and labelled as the window's buttons) and `POST …/cards/<id>`, which accepts or dismisses one through `accept_proposal` / `dismiss_proposal` after switching the PC to that session. A note can carry edited text and a new goal its contexts; other adjustments and sending to Dot have no route;
 - reading and changing two settings (`/api/settings`): the default approach and the local model, which must be one Ollama reports as installed. A model change runs the same check as Settings on the PC. Credentials, remote providers and file operations have no route.
 
 Controller events and changing calls bump a version counter. `GET /api/sessions/<id>?since=<version>&wait=<s>` holds the request until the version changes, for up to 25 s, so the phone learns about a reply or a finished commit without polling. Session-only chats aren't exposed, and nothing about requests is logged.

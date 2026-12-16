@@ -16,12 +16,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/button';
 import { Chip } from '@/components/chip';
 import { FeelingPicker } from '@/components/feeling-picker';
+import { ProposalCard } from '@/components/proposal-card';
 import { RemoteReview } from '@/components/remote-review';
+import { TextField } from '@/components/text-field';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { DEPTHS } from '@/data/settings';
 import { useTheme } from '@/hooks/use-theme';
-import type { PcTurn } from '@/pc/client';
+import { completeGoal, type PcCard, type PcTurn } from '@/pc/client';
 import { useReflection, useSessionSettings } from '@/state/reflection-store';
+import { confirm } from '@/utils/confirm';
 import { dangerCue } from '@/utils/safety';
 
 const SPEAKER = { user: 'You', journal: 'Journal', assistant: 'Reflection' } as const;
@@ -46,6 +49,7 @@ export function Talk() {
   const settings = useSessionSettings();
   const [draft, setDraft] = useState('');
   const [showOptions, setShowOptions] = useState(false);
+  const [name, setName] = useState<string | null>(null); // the session name being edited
   const scroll = useRef<ScrollViewInstance>(null);
 
   const loading = !!activeId && !view;
@@ -67,6 +71,35 @@ export function Talk() {
   const approach = approaches.find((a) => a.id === settings.approach);
   const yapStyles = pcSettings?.yapping_styles ?? [];
   const yapStyle = yapStyles.find((s) => s.id === settings.style);
+  const cardsByTurn = new Map<string, PcCard[]>();
+  for (const card of view?.cards ?? []) {
+    cardsByTurn.set(card.turn_id, [...(cardsByTurn.get(card.turn_id) ?? []), card]);
+  }
+
+  const onCard = async (
+    cardId: string,
+    action: 'accept' | 'dismiss',
+    extra?: { text?: string; context_ids?: string[] },
+  ) => {
+    const r = await store.cardAction(cardId, action, extra);
+    if (r.goalReady) {
+      const goal = planning?.goals.find((g) => g.id === r.goalReady);
+      const ok = await confirm(
+        'All milestones met',
+        `Every milestone of “${goal?.title ?? 'this goal'}” is met. Complete the goal and move it to Achievements?`,
+        'Complete goal',
+        'Not now',
+      );
+      const id = r.goalReady;
+      if (ok) await store.changePlanning((c) => completeGoal(c, id));
+    }
+    return r.ok;
+  };
+
+  const onRename = async () => {
+    if (name === null || !name.trim()) return;
+    if (await store.renameSession(name)) setName(null);
+  };
 
   const onSend = async () => {
     if (!canSend) return;
@@ -117,6 +150,21 @@ export function Talk() {
         </Pressable>
         {showOptions ? (
           <ScrollView style={styles.optionsScroll} contentContainerStyle={styles.options}>
+            {activeId && view ? (
+              name === null ? (
+                <View style={styles.wrapRow}>
+                  <Button label="Rename session" variant="quiet" onPress={() => setName(view.session.title)} />
+                </View>
+              ) : (
+                <>
+                  <TextField label="Session name" value={name} onChangeText={setName} maxLength={120} />
+                  <View style={styles.wrapRow}>
+                    <Button label="Save name" variant="primary" disabled={!name.trim()} onPress={onRename} />
+                    <Button label="Cancel" variant="quiet" onPress={() => setName(null)} />
+                  </View>
+                </>
+              )
+            ) : null}
             <Text style={[styles.groupLabel, { color: theme.textSecondary }]}>Replies from</Text>
             <View style={styles.wrapRow}>
               <Chip
@@ -198,7 +246,7 @@ export function Talk() {
             </Text>
             {contexts.length === 0 ? (
               <Text style={[styles.meta, { color: theme.textSecondary }]}>
-                No contexts yet. Create them in Reflection on the PC.
+                No contexts yet. Add them on the Goals tab.
               </Text>
             ) : null}
             <View style={styles.wrapRow}>
@@ -281,6 +329,15 @@ export function Talk() {
                   {t.delivery === 'stopped' ? 'Stopped. No reply.' : 'No reply. Retry it on the PC.'}
                 </Text>
               ) : null}
+              {(cardsByTurn.get(t.id) ?? []).map((card) => (
+                <ProposalCard
+                  key={card.id}
+                  card={card}
+                  contexts={contexts}
+                  disabled={reviewing}
+                  onAction={(action, extra) => onCard(card.id, action, extra)}
+                />
+              ))}
               {help.has(t.id) ? (
                 <Button
                   label="Open Help"

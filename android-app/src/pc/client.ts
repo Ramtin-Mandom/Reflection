@@ -28,6 +28,30 @@ export type PcSessionSummary = {
   mode: PcMode;
 };
 
+/** A card a routed reply left under a turn: a goal or context change, a note, a notice, or a message for Dot.
+ * `accept` and `dismiss` are the button labels (null: no such button), as on the PC. */
+export type PcCard = {
+  id: string;
+  turn_id: string;
+  kind: string;
+  title: string;
+  detail: string;
+  why: string;
+  requested: boolean;
+  /** The goal, milestone or context changed since: it can't be applied as it is. */
+  stale: boolean;
+  accept: string | null;
+  dismiss: string | null;
+  /** Ask this before accepting (deleting a goal). */
+  confirm: string | null;
+  /** A note whose text can be edited before saving. */
+  editable_text: string | null;
+  /** A new goal with no context yet: choose at least one before accepting. */
+  needs_contexts: boolean;
+  /** Messages for Dot only: sending, sent, not_sent, unknown, handoff or not_set_up. Sent from the PC. */
+  dot_state: string | null;
+};
+
 export type PcSessionView = {
   session: {
     id: string;
@@ -56,6 +80,8 @@ export type PcSessionView = {
     request: { text: string; sections: PcRequestSection[] } | null;
     error: string | null;
   };
+  /** Cards waiting under replies, and messages for Dot. */
+  cards: PcCard[];
   commit: {
     summary: string;
     contexts: string[];
@@ -68,7 +94,7 @@ export type PcSessionView = {
 
 export type PcConnection = { base: string; username: string; token: string };
 
-export type PcContext = { id: string; name: string; body: string; updated_utc: string };
+export type PcContext = { id: string; name: string; body: string; updated_utc: string; version: number };
 
 export type PcProgress = { met: number; total: number; all_met: boolean; label: string };
 
@@ -84,7 +110,11 @@ export type PcGoal = {
   progress: PcProgress;
 };
 
-export type PcPlanning = { contexts: PcContext[]; goals: PcGoal[] };
+export type PcAchievement = { id: string; title: string; outcome: string; completed_utc: string };
+
+export type PcPlanning = { contexts: PcContext[]; goals: PcGoal[]; achievements: PcAchievement[] };
+
+export type PcNoteKind = 'note' | 'progress' | 'setback';
 
 export type PcApproach = { id: string; label: string; term: string; description: string };
 
@@ -261,4 +291,69 @@ export function saveSettings(
 
 export function setMilestone(c: PcConnection, id: string, met: boolean): Promise<PcProgress> {
   return request<PcProgress>(c.base, 'POST', `/api/milestones/${encodeURIComponent(id)}`, c.token, { met });
+}
+
+/** Accepts or dismisses a card under a reply. A note can carry edited `text`, a new goal its `context_ids`. */
+export function cardAction(
+  c: PcConnection,
+  sessionId: string,
+  cardId: string,
+  action: 'accept' | 'dismiss',
+  extra: { text?: string; context_ids?: string[] } = {},
+): Promise<{ goal_ready: string | null }> {
+  return request(
+    c.base,
+    'POST',
+    `/api/sessions/${encodeURIComponent(sessionId)}/cards/${encodeURIComponent(cardId)}`,
+    c.token,
+    { action, ...extra },
+  );
+}
+
+export function renameSession(c: PcConnection, id: string, title: string) {
+  return request<{ title: string }>(c.base, 'POST', `/api/sessions/${encodeURIComponent(id)}/rename`, c.token, {
+    title,
+  });
+}
+
+export function addGoal(
+  c: PcConnection,
+  goal: { title: string; outcome: string; context_ids: string[]; milestones: { title: string; criteria: string }[] },
+) {
+  return request<{ goal_id: string }>(c.base, 'POST', '/api/goals', c.token, goal);
+}
+
+export function addMilestone(c: PcConnection, goalId: string, title: string, criteria: string) {
+  return request<{ milestone_id: string }>(
+    c.base,
+    'POST',
+    `/api/goals/${encodeURIComponent(goalId)}/milestones`,
+    c.token,
+    { title, criteria },
+  );
+}
+
+export function addNote(c: PcConnection, goalId: string, kind: PcNoteKind, text: string) {
+  return request<{ note_id: string }>(c.base, 'POST', `/api/goals/${encodeURIComponent(goalId)}/notes`, c.token, {
+    kind,
+    text,
+  });
+}
+
+/** Moves a goal whose milestones are all met to Achievements. */
+export function completeGoal(c: PcConnection, goalId: string) {
+  return request<object>(c.base, 'POST', `/api/goals/${encodeURIComponent(goalId)}/complete`, c.token, {});
+}
+
+export function addContext(c: PcConnection, name: string, body: string) {
+  return request<{ context_id: string }>(c.base, 'POST', '/api/contexts', c.token, { name, body });
+}
+
+/** Refused (409) when the context changed on the PC after `version` was fetched. */
+export function editContext(c: PcConnection, id: string, name: string, body: string, version: number) {
+  return request<{ version: number }>(c.base, 'POST', `/api/contexts/${encodeURIComponent(id)}`, c.token, {
+    name,
+    body,
+    version,
+  });
 }

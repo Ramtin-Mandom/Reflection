@@ -18,8 +18,15 @@ Routes (JSON in and out):
   POST /api/sessions/<id>/options {feeling?, depth?, approach?, style?, context_ids?, route?}
   POST /api/sessions/<id>/approve {remove?: [block keys]} | /decline   -> a remote request waiting for the phone
   POST /api/sessions/<id>/stop | /end | /continue | /undo
-  GET  /api/planning                               -> {contexts, goals}
+  POST /api/sessions/<id>/rename {title}
+  POST /api/sessions/<id>/cards/<card id> {action: accept|dismiss, text? (a note), context_ids? (a new goal)}
+                                                   -> {goal_ready}: a card under a reply, as its buttons on the PC
+  GET  /api/planning                               -> {contexts, goals, achievements}
   POST /api/milestones/<id> {met}                  -> the goal's progress
+  POST /api/goals {title, outcome?, context_ids, milestones?: [{title, criteria?}]}  -> {goal_id}
+  POST /api/goals/<id>/milestones {title, criteria?} | /notes {kind, text} | /complete
+  POST /api/contexts {name, body?}                 -> {context_id}
+  POST /api/contexts/<id> {name?, body?, version}  -> {version}; 409 when it changed on the PC since
   GET  /api/settings                               -> approaches, default approach, model and installed models
   POST /api/settings {default_approach?, model?}   -> the same
 """
@@ -39,8 +46,11 @@ DEFAULT_PORT = 8765
 MAX_BODY = 64 * 1024
 MAX_WAIT = 25
 CALL_TIMEOUT = 30
-SESSION_PATH = re.compile(r"^/api/sessions/([A-Za-z0-9_-]{1,64})(?:/(messages|options|stop|end|continue|undo|approve|decline))?$")
+SESSION_PATH = re.compile(r"^/api/sessions/([A-Za-z0-9_-]{1,64})(?:/(messages|options|stop|end|continue|undo|approve|decline|rename))?$")
+CARD_PATH = re.compile(r"^/api/sessions/([A-Za-z0-9_-]{1,64})/cards/([A-Za-z0-9_-]{1,64})$")
 MILESTONE_PATH = re.compile(r"^/api/milestones/([A-Za-z0-9_-]{1,64})$")
+GOAL_PATH = re.compile(r"^/api/goals/([A-Za-z0-9_-]{1,64})/(milestones|notes|complete)$")
+CONTEXT_PATH = re.compile(r"^/api/contexts/([A-Za-z0-9_-]{1,64})$")
 
 
 class Unavailable(RuntimeError):
@@ -230,12 +240,12 @@ class _Handler(BaseHTTPRequestHandler):
             raise _HttpError(401, "Log in first.")
         return user
 
-    def _call(self, fn, changes=True):
+    def _call(self, fn, changes=True, missing="That session isn't on the PC."):
         app = self.server_app
         try:
             return app.bridge.call(fn, changes=changes)
         except KeyError:
-            raise _HttpError(404, "That session isn't on the PC.") from None
+            raise _HttpError(404, missing) from None
         except ValueError as e:
             raise _HttpError(400, str(e)) from None
         except Unavailable:
@@ -280,9 +290,13 @@ class _Handler(BaseHTTPRequestHandler):
         if path == "/api/settings" and method == "POST":
             return self._reply(200, self._call(lambda: app.api.set_settings(body.get("default_approach"),
                                                                             body.get("model"))))
-        m = MILESTONE_PATH.match(path)
+        if method == "POST" and self._planning(path, body):
+            return None
+        m = CARD_PATH.match(path)
         if m and method == "POST":
-            return self._reply(200, self._call(lambda: app.api.set_milestone(m.group(1), body.get("met"))))
+            return self._reply(200, self._call(lambda: app.api.card_action(
+                m.group(1), m.group(2), body.get("action"), body.get("text"), body.get("context_ids")),
+                missing="That card or session isn't on the PC."))
         m = SESSION_PATH.match(path)
         if not m:
             raise _HttpError(404, "Not found.")
@@ -306,6 +320,8 @@ class _Handler(BaseHTTPRequestHandler):
             result = self._call(lambda: app.api.decline(sid))
         elif action == "undo":
             result = self._call(lambda: app.api.undo(sid))
+        elif action == "rename":
+            result = self._call(lambda: app.api.rename(sid, body.get("title")))
         elif action == "stop":
             result = self._call(lambda: app.api.stop(sid))
         elif action == "end":
@@ -313,6 +329,35 @@ class _Handler(BaseHTTPRequestHandler):
         else:
             result = self._call(lambda: app.api.continue_session(sid))
         return self._reply(200, result)
+
+    def _planning(self, path, body):
+        """POST routes for goals, milestones and contexts. Returns True when one matched (and replied)."""
+        api = self.server_app.api
+        if path == "/api/goals":
+            result = self._call(lambda: api.add_goal(body.get("title"), body.get("outcome"),
+                                                     body.get("context_ids"), body.get("milestones")))
+        elif path == "/api/contexts":
+            result = self._call(lambda: api.add_context(body.get("name"), body.get("body")))
+        elif m := MILESTONE_PATH.match(path):
+            result = self._call(lambda: api.set_milestone(m.group(1), body.get("met")),
+                                missing="That milestone isn't on the PC.")
+        elif m := GOAL_PATH.match(path):
+            gid, action = m.group(1), m.group(2)
+            if action == "milestones":
+                fn = lambda: api.add_milestone(gid, body.get("title"), body.get("criteria"))   # noqa: E731
+            elif action == "notes":
+                fn = lambda: api.add_note(gid, body.get("kind"), body.get("text"))            # noqa: E731
+            else:
+                fn = lambda: api.complete_goal(gid)                                           # noqa: E731
+            result = self._call(fn, missing="That goal isn't on the PC.")
+        elif m := CONTEXT_PATH.match(path):
+            result = self._call(lambda: api.edit_context(m.group(1), body.get("name"), body.get("body"),
+                                                         body.get("version")),
+                                missing="That context isn't on the PC.")
+        else:
+            return False
+        self._reply(200, result)
+        return True
 
     def _session(self, sid, query):
         app = self.server_app
