@@ -1,5 +1,5 @@
 """Phone access across its boundaries: real HTTP on loopback, the login account and tokens, the bridge to the
-UI thread (played here by a loop thread), the controller with temporary storage and a fake local model runner.
+UI thread (played here by a loop thread), the controller with temporary storage and fake providers.
 Synthetic conversations and credentials only."""
 import gc
 import json
@@ -10,31 +10,24 @@ import urllib.request
 
 import pytest
 
+from app import providers, safety
 from app.controller import Controller
 from app.domain import Feeling
 from app.phone_api import PhoneApi
 from app.phone_auth import LoginThrottle, PhoneAccount
 from app.phone_server import Bridge, PhoneServer
 from app.secret_store import MemoryStore
+from fakes import SUB, FakeProvider, Helper, adapters, observe, seen, summary, use_agents
 
 pytestmark = pytest.mark.integration
 
 PASSWORD = "correct horse battery"
 
 
-class FakeRunner:
-    def __init__(self):
-        self.replies = []
-        self.block = None
-
-    def list_models(self):
-        return ["qwen3.5:9b"]
-
-    def chat(self, model, messages, num_predict, token, json_schema=None, **kw):
-        if self.block is not None:
-            self.block.wait(5)
+class Main(FakeProvider):
+    def answer(self, prompt, schema):
         reply = self.replies.pop(0) if self.replies else "What part feels hardest today?"
-        return reply, 10
+        return {"answer": reply, "dot": "", "proposals": []} if isinstance(reply, str) else reply
 
 
 class Phone:
@@ -64,6 +57,21 @@ class Phone:
             self.token = body["token"]
         return status, body
 
+    def say(self, sid, text, **body):
+        """One message and its reply, approving the request on the phone when the PC asks for that."""
+        status, out, _ = self.call("POST", f"/api/sessions/{sid}/messages", {"text": text, "route": "remote", **body})
+        assert status == 200, out
+        sid = out["session_id"]
+        end = time.time() + 5
+        while time.time() < end:
+            view = self.call("GET", f"/api/sessions/{sid}")[1]
+            if view["remote"]["state"] == "review":
+                assert self.call("POST", f"/api/sessions/{sid}/approve", {})[0] == 200
+            elif not view["busy"] and view["turns"] and view["turns"][-1]["role"] == "assistant":
+                return sid
+            time.sleep(0.01)
+        raise AssertionError("no reply")
+
     def wait_for(self, sid, done, timeout=5):
         end = time.time() + timeout
         version = None
@@ -79,8 +87,10 @@ class Phone:
 
 @pytest.fixture
 def world(tmp_path):
-    runner = FakeRunner()
-    ctl = Controller(str(tmp_path), client=runner, secrets=MemoryStore())
+    runner, helper = Main(), Helper()
+    ctl = Controller(str(tmp_path), secrets=MemoryStore(), adapters=adapters(runner, helper))
+    use_agents(ctl, sub=False)
+    ctl.helper = helper
     bridge = Bridge()
     api = PhoneApi(ctl)
     ctl.listener = lambda e: (api.on_event(e), bridge.changed())
@@ -113,14 +123,18 @@ def saved_session(phone, ctl, text="I opened the practice sheet today."):
     def start():
         ctl.new_session("saved")
         ctl.set_settings(feeling=Feeling.READY)
-        ctl.send(text)
-        return ctl.current.id
+        ctl.set_route("remote")
+        ctl.prepare_remote(text)
+        return ctl.current
 
-    sid = phone.on_ui(start)
+    current = phone.on_ui(start)
     end = time.time() + 5
+    while phone.on_ui(lambda: ctl.preparing is not None) and time.time() < end:
+        time.sleep(0.01)
+    phone.on_ui(ctl.approve_remote)
     while phone.on_ui(lambda: ctl.pending is not None) and time.time() < end:
         time.sleep(0.01)
-    return sid
+    return current.id
 
 
 def test_everything_needs_a_valid_login(world):
@@ -188,12 +202,15 @@ def test_talking_in_a_brought_session_saves_on_the_pc(world):
 def test_new_session_from_the_phone_is_saved(world):
     phone, ctl, _, _ = world
     phone.login()
-    status, body, _ = phone.call("POST", "/api/sessions/new/messages", {"text": "Hello"})
+    status, body, _ = phone.call("POST", "/api/sessions/new/messages", {"text": "Hello", "route": "remote"})
     assert status == 400 and "feeling" in body["error"]
     status, body, _ = phone.call("POST", "/api/sessions/new/messages",
-                                 {"text": "Some days I want to die.", "feeling": "depressed", "depth": "light"})
+                                 {"text": "Some days I want to die.", "feeling": "depressed", "depth": "light",
+                                  "route": "remote"})
     assert status == 200 and body["danger"] is True
     sid = body["session_id"]
+    phone.wait_for(sid, lambda v: v["remote"]["state"] == "review")
+    assert phone.call("POST", f"/api/sessions/{sid}/approve", {})[1]["danger"] is True
     phone.wait_for(sid, lambda v: not v["busy"] and len(v["turns"]) == 2)
     s = ctl.session(sid)
     assert s["persistence"] == "saved" and s["feeling"] == "depressed" and s["depth"] == "light"
@@ -241,39 +258,76 @@ def test_second_message_while_a_reply_is_prepared_conflicts(world):
     assert view["turns"][-1]["delivery"] == "stopped"
 
 
-def test_end_session_commits_on_the_pc_and_can_continue(world):
+def on_pc(phone, ctl, sid, **found):
+    """The user's part on the PC after End session on the phone: review what the sub-agent reads and allow it."""
+    ctl.helper.found = found
+    phone.on_ui(lambda: ctl.approve_processing(sid, {"summary", "observations"}, compare=False))
+
+
+def test_end_session_from_the_phone_waits_for_the_review_on_the_pc(world):
     phone, ctl, runner, _ = world
+    phone.on_ui(lambda: ctl.set_profile("sub", SUB, "low"))
     study = phone.on_ui(lambda: ctl.create_context("Study", "Second year."))
     sid = saved_session(phone, ctl)
     phone.on_ui(lambda: ctl.new_session("saved"))
     phone.login()
-    runner.replies = [json.dumps({"summary": "You talked about the practice sheet.",
-                                  "contexts": [{"context": "C1", "text": "Starting small helps."}], "goals": []})]
-    status, body, _ = phone.call("POST", f"/api/sessions/{sid}/end", {})
-    assert status == 200
+    assert phone.call("POST", f"/api/sessions/{sid}/end", {})[0] == 200
+    view = phone.call("GET", f"/api/sessions/{sid}")[1]
+    assert view["session"]["state"] == "ended" and view["review"] == "waiting" and view["commit"] is None
+    status, body, _ = phone.call("POST", f"/api/sessions/{sid}/end", {})          # "Try again" on the phone
+    assert status == 409 and "on the PC" in body["error"]
+    assert ctl.helper.calls == []                                                 # nothing was sent from the phone
+    on_pc(phone, ctl, sid, summary=summary("You talked about the practice sheet."),
+          observations=observe(seen("I opened the practice sheet today.", "Study")))
     view = phone.wait_for(sid, lambda v: v["session"]["state"] == "reviewed")
-    assert view["commit"]["summary"] == "You talked about the practice sheet."
-    assert ctl.session(sid)["summary"] == "You talked about the practice sheet."
+    assert view["commit"] == {"summary": "You talked about the practice sheet.", "contexts": ["Study"], "notes": 0,
+                              "milestones": 0, "undone": False}
     assert phone.call("POST", f"/api/sessions/{sid}/messages", {"text": "One more thing"})[0] == 400
     assert phone.call("POST", f"/api/sessions/{sid}/end", {})[0] == 400
     assert phone.call("POST", f"/api/sessions/{sid}/continue", {})[0] == 200
     assert ctl.session(sid)["state"] == "open"
-    assert phone.call("POST", f"/api/sessions/{sid}/messages", {"text": "One more thing"})[0] == 200
-    assert phone.on_ui(lambda: ctl.context(study))["body"].endswith("Starting small helps.")
+    assert len(phone.on_ui(lambda: ctl.section_history(study))) == 2
 
 
-def test_failed_summary_is_reported_and_can_be_retried(world):
+def test_a_session_without_a_sub_agent_is_finished_on_the_pc(world):
     phone, ctl, runner, _ = world
     sid = saved_session(phone, ctl)
     phone.login()
-    runner.replies = ["this is not json"]
     assert phone.call("POST", f"/api/sessions/{sid}/end", {})[0] == 200
     view = phone.wait_for(sid, lambda v: v["review"] == "failed")
     assert view["session"]["state"] == "ended"
-    runner.replies = [json.dumps({"summary": "Second try.", "contexts": [], "goals": []})]
-    assert phone.call("POST", f"/api/sessions/{sid}/end", {})[0] == 200
+    phone.on_ui(lambda: ctl.write_summary_myself(sid, "Written on the PC."))
     view = phone.wait_for(sid, lambda v: v["session"]["state"] == "reviewed")
-    assert view["commit"]["summary"] == "Second try." and view["review"] is None
+    assert view["commit"]["summary"] == "Written on the PC." and view["review"] is None
+
+
+# ---------------------------------------------------------------- phones that still ask for the model on the PC
+
+def test_a_local_request_is_refused_before_anything_changes(world):
+    phone, ctl, runner, _ = world
+    phone.login()
+    before = phone.on_ui(lambda: ctl.current.id)
+    for body in ({"text": "Hi", "feeling": "sad"}, {"text": "Hi", "feeling": "sad", "route": "local"},
+                 {"text": "Hi", "mode": "yapping"}):
+        status, out, _ = phone.call("POST", "/api/sessions/new/messages", body)
+        assert status == 400 and "nothing was sent" in out["error"] and "Remote" in out["error"]
+        assert safety.HELP_TEXT not in out["error"]
+    status, out, _ = phone.call("POST", "/api/sessions/new/messages", {"text": "I want to die.", "feeling": "sad"})
+    assert status == 400 and safety.HELP_TEXT in out["error"]                     # Help still arrives
+    assert phone.call("GET", "/api/sessions")[1]["sessions"] == [] and runner.calls == []
+    assert phone.on_ui(lambda: ctl.current.id) == before
+
+
+def test_an_earlier_local_session_never_becomes_remote_by_itself(world):
+    phone, ctl, runner, _ = world
+    sid = phone.on_ui(lambda: (ctl.set_settings(feeling=Feeling.READY), ctl.write_journal("Private note."),
+                               ctl.current.id))[2]
+    phone.login()
+    assert phone.call("POST", f"/api/sessions/{sid}/messages", {"text": "More"})[0] == 400
+    assert phone.call("GET", f"/api/sessions/{sid}")[1]["session"]["route"] == "local"
+    assert runner.calls == [] and len(ctl.turns(sid)) == 1
+    phone.say(sid, "More")                                                        # after choosing Remote and approving
+    assert len(runner.calls) == 1 and ctl.session(sid)["route"] == "remote"
 
 
 def test_long_poll_returns_on_change(world):
@@ -309,8 +363,8 @@ def window(tmp_path, monkeypatch):
     else:
         pytest.skip(f"no display for Tk: {error}")
     root.withdraw()
-    runner = FakeRunner()
-    ctl = Controller(str(tmp_path), client=runner, secrets=MemoryStore())
+    ctl = Controller(str(tmp_path), secrets=MemoryStore(), adapters=lambda pid: Main())
+    use_agents(ctl, sub=False)
     ctl.set_pref("phone_port", "0")
     monkeypatch.setattr(AppWindow, "phone_host", "127.0.0.1")
     monkeypatch.setattr("app.phone_auth.ITERATIONS", 1000)
@@ -357,8 +411,11 @@ def test_server_button_needs_an_account_and_serves_the_phone(window):
     run_ui(app, lambda: not t.is_alive())
     assert box["result"][0] == 200
     t, box = in_background(lambda: phone.call("POST", "/api/sessions/new/messages",
-                                              {"text": "I want to plan my week.", "feeling": "ready"}))
-    run_ui(app, lambda: not t.is_alive() and app.ctl.pending is None and len(app.ctl.turns()) == 2)
+                                              {"text": "I want to plan my week.", "feeling": "ready",
+                                               "route": "remote"}))
+    run_ui(app, lambda: not t.is_alive() and app.ctl.prepared is not None)
+    app.ctl.approve_remote()
+    run_ui(app, lambda: app.ctl.pending is None and len(app.ctl.turns()) == 2)
     sid = box["result"][1]["session_id"]
     assert app.ctl.current.id == sid
     assert app.conversation.title_lbl.cget("text") == app.ctl.session(sid)["title"]
@@ -422,11 +479,8 @@ def test_options_and_contexts_for_new_and_open_sessions(world):
     study = phone.on_ui(lambda: ctl.create_context("Study", "Second year."))
     health = phone.on_ui(lambda: ctl.create_context("Health", ""))
     phone.login()
-    status, body, _ = phone.call("POST", "/api/sessions/new/messages",
-                                 {"text": "Hi", "feeling": "tired", "context_ids": [study]})
-    assert status == 200
-    sid = body["session_id"]
-    view = phone.wait_for(sid, lambda v: not v["busy"] and len(v["turns"]) == 2)
+    sid = phone.say("new", "Hi", feeling="tired", context_ids=[study])
+    view = phone.call("GET", f"/api/sessions/{sid}")[1]
     assert view["session"]["context_ids"] == [study]
     status, _, _ = phone.call("POST", f"/api/sessions/{sid}/options",
                               {"depth": "deep", "feeling": "ready", "context_ids": [health]})
@@ -445,19 +499,17 @@ def test_undo_from_the_phone_restores_contexts(world):
     phone, ctl, runner, _ = world
     study = phone.on_ui(lambda: ctl.create_context("Study", "Second year."))
     phone.login()
-    sid = phone.call("POST", "/api/sessions/new/messages",
-                     {"text": "I did one question.", "feeling": "ready", "context_ids": [study]})[1]["session_id"]
-    phone.wait_for(sid, lambda v: not v["busy"] and len(v["turns"]) == 2)
+    sid = phone.say("new", "I did one question.", feeling="ready", context_ids=[study])
     assert phone.call("POST", f"/api/sessions/{sid}/undo", {})[0] == 400        # nothing committed yet
-    runner.replies = [json.dumps({"summary": "One question.",
-                                  "contexts": [{"context": "C1", "text": "One question works."}], "goals": []})]
+    phone.on_ui(lambda: ctl.set_profile("sub", SUB, "low"))
     phone.call("POST", f"/api/sessions/{sid}/end", {})
+    on_pc(phone, ctl, sid, summary=summary("One question."), observations=observe(seen("I did one question.", "Study")))
     view = phone.wait_for(sid, lambda v: v["session"]["state"] == "reviewed")
     assert view["commit"]["contexts"] == ["Study"] and view["commit"]["undone"] is False
-    assert phone.on_ui(lambda: ctl.context(study))["body"] != "Second year."
+    assert len(phone.on_ui(lambda: ctl.section_history(study))) == 2
     status, body, _ = phone.call("POST", f"/api/sessions/{sid}/undo", {})
     assert status == 200 and body["restored"] == ["Study"]
-    assert phone.on_ui(lambda: ctl.context(study))["body"] == "Second year."
+    assert [e.text for e in phone.on_ui(lambda: ctl.section_history(study))] == ["Second year."]
     view = phone.call("GET", f"/api/sessions/{sid}")[1]
     assert view["commit"]["undone"] is True and view["commit"]["summary"] == "One question."
     assert phone.call("POST", f"/api/sessions/{sid}/undo", {})[0] == 400        # only once
@@ -468,11 +520,8 @@ def test_undo_from_the_phone_restores_contexts(world):
 def test_approach_for_new_and_open_sessions(world):
     phone, ctl, _, _ = world
     phone.login()
-    status, body, _ = phone.call("POST", "/api/sessions/new/messages",
-                                 {"text": "Hi", "feeling": "lost", "approach": "solution_focused"})
-    assert status == 200
-    sid = body["session_id"]
-    view = phone.wait_for(sid, lambda v: not v["busy"] and len(v["turns"]) == 2)
+    sid = phone.say("new", "Hi", feeling="lost", approach="solution_focused")
+    view = phone.call("GET", f"/api/sessions/{sid}")[1]
     assert view["session"]["approach"] == "solution_focused"
     assert json.loads(ctl.turns(sid)[0]["settings_json"])["approach"] == "solution_focused"
     assert phone.call("POST", f"/api/sessions/{sid}/options", {"approach": "cbt"})[0] == 200
@@ -482,25 +531,24 @@ def test_approach_for_new_and_open_sessions(world):
                       {"text": "Hi", "feeling": "lost", "approach": 3})[0] == 400
 
 
-def test_settings_default_approach_and_model(world):
+def test_settings_default_approach_and_the_removed_model(world):
     from app import approaches
     phone, ctl, _, _ = world
-    phone.on_ui(lambda: setattr(ctl, "available_models", ["qwen3.5:9b", "gemma4:12b"]))
     phone.login()
     status, s, _ = phone.call("GET", "/api/settings")
     assert status == 200
     assert [a["id"] for a in s["approaches"]] == [a.id for a in approaches.APPROACHES]
     assert set(s["approaches"][0]) == {"id", "label", "term", "description"}     # no prompt instructions
-    assert s["default_approach"] == approaches.DEFAULT_ID and s["model"] == "qwen3.5:9b"
-    assert s["models"] == ["qwen3.5:9b", "gemma4:12b"]
-    status, s, _ = phone.call("POST", "/api/settings", {"default_approach": "narrative", "model": "gemma4:12b"})
-    assert status == 200 and s["default_approach"] == "narrative" and s["model"] == "gemma4:12b"
-    assert phone.on_ui(lambda: (ctl.pref("default_approach"), ctl.pref("model"))) == ("narrative", "gemma4:12b")
-    assert phone.call("POST", "/api/settings", {"model": "not-installed"})[0] == 400
+    assert s["default_approach"] == approaches.DEFAULT_ID
+    # the fields an installed phone app reads are still there, saying that no model runs on the PC
+    assert (s["model"], s["models"], s["model_status"]) == ("", [], "unavailable")
+    status, s, _ = phone.call("POST", "/api/settings", {"default_approach": "narrative"})
+    assert status == 200 and s["default_approach"] == "narrative"
+    assert phone.on_ui(lambda: ctl.pref("default_approach")) == "narrative"
+    assert phone.call("POST", "/api/settings", {"model": "qwen3.5:9b"})[0] == 400
     assert phone.call("POST", "/api/settings", {"default_approach": "made_up"})[0] == 400
-    assert phone.on_ui(lambda: ctl.pref("model")) == "gemma4:12b"
     # a new session from the phone without an approach starts with the default
-    sid = phone.call("POST", "/api/sessions/new/messages", {"text": "Hi", "feeling": "sad"})[1]["session_id"]
+    sid = phone.say("new", "Hi", feeling="sad")
     assert phone.call("GET", f"/api/sessions/{sid}")[1]["session"]["approach"] == "narrative"
 
 
@@ -513,12 +561,8 @@ def test_yapping_session_from_the_phone(world):
     assert phone.call("POST", "/api/sessions/new/messages", {"text": "Hi", "mode": "chatty"})[0] == 400
     assert phone.call("POST", "/api/sessions/new/messages",
                       {"text": "Hi", "feeling": "sad", "style": "debate"})[0] == 400       # formal has no style
-    status, body, _ = phone.call("POST", "/api/sessions/new/messages",
-                                 {"text": "Was Caesar a tyrant?", "mode": "yapping", "style": "debate",
-                                  "context_ids": [study]})
-    assert status == 200                                                  # no feeling needed
-    sid = body["session_id"]
-    view = phone.wait_for(sid, lambda v: not v["busy"] and len(v["turns"]) == 2)
+    sid = phone.say("new", "Was Caesar a tyrant?", mode="yapping", style="debate", context_ids=[study])  # no feeling
+    view = phone.call("GET", f"/api/sessions/{sid}")[1]
     assert view["session"]["mode"] == "yapping" and view["session"]["style"] == "debate"
     assert phone.call("GET", "/api/sessions")[1]["sessions"][0]["mode"] == "yapping"
     assert phone.call("POST", f"/api/sessions/{sid}/options", {"style": "learn"})[0] == 200
@@ -537,8 +581,7 @@ def test_yapping_session_from_the_phone(world):
 def test_formal_sessions_still_need_a_feeling_and_have_no_style(world):
     phone, ctl, _, _ = world
     phone.login()
-    sid = phone.call("POST", "/api/sessions/new/messages", {"text": "Hi", "feeling": "ready"})[1]["session_id"]
-    phone.wait_for(sid, lambda v: not v["busy"] and len(v["turns"]) == 2)
+    sid = phone.say("new", "Hi", feeling="ready")
     view = phone.call("GET", f"/api/sessions/{sid}")[1]
     assert view["session"]["mode"] == "formal" and view["session"]["style"] is None
     assert phone.call("POST", f"/api/sessions/{sid}/options", {"style": "debate"})[0] == 400
@@ -548,10 +591,8 @@ def test_formal_sessions_still_need_a_feeling_and_have_no_style(world):
 
 @pytest.fixture
 def remote_world(tmp_path):
-    from test_remote_integration import FakeProvider
-    from app import providers
-    runner, provider = FakeRunner(), FakeProvider()
-    ctl = Controller(str(tmp_path), client=runner, secrets=MemoryStore(), adapters=lambda pid: provider)
+    provider = FakeProvider()
+    ctl = Controller(str(tmp_path), secrets=MemoryStore(), adapters=lambda pid: provider)
     ctl.set_remote_provider("claude-sonnet-5-5")
     ctl.provider_status = {s.id: providers.Availability(True, "", "fake 1.0") for s in providers.SPECS}
     bridge = Bridge()
@@ -632,21 +673,19 @@ def test_phone_can_decline_a_remote_request(remote_world):
 
 def test_phone_route_option_and_its_refusals(remote_world):
     phone, ctl, _ = remote_world
-    sid = phone.call("POST", "/api/sessions/new/messages", {"text": "Hi", "feeling": "sad"})[1]["session_id"]
-    view = phone.wait_for(sid, lambda v: not v["busy"] and len(v["turns"]) == 2)
-    assert view["session"]["route"] == "local" and view["turns"][1]["route"] == "local"
+    sid = phone.on_ui(lambda: (ctl.set_settings(feeling=Feeling.SAD), ctl.write_journal("Hi"), ctl.current.id))[2]
+    assert phone.call("GET", f"/api/sessions/{sid}")[1]["session"]["route"] == "local"
     assert phone.call("POST", f"/api/sessions/{sid}/options", {"route": "remote"})[0] == 200
     assert phone.call("GET", f"/api/sessions/{sid}")[1]["session"]["route"] == "remote"
     assert phone.call("POST", f"/api/sessions/{sid}/options", {"route": "moon"})[0] == 400
     phone.on_ui(lambda: ctl.set_remote_provider(""))
     status, body, _ = phone.call("POST", f"/api/sessions/{sid}/messages", {"text": "Hi"})
-    assert status == 400 and "provider" in body["error"]
+    assert status == 400 and "main agent" in body["error"]
     assert phone.call("GET", "/api/settings")[1]["remote"]["available"] is False
 
 
 def test_remote_failure_reaches_the_phone(remote_world):
     phone, ctl, provider = remote_world
-    from app import providers
     provider.replies = [providers.ProviderError("unavailable", "Claude Code is not installed")]
     sid = phone.call("POST", "/api/sessions/new/messages",
                      {"text": "Hi", "mode": "yapping", "route": "remote"})[1]["session_id"]

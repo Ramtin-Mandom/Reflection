@@ -14,7 +14,7 @@ import sqlite3
 import uuid
 from datetime import datetime, timezone
 
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 
 
 class SchemaTooNew(RuntimeError):
@@ -183,6 +183,169 @@ CREATE TABLE IF NOT EXISTS redactions(
     kind TEXT NOT NULL DEFAULT '',
     PRIMARY KEY(session_id, placeholder)
 );
+""" + """
+CREATE TABLE IF NOT EXISTS personal_items(
+    id TEXT PRIMARY KEY,
+    category TEXT NOT NULL,
+    title TEXT NOT NULL,
+    text TEXT NOT NULL DEFAULT '',
+    origin TEXT NOT NULL CHECK(origin IN ('user_entry', 'user_statement', 'model_inference')),
+    status TEXT NOT NULL CHECK(status IN ('tentative', 'confirmed', 'disputed', 'archived')),
+    first_observed TEXT,
+    last_observed TEXT,
+    version INTEGER NOT NULL DEFAULT 1,
+    created_utc TEXT NOT NULL,
+    updated_utc TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS personal_contexts(
+    item_id TEXT NOT NULL REFERENCES personal_items(id) ON DELETE CASCADE,
+    context_id TEXT NOT NULL REFERENCES contexts(id) ON DELETE CASCADE,
+    PRIMARY KEY(item_id, context_id)
+);
+CREATE INDEX IF NOT EXISTS personal_contexts_context ON personal_contexts(context_id);
+CREATE TABLE IF NOT EXISTS personal_observations(
+    id TEXT PRIMARY KEY,
+    item_id TEXT REFERENCES personal_items(id) ON DELETE SET NULL,
+    commit_id TEXT,
+    source_key TEXT NOT NULL DEFAULT '',
+    text TEXT NOT NULL,
+    speaker TEXT NOT NULL DEFAULT 'user',
+    event_date TEXT,
+    precision TEXT NOT NULL CHECK(precision IN ('day', 'month', 'year', 'unknown')),
+    stance TEXT NOT NULL DEFAULT 'support' CHECK(stance IN ('support', 'contradict', 'clarify')),
+    origin TEXT NOT NULL CHECK(origin IN ('user_entry', 'user_statement', 'model_inference')),
+    status TEXT NOT NULL CHECK(status IN ('tentative', 'confirmed', 'disputed', 'archived')),
+    version INTEGER NOT NULL DEFAULT 1,
+    recorded_utc TEXT NOT NULL,
+    updated_utc TEXT NOT NULL,
+    UNIQUE(commit_id, source_key)
+);
+CREATE INDEX IF NOT EXISTS personal_observations_item ON personal_observations(item_id);
+CREATE INDEX IF NOT EXISTS personal_observations_date ON personal_observations(event_date);
+CREATE TABLE IF NOT EXISTS observation_contexts(
+    observation_id TEXT NOT NULL REFERENCES personal_observations(id) ON DELETE CASCADE,
+    context_id TEXT NOT NULL REFERENCES contexts(id) ON DELETE CASCADE,
+    PRIMARY KEY(observation_id, context_id)
+);
+CREATE INDEX IF NOT EXISTS observation_contexts_context ON observation_contexts(context_id);
+CREATE TABLE IF NOT EXISTS personal_evidence(
+    id TEXT PRIMARY KEY,
+    record_type TEXT NOT NULL CHECK(record_type IN ('item', 'observation', 'relation', 'mental')),
+    record_id TEXT NOT NULL,
+    session_id TEXT REFERENCES sessions(id) ON DELETE SET NULL,
+    turn_id TEXT REFERENCES turns(id) ON DELETE SET NULL,
+    start_pos INTEGER,
+    end_pos INTEGER,
+    note TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS personal_evidence_record ON personal_evidence(record_id);
+CREATE INDEX IF NOT EXISTS personal_evidence_session ON personal_evidence(session_id);
+CREATE INDEX IF NOT EXISTS personal_evidence_turn ON personal_evidence(turn_id);
+CREATE TABLE IF NOT EXISTS personal_relations(
+    id TEXT PRIMARY KEY,
+    from_item TEXT NOT NULL REFERENCES personal_items(id) ON DELETE CASCADE,
+    to_item TEXT NOT NULL REFERENCES personal_items(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'tentative' CHECK(status IN ('tentative', 'confirmed', 'disputed', 'archived')),
+    version INTEGER NOT NULL DEFAULT 1,
+    created_utc TEXT NOT NULL,
+    UNIQUE(from_item, to_item, kind),
+    CHECK(from_item != to_item)
+);
+CREATE TABLE IF NOT EXISTS personal_revisions(
+    id TEXT PRIMARY KEY,
+    record_type TEXT NOT NULL,
+    record_id TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    old_json TEXT NOT NULL,
+    new_json TEXT NOT NULL,
+    reason TEXT NOT NULL CHECK(reason IN ('correction', 'change', 'status')),
+    commit_id TEXT,
+    created_utc TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS personal_revisions_record ON personal_revisions(record_id);
+CREATE TABLE IF NOT EXISTS session_logs(
+    id TEXT PRIMARY KEY,
+    session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+    revision INTEGER NOT NULL,
+    commit_id TEXT,
+    first_seq INTEGER NOT NULL DEFAULT 0,
+    last_seq INTEGER NOT NULL DEFAULT 0,
+    log_json TEXT NOT NULL DEFAULT '{}',
+    extractor TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'complete',
+    created_utc TEXT NOT NULL,
+    UNIQUE(session_id, revision)
+);
+CREATE TABLE IF NOT EXISTS section_views(
+    context_id TEXT PRIMARY KEY REFERENCES contexts(id) ON DELETE CASCADE,
+    overview TEXT NOT NULL,
+    origin TEXT NOT NULL DEFAULT 'user_entry',
+    sources_json TEXT NOT NULL DEFAULT '[]',
+    through_version INTEGER NOT NULL,
+    stale INTEGER NOT NULL DEFAULT 0,
+    version INTEGER NOT NULL DEFAULT 1,
+    generated_utc TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS turn_topics(
+    turn_id TEXT NOT NULL REFERENCES turns(id) ON DELETE CASCADE,
+    session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+    context_id TEXT NOT NULL,
+    state TEXT NOT NULL CHECK(state IN ('matched', 'removed')),
+    PRIMARY KEY(turn_id, context_id)
+);
+CREATE INDEX IF NOT EXISTS turn_topics_session ON turn_topics(session_id);
+CREATE TABLE IF NOT EXISTS helper_calls(
+    id TEXT PRIMARY KEY,
+    session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+    turn_id TEXT,
+    purpose TEXT NOT NULL,
+    provider TEXT NOT NULL,
+    model TEXT NOT NULL,
+    effort TEXT NOT NULL,
+    request_text TEXT NOT NULL,
+    status TEXT NOT NULL,
+    created_utc TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS helper_calls_session ON helper_calls(session_id);
+CREATE TABLE IF NOT EXISTS mental_entries(
+    id TEXT PRIMARY KEY,
+    day TEXT NOT NULL,
+    end_day TEXT,
+    time TEXT,
+    precision TEXT NOT NULL CHECK(precision IN ('time', 'day', 'range')),
+    zone TEXT NOT NULL DEFAULT '',
+    recorded_utc TEXT NOT NULL,
+    source TEXT NOT NULL CHECK(source IN ('check_in', 'session_feeling', 'conversation')),
+    words TEXT NOT NULL DEFAULT '',
+    energy INTEGER,
+    hope INTEGER,
+    distress INTEGER,
+    support TEXT NOT NULL DEFAULT '',
+    safety_text TEXT NOT NULL DEFAULT '',
+    safety_when TEXT NOT NULL DEFAULT '' CHECK(safety_when IN ('', 'now', 'past', 'unclear')),
+    safety_about TEXT NOT NULL DEFAULT '' CHECK(safety_about IN ('', 'me', 'someone_else')),
+    status TEXT NOT NULL DEFAULT 'confirmed' CHECK(status IN ('tentative', 'confirmed')),
+    session_id TEXT REFERENCES sessions(id) ON DELETE SET NULL,
+    commit_id TEXT,
+    version INTEGER NOT NULL DEFAULT 1,
+    updated_utc TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS mental_entries_day ON mental_entries(day);
+CREATE TABLE IF NOT EXISTS mental_emotions(
+    entry_id TEXT NOT NULL REFERENCES mental_entries(id) ON DELETE CASCADE,
+    emotion TEXT NOT NULL COLLATE NOCASE,
+    intensity INTEGER,
+    PRIMARY KEY(entry_id, emotion)
+);
+CREATE TABLE IF NOT EXISTS mental_links(
+    id TEXT PRIMARY KEY,
+    entry_id TEXT NOT NULL REFERENCES mental_entries(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL CHECK(kind IN ('trigger', 'helped', 'plan', 'event', 'follow_up', 'context')),
+    text TEXT NOT NULL DEFAULT '',
+    ref_id TEXT
+);
+CREATE INDEX IF NOT EXISTS mental_links_entry ON mental_links(entry_id);
 """
 
 
@@ -288,7 +451,20 @@ def _migrate_5(conn):
     conn.execute("ALTER TABLE sessions ADD COLUMN yap_style TEXT NOT NULL DEFAULT 'explore'")
 
 
-MIGRATIONS = {2: _migrate_2, 3: _migrate_3, 4: _migrate_4, 5: _migrate_5}
+PERSONAL_TABLES = ("personal_items", "personal_contexts", "personal_observations", "observation_contexts",
+                   "personal_evidence", "personal_relations", "personal_revisions", "session_logs", "section_views",
+                   "turn_topics", "helper_calls", "mental_entries", "mental_emotions", "mental_links")
+
+
+def _migrate_6(conn):
+    """The personal record, the Mental State timeline and the log of helper calls. Only new tables: existing
+    contexts keep their text, which the history view reads as it is (`app/personal_repo.py`). Their indexes are
+    created with the rest of SCHEMA right after."""
+    for name in PERSONAL_TABLES:
+        conn.execute(_table_sql(name))
+
+
+MIGRATIONS = {2: _migrate_2, 3: _migrate_3, 4: _migrate_4, 5: _migrate_5, 6: _migrate_6}
 
 
 def connect(path=":memory:"):

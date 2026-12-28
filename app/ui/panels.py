@@ -70,7 +70,7 @@ class SessionsPanel:
             if s["persistence"] == "session_only":
                 extras.append("Session only")
             if s["state"] == "ended":
-                extras.append("Saving")
+                extras.append("Not finished")          # End session waits for the user or is running
             if extras:
                 label += "  ·  " + ", ".join(extras)
             mark = "✓ " if s["id"] == current else "   "
@@ -138,6 +138,7 @@ class ProgressPanel:
         links.pack(side="bottom", fill="x", padx=t.s(8), pady=t.s(10))
         t.frame(self.frame, "border", height=1).pack(side="bottom", fill="x")
         for label, icon, page in (("Contexts", "privacy", "contexts"), ("Goals", "goals", "goals"),
+                                  ("Mental State", "ready", "mental"),
                                   ("Progress", "progress", "progress"), ("Achievements", "next-step", "achievements"),
                                   ("Session summary", "summary", "summary")):
             b = ttk.Button(links, text=label, style="Panel.Link.TButton", compound="left",

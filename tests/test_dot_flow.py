@@ -1,7 +1,8 @@
-"""Messages for Dot through the chat: the local model routes the message, the answering model (the local model,
-or a fake remote provider) writes the answer and the message for Dot in one output, and the app sends the Dot
-part to a mocked Slack Web API on its own. Temporary storage, an in-memory credential store and a scripted
-local model. Synthetic text only; nothing is sent anywhere."""
+"""Messages for Dot through the chat: fixed rules find the request, the main agent writes the answer and the message
+for Dot in one output, and the app sends the Dot part to a mocked Slack Web API: on its own for a phone turn, after a
+click on the desktop. Temporary storage, an in-memory credential store and a fake provider. Synthetic text only;
+nothing is sent anywhere."""
+import gc
 import json
 import socket
 import threading
@@ -10,19 +11,16 @@ import urllib.parse
 
 import pytest
 
-from app import providers, router, secret_store, session_commit
+from app import router, secret_store
 from app import proposals as proposals_mod
 from app import slack_dot as sd
 from app.controller import Controller
 from app.domain import Feeling
+from fakes import FakeProvider, settle, use_agents
+from fakes import say as talk
 
 pytestmark = pytest.mark.integration
 
-
-def quoted(route, messages):
-    """A scripted route as the real router answers: True becomes the user's whole message as the quote."""
-    message = messages[1]["content"].rsplit("<<", 1)[1].rsplit(">>", 1)[0]
-    return json.dumps({k: (message if v is True else (v or "")) for k, v in route.items()})
 
 ME = {"ok": True, "user_id": "U0ME12345", "team_id": "T0TEAM123", "team": "Synthetic Co", "user": "sam"}
 DOT = {"id": "U0DOT1234", "name": "Dot", "profile": {"display_name": "Dot"}}
@@ -59,56 +57,13 @@ class Slack:
         return [p for m, p in self.calls if m == "chat.postMessage"]
 
 
-class Local:
-    """Local model stand-in: a scripted route (None: unusable output, so the rules route), scripted routed
-    answers in the router's format, and plain replies."""
+class Provider(FakeProvider):
+    """The main agent: scripted answers in the router's format; otherwise ANSWER with WORDED when Dot was asked for."""
 
-    def __init__(self):
-        self.route = {"dot": True, "goals": False}
-        self.answers = []          # routed answers, in order; when empty, ANSWER with WORDED for Dot
-        self.calls = []
-
-    def list_models(self):
-        return ["qwen3.5:9b"]
-
-    def chat(self, model, messages, num_predict, token, json_schema=None, **kw):
-        if messages[0]["content"] == router.ROUTE_SYSTEM:
-            self.calls.append("route")
-            return ("not json" if self.route is None else quoted(self.route, messages)), 5
-        if json_schema is session_commit.COMMIT_SCHEMA:
-            return json.dumps({"summary": "You planned the week.", "contexts": [], "goals": []}), 5
-        if json_schema is router.OUTPUT_SCHEMA:
-            self.calls.append("routed")
-            self.routed_messages = messages
-            answer = self.answers.pop(0) if self.answers else {"answer": ANSWER, "dot": WORDED, "proposals": []}
-            return json.dumps(answer), 5
-        self.calls.append("plain")
-        return "A plain local reply.", 5
-
-
-class Provider:
-    def __init__(self):
-        self.replies, self.calls = [], []
-
-    def check(self):
-        return providers.Availability(True, "", "fake")
-
-    def send(self, *, conversation_id, create, prompt, system, schema, cwd, token, timeout=300, on_conversation=None,
-             web_search=False, effort=None):
-        self.calls.append(prompt)
-        reply = self.replies.pop(0) if self.replies else {"answer": "Okay.", "dot": "", "proposals": []}
-        return providers.RemoteResult(reply, conversation_id)
-
-
-def settle(ctl, timeout=5):
-    end = time.time() + timeout
-    while time.time() < end:
-        ctl.jobs.drain()
-        if ctl.jobs.pending == 0:
-            ctl.jobs.drain()
-            return
-        time.sleep(0.01)
-    raise AssertionError("background work did not finish")
+    def answer(self, prompt, schema):
+        if self.replies:
+            return self.replies.pop(0)
+        return {"answer": ANSWER, "dot": WORDED if "passed to Dot" in prompt else "", "proposals": []}
 
 
 def wait_for(ctl, condition, timeout=5):
@@ -121,11 +76,12 @@ def wait_for(ctl, condition, timeout=5):
     raise AssertionError("condition not reached")
 
 
-def make(tmp_path, local=None):
+def make(tmp_path):
     slack, events, opened, provider = Slack(), [], [], Provider()
-    ctl = Controller(str(tmp_path), listener=events.append, client=local or Local(),
+    ctl = Controller(str(tmp_path), listener=events.append,
                      slack=lambda token: sd.SlackClient(token, transport=slack.transport),
                      secrets=secret_store.MemoryStore(), url_opener=opened.append, adapters=lambda pid: provider)
+    use_agents(ctl, sub=False)
     ctl.set_settings(feeling=Feeling.READY)
     return ctl, slack, events, opened, provider
 
@@ -141,8 +97,8 @@ def env(tmp_path):
 
 
 def say(ctl, text):
-    ctl.send(text)
-    settle(ctl)
+    """A turn from the phone, whose message for Dot is sent without a click."""
+    talk(ctl, text, origin="phone")
 
 
 def dot_cards(ctl, statuses=("pending", "accepted", "dismissed")):
@@ -188,15 +144,14 @@ def test_a_failed_check_saves_nothing(tmp_path):
     ctl.shutdown()
 
 
-# ---------------------------------------------------------------- local sessions: route, answer, send
+# ---------------------------------------------------------------- phone turns: route, answer, send
 
 def test_a_dot_request_is_answered_and_the_dot_part_is_sent(env):
-    ctl, slack, events, _, _ = env
+    ctl, slack, events, _, provider = env
     ctl.write_journal("A private journal entry that must never reach Slack.")
     ctl.create_context("Study", "Context text that must never reach Slack.")
     card = card_after(ctl, ASK)
-    assert ctl.client.calls == ["route", "routed"]
-    assert router.DOT_TASK in ctl.client.routed_messages[-1]["content"]
+    assert len(provider.calls) == 1 and router.DOT_TASK in provider.calls[0]["prompt"]
     reply = ctl.turns()[-1]
     assert reply["role"] == "assistant" and reply["text"] == ANSWER           # only the answer is shown as the reply
     assert card["turn_id"] == reply["id"] and card["payload"]["text"] == WORDED
@@ -211,45 +166,45 @@ def test_a_dot_request_is_answered_and_the_dot_part_is_sent(env):
 
 
 def test_messages_without_a_dot_request_send_nothing(env):
-    ctl, slack, _, _, _ = env
-    ctl.client.route = {"dot": False, "goals": False}
-    say(ctl, "I'm worried my schedule is too full this month.")      # passes the gate, the model says no
-    say(ctl, "I feel flat today.")                                   # never reaches the model
-    assert ctl.client.calls == ["route", "plain", "plain"]
+    ctl, slack, _, _, provider = env
+    say(ctl, "I'm worried my schedule is too full this month.")
+    say(ctl, "I feel flat today.")
+    assert all("APP REQUEST" not in c["prompt"] for c in provider.calls)
     assert dot_cards(ctl) == [] and slack.posts() == []
 
 
-def test_when_the_model_cannot_route_an_explicit_send_this_to_dot_still_works(env):
-    ctl, slack, _, _, _ = env
-    ctl.client.route = None
-    ctl.client.answers = [{"answer": "Done.", "dot": "Hello Dot", "proposals": []}]
+def test_an_explicit_send_this_to_dot_works(env):
+    ctl, slack, _, _, provider = env
+    provider.replies = [{"answer": "Done.", "dot": "Hello Dot", "proposals": []}]
     card = card_after(ctl, "I'm fine. Send this to Dot: Hello Dot")
     assert card["payload"]["text"] == "Hello Dot" and slack.posts()[0]["text"] == "Hello Dot"
 
 
 def test_an_answer_without_the_dot_part_sends_the_users_own_request(env):
-    ctl, slack, _, _, _ = env
-    ctl.client.route = {"dot": "Add a study block with Jordan on Sunday at 10 to my calendar.", "goals": ""}
-    ctl.client.answers = [{"answer": "What would you like on the calendar?", "dot": "", "proposals": []}]
+    ctl, slack, _, _, provider = env
+    provider.replies = [{"answer": "What would you like on the calendar?", "dot": "", "proposals": []}]
     card = card_after(ctl, ASK)
-    assert router.DOT_TASK + ' Their request: "Add a study block' in ctl.client.routed_messages[-1]["content"]
+    assert router.DOT_TASK + ' Their request: "Add a study block' in provider.calls[0]["prompt"]
     assert card["payload"]["text"] == "Add a study block with Jordan on Sunday at 10 to my calendar."
     assert card["payload"]["from_request"] is True
     assert [p["text"] for p in slack.posts()] == [card["payload"]["text"]]
 
 
 def test_a_dot_part_the_router_did_not_ask_for_is_dropped(env):
-    ctl, slack, _, _, _ = env
-    ctl.client.route = {"dot": False, "goals": True}
-    ctl.client.answers = [{"answer": "Okay.", "dot": "Book me a holiday.", "proposals": []}]
+    ctl, slack, _, _, provider = env
+    provider.replies = [{"answer": "Okay.", "dot": "Book me a holiday.", "proposals": []}]
     say(ctl, "Change my goal, it's on my calendar anyway.")
+    assert "APP REQUEST" in provider.calls[0]["prompt"]
     assert dot_cards(ctl) == [] and slack.posts() == []
 
 
 def test_a_second_click_while_sending_is_refused(env):
     ctl, slack, _, _, _ = env
     slack.gate = threading.Event()                      # hold the automatic post
-    ctl.send(ASK)
+    ctl.set_route("remote")
+    ctl.prepare_remote(ASK, origin="phone")
+    wait_for(ctl, lambda: ctl.prepared)
+    ctl.approve_remote()
     wait_for(ctl, lambda: dot_cards(ctl) and ctl.dot_card_state(dot_cards(ctl)[0]) == "sending")
     [card] = dot_cards(ctl)
     with pytest.raises(RuntimeError):
@@ -329,55 +284,46 @@ def test_a_card_left_sending_by_a_closed_app_counts_as_unknown(env):
 
 
 def test_a_dot_card_is_never_applied_and_end_session_closes_only_unsent_ones(env):
-    ctl, slack, _, _, _ = env
+    ctl, slack, _, _, provider = env
     first = card_after(ctl, ASK)
     with pytest.raises(ValueError):
         ctl.accept_proposal(first["id"])
     slack.post_answer = {"ok": False, "error": "ratelimited"}
-    ctl.client.answers = [{"answer": "Noted.", "dot": "Remind me to call the dentist on Monday.", "proposals": []}]
+    provider.replies = [{"answer": "Noted.", "dot": "Remind me to call the dentist on Monday.", "proposals": []}]
     say(ctl, "Remind me to call the dentist on Monday.")
     ctl.end_session()
-    settle(ctl)
+    ctl.close_without_summary(ctl.current.id)
     statuses = {c["payload"]["text"]: c["status"] for c in dot_cards(ctl)}
     assert statuses == {WORDED: "accepted", "Remind me to call the dentist on Monday.": "dismissed"}
 
 
-# ---------------------------------------------------------------- remote-assisted sessions
+# ---------------------------------------------------------------- desktop turns: the exact text is shown first
 
-def remote(ctl, text):
-    ctl.set_remote_provider("claude-sonnet-5-5")
-    ctl.provider_status = {s.id: providers.Availability(True) for s in providers.SPECS}
-    ctl.set_route("remote")
-    ctl.prepare_remote(text)
-    settle(ctl)
-    if ctl.prepared is not None:
-        ctl.approve_remote()
-        settle(ctl)
-
-
-def test_remote_answer_and_dot_part_are_split_and_the_dot_part_is_sent(env):
+def test_remote_answer_and_dot_part_are_split_and_the_dot_part_waits_for_a_click(env):
     ctl, slack, _, _, provider = env
-    provider.replies = [{"answer": "That sounds like a draining week. I've sent the study block to Dot.",
+    provider.replies = [{"answer": "That sounds like a draining week. The message for Dot is ready.",
                          "dot": "Please block Sunday 10:00-12:00 to study with Jordan.", "proposals": []}]
-    remote(ctl, ASK)
-    sent = provider.calls[-1]
-    assert "APP REQUEST (from the app)" in sent and router.DOT_TASK in sent
+    talk(ctl, ASK)
+    sent = provider.calls[-1]["prompt"]
+    assert "APP REQUEST (from the app)" in sent and router.DOT_REVIEW_TASK in sent
     assert "Jordan" in sent                                                   # sent as the user wrote it
-    assert ctl.client.calls == ["route"]                                      # the local model only routed
     [card] = dot_cards(ctl)
     reply = ctl.turns()[-1]
     assert card["turn_id"] == reply["id"] and reply["text"].startswith("That sounds like a draining week.")
+    assert slack.posts() == []                                                # the exact text is shown first
+    ctl.send_dot_card(card["id"])
+    settle(ctl)
     assert [p["text"] for p in slack.posts()] == ["Please block Sunday 10:00-12:00 to study with Jordan."]
     assert ctl.dot_card_state(reload(ctl, card)) == "sent"
 
 
-def test_remote_answer_without_the_dot_part_sends_the_users_request(env):
+def test_remote_answer_without_the_dot_part_offers_the_users_request(env):
     ctl, slack, _, _, provider = env
     provider.replies = [{"answer": "That sounds like a lot.", "dot": "", "proposals": []}]
-    remote(ctl, ASK)
+    talk(ctl, ASK)
     [card] = dot_cards(ctl)
-    assert card["payload"]["text"] == ASK and card["payload"]["from_request"] is True
-    assert [p["text"] for p in slack.posts()] == [ASK]
+    assert card["payload"]["text"] in ASK and card["payload"]["from_request"] is True    # the sentence that asks
+    assert slack.posts() == []
 
 
 def test_without_a_dot_part_or_a_quote_nothing_is_sent_and_a_card_says_so(env):
@@ -391,10 +337,9 @@ def test_without_a_dot_part_or_a_quote_nothing_is_sent_and_a_card_says_so(env):
 
 def test_a_remote_dot_part_the_app_did_not_ask_for_is_dropped(env):
     ctl, slack, _, _, provider = env
-    ctl.client.route = {"dot": False, "goals": False}
     provider.replies = [{"answer": "Okay.", "dot": "Book me a holiday.", "proposals": []}]
-    remote(ctl, "I'm thinking about my schedule.")
-    assert "APP REQUEST" not in provider.calls[-1]
+    talk(ctl, "I'm thinking about my schedule.")
+    assert "APP REQUEST" not in provider.calls[-1]["prompt"]
     assert dot_cards(ctl) == [] and slack.posts() == []
 
 
@@ -419,6 +364,8 @@ def app(env):
     a.slack, a.opened = slack, opened
     yield a
     root.destroy()
+    del a, root
+    gc.collect()      # free Tk images here, not later on a worker thread
 
 
 def pump(app):
@@ -445,11 +392,22 @@ def card_buttons(conv):
 
 
 def chat(app, text):
-    conv = app.conversation
-    conv.input.insert("1.0", text)
-    conv.send_or_stop()
+    """A turn whose card is sent automatically, as for a message from the phone, then shown in the window."""
+    say(app.ctl, text)
     pump(app)
-    return conv
+    app.conversation.refresh()
+    return app.conversation
+
+
+def test_a_card_from_an_ai_reply_waits_for_the_click(app):
+    ctl, conv = app.ctl, app.conversation
+    ctl.adapter_factory("").replies = [{"answer": "The message is ready.", "dot": WORDED, "proposals": []}]
+    talk(ctl, ASK)
+    conv.refresh()
+    assert app.slack.posts() == [] and any(text.startswith("Not sent yet") for text in card_labels(conv))
+    next(b for w in conv._turn_buttons for b in buttons(w) if b.cget("text") == "Send to Dot").invoke()
+    pump(app)
+    assert len(app.slack.posts()) == 1 and any(text.startswith("✓ Sent to Dot") for text in card_labels(conv))
 
 
 def test_the_card_shows_what_was_sent(app):

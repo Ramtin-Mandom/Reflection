@@ -7,17 +7,9 @@ from app.controller import Controller
 from app.domain import Feeling
 
 
-class NoModel:
-    def list_models(self):
-        return []
-
-    def chat(self, *a, **kw):
-        raise AssertionError("no model call expected")
-
-
 @pytest.fixture
 def ctl(tmp_path):
-    c = Controller(str(tmp_path), client=NoModel())
+    c = Controller(str(tmp_path))
     yield c
     c.shutdown()
 
@@ -28,10 +20,10 @@ def test_default_is_talk_it_through(ctl):
 
 
 def test_default_persists_in_prefs(tmp_path):
-    c = Controller(str(tmp_path), client=NoModel())
+    c = Controller(str(tmp_path))
     c.set_default_approach("cbt")
     c.shutdown()
-    c2 = Controller(str(tmp_path), client=NoModel())
+    c2 = Controller(str(tmp_path))
     assert c2.default_approach() == "cbt"
     assert c2.current.settings.approach == "cbt"
     c2.shutdown()

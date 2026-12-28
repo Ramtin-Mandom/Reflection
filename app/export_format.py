@@ -10,7 +10,8 @@ def to_json(data: dict, exported_utc: str) -> str:
         "sessions": data.get("sessions", []),
         "contexts": data.get("contexts", []),
         "goals": data.get("goals", []),
-        "memories": data.get("memories", [])
+        "memories": data.get("memories", []),
+        "personal": data.get("personal", {"observations": [], "items": [], "overviews": []})
     }
     return json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
 
@@ -38,6 +39,21 @@ def to_markdown(data: dict, exported_utc: str) -> str:
         lines.append(c["body"] or "(empty)")
         lines.append("")
     names = {c["id"]: c["name"] for c in contexts}
+
+    # Section history: dated entries and longer-lived notes. Mental State has its own export.
+    personal = data.get("personal") or {}
+    if any(personal.values()):
+        lines.append("## Section history")
+        lines.append("")
+        for o in personal.get("overviews", []):
+            lines.append(f"- Overview of {names.get(o['context_id'], 'a section')}: {o['overview']}")
+        for kind, rows in (("", personal.get("observations", [])), ("item", personal.get("items", []))):
+            for x in rows:
+                where = ", ".join(names[c] for c in x["context_ids"] if c in names)
+                head = f"{x['title']} ({x['category']})" if kind else (x["event_date"] or "date unknown")
+                state = "" if x["status"] == "confirmed" else f", {x['status']}"
+                lines.append(f"- {head} · {where}{state} · {x['text']}")
+        lines.append("")
 
     # Goals section
     lines.append("## Goals")

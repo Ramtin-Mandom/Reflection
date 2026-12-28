@@ -28,4 +28,4 @@ Start with the task at hand. Read the relevant section and follow its links only
 
 ## Historical evidence
 
-[Provider and scheduler feasibility](research/feasibility.md), [Job Tracker performance notes](research/EM_improvement.md) and [local worker experiments](research/worker_performance.md) describe specific configurations. Consult them when a related decision needs evidence. Use the current guides for operating instructions.
+[Personal model measurements](research/personal_model_measurements.md), [provider and scheduler feasibility](research/feasibility.md), [Job Tracker performance notes](research/EM_improvement.md) and [local worker experiments](research/worker_performance.md) describe specific configurations. Consult them when a related decision needs evidence. Use the current guides for operating instructions.

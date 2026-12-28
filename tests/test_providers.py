@@ -4,7 +4,7 @@ import json
 import pytest
 
 from app import providers as pv
-from app.ollama_client import CancelToken
+from app.cancel import CancelToken
 
 SCHEMA = {"type": "object"}
 CID = "6a1f3c1e-0000-4000-8000-000000000001"
@@ -45,7 +45,7 @@ def test_specs_cover_the_requested_targets():
     ids = [s.id for s in pv.SPECS]
     assert ids == ["claude-opus-5-5", "claude-sonnet-5-5", "codex-gpt-6.2-sol"]
     for s in pv.SPECS:
-        assert s.effort == "medium"
+        assert s.default_effort == "medium" and s.default_effort in s.efforts
     assert pv.spec("codex-gpt-6.2-sol").model == "gpt-6.2-sol"
     assert pv.spec("claude-opus-5-5").model == "claude-opus-5-5"
     assert pv.spec("nope") is None

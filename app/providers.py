@@ -6,6 +6,11 @@ turned off, so the model has no way to open Reflection's database, files, creden
 Maxing. One provider conversation is kept per Reflection session: the first send creates it and every
 later send or retry resumes that same conversation. A replacement is never created silently.
 
+Two roles use these adapters (`app/agents.py`): the main agent keeps one conversation per session, and the
+sub-agent gets a new one-shot conversation with no tools for every helper job. The model and its reasoning
+effort are separate choices; `efforts` lists what the model supports, and the installed Codex client's own model
+list narrows it further.
+
 A yapping turn (`web_search=True`, `schema=None`) is plain conversation: the only tool it gets is the
 provider's own web search (Claude Code's WebSearch, Codex's live web search), and the answer is plain text.
 
@@ -13,6 +18,7 @@ Verified on 2026-12-06 against official docs and the installed clients (Claude C
 codex-cli 0.174.0-alpha.17), including a synthetic canary-file test and a resume test for each model.
 """
 import glob
+import hashlib
 import json
 import os
 import shutil
@@ -20,7 +26,7 @@ import subprocess
 import threading
 from dataclasses import dataclass
 
-from app.ollama_client import Cancelled
+from app.cancel import Cancelled
 
 CLAUDE_HANDLING = ("Sent with your Claude login through Claude Code. Claude Code keeps the conversation as a "
                    "plaintext transcript on this computer (in your user folder under .claude\\projects) for 30 "
@@ -32,6 +38,11 @@ CODEX_HANDLING = ("Sent with your ChatGPT login through the Codex app's command-
                   "with ChatGPT; check your ChatGPT data controls.")
 
 
+CLAUDE_SESSION_ONLY = ("Session only controls what Reflection stores. Claude Code still keeps its own transcript of the "
+                       "conversation on this computer for 30 days, and Anthropic keeps it per your account.")
+CLAUDE_EFFORTS = ("low", "medium", "high", "xhigh", "max")
+
+
 @dataclass(frozen=True)
 class ProviderSpec:
     id: str
@@ -39,29 +50,35 @@ class ProviderSpec:
     vendor: str
     client: str             # "claude" or "codex"
     model: str
-    effort: str
+    efforts: tuple          # the levels the model supports, by the provider's own names, lowest first
     session_only_ok: bool   # remote use allowed for session-only chats (documented handling)
     handling: str
     session_only_note: str
+    default_effort: str = "medium"
 
 
 SPECS = (
-    ProviderSpec("claude-opus-5-5", "Claude Opus 5.5 · medium effort", "Anthropic", "claude", "claude-opus-5-5",
-                 "medium", True, CLAUDE_HANDLING,
-                 "Session only controls what Reflection stores. Claude Code still keeps its own transcript of "
-                 "the redacted conversation on this computer for 30 days, and Anthropic keeps it per your account."),
-    ProviderSpec("claude-sonnet-5-5", "Claude Sonnet 5.5 · medium effort", "Anthropic", "claude",
-                 "claude-sonnet-5-5", "medium", True, CLAUDE_HANDLING,
-                 "Session only controls what Reflection stores. Claude Code still keeps its own transcript of "
-                 "the redacted conversation on this computer for 30 days, and Anthropic keeps it per your account."),
-    ProviderSpec("codex-gpt-6.2-sol", "Codex GPT-6.2 Sol · medium reasoning", "OpenAI", "codex", "gpt-6.2-sol",
-                 "medium", False, CODEX_HANDLING,
+    ProviderSpec("claude-opus-5-5", "Claude Opus 5.5", "Anthropic", "claude", "claude-opus-5-5", CLAUDE_EFFORTS,
+                 True, CLAUDE_HANDLING, CLAUDE_SESSION_ONLY),
+    ProviderSpec("claude-sonnet-5-5", "Claude Sonnet 5.5", "Anthropic", "claude", "claude-sonnet-5-5",
+                 CLAUDE_EFFORTS, True, CLAUDE_HANDLING, CLAUDE_SESSION_ONLY),
+    ProviderSpec("codex-gpt-6.2-sol", "Codex GPT-6.2 Sol", "OpenAI", "codex", "gpt-6.2-sol",
+                 ("low", "medium", "high", "xhigh", "max", "ultra"), False, CODEX_HANDLING,
                  "Not available for session-only chats: how long Codex keeps conversations is not documented."),
 )
+
+# Requested models with no verified adapter. They are shown as unavailable and can't be chosen.
+CANDIDATES = (("Codex Astra", "Not available yet: Reflection has no tested connection for this model."),)
 
 
 def spec(provider_id):
     return next((s for s in SPECS if s.id == provider_id), None)
+
+
+def describe(provider_spec, effort=None):
+    """The model with its effort, e.g. "Claude Opus 5.5 · medium effort"."""
+    noun = "effort" if provider_spec.client == "claude" else "reasoning"
+    return f"{provider_spec.label} · {effort or provider_spec.default_effort} {noun}"
 
 
 @dataclass(frozen=True)
@@ -69,6 +86,12 @@ class Availability:
     ok: bool
     reason: str = ""
     version: str = ""
+    efforts: tuple = ()     # the levels the installed client reports; empty when it reports none
+
+
+def supported_efforts(provider_spec, availability=None):
+    listed = availability.efforts if availability else ()
+    return tuple(e for e in provider_spec.efforts if e in listed) if listed else provider_spec.efforts
 
 
 @dataclass(frozen=True)
@@ -94,7 +117,6 @@ class RunTimeout(Exception):
 
 class _ProcessHandle:
     """Lets the app's CancelToken stop a client: cancel() closes the 'connection', here the process."""
-    sock = None
 
     def __init__(self, proc):
         self.proc = proc
@@ -114,7 +136,8 @@ class SubprocessRunner:
         flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
         proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                 cwd=cwd, env=env, text=True, encoding="utf-8", errors="replace", creationflags=flags)
-        token.attach(_ProcessHandle(proc))
+        handle = _ProcessHandle(proc)
+        token.attach(handle)
         timed_out = threading.Event()
         timer = threading.Timer(timeout, lambda: (timed_out.set(), _ProcessHandle(proc).close()))
         timer.start()
@@ -136,6 +159,7 @@ class SubprocessRunner:
             err_thread.join(5)
         finally:
             timer.cancel()
+            token.detach(handle)
         if token.cancelled:
             raise Cancelled()
         if timed_out.is_set():
@@ -160,24 +184,33 @@ def find_codex():
     return hits[-1] if hits else None
 
 
-def codex_model_supported(cache_path, model, effort):
-    """Checks the installed Codex client's own model list for this model and effort."""
+def codex_efforts(cache_path, model):
+    """The reasoning levels the installed Codex client's own model list gives for a model: (levels, why not)."""
     try:
         with open(cache_path, encoding="utf-8") as f:
             models = json.load(f).get("models", [])
     except (OSError, ValueError):
-        return False, "Codex's model list was not found. Open the Codex app once to refresh it."
+        return (), "Codex's model list was not found. Open the Codex app once to refresh it."
     m = next((x for x in models if isinstance(x, dict) and x.get("slug") == model), None)
     if m is None:
-        return False, f"The installed Codex client does not offer {model}."
-    levels = {lvl.get("effort") for lvl in m.get("supported_reasoning_levels", []) if isinstance(lvl, dict)}
+        return (), f"The installed Codex client does not offer {model}."
+    levels = tuple(lvl["effort"] for lvl in m.get("supported_reasoning_levels", [])
+                   if isinstance(lvl, dict) and isinstance(lvl.get("effort"), str))
+    return levels, "" if levels else f"The installed Codex client lists no reasoning levels for {model}."
+
+
+def codex_model_supported(cache_path, model, effort):
+    """Checks the installed Codex client's own model list for this model and effort."""
+    levels, why = codex_efforts(cache_path, model)
+    if why:
+        return False, why
     if effort not in levels:
         return False, f"{model} does not support {effort} reasoning in the installed Codex client."
     return True, ""
 
 
 def _version(runner, exe, cwd):
-    from app.ollama_client import CancelToken
+    from app.cancel import CancelToken
     code, out, err = runner.run([exe, "--version"], "", cwd, CancelToken(), 20)
     if code != 0:
         raise ProviderError("unavailable", (err or out).strip()[:200])
@@ -208,7 +241,7 @@ class ClaudeAdapter:
              on_conversation=None, web_search=False, effort=None):
         s = self.spec
         tools = ["--tools", "WebSearch", "--allowedTools", "WebSearch"] if web_search else ["--tools", ""]
-        args = [self.exe, "-p", "--model", s.model, "--effort", effort or s.effort, *tools, "--strict-mcp-config",
+        args = [self.exe, "-p", "--model", s.model, "--effort", effort or s.default_effort, *tools, "--strict-mcp-config",
                 "--mcp-config", '{"mcpServers":{}}', "--setting-sources", "", "--disable-slash-commands",
                 "--output-format", "json", "--system-prompt", system or CLAUDE_PLAIN_SYSTEM]
         if schema is not None:
@@ -266,27 +299,29 @@ class CodexAdapter:
     def check(self):
         if not self.exe:
             return Availability(False, "The Codex app's command-line client was not found.")
-        ok, why = codex_model_supported(self.cache_path, self.spec.model, self.spec.effort)
-        if not ok:
+        levels, why = codex_efforts(self.cache_path, self.spec.model)
+        if why:
             return Availability(False, why)
         try:
-            return Availability(True, "", _version(self.runner, self.exe, os.path.expanduser("~")))
+            return Availability(True, "", _version(self.runner, self.exe, os.path.expanduser("~")), levels)
         except (ProviderError, OSError, RunTimeout, Cancelled) as e:
             return Availability(False, f"Codex did not start: {e}")
 
     def _schema_file(self, schema):
         folder = self.schema_dir or os.path.join(os.environ.get("TEMP", "."), "reflection-schema")
         os.makedirs(folder, exist_ok=True)
-        path = os.path.join(folder, "reply-schema.json")
+        text = json.dumps(schema)
+        # One file per schema: a helper job and a reply never overwrite each other's.
+        path = os.path.join(folder, f"schema-{hashlib.sha256(text.encode()).hexdigest()[:12]}.json")
         with open(path, "w", encoding="utf-8") as f:
-            json.dump(schema, f)
+            f.write(text)
         return path
 
     def send(self, *, conversation_id, create, prompt, system, schema, cwd, token, timeout=300,
              on_conversation=None, web_search=False, effort=None):
         s = self.spec
         search = "live" if web_search else "disabled"
-        common = ["--json", "-m", s.model, "-c", f'model_reasoning_effort="{effort or s.effort}"', "-c", f'web_search="{search}"']
+        common = ["--json", "-m", s.model, "-c", f'model_reasoning_effort="{effort or s.default_effort}"', "-c", f'web_search="{search}"']
         for feature in CODEX_OFF:
             common += ["--disable", feature]
         common += ["--skip-git-repo-check", "--ignore-user-config", "--ignore-rules"]

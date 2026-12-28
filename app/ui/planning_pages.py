@@ -6,6 +6,7 @@ from tkinter import messagebox, simpledialog, ttk
 from app.contexts_repo import ContextConflict, ContextInUse
 from app.timefmt import day_label
 from app.ui.pages import page_header
+from app.ui.section_view import SectionView
 from app.ui.widgets import ScrollPage, WrapLabel, clear
 
 STATUS_LABELS = {"active": "Active", "paused": "Paused", "closed": "Closed"}
@@ -61,18 +62,21 @@ class ContextsPage(_Page):
     def __init__(self, parent, app):
         super().__init__(parent, app)
         self.selected = None
+        self.tab = "summary"
+        self.section = None
 
     def refresh(self, select=None):
         t, body = self.theme, self.body
         clear(body)
+        self.section = None
         if select:
             self.selected = select
         intro = t.frame(body)
         intro.pack(fill="x", padx=t.s(24), pady=(t.s(16), t.s(4)))
         WrapLabel(intro, style="Muted.TLabel", text=(
             "A context is a short document about one part of your life, such as study, work or family, in your own "
-            "words. Select contexts in the composer to use them in a conversation. The reflection side can suggest "
-            "additions; you approve each one in the session review.")).pack(fill="x")
+            "words, with a dated history. In a conversation only the contexts you select can be used, and only short "
+            "parts of them.")).pack(fill="x")
         add = t.frame(body)
         add.pack(fill="x", padx=t.s(24), pady=(t.s(8), t.s(8)))
         name = ttk.Entry(add, font=t.fonts["label"])
@@ -117,8 +121,10 @@ class ContextsPage(_Page):
         name = ttk.Entry(form, font=t.fonts["label"])
         name.insert(0, c["name"])
         name.pack(fill="x")
-        ttk.Label(form, text="What it says", style="Panel.Muted.TLabel").pack(anchor="w", pady=(t.s(8), 0))
-        body = self._text(form, c["body"], height=8)
+        section = self.section = SectionView(form, self.app, c, self.tab, lambda tab: setattr(self, "tab", tab))
+        ttk.Label(section.summary, text="Background text", style="Panel.Muted.TLabel").pack(anchor="w",
+                                                                                          pady=(t.s(8), 0))
+        body = self._text(section.summary, c["body"], height=8)
         body.pack(fill="x")
         for g in goals:     # shared records: the same progress shows in every linked context
             WrapLabel(form, style="Panel.Muted.TLabel",
@@ -128,8 +134,11 @@ class ContextsPage(_Page):
 
         def save():
             try:
-                self.ctl.update_context(c["id"], name=name.get(), body=body.get("1.0", "end-1c"),
-                                        expected_version=c["version"])
+                if (name.get(), body.get("1.0", "end-1c")) != (c["name"], c["body"]):
+                    self.ctl.update_context(c["id"], name=name.get(), body=body.get("1.0", "end-1c"),
+                                            expected_version=c["version"])
+                    c.update(self.ctl.context(c["id"]))      # so a second Save after a refused overview works
+                section.save_overview()
             except ContextConflict:
                 messagebox.showinfo("Context changed", "This context was changed since you opened it, for example "
                                     "by an approved suggestion. Your edit was not saved; the latest version is shown "
@@ -165,6 +174,8 @@ class ContextsPage(_Page):
         linked = len(preview["goals"])
         msg = (f"Delete “{c['name']}”? Its text is removed from this computer. "
                + (f"{linked} goal(s) keep their milestones and notes but lose this link. " if linked else "")
+               + (f"{preview['entries']} history entr{'y' if preview['entries'] == 1 else 'ies'} only in this context "
+                  "will be deleted too. " if preview["entries"] else "")
                + "Sessions that used it stop including it. Anything already sent to a remote provider in earlier "
                  "turns stays in that provider's conversation.")
         if messagebox.askyesno("Delete context", msg, parent=self.frame):

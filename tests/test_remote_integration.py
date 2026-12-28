@@ -1,113 +1,43 @@
 """Remote-assisted chat, contexts and milestone goals across the controller's boundaries: temporary
-storage, a fake local model (which also routes each message) and a fake remote provider. Synthetic text only;
-nothing leaves the test process."""
+storage and fake providers for the main agent and, at End session, the sub-agent. Synthetic text only; nothing leaves
+the test process."""
 import json
 import threading
 import time
 
 import pytest
 
-from app import contexts_repo, goals_repo, providers, router, session_commit
+from app import goals_repo, providers, router
 from app.controller import Controller
 from app.domain import Feeling
-from app.ollama_client import ModelError
+from fakes import MAIN, SUB, FakeProvider, Helper, adapters, end_session, observe, seen, settle, summary
 
 pytestmark = pytest.mark.integration
 
 
-def quoted(route, messages):
-    """A scripted route as the real router answers: True becomes the user's whole message as the quote."""
-    message = messages[1]["content"].rsplit("<<", 1)[1].rsplit(">>", 1)[0]
-    return json.dumps({k: (message if v is True else (v or "")) for k, v in route.items()})
-
-
-class FakeLocal:
-    """Local Ollama stand-in. Routing requests get `route`; commit requests get `commit`; others get text."""
-
-    def __init__(self):
-        self.route = {"dot": False, "goals": False}
-        self.fail_route = False
-        self.calls = []
-        self.routed = []           # the messages of each routing request
-        self.reviews = []          # the messages of each end-of-session commit request
-        self.commit = {"summary": "You talked about the exam.", "contexts": [], "goals": []}
-
-    def list_models(self):
-        return ["qwen3.5:9b"]
-
-    def chat(self, model, messages, num_predict, token, json_schema=None, **kw):
-        self.calls.append(json_schema)
-        if messages[0]["content"] == router.ROUTE_SYSTEM:
-            self.routed.append(messages)
-            if self.fail_route:
-                raise ModelError("unavailable", "the local model runner is not running")
-            return quoted(self.route, messages), 5
-        if json_schema is session_commit.COMMIT_SCHEMA:
-            self.reviews.append(messages)
-            answer = self.commit(messages) if callable(self.commit) else self.commit
-            return json.dumps(answer), 10
-        return "A local reply.", 5
-
-
-class FakeProvider:
-    """Behaves like a client with stored conversations: create needs a new ID, resume needs an old one."""
-
-    def __init__(self):
-        self.conversations = {}
-        self.calls = []
-        self.replies = []
-        self.block = None
-
-    def check(self):
-        return providers.Availability(True, "", "fake 1.0")
-
-    def send(self, *, conversation_id, create, prompt, system, schema, cwd, token, timeout=300, on_conversation=None,
-             web_search=False, effort=None):
-        self.calls.append({"cid": conversation_id, "create": create, "prompt": prompt, "system": system,
-                           "cwd": cwd, "schema": schema, "web_search": web_search})
-        if self.block is not None:
-            while not self.block.wait(0.01):
-                if token.cancelled:
-                    from app.ollama_client import Cancelled
-                    raise Cancelled()
-        reply = self.replies.pop(0) if self.replies else {"answer": "What part feels hardest?", "dot": "",
-                                                          "proposals": []}
-        if isinstance(reply, Exception):
-            raise reply
-        if create:
-            if conversation_id in self.conversations:
-                raise providers.ProviderError("exists")
-            self.conversations[conversation_id] = []
-        elif conversation_id not in self.conversations:
-            raise providers.ProviderError("continuation", "No conversation found")
-        self.conversations[conversation_id].append(prompt)
-        return providers.RemoteResult(reply, conversation_id)
-
-
-def settle(ctl, timeout=5):
-    end = time.time() + timeout
-    while time.time() < end:
-        ctl.jobs.drain()
-        if ctl.jobs.pending == 0:
-            return
-        time.sleep(0.01)
-    raise AssertionError("background work did not finish")
-
-
-def make(tmp_path, provider=None, local=None):
-    provider = provider or FakeProvider()
-    local = local or FakeLocal()
-    events = []
-    ctl = Controller(str(tmp_path), listener=events.append, client=local, adapters=lambda pid: provider)
-    ctl.set_remote_provider("claude-sonnet-5-5")
+def make(tmp_path):
+    provider, helper, events = FakeProvider(), Helper(), []
+    ctl = Controller(str(tmp_path), listener=events.append, adapters=adapters(provider, helper))
+    ctl.set_remote_provider(MAIN)
     ctl.provider_status = {s.id: providers.Availability(True) for s in providers.SPECS}
-    return ctl, provider, local, events
+    return ctl, provider, helper, events
+
+
+def finish(ctl):
+    """End session with a sub-agent, which these sessions otherwise don't use."""
+    ctl.set_profile("sub", SUB, "low")
+    end_session(ctl)
+    ctl.set_profile("sub", "")
+
+
+def entries(ctl, cid):
+    return [e.text for e in ctl.section_history(cid) if e.source != "context"]
 
 
 @pytest.fixture
 def env(tmp_path):
-    ctl, provider, local, events = make(tmp_path)
-    yield ctl, provider, local, events
+    ctl, provider, helper, events = make(tmp_path)
+    yield ctl, provider, helper, events
     ctl.shutdown()
 
 
@@ -130,19 +60,17 @@ def remote_send(ctl, text, approve=True):
         settle(ctl)
 
 
-def test_remote_chat_works_when_the_local_model_cannot_route(env):
-    ctl, provider, local, events = env
+def test_without_a_sub_agent_fixed_rules_find_requests(env):
+    ctl, provider, helper, events = env
     start_remote(ctl)
-    local.fail_route = True
-    remote_send(ctl, "I feel behind this week.")              # needs no routing: no model call at all
-    assert local.routed == [] and len(provider.calls) == 1
-    remote_send(ctl, "Can you add a milestone to my goal?")   # the local model is down: the rules route it
-    assert len(local.routed) == 1 and "APP REQUEST" in provider.calls[-1]["prompt"]
+    remote_send(ctl, "I feel behind this week.")
+    remote_send(ctl, "Can you add a milestone to my goal?")
+    assert helper.calls == [] and "APP REQUEST" in provider.calls[-1]["prompt"]
     assert [t["role"] for t in ctl.turns()] == ["user", "assistant"] * 2
 
 
 def test_preview_contents_edit_remove_and_send_as_written(env):
-    ctl, provider, local, events = env
+    ctl, provider, helper, events = env
     study = ctl.create_context("Study", "Second year at Acme Ltd.")
     home = ctl.create_context("Home", "Shares a flat near Metrotown.")
     g = ctl.add_goal("Pass the exam", [study], milestones=[{"title": "Book the exam", "criteria": "Email arrives"}])
@@ -164,23 +92,22 @@ def test_preview_contents_edit_remove_and_send_as_written(env):
     sent = provider.calls[0]
     assert sent["prompt"] == edited.render() and "Home" not in sent["prompt"]
     assert sent["system"] == __import__("app.remote_request", fromlist=["x"]).HEADER
-    assert sent["web_search"] is True and sent["schema"] is not None     # formal turns may search the web too
+    assert sent["web_search"] is False and sent["schema"] is not None    # off for reflection by default
     turns = ctl.turns()
     assert turns[0]["text"] == "Jordan said I will fail the exam."      # the user's own turn as they wrote it
     assert turns[1]["text"] == "How did Jordan say it?"
     assert json.loads(turns[0]["outbound_text"])["request"] == edited.render()
-    assert json.loads(turns[0]["outbound_text"])["app"]["route"] == {"dot": False, "goals": False, "source": "model",
+    assert json.loads(turns[0]["outbound_text"])["app"]["route"] == {"dot": False, "goals": False, "source": "rules",
                                                                      "dot_request": "", "goals_request": ""}
     assert result["turn_id"] == turns[0]["id"] and g
     assert ctl.store.execute("SELECT COUNT(*) FROM redactions").fetchone()[0] == 0
 
 
 def test_a_goal_request_gets_every_goal_and_an_app_request(env):
-    ctl, provider, local, _ = env
+    ctl, provider, helper, _ = env
     study = ctl.create_context("Study", "")
     goals = [ctl.add_goal(t, [study]) for t in ("Run a 5k", "Read more", "Sleep earlier", "Call grandparents")]
     start_remote(ctl, [study])
-    local.route = {"dot": False, "goals": True}
     provider.replies = [{"answer": "Pausing it makes sense.", "dot": "", "proposals": [
         blank(kind="goal_status", target=f"G{i}", status="paused") for i in range(1, 5)
         if "Run" in ctl.goal(goals[i - 1])["text"]]}]
@@ -197,9 +124,8 @@ def test_a_goal_request_gets_every_goal_and_an_app_request(env):
 
 
 def test_a_goal_request_the_answer_leaves_out_becomes_a_notice(env):
-    ctl, provider, local, _ = env
+    ctl, provider, helper, _ = env
     start_remote(ctl)
-    local.route = {"dot": False, "goals": True}
     remote_send(ctl, "Add a new goal to learn Spanish.")
     [p] = ctl.chat_proposals()
     assert p["kind"] == "notice" and "didn't include the change" in p["payload"]["text"]
@@ -236,35 +162,34 @@ def test_turns_share_one_conversation_and_review_only_new_sources(env):
 
 
 def test_saved_session_resumes_its_conversation(tmp_path):
-    ctl, provider, local, _ = make(tmp_path)
+    ctl, provider, helper, _ = make(tmp_path)
     start_remote(ctl)
     remote_send(ctl, "First remote message.")
     sid, cid = ctl.current.id, provider.calls[0]["cid"]
     ctl.shutdown()
-    ctl2 = Controller(str(tmp_path), client=local, adapters=lambda pid: provider)
+    ctl2 = Controller(str(tmp_path), adapters=adapters(provider, helper))
     ctl2.provider_status = {s.id: providers.Availability(True) for s in providers.SPECS}
     try:
         ctl2.open_session(sid)
         assert ctl2.current.route == "remote"
         ctl2.set_remote_provider("codex-gpt-6.2-sol")         # changing Settings later does not move the session
-        assert ctl2.session_provider_id() == "claude-sonnet-5-5"
+        assert ctl2.session_provider_id() == MAIN
         remote_send(ctl2, "Back again.")
         assert provider.calls[-1]["cid"] == cid and provider.calls[-1]["create"] is False
         assert len(provider.conversations) == 1
-        assert provider.calls[-1]["web_search"] is True               # earlier sessions get web search too
+        assert provider.calls[-1]["web_search"] is False
     finally:
         ctl2.shutdown()
 
 
-def test_history_is_sent_once_when_switching_from_local(env):
+def test_earlier_entries_are_sent_once_when_ai_replies_are_turned_on(env):
     ctl, provider, _, _ = env
     ctl.set_settings(feeling=Feeling.SAD)
-    ctl.send("A local message about Jordan.")
-    settle(ctl)
+    ctl.write_journal("A private entry about Jordan.")
     ctl.set_route("remote")
     remote_send(ctl, "Now with help.")
     first = provider.calls[0]["prompt"]
-    assert "<<DATA earlier conversation" in first and "A local message about Jordan." in first
+    assert "<<DATA earlier conversation" in first and "A private entry about Jordan." in first
     remote_send(ctl, "And again.")
     assert "<<DATA earlier conversation" not in provider.calls[1]["prompt"]
 
@@ -366,14 +291,8 @@ def proposal_reply():
     ]}
 
 
-def label_of(messages, name):
-    """The label (C1, ...) the commit request gave a context."""
-    import re
-    return re.search(r"<<DATA: CONTEXT (C\d+) “" + name + "”>>", messages[1]["content"]).group(1)
-
-
 def test_proposals_milestones_commit_and_achievements(env):
-    ctl, provider, local, _ = env
+    ctl, provider, helper, _ = env
     study = ctl.create_context("Study", "Second year.")
     home = ctl.create_context("Home", "Lives alone.")
     g1 = ctl.add_goal("Pass the exam", [study, home], milestones=[{"title": "Book the exam"}])
@@ -382,7 +301,7 @@ def test_proposals_milestones_commit_and_achievements(env):
     remote_send(ctl, "I booked the exam! Jordan moved in, and I want to run a 5k.")
     pending = ctl.chat_proposals()
     # The provider's suggestions are cards under its answer. Its context update is dropped: the user didn't
-    # ask for one, and contexts are updated by the end-of-session commit.
+    # ask for one, and End session adds what belongs to the contexts.
     assert [p["kind"] for p in pending] == ["milestone_status", "goal_new", "goal_note"]
     reply_turn = ctl.turns()[-1]["id"]
     assert pending[0]["turn_id"] == reply_turn and pending[0]["payload"]["reason"] == "Booked it"
@@ -396,20 +315,16 @@ def test_proposals_milestones_commit_and_achievements(env):
     adjusted = {**pending[1]["payload"], "title": "Run a 5k in spring"}
     new_goal = ctl.accept_proposal(pending[1]["id"], adjusted)["record"]
     assert ctl.goal(new_goal)["text"] == "Run a 5k in spring" and ctl.goal_contexts(new_goal)[0]["id"] == home
-    # End session commits the resolution to the context it belongs to, with no approval step
-    local.commit = lambda m: {"summary": "You booked the exam and Jordan moved in.", "goals": [],
-                              "contexts": [{"context": label_of(m, "Home"), "text": "Jordan moved in with me."}]}
-    ctl.end_session()
-    settle(ctl)
-    assert ctl.context(home)["body"].startswith("Lives alone.\n\n") and \
-        ctl.context(home)["body"].endswith(": Jordan moved in with me.")
-    assert ctl.context(study)["body"] == "Second year."                   # never copied into other contexts
+    # End session adds the entry to the context it belongs to, with no approval step
+    helper.found = {"summary": summary("You booked the exam and Jordan moved in."),
+                    "observations": observe(seen("Jordan moved in", "Home", "Jordan moved in with me."))}
+    finish(ctl)
+    assert entries(ctl, home) == ["Jordan moved in with me."] and entries(ctl, study) == []
+    assert ctl.context(home)["body"] == "Lives alone."                     # the user's own text stays as it is
     assert ctl.progress(g1) == []                                          # the unconfirmed note wasn't saved
     assert ctl.last_commit()["record"]["unconfirmed"] == ["goal_note"]
     assert ctl.chat_proposals(statuses=("pending", "in_review")) == []
-    # the commit request went to the local model only
-    assert "Jordan" in local.reviews[-1][1]["content"] and all("Jordan moved in with me" not in c["prompt"]
-                                                               for c in provider.calls)
+    assert all("Jordan moved in with me" not in c["prompt"] for c in provider.calls)
     # all milestones met: completing moves it to Achievements and out of the prompt context
     ctl.complete_goal(g1)
     assert [a["id"] for a in ctl.achievements()] == [g1]
@@ -417,30 +332,6 @@ def test_proposals_milestones_commit_and_achievements(env):
     ctl.new_session()
     ctl.select_context(study)
     assert g1 not in [g["id"] for g in ctl.goals_in_view()]
-
-
-def test_commit_builds_on_the_users_own_edit(env):
-    ctl, provider, local, _ = env
-    home = ctl.create_context("Home", "Lives alone.")
-    start_remote(ctl, [home])
-    remote_send(ctl, "Jordan moved in.")
-    ctl.update_context(home, body="Lives alone with a cat.")               # the user edits it during the chat
-    local.commit = {"summary": "s", "goals": [], "contexts": [{"context": "C1", "text": "Jordan moved in."}]}
-    ctl.end_session()
-    settle(ctl)
-    body = ctl.context(home)["body"]
-    assert body.startswith("Lives alone with a cat.\n\n") and body.endswith(": Jordan moved in.")
-
-
-def test_local_replies_include_selected_contexts(env):
-    ctl, _, local, _ = env
-    study = ctl.create_context("Study", "Second year at Acme Ltd.")
-    ctl.select_context(study)
-    ctl.set_settings(feeling=Feeling.READY)
-    ctl.send("Local message.")
-    settle(ctl)
-    assert ctl.turns()[-1]["route"] == "local"
-    assert contexts_repo.get_context(ctl.store, study)["name"] == "Study"
 
 
 def blank(**kw):
@@ -488,22 +379,21 @@ def test_unconfirmed_goal_change_is_not_applied_by_the_commit(env):
     provider.replies = [{"answer": "Noted.", "dot": "", "proposals": [blank(kind="goal_update", target="G1",
                                                                 outcome="Enjoy running again")]}]
     remote_send(ctl, "I care more about enjoying it now.")
-    ctl.end_session()
-    settle(ctl)
+    finish(ctl)
     assert ctl.goal(g1)["outcome"] == ""
     assert ctl.last_commit()["record"]["unconfirmed"] == ["goal_update"]
 
 
 def test_continue_after_a_commit_keeps_the_conversation_and_covers_only_new_turns(env):
-    ctl, provider, local, _ = env
+    ctl, provider, helper, _ = env
     home = ctl.create_context("Home", "Lives alone.")
     start_remote(ctl, [home])
     remote_send(ctl, "Jordan moved in last week.")
     sid, cid = ctl.current.id, ctl.remote_state()["conversation"]
-    local.commit = {"summary": "First part.", "goals": [], "contexts": [{"context": "C1", "text": "Jordan moved in."}]}
-    ctl.end_session()
-    settle(ctl)
-    assert ctl.context(home)["body"].endswith(": Jordan moved in.")
+    helper.found = {"summary": summary("First part."),
+                    "observations": observe(seen("Jordan moved in last week.", "Home"))}
+    finish(ctl)
+    assert entries(ctl, home) == ["Jordan moved in last week."]
     assert ctl.session(sid)["state"] == "reviewed"
     # come back later and continue in the same provider conversation
     ctl.new_session()
@@ -514,14 +404,12 @@ def test_continue_after_a_commit_keeps_the_conversation_and_covers_only_new_turn
     assert provider.calls[-1]["cid"] == cid and provider.calls[-1]["create"] is False
     assert ctl.remote_state()["conversation"] == cid
     # the second commit reads only what came after the first one
-    local.commit = {"summary": "Second part.", "goals": [], "contexts": [{"context": "C1", "text": "We have a rota."}]}
-    ctl.end_session()
-    settle(ctl)
-    sent = local.reviews[-1][1]["content"]
+    helper.found = {"summary": summary("Second part.")}
+    finish(ctl)
+    sent = helper.calls[-1]["prompt"]
     assert "chore rota" in sent and "moved in last week" not in sent
     assert ctl.session(sid)["summary"] == "First part.\n\nSecond part."
-    body = ctl.context(home)["body"]
-    assert body.count("Jordan moved in.") == 1 and body.endswith(": We have a rota.")
+    assert entries(ctl, home) == ["Jordan moved in last week."]            # not added a second time
     with pytest.raises(ValueError):
         ctl.return_to_chat(sid)                    # a finished session is continued, not returned to
 

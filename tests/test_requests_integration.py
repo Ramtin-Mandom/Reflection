@@ -1,68 +1,21 @@
-"""Requests in a local chat to change goals, milestones and contexts, through the controller: the local model
-routes the message, answers in the router's format, and the app turns the proposals into cards. Temporary
-storage and a scripted local model; synthetic text only."""
-import json
-import time
-
+"""Requests in a chat to change goals, milestones and contexts, through the controller: fixed rules find them, the main
+agent answers in the router's format, and the app turns the proposals into cards. Temporary storage and a fake
+provider; synthetic text only."""
 import pytest
 
-from app import router, session_commit
+from app import providers, router
 from app.controller import Controller
 from app.domain import Feeling
+from fakes import FakeProvider, say, settle, use_agents
 
 pytestmark = pytest.mark.integration
 
 
-def quoted(route, messages):
-    """A scripted route as the real router answers: True becomes the user's whole message as the quote."""
-    message = messages[1]["content"].rsplit("<<", 1)[1].rsplit(">>", 1)[0]
-    return json.dumps({k: (message if v is True else (v or "")) for k, v in route.items()})
-
-
-class Local:
-    """Local model stand-in: a scripted route, scripted routed answers (router format) and plain replies."""
-
-    def __init__(self):
-        self.route = {"dot": False, "goals": False}
-        self.answers = []          # routed answers, in order: dicts, or raw text
-        self.calls = []            # "route", "routed" or "plain" per call
-        self.routed_messages = None
-
-    def list_models(self):
-        return ["qwen3.5:9b"]
-
-    def chat(self, model, messages, num_predict, token, json_schema=None, **kw):
-        if messages[0]["content"] == router.ROUTE_SYSTEM:
-            self.calls.append("route")
-            return quoted(self.route, messages), 5
-        if json_schema is session_commit.COMMIT_SCHEMA:
-            return json.dumps({"summary": "You talked about goals.", "contexts": [], "goals": []}), 5
-        if json_schema is router.OUTPUT_SCHEMA:
-            self.calls.append("routed")
-            self.routed_messages = messages
-            answer = self.answers.pop(0)
-            if isinstance(answer, Exception):
-                raise answer
-            return (answer if isinstance(answer, str) else json.dumps(answer)), 5
-        self.calls.append("plain")
-        return "A local reply.", 5
-
-
-def settle(ctl, timeout=5):
-    end = time.time() + timeout
-    while time.time() < end:
-        ctl.jobs.drain()
-        if ctl.jobs.pending == 0:
-            ctl.jobs.drain()
-            return
-        time.sleep(0.01)
-    raise AssertionError("background work did not finish")
-
-
 @pytest.fixture
 def env(tmp_path):
-    local = Local()
-    ctl = Controller(str(tmp_path), client=local)
+    main = FakeProvider()
+    ctl = Controller(str(tmp_path), adapters=lambda pid: main)
+    use_agents(ctl, sub=False)
     study = ctl.create_context("Study", "Second year.")
     exam = ctl.add_goal("Pass the statistics exam", [study],
                         milestones=[{"title": "Book the exam", "criteria": "Confirmation email"},
@@ -71,7 +24,7 @@ def env(tmp_path):
     read = ctl.add_goal("Read more novels", [study])
     ctl.select_context(study)
     ctl.set_settings(feeling=Feeling.READY)
-    yield ctl, local, {"study": study, "exam": exam, "run": run, "read": read}
+    yield ctl, main, {"study": study, "exam": exam, "run": run, "read": read}
     ctl.shutdown()
 
 
@@ -85,30 +38,25 @@ def answer(text="Okay.", dot="", proposals=()):
     return {"answer": text, "dot": dot, "proposals": list(proposals)}
 
 
-def say(ctl, text):
-    ctl.send(text)
-    settle(ctl)
-
-
 def cards(ctl):
     return ctl.chat_proposals()
 
 
-def test_plain_talk_gets_a_plain_answer_without_a_routing_call(env):
-    ctl, local, _ = env
+def test_plain_talk_asks_for_nothing_extra(env):
+    ctl, main, _ = env
     say(ctl, "I feel a bit flat today.")
-    assert local.calls == ["plain"] and cards(ctl) == []
+    assert "APP REQUEST" not in main.calls[0]["prompt"] and cards(ctl) == []
 
 
 def test_a_routed_answer_is_split_into_the_reply_and_cards(env):
-    ctl, local, ids = env
-    local.route = {"dot": False, "goals": True}
-    local.answers = [answer("Well done on booking it.", proposals=[blank(kind="milestone_status", target="M1",
+    ctl, main, ids = env
+    main.replies = [answer("Well done on booking it.", proposals=[blank(kind="milestone_status", target="M1",
                                                                          status="met")])]
     say(ctl, "I booked the exam this morning!")
-    assert local.calls == ["route", "routed"]
-    task = local.routed_messages[-1]["content"]
-    assert router.GOALS_TASK in task and router.FORMAT in task and "M1 milestone of G1 [open]: Book the exam" in task
+    sent = main.calls[0]
+    # the fixed rules leave a "done" report to the agent, which may suggest the milestone on its own
+    assert "APP REQUEST" not in sent["prompt"] and "M1 [open] Book the exam" in sent["prompt"]
+    assert sent["schema"] is router.OUTPUT_SCHEMA
     assert ctl.turns()[-1]["text"] == "Well done on booking it."           # only the answer is the reply
     [card] = cards(ctl)
     assert card["kind"] == "milestone_status" and card["turn_id"] == ctl.turns()[-1]["id"]
@@ -117,9 +65,8 @@ def test_a_routed_answer_is_split_into_the_reply_and_cards(env):
 
 
 def test_goal_actions_the_user_asked_for(env):
-    ctl, local, ids = env
-    local.route = {"dot": False, "goals": True}
-    local.answers = [answer(proposals=[blank(kind="goal_delete", target="G3")]),
+    ctl, main, ids = env
+    main.replies = [answer(proposals=[blank(kind="goal_delete", target="G3")]),
                      answer(proposals=[blank(kind="goal_status", target="G2", status="paused")]),
                      answer(proposals=[blank(kind="goal_update", target="G2", title="Run a 10k",
                                              milestones=[{"target": "", "title": "Run 8k", "criteria": "Logged once"}])])]
@@ -140,9 +87,8 @@ def test_goal_actions_the_user_asked_for(env):
 
 
 def test_an_answer_without_the_change_gets_a_notice(env):
-    ctl, local, _ = env
-    local.route = {"dot": False, "goals": True}
-    local.answers = [answer("Tell me more about that goal.")]
+    ctl, main, _ = env
+    main.replies = [answer("Tell me more about that goal.")]
     say(ctl, "I want to change a goal.")
     [notice] = cards(ctl)
     assert notice["kind"] == "notice" and "didn't include the change" in notice["payload"]["text"]
@@ -150,23 +96,19 @@ def test_an_answer_without_the_change_gets_a_notice(env):
     assert cards(ctl) == []
 
 
-def test_an_answer_in_the_wrong_format_falls_back_to_a_plain_answer(env):
-    ctl, local, _ = env
-    local.route = {"dot": False, "goals": True}
-    local.answers = ["Sure, I paused it."]                      # not the router's format
+@pytest.mark.parametrize("bad", ["Sure, I paused it.", {"dot": "", "proposals": []}, ["x"]])
+def test_an_answer_in_the_wrong_format_changes_nothing(env, bad):
+    ctl, main, ids = env
+    main.replies = [bad]
     say(ctl, "Pause my running goal.")
-    assert local.calls == ["route", "routed", "plain"]
-    assert [t["role"] for t in ctl.turns()] == ["user", "assistant"]
-    assert ctl.turns()[-1]["text"] == "A local reply."
-    [notice] = cards(ctl)
-    assert notice["kind"] == "notice" and "didn't include the change" in notice["payload"]["text"]
+    [turn] = ctl.turns()
+    assert turn["delivery"] == "unanswered" and cards(ctl) == [] and ctl.goal(ids["run"])["status"] == "active"
 
 
-def test_a_failed_reply_is_routed_again_on_retry(env):
-    ctl, local, _ = env
-    local.route = {"dot": False, "goals": True}
-    local.answers = [RuntimeError("runner crashed"),
-                     answer(proposals=[blank(kind="goal_status", target="G2", status="paused")])]
+def test_a_failed_reply_is_asked_again_on_retry(env):
+    ctl, main, _ = env
+    main.replies = [providers.ProviderError("unknown", "timed out"),
+                    answer(proposals=[blank(kind="goal_status", target="G2", status="paused")])]
     say(ctl, "Pause my running goal.")
     user = ctl.turns()[-1]
     assert user["role"] == "user" and user["delivery"] == "unanswered" and cards(ctl) == []
@@ -174,17 +116,16 @@ def test_a_failed_reply_is_routed_again_on_retry(env):
     settle(ctl)
     assert [t["role"] for t in ctl.turns()] == ["user", "assistant"]
     assert [c["kind"] for c in cards(ctl)] == ["goal_status"]             # made once, with the answer
-    assert local.calls == ["route", "routed", "route", "routed"]
+    assert main.calls[0]["prompt"] == main.calls[1]["prompt"]
 
 
 def test_end_session_closes_open_cards_without_applying_them(env):
-    ctl, local, ids = env
-    local.route = {"dot": False, "goals": True}
-    local.answers = [answer(), answer(proposals=[blank(kind="goal_update", target="G2", title="Run a 10k")])]
+    ctl, main, ids = env
+    main.replies = [answer(), answer(proposals=[blank(kind="goal_update", target="G2", title="Run a 10k")])]
     say(ctl, "pause a goal")
     say(ctl, "change my running goal to a 10k")
     ctl.end_session()
-    settle(ctl)
+    ctl.close_without_summary(ctl.current.id)
     # the notice is just closed; the unconfirmed change is listed, not applied
     assert ctl.last_commit()["record"]["unconfirmed"] == ["goal_update"]
     assert ctl.chat_proposals() == [] and ctl.goal(ids["run"])["text"] == "Run a 5k"

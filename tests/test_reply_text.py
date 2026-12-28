@@ -1,6 +1,6 @@
 import pytest
 
-from app.reply_text import ReplyError, count_questions, looks_like_tool_request, sanitize_reply
+from app.reply_text import ReplyError, count_questions, sanitize_reply
 
 
 def test_sanitize_strips_and_keeps_plain_text():
@@ -49,13 +49,3 @@ def test_count_questions():
     assert count_questions("How are you? What helps?") == 2
     assert count_questions("No questions here.") == 0
     assert count_questions("Really?? Okay.") == 1
-
-
-def test_looks_like_tool_request():
-    assert looks_like_tool_request('{"tool": "shell", "args": "dir"}')
-    assert looks_like_tool_request('  {"function_call": {"name": "x"}}')
-    assert looks_like_tool_request('{"action": "delete"}')
-    assert looks_like_tool_request("Sure. <tool_call>run</tool_call>")
-    assert not looks_like_tool_request("What would help you take one small action?")
-    assert not looks_like_tool_request('{"summary": "fine"}')
-    assert not looks_like_tool_request("{not json")

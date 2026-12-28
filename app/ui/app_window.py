@@ -9,6 +9,7 @@ from app.phone_auth import PhoneAccount
 from app.phone_server import DEFAULT_PORT, Bridge, PhoneServer
 from app.ui.conversation import ConversationPage
 from app.ui.layout import drawer_width, panel_modes
+from app.ui.mental_page import MentalStatePage
 from app.ui.pages import SettingsPage
 from app.ui.planning_pages import AchievementsPage, ContextsPage, GoalsPage, ProgressPage
 from app.ui.panels import PROGRESS_WIDTH, SESSIONS_WIDTH, ProgressPanel, SessionsPanel
@@ -65,7 +66,8 @@ class AppWindow:
         self.pages = {"conversation": self.conversation, "goals": GoalsPage(self.center, self),
                       "progress": ProgressPage(self.center, self), "settings": SettingsPage(self.center, self),
                       "summary": ReviewPage(self.center, self), "contexts": ContextsPage(self.center, self),
-                      "achievements": AchievementsPage(self.center, self)}
+                      "achievements": AchievementsPage(self.center, self),
+                      "mental": MentalStatePage(self.center, self)}
         self.center.bind("<Configure>", self._center_resized)
         root.bind("<Configure>", self._root_resized)
         self._bind_keys()
@@ -74,11 +76,11 @@ class AppWindow:
         self.show_page("conversation")
         self.sessions.refresh()
         self.progress_panel.refresh()
+        self.conversation.own_blank_session()
         self.conversation.refresh()
         self.apply_layout(width)
-        self.ctl.check_model()
-        if self.ctl.remote_provider_id():
-            self.ctl.check_providers()    # only when remote-assisted chat was set up; starts the client once
+        if self.ctl.profile("main").provider or self.ctl.profile("sub").provider:
+            self.ctl.check_providers()    # only when an agent was chosen; starts each client once
         self.pump()
         root.after(50, self.conversation.feeling_btn.focus_set)
 
@@ -216,6 +218,7 @@ class AppWindow:
     def new_session(self):
         self.conversation.flush_draft()
         self.ctl.new_session()
+        self.conversation.own_blank_session()
         self.conversation.refresh()
         self.sessions.refresh()
         self.show_page("conversation")
@@ -253,13 +256,19 @@ class AppWindow:
             lines += [f"    – {d['text']}" for d in info["derived_only"][:6]]
         if info["shared"]:
             lines.append(f"• {len(info['shared'])} item(s) also supported by other chats keep those sources")
+        if info["mental"]:
+            lines.append(f"• {info['mental']} Mental State entr{'y' if info['mental'] == 1 else 'ies'} taken from this "
+                         "chat. Check-ins you made yourself stay.")
         lines += ["", "This cannot be undone. Exports and earlier backups are not affected."]
         buttons = ["Delete chat and derived items", "Cancel"]
-        if info["derived_only"]:
+        if info["derived_only"] or info["mental"]:
             buttons.insert(1, "Delete chat, keep items")
         choice = self.choose("Delete chat", "\n".join(lines), buttons)
         if choice in ("Delete chat and derived items", "Delete chat, keep items"):
+            shown = self.ctl.current.id == sid
             self.ctl.delete_session(sid, keep_derived=choice == "Delete chat, keep items")
+            if shown:
+                self.conversation.own_blank_session()
             self.after_restore()
             self.announce("Chat deleted")
 
@@ -285,21 +294,22 @@ class AppWindow:
         self.theme.set_preference(text_scale=scale)
         self.conversation.refresh(keep_input=True)
 
-    def set_model(self, model):
-        self.ctl.set_pref("model", model)
-        self.check_model()
-
-    def check_model(self):
-        self.ctl.model_status = "checking"
-        self.ctl.check_model()
-        self.pump()
-
     def check_providers(self):
         self.ctl.provider_status = {}
         self.ctl.check_providers()
         self.pump()
+        self._refresh_agents()
+
+    def agents_changed(self):
+        """An agent was chosen or changed in Settings."""
+        self.conversation.use_ai_by_default()
+        if not self.ctl.provider_status:
+            self.ctl.check_providers()
+            self.pump()
+
+    def _refresh_agents(self):
         if self.page_name == "settings":
-            self.pages["settings"].refresh()
+            self.pages["settings"].agents.refresh()
 
     # ================================================================ refresh hooks
     def refresh_progress(self):
@@ -341,10 +351,19 @@ class AppWindow:
             self.phone.bridge.changed()       # wakes phones waiting for a reply or summary
         if self._on_side_event(event):
             return
+        if event.kind == "danger":                # before any question, check or call
+            conv.show_help()
+            return
         if event.kind == "providers_checked":
-            if self.page_name == "settings":
-                self.pages["settings"].refresh()
-            conv.refresh_context_count()
+            self._refresh_agents()
+            conv.use_ai_by_default()
+            return
+        if event.kind == "agent_tested":
+            if self.pages["settings"].agents is not None:
+                self.pages["settings"].agents.on_tested(event.data)
+            return
+        if event.kind == "helper_review":
+            self.root.after_idle(conv.on_helper_review)
             return
         if event.kind in ("remote_review", "remote_failed", "remote_sent") and event.data.get("origin") == "phone":
             # The phone reviews its own requests and shows its own errors; here the window just keeps up.
@@ -364,29 +383,27 @@ class AppWindow:
             conv._after_send(event.data)
             return
         if event.kind == "remote_blocked":
-            self.announce("This session's remote conversation can't be continued; it is local only now.")
+            self.announce("This session's conversation with the agent can't be continued. You can still write here, "
+                          "or start a new session for AI replies.")
             conv.refresh_context_count()
-        if event.kind == "model_status":
-            conv.refresh_status()
-            if not self.ctl.turns():
-                conv.render_transcript()
-            if self.page_name == "settings":
-                self.pages["settings"].refresh()
-            return
-        if event.kind in ("review_ready", "review_failed"):
+        if event.kind in ("session_review", "review_ready", "review_failed"):
             self.pages["summary"].on_review_event(event)
             if event.session_id == self.ctl.current.id and self.page_name == "summary":
                 self.pages["summary"].refresh()
             if event.kind == "review_ready" and event.data.get("committed"):
                 self.after_review()
                 rec = (self.ctl.last_commit(event.session_id) or {}).get("record", {})
-                n = len(rec.get("contexts", []))
-                self.announce(f"Session saved: summary, {n} context update{'s' if n != 1 else ''}"
+                n = len(rec.get("observations", []))
+                self.announce(f"Session saved: {n} new entr{'ies' if n != 1 else 'y'} in your contexts"
                               f" and {len(rec.get('notes', []))} goal note(s)")
             elif event.kind == "review_ready":
                 self.announce("Summary ready. Choose whether to save it to this device.")
+            elif event.kind == "session_review":
+                self.sessions.refresh()
+                self.announce("The session is waiting for your review under Session summary. Nothing was sent.")
             else:
-                self.announce("The summary couldn't be written")
+                self.announce("Stopped" if event.data.get("code") == "stopped" else
+                              "The session isn't saved yet. See Session summary.")
             return
         if event.session_id == self.ctl.current.id:
             conv.render_transcript()
@@ -475,7 +492,7 @@ class AppWindow:
         r.bind_all("<Escape>", self._escape, add="+")
 
     def _escape(self, _event):
-        if self.conversation.help_card.winfo_ismapped():
+        if self.conversation.help_open():
             self.conversation.hide_help()
         elif self.open_drawer:
             self.close_drawer()

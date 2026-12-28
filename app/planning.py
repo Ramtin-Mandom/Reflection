@@ -5,7 +5,7 @@ database. Which contexts a session uses is stored on the session row (in memory 
 """
 from datetime import date
 
-from app import contexts_repo, goals_repo, memory_repo, proposals
+from app import contexts_repo, goals_repo, memory_repo, personal_repo, proposals
 from app import sessions_repo as srepo
 
 NOTES_IN_CONTEXT = 3
@@ -29,10 +29,12 @@ class PlanningMixin:
         return contexts_repo.update_context(self.store, context_id, name, body, expected_version)
 
     def context_deletion_preview(self, context_id):
-        return contexts_repo.deletion_preview(self.store, context_id)
+        return {**contexts_repo.deletion_preview(self.store, context_id),
+                "entries": personal_repo.only_in_context(self.store, context_id)}
 
     def delete_context(self, context_id):
         contexts_repo.delete_context(self.store, context_id)
+        personal_repo.delete_unlinked(self.store)
         if context_id in self.current.context_ids:
             self.unselect_context(context_id)
 

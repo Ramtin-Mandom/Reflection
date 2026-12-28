@@ -1,24 +1,23 @@
 """Measures how reliably the router (app/router.py) sees what a message needs besides an answer.
 
-Runs synthetic messages against the real local model and compares the route ("dot": something for Dot, the
-scheduling assistant in Slack; "goals": a change to goals, milestones, notes or contexts) with the expected
-one. With --answer, routed messages are also answered by the local model in the router's format, and the
-answer and the message for Dot are printed, as the app would split them. Prints per-case results, accuracy and
-timings. Synthetic goals and text only; nothing is stored or sent anywhere except the local Ollama server.
+Compares the route of synthetic messages ("dot": something for Dot, the scheduling assistant in Slack; "goals": a change to
+goals, milestones, notes or contexts) with the expected one. By default only the fixed rules run, which is what the app
+uses without a sub-agent; nothing is sent. With --sub the messages that pass the gate also go to that sub-agent through
+its installed app, exactly as the app would ask it. That uses your subscription; the messages and goals below are made up
+and nothing from your profile is read.
 
-    .venv\\Scripts\\python tools\\eval_requests.py [--model qwen3.5:9b] [--set tuning|held-out|dot] [--rules-only]
-        [--answer]
+    .venv\\Scripts\\python tools\\eval_requests.py [--set tuning|held-out|dot|all] [--sub claude-sonnet-5-5]
 """
 import argparse
 import os
 import sys
+import tempfile
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from app import matching, prompts, router  # noqa: E402
-from app.domain import Feeling, SessionSettings  # noqa: E402
-from app.ollama_client import DEFAULT_URL, CancelToken, OllamaClient  # noqa: E402
+from app import matching, providers, router  # noqa: E402
+from app.cancel import CancelToken  # noqa: E402
 
 GOALS = [
     {"goal": {"id": "g-exam", "text": "Pass the statistics exam", "status": "active"},
@@ -114,64 +113,54 @@ def expected_route(kind):
     return router.Route(dot=kind in (D, B), goals=kind in (G, B))
 
 
-def answer(client, model, message, r, catalog):
-    """The local model's routed answer, as the app asks for it (app/controller.py)."""
-    settings = SessionSettings(feeling=Feeling.READY)
-    messages = prompts.chat_messages(settings, [{"role": "user", "text": message}])
-    task = router.task_text(r, with_guide=True)
-    if r.goals:
-        task += "\n\nLABELS FOR CHANGES (the user's goals, milestones and contexts)\n" + catalog.text()
-    messages.append({"role": "system", "content": task + "\n\n" + router.FORMAT})
-    raw, _ = client.chat(model, messages, 900, CancelToken(), json_schema=router.OUTPUT_SCHEMA)
-    return router.split(router.parse_json(raw), r, catalog.labels)
+def ask(adapter, message, names, cwd):
+    """The sub-agent's route, or the rules' route when its answer can't be used (as in the app)."""
+    try:
+        result = adapter.send(conversation_id=None, create=True, prompt=router.helper_request(message, names),
+                              system=router.HELPER_ROUTE_SYSTEM, schema=router.ROUTE_SCHEMA, cwd=cwd, token=CancelToken(),
+                              timeout=60, web_search=False, effort="low")
+        return router.from_helper(result.data, message, names)
+    except (providers.ProviderError, ValueError) as e:
+        print(f"      no usable answer: {e}")
+        return router.rules(message, names, explicit_only=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="qwen3.5:9b")
-    ap.add_argument("--rules-only", action="store_true", help="skip the model (as when it is unavailable)")
-    ap.add_argument("--set", choices=("tuning", "held-out", "dot"), default="tuning")
-    ap.add_argument("--answer", action="store_true", help="also answer routed messages in the router's format")
+    ap.add_argument("--sub", default="", help="also ask this sub-agent: " + ", ".join(s.id for s in providers.SPECS))
+    ap.add_argument("--set", choices=("tuning", "held-out", "dot", "all"), default="all")
     args = ap.parse_args()
-    cases = {"tuning": CASES, "held-out": HELD_OUT, "dot": DOT_CASES}[args.set]
+    if args.sub and providers.spec(args.sub) is None:
+        ap.error("unknown sub-agent")
+    sets = {"tuning": CASES, "held-out": HELD_OUT, "dot": DOT_CASES}
     catalog = matching.build_catalog(GOALS, CONTEXTS)
-    client = OllamaClient(DEFAULT_URL)
-    ok = gated_out = false_pos = 0
-    times = []
-    for message, kind in cases:
-        want = expected_route(kind)
-        names = catalog.names_in(message)
-        start = time.time()
-        if not router.gate(message, names):
-            got, gated_out = router.Route(), gated_out + 1
-        elif args.rules_only:
-            got = router.rules(message, names)
-        else:
-            got = router.route(client, args.model, message, catalog, [], CancelToken())
-            times.append(time.time() - start)
-        hit = (got.dot, got.goals) == (want.dot, want.goals)
-        ok += hit
-        false_pos += got.any() and not want.any()
-        print(f"{'OK ' if hit else 'BAD'} {message[:60]:60} want dot={want.dot:d} goals={want.goals:d}  "
-              f"got dot={got.dot:d} goals={got.goals:d} [{got.source}]")
-        if args.answer and got.any():
-            try:
-                out = answer(client, args.model, message, got, catalog)
-                print(f"      answer: {out.answer[:150]}")
-                if out.dot:
-                    print(f"      to Dot: {out.dot}")
-                for p in out.proposals:
-                    print(f"      card:   {p['kind']} {p['payload']}")
-                for m in out.missing:
-                    print(f"      notice: {m['payload']['title']}")
-            except Exception as e:        # noqa: BLE001 - reported, as the app would show a failed reply
-                print(f"      answer failed: {type(e).__name__}: {e}")
-    n = len(cases)
-    print(f"\n{ok}/{n} routed as expected ({100 * ok / n:.0f}%). False positives on plain talk: {false_pos}/"
-          f"{sum(1 for _, k in cases if not k)}. The gate skipped the model for {gated_out} message(s).")
-    if times:
-        times.sort()
-        print(f"Routing time per gated message: median {times[len(times) // 2]:.1f} s, max {times[-1]:.1f} s.")
+    names = [g["goal"]["text"] for g in GOALS]
+    adapter = providers.adapter_for(args.sub) if args.sub else None
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as cwd:
+        for name, cases in sets.items():
+            if args.set not in (name, "all"):
+                continue
+            ok = false_pos = asked = 0
+            times = []
+            for message, kind in cases:
+                want = expected_route(kind)
+                got = router.rules(message, names, explicit_only=True)
+                if adapter and router.gate(message, catalog.names_in(message)) and not got.any():
+                    start, asked = time.time(), asked + 1
+                    got = ask(adapter, message, names, cwd)
+                    times.append(time.time() - start)
+                hit = (got.dot, got.goals) == (want.dot, want.goals)
+                ok += hit
+                false_pos += got.any() and not want.any()
+                print(f"{'OK ' if hit else 'BAD'} {message[:60]:60} want dot={want.dot:d} goals={want.goals:d}  "
+                      f"got dot={got.dot:d} goals={got.goals:d} [{got.source}]")
+            n, plain = len(cases), sum(1 for _, k in cases if not k)
+            print(f"{name}: {ok}/{n} routed as expected. False positives on plain talk: {false_pos}/{plain}. "
+                  f"Sub-agent asked: {asked}.")
+            if times:
+                times.sort()
+                print(f"Time per sub-agent answer: median {times[len(times) // 2]:.1f} s, max {times[-1]:.1f} s.")
+            print()
 
 
 if __name__ == "__main__":

@@ -56,7 +56,7 @@ def test_history_only_when_given():
 
 def test_sources_and_removing_a_context():
     req = sample()
-    assert req.sources() == {"message", "context:c-study", "context:c-home", "goals", "history"}
+    assert req.sources() == {"message", "context:c-study", "context:c-home", "goals", "goal:g1", "history"}
     smaller = req.without("context:c-home")
     assert "Lives with" not in smaller.render() and "context:c-home" not in smaller.sources()
     assert "C2" not in smaller.labels and "C1" in smaller.labels

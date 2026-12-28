@@ -1,14 +1,22 @@
-"""The outbound review sheet for remote-assisted chat, and the read-only view of what was sent."""
+"""The review sheets for what goes to a provider, and the read-only views of what was sent.
+
+Two reviews are separate on purpose: `review_helper` for the sub-agent's exact input, before anything leaves this
+computer, and `review` for the main agent's request."""
 import tkinter as tk
 from tkinter import ttk
 
-from app import providers, remote_request
+from app import agents, providers, remote_request, safety
+from app.ui.help_card import HelpPanel
 from app.ui.widgets import ScrollPage, WrapLabel
 
 WARNING = ("This is sent as you wrote it, names and details included. Read it before sending, and edit or remove "
            "anything you don't want to share. What you send becomes part of "
            "this session's conversation with the provider: removing a context or tag later does not take back what "
-           "earlier turns already sent.")
+           "earlier turns already sent. Start a new session if you want earlier material left out.")
+HELPER_WARNING = ("The sub-agent gets only the text below, as a new conversation with no tools and no web search. It "
+                  "never sees your history, goals' notes or Mental State. A record of the call can stay with the "
+                  "provider and its app on this computer.")
+CALL_STATUS = {"answered": "received", "unknown": "may have been received", "not_sent": "not sent"}
 
 
 def _dialog(app, title):
@@ -20,10 +28,20 @@ def _dialog(app, title):
     w = min(t.s(760), app.root.winfo_width() - t.s(40))
     h = min(t.s(680), app.root.winfo_height() - t.s(40))
     win.geometry(f"{max(w, 420)}x{max(h, 360)}+{app.root.winfo_rootx() + t.s(20)}+{app.root.winfo_rooty() + t.s(20)}")
+    win.bind("<Escape>", lambda e: win.destroy())
     return win
 
 
-def _text(t, parent, value, height, editable=True):
+def _run(app, win, focus, parent=None):
+    """Shows the dialog until it closes. A dialog opened from another one gives the grab back."""
+    win.grab_set()
+    focus.focus_set()
+    app.root.wait_window(win)
+    if parent is not None and parent.winfo_exists():
+        parent.grab_set()
+
+
+def text_box(t, parent, value, height, editable=True):
     box = tk.Text(parent, height=height, wrap="word", relief="flat", highlightthickness=1, bd=0, padx=t.s(8),
                   pady=t.s(6), font=t.fonts["body"], undo=True)
     t.paint(box, bg="background", fg="text", insertbackground="text", highlightbackground="border",
@@ -34,32 +52,142 @@ def _text(t, parent, value, height, editable=True):
     return box
 
 
-def review(app, request, provider_id):
-    """Shows the prepared request. Returns the approved (possibly edited or reduced) request, or None."""
+def box_height(text, most=10):
+    return min(max(text.count("\n") + 1 + len(text) // 90, 2), most)
+
+
+def note_panel(t, body, text):
+    warn = t.frame(body, "panel")
+    warn.pack(fill="x", pady=t.s(10), padx=t.s(20))
+    WrapLabel(warn, text=text, style="Panel.TLabel").pack(fill="x", padx=t.s(12), pady=t.s(10))
+
+
+def _page(app, win, title, show_help):
+    """The button row and the scrolling body. Help stays reachable while the dialog is open."""
     t = app.theme
-    spec = providers.spec(provider_id)
-    win = _dialog(app, "Review what will be sent")
-    result = {"request": None}
     buttons = t.frame(win)
     buttons.pack(side="bottom", fill="x", padx=t.s(20), pady=t.s(12))
     page = ScrollPage(win, t, max_width=t.s(740))
     page.outer.pack(fill="both", expand=True)
-    body = page.body
+    slot = t.frame(page.body)
+    slot.pack(fill="x")
+    ttk.Label(page.body, text=title, style="Title.TLabel").pack(anchor="w", pady=(t.s(14), 0), padx=t.s(20))
+    panel = HelpPanel(slot, app)
+
+    def help_on():
+        panel.frame.pack(fill="x", padx=t.s(20), pady=(t.s(14), 0))
+        page.to_top()
+
+    ttk.Button(buttons, text="Help", style="Link.TButton", command=help_on).pack(side="right", padx=(t.s(8), 0))
+    if show_help:
+        help_on()
+    return page.body, buttons
+
+
+def show_destination(t, body, destination):
+    spec = providers.spec(destination["provider"])
     pad = {"padx": t.s(20)}
-    ttk.Label(body, text="Review what will be sent", style="Title.TLabel").pack(anchor="w", pady=(t.s(14), 0), **pad)
-    WrapLabel(body, text=f"To: {spec.vendor} · {spec.label.split(' · ')[0]} (model {spec.model}, {spec.effort} effort)",
+    WrapLabel(body, text=f"To: {spec.vendor} · {providers.describe(spec, destination['effort'])}",
               style="Heading.TLabel").pack(fill="x", pady=(t.s(6), 0), **pad)
-    WrapLabel(body, text=spec.handling, style="Muted.TLabel").pack(fill="x", **pad)
-    warn = t.frame(body, "panel")
-    warn.pack(fill="x", pady=t.s(10), **pad)
-    WrapLabel(warn, text=WARNING, style="Panel.TLabel").pack(fill="x", padx=t.s(12), pady=t.s(10))
+    WrapLabel(body, text=f"{spec.handling} {spec.session_only_note}", style="Muted.TLabel").pack(fill="x", **pad)
+    return spec
+
+
+# ====================================================================== the sub-agent
+def review_helper(app, helper):
+    """Shows exactly what the sub-agent would receive. Returns "session" or "once" (allowed), "sections" or "none"
+    (continue without it), or None (cancel)."""
+    t = app.theme
+    win = _dialog(app, "Let the sub-agent read this?")
+    result = {"value": None}
+    body, buttons = _page(app, win, "Let the sub-agent read this?", safety.danger_cue(helper.text))
+    show_destination(t, body, helper.destination)
+    note_panel(t, body, HELPER_WARNING)
+    for job in helper.jobs:
+        what = agents.PURPOSES[job.purpose]
+        ttk.Label(body, text=what[0].upper() + what[1:], style="Heading.TLabel").pack(
+            anchor="w", padx=t.s(20), pady=(t.s(8), 0))
+        text_box(t, body, job.text, box_height(job.text, 14), editable=False).pack(fill="x", padx=t.s(20), pady=(t.s(2), 0))
+        ttk.Label(body, text="App instructions", style="Muted.TLabel").pack(anchor="w", padx=t.s(20),
+                                                                            pady=(t.s(6), 0))
+        text_box(t, body, job.system, 4, editable=False).pack(fill="x", padx=t.s(20), pady=(t.s(2), 0))
+    WrapLabel(body, style="Muted.TLabel", text=(
+        "“Allow for this session” also covers later messages here, for the same purposes and the same section and "
+        "goal names. A new name, purpose or destination asks again. The main agent's request is reviewed "
+        "separately.")).pack(fill="x", padx=t.s(20), pady=(t.s(12), 0))
+    other = t.frame(body)
+    other.pack(fill="x", padx=t.s(20), pady=(t.s(8), t.s(16)))
+    ttk.Label(other, text="Or continue without the sub-agent:", style="Muted.TLabel").pack(side="left")
+
+    def choose(value):
+        result["value"] = value
+        win.destroy()
+
+    ttk.Button(other, text="Use my selected contexts", style="Link.TButton",
+               command=lambda: choose("sections")).pack(side="left", padx=(t.s(8), 0))
+    ttk.Button(other, text="No background", style="Link.TButton", command=lambda: choose("none")).pack(side="left")
+    ttk.Button(buttons, text="Allow for this session", style="Accent.TButton",
+               command=lambda: choose("session")).pack(side="right")
+    ttk.Button(buttons, text="Just this message", command=lambda: choose("once")).pack(side="right", padx=(0, t.s(8)))
+    cancel = ttk.Button(buttons, text="Cancel", command=win.destroy)
+    cancel.pack(side="right", padx=(0, t.s(8)))
+    WrapLabel(buttons, text="Nothing has been sent yet.", style="Muted.TLabel").pack(side="left", fill="x",
+                                                                                      expand=True)
+    _run(app, win, cancel)
+    return result["value"]
+
+
+def show_helper_log(app, parent=None):
+    """What the sub-agent received in this session."""
+    t = app.theme
+    win = _dialog(app, "What the sub-agent received")
+    close = ttk.Button(win, text="Close", command=win.destroy)
+    close.pack(side="bottom", anchor="e", padx=t.s(20), pady=t.s(12))
+    page = ScrollPage(win, t, max_width=t.s(740))
+    page.outer.pack(fill="both", expand=True)
+    calls = app.ctl.helper_log()
+    if not calls:
+        WrapLabel(page.body, text="The sub-agent has received nothing in this session.").pack(
+            fill="x", padx=t.s(20), pady=t.s(16))
+    for call in calls:
+        spec = providers.spec(call["provider"])
+        what = agents.PURPOSES.get(call["purpose"], call["purpose"])
+        state = CALL_STATUS.get(call["status"], "received, but it gave no usable answer")
+        ttk.Label(page.body, text=f"{what[0].upper() + what[1:]} · {state}", style="Heading.TLabel").pack(
+            anchor="w", padx=t.s(20), pady=(t.s(14), 0))
+        ttk.Label(page.body, text=providers.describe(spec, call["effort"]) if spec else call["provider"],
+                  style="Muted.TLabel").pack(anchor="w", padx=t.s(20))
+        text_box(t, page.body, call["request_text"], box_height(call["request_text"]), editable=False).pack(
+            fill="x", padx=t.s(20), pady=(t.s(2), 0))
+    _run(app, win, close, parent)
+
+
+# ====================================================================== the main agent
+def review(app, prepared):
+    """Shows the prepared request. Returns the approved (possibly edited or reduced) request, or None."""
+    t, request = app.theme, prepared.request
+    win = _dialog(app, "Review what will be sent")
+    result = {"request": None}
+    body, buttons = _page(app, win, "Review what will be sent", safety.danger_cue(prepared.text))
+    pad = {"padx": t.s(20)}
+    spec = show_destination(t, body, prepared.destination)
+    note_panel(t, body, WARNING)
+    calls = [c for c in app.ctl.helper_log() if c["turn_id"] is None and c["status"] != "not_sent"
+             and c["purpose"] in agents.MESSAGE_PURPOSES]
+    if calls:
+        row = t.frame(body)
+        row.pack(fill="x", **pad)
+        ttk.Button(row, text="Show", style="Link.TButton", command=lambda: show_helper_log(app, win)).pack(side="right")
+        WrapLabel(row, style="Muted.TLabel", text=(
+            "The sub-agent already received this message. Cancelling here doesn't take that back.")).pack(
+            side="left", fill="x", expand=True)
+    if prepared.notice:
+        WrapLabel(body, text=prepared.notice).pack(fill="x", pady=(t.s(6), 0), **pad)
 
     removed, boxes = set(), {}
-    frames = {}
     for s in request.sections:
         f = t.frame(body)
         f.pack(fill="x", pady=(t.s(8), 0), **pad)
-        frames[s.key] = f
         head = t.frame(f)
         head.pack(fill="x")
         title = {"settings": "Session settings (from the app)", "app": "Your request, as the app passes it on"}.get(
@@ -70,13 +198,14 @@ def review(app, request, provider_id):
                 removed.add(key)
                 frame.pack_forget()
             ttk.Button(head, text="Remove", style="Link.TButton", command=remove).pack(side="right")
-        lines = s.text.count("\n") + 1 + len(s.text) // 90
-        box = _text(t, f, s.text, min(max(lines, 2), 10), editable=s.editable)
+        box = text_box(t, f, s.text, box_height(s.text), editable=s.editable)
         box.pack(fill="x", pady=(t.s(2), 0))
         boxes[s.key] = box
     ttk.Label(body, text="App instructions sent with every request", style="Heading.TLabel").pack(
         anchor="w", pady=(t.s(14), 0), **pad)
-    _text(t, body, remote_request.HEADER, 8, editable=False).pack(fill="x", pady=(t.s(2), t.s(16)), **pad)
+    header = remote_request.header_for(app.ctl.current.mode if app.ctl.current.mode == "yapping" else "reflection",
+                                       app.ctl.current.settings)
+    text_box(t, body, header, 8, editable=False).pack(fill="x", pady=(t.s(2), t.s(16)), **pad)
 
     def approve():
         req = request
@@ -94,15 +223,12 @@ def review(app, request, provider_id):
         result["request"] = req
         win.destroy()
 
-    send = ttk.Button(buttons, text=f"Send to {spec.label.split(' · ')[0]}", style="Accent.TButton", command=approve)
+    send = ttk.Button(buttons, text=f"Send to {spec.label}", style="Accent.TButton", command=approve)
     send.pack(side="right")
     ttk.Button(buttons, text="Cancel", command=win.destroy).pack(side="right", padx=(0, t.s(8)))
-    WrapLabel(buttons, text="Nothing has been sent yet.", style="Muted.TLabel").pack(side="left", fill="x",
-                                                                                      expand=True)
-    win.bind("<Escape>", lambda e: win.destroy())
-    win.grab_set()
-    send.focus_set()
-    app.root.wait_window(win)
+    WrapLabel(buttons, text="The main agent has received nothing yet." if calls else "Nothing has been sent yet.",
+              style="Muted.TLabel").pack(side="left", fill="x", expand=True)
+    _run(app, win, send)
     return result["request"]
 
 
@@ -111,15 +237,15 @@ def show_sent(app, outbound):
     t = app.theme
     spec = providers.spec(outbound.get("provider"))
     win = _dialog(app, "What was sent")
-    ttk.Button(win, text="Close", command=win.destroy).pack(side="bottom", anchor="e", padx=t.s(20), pady=t.s(12))
-    head = f"Sent to {spec.vendor} · {spec.label}" if spec else "Sent to a remote provider"
-    ttk.Label(win, text=head, style="Heading.TLabel").pack(anchor="w", padx=t.s(20), pady=(t.s(14), t.s(4)))
+    close = ttk.Button(win, text="Close", command=win.destroy)
+    close.pack(side="bottom", anchor="e", padx=t.s(20), pady=t.s(12))
+    name = providers.describe(spec, outbound["effort"]) if spec and outbound.get("effort") else spec and spec.label
+    ttk.Label(win, text=f"Sent to {spec.vendor} · {name}" if spec else "Sent to a remote provider",
+              style="Heading.TLabel").pack(anchor="w", padx=t.s(20), pady=(t.s(14), t.s(4)))
     WrapLabel(win, text="This is the request exactly as it left this computer, followed by the app's "
-                        "instructions.", style="Muted.TLabel").pack(fill="x",
-                                                                                                 padx=t.s(20))
-    text = outbound["request"] + "\n\n— App instructions —\n" + remote_request.HEADER
-    box = _text(t, win, text, 20, editable=False)
+                        "instructions.", style="Muted.TLabel").pack(fill="x", padx=t.s(20))
+    header = remote_request.header_for("yapping", app.ctl.current.settings) \
+        if (outbound.get("app") or {}).get("mode") == "yapping" else remote_request.HEADER
+    box = text_box(t, win, outbound["request"] + "\n\n— App instructions —\n" + header, 20, editable=False)
     box.pack(fill="both", expand=True, padx=t.s(20), pady=t.s(8))
-    win.bind("<Escape>", lambda e: win.destroy())
-    win.grab_set()
-    app.root.wait_window(win)
+    _run(app, win, close)

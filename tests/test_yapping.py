@@ -19,11 +19,10 @@ def test_three_styles_with_a_default():
 
 def test_prompt_is_how_to_answer_plus_the_style_and_depth():
     s = SessionSettings(depth=Depth.STANDARD, style="debate")
-    text = yapping.system_prompt(s)
-    assert text == yapping.instructions(s)
+    text = yapping.instructions(s)
     assert text.endswith(yapping.get("debate").instruction + "\n" + yapping.DEPTH_GUIDE[Depth.STANDARD])
     assert "short paragraphs" in text and "no markdown" in text
-    assert "Sources:" not in text                                # the local model can't search
+    assert "Sources:" not in text                                # no web search, no sources rule
     assert "Sources:" in yapping.instructions(s, web=True)
     for workflow in ("DATA", "Guided reflection approach", "active goals", "Dot", "proposals"):
         assert workflow not in text
@@ -41,33 +40,15 @@ def test_tidy_answer_unwraps_old_json_and_moves_links_to_sources():
 
 
 def test_feeling_does_not_shape_yapping():
-    a = yapping.system_prompt(SessionSettings(feeling=Feeling.TIRED, style="learn"))
-    b = yapping.system_prompt(SessionSettings(feeling=None, style="learn"))
+    a = yapping.instructions(SessionSettings(feeling=Feeling.TIRED, style="learn"))
+    b = yapping.instructions(SessionSettings(feeling=None, style="learn"))
     assert a == b
 
 
-def test_contexts_are_background_and_flags_add_a_safety_note():
-    s = SessionSettings(style="explore")
-    text = yapping.system_prompt(s, flags={"danger", "medical"},
-                                 contexts=[{"name": "History class", "body": "We are on the 1848 revolutions."}])
-    assert "Background, History class:\nWe are on the 1848 revolutions." in text
-    assert "immediate danger" in text and "medication" in text
-    assert "immediate danger" not in yapping.system_prompt(s)
-
-
-def test_messages_and_limits():
-    s = SessionSettings(depth=Depth.DEEP, style="learn")
-    turns = [{"role": "user", "text": "Why did Rome fall?"}, {"role": "assistant", "text": "Several reasons."},
-             {"role": "journal", "text": "A note."}]
-    msgs = yapping.chat_messages(s, turns, omitted=2)
-    assert msgs[0]["role"] == "system" and "Depth: deep" in msgs[0]["content"]
-    assert "2 earlier turns" in msgs[1]["content"]
-    assert [m["role"] for m in msgs[2:]] == ["user", "assistant", "user"]
-    light, deep = (yapping.reply_limits(SessionSettings(depth=d, style="learn")) for d in (Depth.LIGHT, Depth.DEEP))
-    assert light.max_chars < deep.max_chars and deep.num_predict >= 600
-    # Tired doesn't shorten yapping replies; there is no feeling in this mode
-    tired = yapping.reply_limits(SessionSettings(feeling=Feeling.TIRED, depth=Depth.DEEP, style="learn"))
-    assert tired == deep
+def test_flags_add_a_safety_note():
+    note = yapping.safety_note({"danger", "medical"})
+    assert "immediate danger" in note and "medication" in note
+    assert "immediate danger" not in (yapping.safety_note() or "")
 
 
 def test_style_in_settings_snapshot_only_for_yapping():
@@ -93,7 +74,7 @@ def test_schema_5_adds_mode_and_style_and_old_sessions_are_formal(tmp_path):
     c.commit()
     c.close()
     c = db.connect(path)
-    assert db.schema_version(c) == db.SCHEMA_VERSION == 5
+    assert db.schema_version(c) == db.SCHEMA_VERSION == 6
     row = c.execute("SELECT mode, yap_style FROM sessions WHERE id = 's1'").fetchone()
     assert (row["mode"], row["yap_style"]) == ("formal", "explore")
     with pytest.raises(sqlite3.IntegrityError):

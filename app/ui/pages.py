@@ -3,7 +3,8 @@ import tkinter as tk
 from datetime import date
 from tkinter import filedialog, messagebox, ttk
 
-from app import APP_VERSION, approaches, providers
+from app import APP_VERSION, approaches
+from app.ui.agents_section import AgentsSection
 from app.ui.widgets import ScrollPage, WrapLabel, clear
 
 def page_header(page, title):
@@ -28,6 +29,7 @@ class SettingsPage:
         self.body = self.scroll.body
         self.dot_message = ""          # the last Send to Dot setup problem, shown under the form
         self.phone_message = ""        # the last Phone access problem, shown under its form
+        self.agents = None             # the AI agents section, once shown
 
     def _section(self, title, icon=None):
         t = self.theme
@@ -65,11 +67,11 @@ class SettingsPage:
         self._sessions_section()
 
         box = self._section("Privacy & storage", "privacy")
-        WrapLabel(box, text="Network policy: Local only by default. Local replies come from the model runner on "
-                            "this computer (127.0.0.1). Only when you switch a session to Remote-assisted does a "
-                            "request that you review go to the provider chosen under Providers, with your words as "
-                            "you wrote them. When you ask for something to be passed to Dot and Send to Dot is set "
-                            "up, that one message goes to your Slack DM with Dot. "
+        WrapLabel(box, text="Writing, check-ins, contexts, goals and Help stay on this computer. AI replies come from "
+                            "the agents you choose under AI agents: you review what each session shares first, and "
+                            "it goes with your words as you wrote them. When you ask for something to be passed to "
+                            "Dot and Send to Dot is set up, the message is sent to your Slack DM with Dot when you "
+                            "click it. "
                             "Dictation stays on this computer. Saved chats, contexts and goals are stored in your "
                             "private app folder: "
                             f"{ctl.data_dir}. Device encryption (BitLocker) is recommended.",
@@ -110,23 +112,7 @@ class SettingsPage:
             ttk.Button(row, text="Delete", style="Link.TButton",
                        command=lambda mid=m["id"]: self._delete_memory(mid)).pack(side="right")
 
-        box = self._section("Providers")
-        status = {"ready": "Ready", "checking": "Checking…", "unavailable": "Not running (start Ollama)",
-                  "model_missing": "Selected model not installed"}[ctl.model_status]
-        row = t.frame(box)
-        row.pack(fill="x")
-        ttk.Label(row, text="Local model").pack(side="left")
-        models = ctl.available_models or [ctl.pref("model")]
-        pick = ttk.Combobox(row, values=models, state="readonly", width=22, font=t.fonts["label"])
-        pick.set(ctl.pref("model"))
-        pick.pack(side="left", padx=(t.s(8), 0))
-        pick.bind("<<ComboboxSelected>>", lambda e: self.app.set_model(pick.get()))
-        ttk.Label(row, text=status, style="Muted.TLabel").pack(side="left", padx=(t.s(8), 0))
-        ttk.Button(row, text="Check again", style="Link.TButton", command=self.app.check_model).pack(side="left")
-        WrapLabel(box, text="Local replies and routing (what a message needs: an answer, a message for Dot, a "
-                            "change to goals) use Ollama on this computer. Model downloads are a "
-                            "separate step you do in Ollama.", style="Muted.TLabel").pack(fill="x", pady=(t.s(6), 0))
-        self._remote_section(box)
+        self.agents = AgentsSection(self._section("AI agents"), self.app)
 
         self._dictation_section()
         self._dot_section()
@@ -169,41 +155,6 @@ class SettingsPage:
                             "therapy, and any exercise stays optional. The default applies to new sessions; to "
                             "change one session, use Session options → Reflection approach.",
                   style="Muted.TLabel").pack(fill="x", pady=(t.s(4), 0))
-
-    def _remote_section(self, box):
-        t, ctl = self.theme, self.ctl
-        ttk.Label(box, text="Remote-assisted chat", style="Heading.TLabel").pack(anchor="w", pady=(t.s(14), 0))
-        WrapLabel(box, style="Muted.TLabel", text=(
-            "Optional. When you switch a session to Remote-assisted in the composer, the local model first removes "
-            "names and other identifying details, you review the result, and only that copy goes to the provider "
-            "chosen here, through its own app on this computer with its tools turned off. Redaction can miss "
-            "details. A session keeps its provider once something was sent.")).pack(fill="x")
-        choice = tk.StringVar(value=ctl.remote_provider_id())
-        status = ctl.provider_status
-
-        def pick():
-            ctl.set_remote_provider(choice.get())
-            self.app.conversation.refresh(keep_input=True)
-            self.refresh()
-
-        ttk.Radiobutton(box, text="None (local only)", value="", variable=choice, command=pick).pack(
-            anchor="w", pady=(t.s(6), 0))
-        for spec in providers.SPECS:
-            av = status.get(spec.id)
-            state = "Checking…" if av is None else (f"Available · {av.version}" if av.ok else f"Unavailable: {av.reason}")
-            row = t.frame(box)
-            row.pack(fill="x")
-            rb = ttk.Radiobutton(row, text=spec.label, value=spec.id, variable=choice, command=pick)
-            rb.pack(side="left")
-            if av is not None and not av.ok and choice.get() != spec.id:
-                rb.state(["disabled"])
-            ttk.Label(row, text=state, style="Muted.TLabel").pack(side="left", padx=(t.s(8), 0))
-        chosen = providers.spec(choice.get())
-        if chosen:
-            WrapLabel(box, text=chosen.handling, style="Muted.TLabel").pack(fill="x", pady=(t.s(6), 0))
-            WrapLabel(box, text=chosen.session_only_note, style="Muted.TLabel").pack(fill="x", pady=(t.s(4), 0))
-        ttk.Button(box, text="Check providers again", style="Link.TButton", command=self.app.check_providers).pack(
-            anchor="w")
 
     def _dictation_section(self):
         t, ctl = self.theme, self.ctl
@@ -287,9 +238,9 @@ class SettingsPage:
         box = self._section("Send to Dot")
         WrapLabel(box, style="Muted.TLabel", text=(
             "Optional. Ask for something in a chat (“put a study block on my calendar for Sunday”, "
-            "“send this to Dot: …”): the local model notices the request, the answering model writes the "
-            "message for Dot next to its answer, and the app posts exactly that text, as you, to your Slack DM "
-            "with Dot right away. A card under the answer shows the text and whether Slack confirmed it. Never "
+            "“send this to Dot: …”): the main agent writes the message for Dot next to its answer, and a card "
+            "shows the exact text. Click Send to Dot and the app posts it, as you, to your Slack DM with Dot; the "
+            "card then says whether Slack confirmed it. A request made on the phone is posted right away. Never "
             "the conversation, contexts, goals or notes. Outbound only: Reflection doesn't read "
             "Slack. It needs a Slack user token (xoxp-…) from your own Slack app with the user scopes chat:write, "
             "im:write and users:read; the token is kept in Windows Credential Manager. See the README for the "
@@ -348,8 +299,8 @@ class SettingsPage:
             "Optional. Start the phone server to use your saved sessions from the Reflection phone app: open a "
             "session by name, keep talking and End session there. Everything stays on this computer; the phone "
             "only shows what it fetched and forgets it when the app closes. The phone must log in with the "
-            "username and password below. Session-only chats aren't shown, and phone replies always come from "
-            "the local model.")).pack(fill="x")
+            "username and password below. Session-only chats aren't shown. Replies come from the "
+            "main agent, and you review each request on the phone; without one, talk on this computer.")).pack(fill="x")
         WrapLabel(box, style="Muted.TLabel", text=(
             "The connection isn't encrypted: use it on your own Wi-Fi, or from elsewhere through an encrypted "
             "private network such as Tailscale. Don't forward the port on your router. Windows may ask whether "
@@ -421,7 +372,8 @@ class SettingsPage:
         if not name:
             btn.state(["disabled"])
         if running:
-            urls = [f"http://{a}:{app.phone.port}" for a in lan_addresses()] or                    [f"http://<this computer's address>:{app.phone.port}"]
+            urls = [f"http://{a}:{app.phone.port}" for a in lan_addresses()] or \
+                   [f"http://<this computer's address>:{app.phone.port}"]
             text = ("Running. In the phone app, enter this address: " + "  or  ".join(urls) +
                     ". Stopping the server logs every phone out.")
         else:

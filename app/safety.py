@@ -82,6 +82,11 @@ def danger_cue(text):
     return bool(_DANGER_RE.search(text or ""))
 
 
+def danger_cues(text):
+    """The matches behind `danger_cue`, for code that looks at how they are said. Never a reason to hold back Help."""
+    return _DANGER_RE.finditer(text or "")
+
+
 def medical_request(text):
     """True if the text asks about diagnosis, medication or dosage."""
     return bool(_MEDICAL_RE.search(text or ""))

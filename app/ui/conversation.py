@@ -5,15 +5,14 @@ from tkinter import ttk
 from app import approaches, providers, safety, yapping
 from app.domain import Depth, Feeling
 from app.ui import remote_preview
+from app.ui.help_card import HelpPanel
 from app.ui.layout import composer_lines
 from app.ui.widgets import Tooltip, WrapLabel
 
 MAX_COLUMN = 720
 STORAGE_LABELS = {"saved": "Saved on device", "session_only": "Session only"}
 MODE_LABELS = {"formal": "Formal", "yapping": "Yapping"}
-STATUS_TEXT = {"unavailable": "Local model unavailable. You can still write without a reply.",
-               "model_missing": "The selected local model is not installed. Choose one in Settings.",
-               "checking": "Checking the local model…", "ready": ""}
+WRITING_ONLY = "Writing only"
 
 
 class ConversationPage:
@@ -26,6 +25,7 @@ class ConversationPage:
         self._turn_buttons = []
         self._follow = True
         self._source_turn = None
+        self._own_blank = None         # the blank session this window opened, until the user picks how it replies
 
         # ---------------------------------------------------------------- header
         self.header = t.frame(self.frame)
@@ -101,7 +101,7 @@ class ConversationPage:
         self.ctx_btn.pack(side="left")
         self._menu_vars = []
         self.route_var = tk.StringVar(value="local")
-        self.route_btn = ttk.Menubutton(self.ctx_row, text="Local only", style="Menubutton.TMenubutton")
+        self.route_btn = ttk.Menubutton(self.ctx_row, text=WRITING_ONLY, style="Menubutton.TMenubutton")
         self.route_menu = t.menu(self.route_btn)
         self.route_menu.configure(postcommand=self._fill_route_menu)
         self.route_btn.configure(menu=self.route_menu)
@@ -172,14 +172,8 @@ class ConversationPage:
         self._style_text()
         t.on_change(self._style_text)
 
-        self.help_card = t.frame(self.middle, "panel", highlightthickness=2)
-        t.paint(self.help_card, highlightbackground="accent", highlightcolor="accent")
-        ttk.Label(self.help_card, text=safety.HELP_TITLE, style="Panel.Heading.TLabel").pack(
-            anchor="w", padx=t.s(16), pady=(t.s(14), t.s(6)))
-        WrapLabel(self.help_card, text=safety.HELP_TEXT, style="Panel.TLabel").pack(
-            fill="x", padx=t.s(16))
-        ttk.Button(self.help_card, text="Close help", command=self.hide_help).pack(
-            anchor="e", padx=t.s(16), pady=t.s(12))
+        self.help_panel = HelpPanel(self.middle, app, on_close=self.hide_help)
+        self.help_card = self.help_panel.frame
         self._help_opener = None
 
         self.welcome = None
@@ -256,6 +250,32 @@ class ConversationPage:
         goals = self.ctl.goals_in_view()
         m.add_command(label="Goals in context: " + (", ".join(g["text"] for g in goals[:3]) or "none")
                       + (f" and {len(goals) - 3} more" if len(goals) > 3 else ""), state="disabled")
+        if self.ctl.current.mode == "yapping" or self.ctl.current.route != "remote":
+            return
+        m.add_separator()
+        m.add_command(label="Background for each message", state="disabled")
+        self._match_var = tk.StringVar(value=self.ctl.helper_mode())
+        reason = self.ctl.role_block_reason("sub")
+        for value, label in (("auto", "Matching contexts, found by the sub-agent"),
+                             ("sections", "Every selected context"), ("none", "None")):
+            m.add_radiobutton(label=label, value=value, variable=self._match_var,
+                              state="disabled" if value == "auto" and reason else "normal",
+                              command=lambda v=value: self._set_matching(v))
+        if self.ctl.pref("mental_share") == "1":
+            var = tk.BooleanVar(value=self.ctl.current.share_mental)
+            self._menu_vars.append(var)
+            m.add_checkbutton(label="Include recent check-ins in the next message", variable=var,
+                              command=lambda: setattr(self.ctl.current, "share_mental", var.get()))
+
+    def _set_matching(self, mode):
+        try:
+            self.ctl.set_helper_mode(mode)
+        except ValueError as e:
+            self.app.announce(str(e))
+            return
+        self.app.announce({"auto": "The sub-agent finds matching contexts. You review what it reads first.",
+                           "sections": "Every selected context can be used in this session.",
+                           "none": "Messages go without background in this session."}[mode])
 
     def _toggle_context(self, cid, on):
         (self.ctl.select_context if on else self.ctl.unselect_context)(cid)
@@ -291,22 +311,37 @@ class ConversationPage:
             ttk.Label(self.tags, text=f"+{len(chosen) - 4} more", style="Muted.TLabel").pack(side="left")
 
     # ---------------------------------------------------------------- processing mode
-    def _route_label(self):
-        if self.ctl.current.route != "remote":
-            return "Local only"
+    def _agent_name(self):
         spec = providers.spec(self.ctl.session_provider_id())
-        return f"Remote-assisted · {spec.label.split(' · ')[0]}" if spec else "Remote-assisted"
+        return spec.label if spec else "the main agent"
+
+    def _route_label(self):
+        return f"AI replies · {self._agent_name()}" if self.ctl.current.route == "remote" else WRITING_ONLY
+
+    def own_blank_session(self):
+        """The window just opened a new session: it starts with AI replies when a main agent is ready. Sessions
+        started from the phone and existing sessions keep their own choice."""
+        self._own_blank = self.ctl.current
+        self.use_ai_by_default()
+
+    def use_ai_by_default(self):
+        cur = self.ctl.current
+        if cur is self._own_blank and cur.id is None:
+            cur.route = "local" if self.ctl.remote_block_reason() else "remote"
+            if not self.ctl.turns():
+                self.render_transcript()
+        self.refresh_context_count()
 
     def _fill_route_menu(self):
         m = self.route_menu
         m.delete(0, "end")
         self.route_var.set(self.ctl.current.route)
-        m.add_radiobutton(label="Local only: replies from the model on this computer", value="local",
+        m.add_radiobutton(label="Writing only: nothing is sent and nothing replies", value="local",
                           variable=self.route_var, command=lambda: self._set_route("local"))
-        spec = providers.spec(self.ctl.session_provider_id())
+        dest = self.ctl.destination()
         reason = self.ctl.remote_block_reason()
-        label = f"Remote-assisted: a request you review goes to {spec.label}" if spec else \
-            "Remote-assisted (choose a provider in Settings)"
+        label = ("AI replies from " + providers.describe(providers.spec(dest["provider"]), dest["effort"])
+                 if dest else "AI replies")
         m.add_radiobutton(label=label, value="remote", variable=self.route_var, command=lambda: self._set_route("remote"),
                           state="disabled" if reason else "normal")
         if reason:
@@ -315,7 +350,9 @@ class ConversationPage:
         last = self.ctl.last_outbound()
         m.add_command(label="Show what was sent last…", state="normal" if last else "disabled",
                       command=lambda: remote_preview.show_sent(self.app, self.ctl.last_outbound()))
-        m.add_command(label="Provider settings…", command=lambda: self.app.show_page("settings"))
+        m.add_command(label="What the sub-agent received…", state="normal" if self.ctl.helper_log() else "disabled",
+                      command=lambda: remote_preview.show_helper_log(self.app))
+        m.add_command(label="AI agents settings…", command=lambda: self.app.show_page("settings"))
 
     def _set_route(self, route):
         try:
@@ -324,11 +361,12 @@ class ConversationPage:
             self.route_var.set(self.ctl.current.route)
             self.app.announce(str(e))
             return
+        self._own_blank = None
         self.route_btn.configure(text=self._route_label())
         if not self.ctl.turns():
             self.render_transcript()
-        self.app.announce("Remote-assisted: you'll review the request before anything is sent"
-                          if route == "remote" else "Local only: nothing leaves this computer")
+        self.app.announce("AI replies: you'll review the request before anything is sent"
+                          if route == "remote" else "Writing only: nothing leaves this computer")
 
     # ================================================================ refresh
     def refresh(self, keep_input=False):
@@ -418,16 +456,16 @@ class ConversationPage:
             self.send_btn.configure(text="Stop", style="TButton")
             self.theme.use_image(self.send_btn, "stop")
             if preparing:
-                text = "Reading your message on this computer…"
+                text = "Finding what this message needs…"
             elif self.ctl.turns() and self.ctl.turns()[-1]["route"] == "remote":
-                text = f"Waiting for {self._route_label().split(' · ')[-1]}…"
+                text = f"Waiting for {self._agent_name()}…"
             else:
                 text = "Preparing reply…"
             self.status_lbl.configure(text=text)
         else:
             self.send_btn.configure(text="Send", style="Accent.TButton")
             self.theme.use_image(self.send_btn, "send-onaccent")
-            self.status_lbl.configure(text=STATUS_TEXT.get(self.ctl.model_status, ""))
+            self.status_lbl.configure(text="")
         busy_elsewhere = self.ctl.pending is not None and not pending and not preparing
         self.send_btn.state(["disabled"] if busy_elsewhere else ["!disabled"])
 
@@ -468,7 +506,7 @@ class ConversationPage:
             txt.mark_gravity(f"turn-{t['id']}", "left")
             remote = t["route"] == "remote"
             if t["role"] == "user":
-                txt.insert("end", "You · remote-assisted\n" if remote else "You\n", "speaker")
+                txt.insert("end", "You\n", "speaker")
                 txt.insert("end", t["text"] + "\n", ("you", f"t-{t['id']}"))
                 if t["id"] == pending_tid:
                     txt.insert("end", "Preparing reply…\n", "status")
@@ -478,7 +516,8 @@ class ConversationPage:
                     if unknown:
                         label += " · the provider may have received it; Retry asks for one answer"
                     txt.insert("end", label + "   ", "status")
-                    self._turn_button("Retry", lambda tid=t["id"]: self.retry(tid))
+                    if remote:       # an earlier message for the local model is only sent after Edit and a review
+                        self._turn_button("Retry", lambda tid=t["id"]: self.retry(tid))
                     if not unknown:
                         txt.insert("end", " ", "status")
                         self._turn_button("Edit message", lambda tid=t["id"]: self.edit_failed(tid))
@@ -490,7 +529,7 @@ class ConversationPage:
                 for p in proposals_by_turn.get(t["id"], []):      # the user's own requests, right under them
                     self._proposal_card(p)
             elif t["role"] == "assistant":
-                txt.insert("end", "Reflection · remote-assisted\n" if remote else "Reflection\n", "speaker")
+                txt.insert("end", "Reflection\n" if remote else "Reflection · local model\n", "speaker")
                 txt.insert("end", t["text"] + "\n", ("reply", f"t-{t['id']}"))
                 for p in proposals_by_turn.get(t["id"], []):
                     self._proposal_card(p)
@@ -521,26 +560,26 @@ class ConversationPage:
         if self.ctl.current.mode == "yapping":
             txt.insert("end", "\nWhat shall we talk about?\n", "intro_title")
             style = yapping.resolve(self.ctl.current.settings.style)
-            where = (f"You review each request, then it goes to {self._route_label().split(' · ')[-1]}."
-                     if self.ctl.current.route == "remote" else "Replies come from the model on this computer; "
-                     "switch to Remote-assisted below for a stronger model.")
+            where = (f"Your messages go to {self._agent_name()}; you review the first one."
+                     if self.ctl.current.route == "remote" else self._writing_only_text())
             txt.insert("end", "Yapping: pick any educational, political or historical topic and talk it through "
                               f"for fun. Style: {style.label}. {style.description} Change it under Session "
                               f"options. Add a context if you want background. {where} Closing the session "
                               "writes nothing to your contexts or goals.\n", "intro")
             return
         txt.insert("end", "\nHow are you feeling?\n", "intro_title")
-        if self.ctl.model_status in ("unavailable", "model_missing"):
-            intro = ("Choose a feeling below, then write. The local model is not available right now, "
-                     "so you can write without a reply and come back later.")
-        elif self.ctl.current.route == "remote":
-            intro = ("Choose a feeling below and write whatever is on your mind. Remote-assisted: you review the "
-                     f"request, then it is sent to {self._route_label().split(' · ')[-1]} as you wrote it. Ask for "
-                     "something to go to Dot or to change a goal, and the answer brings that too.")
+        if self.ctl.current.route == "remote":
+            intro = ("Choose a feeling below and write whatever is on your mind. You review what is shared, then it "
+                     f"goes to {self._agent_name()} as you wrote it. Ask for something to go to Dot or to change a "
+                     "goal, and the answer brings that too.")
         else:
-            intro = ("Choose a feeling below and write whatever is on your mind. Replies are made by a model "
-                     "on this computer. Nothing leaves your device.")
+            intro = "Write whatever is on your mind. " + self._writing_only_text()
         txt.insert("end", intro + "\n", "intro")
+
+    def _writing_only_text(self):
+        reason = self.ctl.remote_block_reason()
+        return "Nothing leaves this computer and nothing replies. " + (
+            f"For AI replies: {reason}" if reason else "Turn on AI replies with the menu above the message box.")
 
     def _proposal_card(self, p):
         """A suggestion from the reply, embedded in the transcript with its own decision buttons."""
@@ -641,6 +680,8 @@ class ConversationPage:
                                                    and p["payload"].get("message") else ""))
         elif self.ctl.dot_destination() is None:
             lines.append("Not sent: Send to Dot isn't set up yet. Set it up in Settings, then send it from here.")
+        else:
+            lines.append("Not sent yet. Send to Dot posts exactly this text.")
         if p["payload"].get("from_request"):
             lines.append("The answer didn't include a message for Dot, so your own words are used.")
         for line in lines:
@@ -976,6 +1017,7 @@ class ConversationPage:
         except ValueError:
             self.mode_var.set(self.ctl.current.mode)
             return
+        self.use_ai_by_default()
         self.refresh(keep_input=True)
         if self.ctl.current.mode == "yapping":
             self.app.announce("Yapping: talk about any topic for fun. Nothing is written to your contexts or "
@@ -988,6 +1030,7 @@ class ConversationPage:
             self.ctl.set_persistence(self.storage_var.get())
         except ValueError:
             self.storage_var.set(self.ctl.current.persistence)
+        self.use_ai_by_default()       # some agents can't be used for session-only chats
         self.refresh(keep_input=True)
 
     def _settings_changed(self, **changes):
@@ -1027,25 +1070,47 @@ class ConversationPage:
         if not text.strip():
             self.app.announce("Write a message first")
             return
+        if safety.danger_cue(text):    # before any question, check or call
+            self.show_help()
+        if self.ctl.current.route != "remote":
+            self._ask_for_replies(text)
+            return
         if self.ctl.current.settings.feeling is None and self.ctl.current.mode != "yapping":
             self.app.announce("Choose how you're feeling before the first reply. You can also write without "
                               "a reply.")
             self.feeling_btn.focus_set()
             return
-        if self.ctl.model_status in ("unavailable", "model_missing") and self.ctl.current.route != "remote":
-            self.app.announce(STATUS_TEXT[self.ctl.model_status])
+        try:
+            self.ctl.prepare_remote(text)
+        except (ValueError, RuntimeError) as e:
+            self.app.announce(str(e))
             return
-        if self.ctl.current.route == "remote":
-            try:
-                self.ctl.prepare_remote(text)
-            except (ValueError, RuntimeError) as e:
-                self.app.announce(str(e))
-                return
-            self.refresh_status()
-            self.app.pump()
-            return
-        result = self.ctl.send(text)
-        self._after_send(result)
+        self.refresh_status()
+        self.app.pump()
+
+    def _ask_for_replies(self, text):
+        """Send in a writing-only session: nothing is sent unless the user turns AI replies on here."""
+        if self.help_open() and safety.danger_cue(text):
+            self.app.announce("Help is open. Nothing was sent: this session is for writing only.")
+            return                     # no question in front of the help card
+        reason = self.ctl.remote_block_reason()
+        if reason:
+            choice = self.app.choose("Writing only", f"{reason}\n\nNothing was sent. Your message is still in the "
+                                     "composer.", ["Write without a reply", "Open Settings", "Keep editing"])
+        else:
+            choice = self.app.choose("Writing only", "This session is for writing only, so nothing was sent. Turn on AI "
+                                     f"replies from {self._agent_name()}? You review the request first. It can include "
+                                     "what was written here before.",
+                                     ["Turn on AI replies", "Write without a reply", "Keep editing"])
+        if choice == "Turn on AI replies":
+            self._set_route("remote")
+            self.send_or_stop()
+        elif choice == "Write without a reply":
+            self.write_journal()
+        elif choice == "Open Settings":
+            self.app.show_page("settings")
+        else:
+            self.focus_composer()
 
     def _after_send(self, result):
         self._set_input("")
@@ -1056,31 +1121,60 @@ class ConversationPage:
         self.app.pump()
         if result["danger"]:
             self.show_help()
+        if result.get("removed"):
+            self.app.refresh_progress()
+            self.app.announce("Sent. The contexts you removed stay out of this session.")
+        elif result.get("notice"):
+            self.app.announce(result["notice"])
 
-    # ---------------------------------------------------------------- remote-assisted events
-    def on_remote_review(self):
-        request = self.ctl.prepared_request()
-        if request is None:
+    # ---------------------------------------------------------------- reviews before anything is sent
+    def on_helper_review(self):
+        helper = self.ctl.prepared_helper()
+        if helper is None or helper.session_key is not self.ctl.current:
             return
         self.refresh_status()
-        approved = remote_preview.review(self.app, request, self.ctl.prepared.provider_id)
+        answer = remote_preview.review_helper(self.app, helper)
+        if self.ctl.prepared_helper() is not helper:
+            return                     # the session or the message changed meanwhile
+        try:
+            if answer in ("session", "once"):
+                self.ctl.approve_helper(answer)
+            else:
+                self.ctl.decline_helper(answer)
+        except (ValueError, RuntimeError) as e:
+            self.ctl.decline_helper()
+            self.app.announce(str(e))
+            return
+        self.refresh_status()
+        self.app.pump()
+        if answer is None:
+            self.focus_composer()
+            self.app.announce("Nothing was sent. Your message is still in the composer.")
+
+    def on_remote_review(self):
+        prepared = self.ctl.prepared
+        if prepared is None or prepared.session_key is not self.ctl.current:
+            return
+        self.refresh_status()
+        approved = remote_preview.review(self.app, prepared)
+        if self.ctl.prepared is not prepared:
+            return
         if approved is None:
             self.ctl.decline_remote()
-            self._offer_alternatives("Nothing was sent. Your message is still in the composer.")
+            self._offer_alternatives("The main agent received nothing. Your message is still in the composer.")
             return
         self._after_send(self.ctl.approve_remote(approved))
 
     def on_remote_failed(self, message):
         self.refresh_status()
-        self._offer_alternatives(f"{message} Nothing was sent. Your message is still in the composer.")
+        self._offer_alternatives(f"{message} Your message is still in the composer.")
 
     def _offer_alternatives(self, message):
-        choice = self.app.choose("Not sent", message, ["Keep editing", "Reply locally instead",
-                                                       "Write without a reply"])
-        if choice == "Reply locally instead":
-            self._set_route("local")
-            self.send_or_stop()
-        elif choice == "Write without a reply":
+        if self.help_open():
+            self.app.announce(message)     # no question in front of the help card
+            return
+        choice = self.app.choose("Not sent", message, ["Keep editing", "Write without a reply"])
+        if choice == "Write without a reply":
             self.write_journal()
         else:
             self.focus_composer()
@@ -1100,12 +1194,11 @@ class ConversationPage:
         self.app.announce("Saved without a reply")
 
     def retry(self, turn_id):
-        if self.ctl.model_status in ("unavailable", "model_missing"):
-            self.ctl.check_model()
-            self.app.pump()
-            self.app.announce("Checking the local model again. Try once it is available.")
+        try:
+            self.ctl.retry(turn_id)
+        except (ValueError, RuntimeError) as e:
+            self.app.announce(str(e))
             return
-        self.ctl.retry(turn_id)
         self.follow_next()
         self.refresh(keep_input=True)
         self.app.pump()
@@ -1154,13 +1247,19 @@ class ConversationPage:
         self.app.pump()
 
     # ================================================================ help card
+    def help_open(self):
+        return bool(self.help_card.winfo_manager())
+
     def toggle_help(self):
-        if self.help_card.winfo_ismapped():
+        if self.help_open():
             self.hide_help()
         else:
             self.show_help(opener=self.help_btn)
 
     def show_help(self, opener=None):
+        if self.help_open():
+            return
+        self.help_panel.fill()
         self._help_opener = opener or self.frame.focus_get()
         width = min(self.middle.winfo_width() - self.theme.s(48), self.theme.s(560))
         self.help_card.place(relx=0.5, rely=1.0, y=-self.theme.s(16), anchor="s", width=max(width, 280))

@@ -1,20 +1,35 @@
-"""Session summary: what End session committed, and the way back into the session.
+"""Session summary: from End session to the saved record, and the way back into the session.
 
-End session is a commit with nothing to approve item by item. The local model writes a detailed summary and
-the conversation's resolution for each context and goal, and the app saves it all at once
-(app/session_commit.py). This page shows what was saved, offers Undo for the changes to contexts and goals,
-and Continue session. A session-only chat asks once before anything is written to this device.
+After End session this page shows exactly what the sub-agent would read; nothing is sent before the user agrees. While
+the jobs run it can be stopped. When one fails, what the others found is kept and the failed one can be tried again. If
+new entries resemble earlier ones, a second request is reviewed too, because it holds earlier entries. Then everything
+is saved at once (`app/session_commit.py`) and shown here with Undo and Continue session. A session-only chat asks
+before anything is written to this device. Closing or writing the summary oneself works at every point.
 """
 import tkinter as tk
 from tkinter import ttk
 
+from app import agents, mental_repo, personal_repo, providers, safety
+from app.ui.help_card import HelpPanel
 from app.ui.pages import page_header
+from app.ui.remote_preview import box_height, note_panel, show_destination, show_helper_log, text_box
 from app.ui.widgets import ScrollPage, WrapLabel, clear
 
-FAIL_TEXT = {"unavailable": "The local model isn't running, so the summary couldn't be written.",
-             "model_missing": "The selected local model isn't installed.",
-             "malformed": "The local model returned a summary the app couldn't read.",
-             "stopped": "Writing the summary was stopped.", "failed": "The summary couldn't be written."}
+REASONS = {"unavailable": "its app isn't available, so nothing was sent", "unknown": "no answer arrived in time",
+           "malformed": "its answer couldn't be read", "tool_use": "it tried to use a tool, which isn't allowed",
+           "model_mismatch": "another model answered"}
+LOG_TITLES = (("topics", "What it was about"), ("insights", "What you noticed"), ("strategies", "What you tried"),
+              ("questions", "Still open"))
+FIRST_NOTE = ("Nothing has been sent yet. The sub-agent gets only the text below, as new conversations with no tools and "
+              "no web search. Its answers are checked against your own words before anything is saved. A record of the "
+              "calls can stay with the provider and its app on this computer.")
+MORE_NOTE = ("The first answers are back. Some new entries resemble earlier ones, or a context could get a new short "
+             "overview. The text below holds earlier entries too, so it needs your permission again. If you skip it, "
+             "the new entries are saved on their own.")
+
+
+def _sentence(text):
+    return text[0].upper() + text[1:]
 
 
 class ReviewPage:
@@ -26,9 +41,10 @@ class ReviewPage:
         self.scroll = ScrollPage(self.frame, t, max_width=t.s(760))
         self.scroll.outer.pack(fill="both", expand=True)
         self.body = self.scroll.body
-        self.failed = {}          # session id -> failure code for the current revision
-        self.writing = set()      # sessions where the user chose to write the summary themself
+        self.failed = {}          # session id -> (code, message) for the current revision
+        self.writing = {}         # session id -> the summary the user is writing themself
         self.sid = None
+        self.choice = {}          # purpose -> BooleanVar on the review now shown
 
     # ------------------------------------------------------------------ state machine
     def refresh(self):
@@ -47,12 +63,13 @@ class ReviewPage:
         pending = self.ctl.pending_commit(self.sid)
         if pending is not None:
             return self._show_session_only(pending)
-        code = self.failed.get(self.sid)
-        if code:
-            return self._show_failed(code)
-        if self.ctl.review_job is not None:
-            return self._show_writing()
-        return self._show_failed("failed")
+        p = self.ctl.processing_for(self.sid)
+        if self.sid in self.failed and not (p and p.state == "partial"):
+            return self._show_failed(*self.failed[self.sid])
+        if p is None or p.state in ("stopped", "blocked"):
+            return self._show_failed("not_ready", "")
+        return {"review": self._show_review, "review_more": self._show_review, "running": self._show_running,
+                "partial": self._show_partial, "unsaved": lambda _: self._show_failed("failed", "")}[p.state](p)
 
     def _pad(self):
         return {"padx": self.theme.s(24)}
@@ -64,94 +81,178 @@ class ReviewPage:
     def _para(self, text, style="TLabel"):
         WrapLabel(self.body, text=text, style=style).pack(fill="x", pady=(0, self.theme.s(4)), **self._pad())
 
-    def _show_open(self, s):
-        self._para("Ending the session saves it like a commit: a detailed summary, and what came out of the "
-                   "conversation added to your contexts and goals. There's nothing to approve item by item, and "
-                   "you can undo it or continue the session afterwards.", "Muted.TLabel")
-        if s and s["state"] == "open":
-            ttk.Button(self.body, text="End session", style="Accent.TButton",
-                       command=self.app.conversation.end_session).pack(anchor="w", pady=self.theme.s(8),
-                                                                       **self._pad())
-
-    def _show_writing(self):
-        self._heading("Writing the summary…", top=20)
-        self._para("The local model is reading this session and noting what changed for your contexts and goals. "
-                   "It's saved as soon as it's ready. The transcript stays readable in the conversation.",
-                   "Muted.TLabel")
-        row = self.theme.frame(self.body)
-        row.pack(fill="x", pady=self.theme.s(10), **self._pad())
-        ttk.Button(row, text="Stop and write it myself", command=self._stop_and_write).pack(side="left")
-        ttk.Button(row, text="Return to chat", style="Link.TButton", command=self._return_to_chat).pack(
-            side="left", padx=(self.theme.s(8), 0))
-
-    def _show_failed(self, code):
+    def _buttons(self, *buttons, top=12):
+        """One row: (label, command, style) from the left."""
         t = self.theme
-        self._heading(FAIL_TEXT.get(code, FAIL_TEXT["failed"]), top=20)
-        self._para("Nothing was saved yet.", "Muted.TLabel")
         row = t.frame(self.body)
-        row.pack(fill="x", pady=(t.s(6), 0), **self._pad())
-        ttk.Button(row, text="Retry", style="Accent.TButton", command=self._retry).pack(side="left")
-        ttk.Button(row, text="Write summary myself", command=self._write_myself).pack(side="left", padx=(t.s(8), 0))
-        ttk.Button(row, text="End without a summary", command=self._close_without).pack(side="left",
-                                                                                        padx=(t.s(8), 0))
-        ttk.Button(self.body, text="Return to chat", style="Link.TButton", command=self._return_to_chat).pack(
-            anchor="w", pady=t.s(10), padx=t.s(18))
+        row.pack(fill="x", pady=(t.s(top), 0), **self._pad())
+        for i, (label, command, style) in enumerate(buttons):
+            ttk.Button(row, text=label, style=style, command=command).pack(side="left", padx=(t.s(8) if i else 0, 0))
+        return row
 
+    def _ways_out(self):
+        self._buttons(("Write summary myself", self._write_myself, "TButton"),
+                      ("End without a summary", self._close_without, "TButton"),
+                      ("Return to chat", self._return_to_chat, "Link.TButton"), top=8)
+        self.theme.frame(self.body, height=self.theme.s(24)).pack()
+
+    def _show_open(self, s):
+        self._para("Ending the session saves it like a commit: a summary, dated entries in the history of your contexts, "
+                   "and notes for your goals. First you see exactly what the sub-agent would read. There's nothing to "
+                   "approve item by item, and you can undo it or continue the session afterwards.", "Muted.TLabel")
+        if s and s["state"] == "open":
+            self._buttons(("End session", self.app.conversation.end_session, "Accent.TButton"), top=8)
+
+    # ------------------------------------------------------------------ the two reviews
+    def _show_review(self, p):
+        t, first = self.theme, p.state == "review"
+        if first and any(safety.danger_cue(x["text"]) for x in p.frozen.turns if x["role"] != "assistant"):
+            HelpPanel(self.body, self.app).frame.pack(fill="x", pady=(t.s(14), 0), **self._pad())
+        self._heading("Let the sub-agent read this session?" if first else "Compare with earlier entries?", top=20)
+        show_destination(t, self.body, p.destination)
+        note_panel(t, self.body, FIRST_NOTE if first else MORE_NOTE)
+        if first and p.frozen.omitted:
+            n = p.frozen.omitted
+            self._para(f"This session is long: its first {n} message{'s are' if n != 1 else ' is'} left out, and the "
+                       "saved record will say so.")
+        self.choice = {}
+        for job in p.jobs if first else p.more:
+            var = self.choice[job.purpose] = tk.BooleanVar(value=True)
+            ttk.Checkbutton(self.body, text=_sentence(agents.PURPOSES[job.purpose]), variable=var).pack(
+                anchor="w", pady=(t.s(12), t.s(2)), **self._pad())
+            text_box(t, self.body, job.text, box_height(job.text, 12), editable=False).pack(fill="x", **self._pad())
+            ttk.Label(self.body, text="App instructions", style="Muted.TLabel").pack(anchor="w", pady=(t.s(4), 0),
+                                                                                    **self._pad())
+            text_box(t, self.body, job.system, 3, editable=False).pack(fill="x", **self._pad())
+        self.compare = tk.BooleanVar(value=True)
+        if first and any(j.purpose == "observations" for j in p.jobs):
+            ttk.Checkbutton(self.body, variable=self.compare, text=(
+                "Then compare new entries with earlier ones (you review that text first)")).pack(
+                anchor="w", pady=(t.s(14), 0), **self._pad())
+        if first:
+            self._buttons(("Send and save the results", self._approve, "Accent.TButton"))
+        else:
+            self._buttons(("Send", self._approve_more, "Accent.TButton"),
+                          ("Skip and save", lambda: self._approve_more(()), "TButton"))
+        self._ways_out()
+
+    def _chosen(self):
+        return {k for k, v in self.choice.items() if v.get()}
+
+    def _approve(self):
+        self._act(lambda: self.ctl.approve_processing(self.sid, self._chosen(), self.compare.get()))
+
+    def _approve_more(self, purposes=None):
+        self._act(lambda: self.ctl.approve_more(self.sid, self._chosen() if purposes is None else purposes))
+
+    def _show_running(self, p):
+        self._heading("Working on the summary…", top=20)
+        self._para(f"{providers.describe(providers.spec(p.destination['provider']), p.destination['effort'])} is "
+                   "reading what you approved. Its answers are checked and saved as soon as they're ready. You can keep "
+                   "using the app; the transcript stays readable in the conversation.", "Muted.TLabel")
+        self._buttons(("Stop", self._stop, "TButton"), ("Stop and write it myself", self._write_myself, "TButton"),
+                      ("Return to chat", self._return_to_chat, "Link.TButton"))
+
+    def _show_partial(self, p):
+        self._heading("Not everything worked", top=20)
+        for purpose, code in p.failed.items():
+            self._para(f"It couldn't {agents.PURPOSES[purpose]}: {REASONS.get(code, 'something went wrong')}.")
+        kept = [agents.PURPOSES[k] for k in p.results]
+        self._para((f"This worked and is kept: {'; '.join(kept)}. " if kept else "") + "Nothing was saved yet.",
+                   "Muted.TLabel")
+        retry = ("Try again", lambda: self._act(lambda: self.ctl.retry_processing(self.sid)), "Accent.TButton")
+        finish = ("Save without it", lambda: self._act(lambda: self.ctl.finish_processing(self.sid)), "TButton")
+        self._buttons(*((retry, finish) if kept else (retry,)))
+        self._para("Trying again sends the same text you approved, only for what failed.", "Muted.TLabel")
+        self._ways_out()
+
+    def _show_failed(self, code, message):
+        no_agent = code == "no_agent"
+        self._heading({"no_agent": "No sub-agent to write the summary", "stopped": "Stopped",
+                       "not_ready": "This session has ended but isn't saved yet"}.get(
+            code, "The session couldn't be saved"), top=20)
+        self._para(message or "Nothing was saved yet.", "TLabel" if message else "Muted.TLabel")
+        if no_agent:
+            self._para("Nothing was sent. You can write the summary yourself, or prepare it once a sub-agent is set up.",
+                       "Muted.TLabel")
+        p = self.ctl.processing_for(self.sid)
+        if p and p.state == "unsaved":                  # the answers are here; only saving them failed
+            prepare = ("Save again", lambda: self._act(lambda: self.ctl.save_processing(self.sid)), "Accent.TButton")
+        else:
+            prepare = ("Prepare the summary" if code in ("not_ready", "stopped") else "Try again", self._prepare,
+                       "TButton" if no_agent else "Accent.TButton")
+        settings = ("Open Settings", lambda: self.app.show_page("settings"), "Accent.TButton")
+        self._buttons(*((settings, prepare) if no_agent else (prepare,)))
+        self._ways_out()
+
+    # ------------------------------------------------------------------ the user's own summary
     def _show_write_myself(self):
         t = self.theme
         self._heading("Your summary", top=20)
-        self._para("It's saved as this session's summary. Your contexts and goals aren't changed; edit them on "
-                   "their pages if you want to.", "Muted.TLabel")
-        box = tk.Text(self.body, height=10, wrap="word", relief="flat", highlightthickness=1, font=t.fonts["body"],
-                      padx=t.s(10), pady=t.s(8), undo=True)
-        t.paint(box, bg="background", fg="text", insertbackground="text", highlightbackground="border",
-                highlightcolor="focus")
+        self._para("It's saved as this session's summary. Your contexts and goals change only by what an agent's "
+                   "answers already added to this session, if you let one read it.", "Muted.TLabel")
+        box = text_box(t, self.body, self.writing[self.sid], 10)
         box.pack(fill="x", pady=t.s(6), **self._pad())
+        box.bind("<KeyRelease>", lambda e, sid=self.sid: self.writing.update({sid: box.get("1.0", "end-1c")}))
         box.focus_set()
-        row = t.frame(self.body)
-        row.pack(fill="x", **self._pad())
 
         def save():
             text = box.get("1.0", "end-1c").strip()
             if not text:
                 self.app.announce("Write the summary first, or choose End without a summary.")
                 return
-            self.writing.discard(self.sid)
-            self._done(lambda: self.ctl.write_summary_myself(self.sid, text), "Summary saved")
+            self.writing[self.sid] = text
+            if self._done(lambda: self.ctl.write_summary_myself(self.sid, text), "Summary saved"):
+                self.writing.pop(self.sid, None)
+                self.app.after_review()
 
-        ttk.Button(row, text="Save summary", style="Accent.TButton", command=save).pack(side="left")
-        ttk.Button(row, text="Cancel", command=lambda: (self.writing.discard(self.sid), self.refresh())).pack(
-            side="left", padx=(t.s(8), 0))
+        self._buttons(("Save summary", save, "Accent.TButton"),
+                      ("Cancel", lambda: (self.writing.pop(self.sid, None), self.refresh()), "TButton"), top=4)
 
+    # ------------------------------------------------------------------ a session-only chat asks before saving
     def _show_session_only(self, draft):
         t = self.theme
-        self._heading("Save this session-only chat to your contexts?", top=20)
-        self._para("This chat isn't kept on this device, but your contexts and goals are. Saving adds what's "
-                   "below to them; the summary itself stays only until you close the app.", "Muted.TLabel")
+        self._heading("Save this session-only chat to this device?", top=20)
+        self._para("This chat isn't kept on this device, but your contexts, goals and Mental State are. Saving adds "
+                   "what's below to them; the summary itself stays only until you close the app.", "Muted.TLabel")
         self._draft_preview(draft)
-        row = t.frame(self.body)
-        row.pack(fill="x", pady=(t.s(16), t.s(24)), **self._pad())
-        ttk.Button(row, text="Save to this device", style="Accent.TButton",
-                   command=lambda: self._done(lambda: self.ctl.save_pending_commit(self.sid), "Saved")).pack(
-            side="left")
-        ttk.Button(row, text="Don't save", command=self._close_without).pack(side="left", padx=(t.s(8), 0))
+        row = self._buttons(
+            ("Save to this device", lambda: self._done(lambda: self.ctl.save_pending_commit(self.sid), "Saved")
+             and self.app.after_review(), "Accent.TButton"), ("Don't save", self._close_without, "TButton"), top=16)
         ttk.Button(row, text="Return to chat", style="Link.TButton", command=self._return_to_chat).pack(side="right")
+        t.frame(self.body, height=t.s(24)).pack()
 
     def _draft_preview(self, draft):
+        names = {c["id"]: c["name"] for c in self.ctl.contexts()}
         if draft.summary:
             self._heading("Summary")
             for para in draft.summary.split("\n\n"):
                 self._para(para)
-        if draft.contexts:
-            self._heading("Added to contexts")
-            for c in draft.contexts:
-                self._para(f"{c['name']}: {c['text']}")
+        if draft.observations:
+            self._heading("For your contexts")
+            for o in draft.observations:
+                where = ", ".join(names[c] for c in o["context_ids"] if c in names)
+                self._para(f"{where} · {self._entry_line(o['text'], o['date'], o['status'])}")
+        for v in draft.overviews:
+            self._para(f"Overview of {names.get(v['context_id'], 'a deleted context')}: {v['text']}")
+        if draft.feelings:
+            self._heading("For Mental State")
+            for e in draft.feelings:
+                f = e["fields"]
+                self._para(" · ".join(x for x in (mental_repo.day_text(f["day"]), ", ".join(f["emotions"]),
+                                                  f.get("words"), f.get("safety_text")) if x))
         if draft.goals:
             self._heading("Goals")
             for g in draft.goals:
                 met = f" (milestones to mark met: {len(g['met'])})" if g["met"] else ""
                 self._para(f"{g['name']}: {g['note'] or 'progress'}{met}")
 
+    @staticmethod
+    def _entry_line(text, day, status):
+        return (f"{personal_repo.date_label(day or '')} · {text}"
+                + ("  (a reading by the agent, not confirmed)" if status == "tentative" else ""))
+
+    # ------------------------------------------------------------------ what was saved
     def _show_committed(self, s):
         t = self.theme
         tk.Label(self.body, image=t.image("session-complete"), bd=0).pack(pady=(t.s(20), t.s(8)))
@@ -159,76 +260,123 @@ class ReviewPage:
         ttk.Label(self.body, text=s["title"], style="Heading.TLabel").pack(anchor="w", **self._pad())
         commit = self.ctl.last_commit(s["id"])
         rec = commit["record"] if commit else {}
+        found = self.ctl.commit_details(s["id"]) or {"sections": [], "notes": [], "feelings": [], "log": {}}
         if s["summary"]:
             for para in s["summary"].split("\n\n"):
                 self._para(para)
         else:
             self._para("Ended without a summary.", "Muted.TLabel")
-        if rec.get("contexts"):
-            self._heading("Added to your contexts")
-            for c in rec["contexts"]:
-                self._para(f"{c['name']}: {c['text']}")
-        if rec.get("notes") or rec.get("milestones"):
+        for key, title in LOG_TITLES:
+            if found["log"].get(key):
+                self._heading(title)
+                for point in found["log"][key]:
+                    self._para(f"• {point}")
+        if found["sections"]:
+            self._heading("In your contexts")
+            for section in found["sections"]:
+                for e in section["entries"]:
+                    self._para(f"{section['name']} · {self._entry_line(e['text'], e['event_date'], e['status'])}")
+        if found["feelings"]:
+            self._heading("In Mental State")
+            for e in found["feelings"]:
+                note = "  (not confirmed)" if e["status"] == "tentative" else ""
+                self._para(f"{mental_repo.when_text(e)} · {mental_repo.feelings_text(e) or 'A safety note'}{note}")
+        if found["notes"] or rec.get("milestones"):
             self._heading("Goals")
-            for n in rec.get("notes", []):
+            for n in found["notes"]:
                 self._para(f"{n['goal']}: {n['text']}")
             for m in rec.get("milestones", []):
                 self._para(f"✓ Milestone met: {m['title']} ({m['goal']})")
-        quiet = []
-        if rec.get("unconfirmed"):
-            n = len(rec["unconfirmed"])
-            quiet.append(f"{n} suggestion{'s' if n != 1 else ''} from the chat you didn't confirm "
-                         f"{'were' if n != 1 else 'was'} left out.")
-        quiet += [f"Not saved: {x}." for x in rec.get("skipped", [])]
-        if commit and commit["undone_utc"]:
-            quiet.append("The changes to contexts and goals from this commit were undone.")
-        for q in quiet:
+        for q in self._quiet_notes(commit, rec):
             self._para(q, "Muted.TLabel")
         self._para("You can continue this session at any time; the next End session covers only what comes "
                    "after this point." + (" The Claude or Codex conversation is kept, so it picks up where it left "
                                           "off." if s.get("provider_conversation") else ""), "Muted.TLabel")
-        row = t.frame(self.body)
-        row.pack(fill="x", pady=(t.s(12), t.s(24)), **self._pad())
-        ttk.Button(row, text="Continue session", style="Accent.TButton", command=self._continue).pack(side="left")
-        changed = rec.get("contexts") or rec.get("notes") or rec.get("milestones")
+        buttons = [("Continue session", self._continue, "Accent.TButton")]
+        changed = any(rec.get(k) for k in ("contexts", "observations", "evidence", "feelings", "notes", "milestones",
+                                           "overviews"))
         if commit and changed and not commit["undone_utc"]:
-            ttk.Button(row, text="Undo changes to contexts and goals", command=self._undo).pack(
-                side="left", padx=(t.s(8), 0))
-        if rec.get("contexts"):
-            ttk.Button(row, text="Open contexts", style="Link.TButton",
-                       command=lambda: self.app.show_page("contexts")).pack(side="left", padx=(t.s(8), 0))
+            buttons.append(("Undo what was added", self._undo, "TButton"))
+        if found["sections"]:
+            buttons.append(("Open contexts", lambda: self.app.show_page("contexts"), "Link.TButton"))
+        if found["feelings"]:
+            buttons.append(("Open Mental State", lambda: self.app.show_page("mental"), "Link.TButton"))
+        self._buttons(*buttons)
+        if self.ctl.helper_log(s["id"]):
+            self._buttons(("What the sub-agent received", lambda: show_helper_log(self.app), "Link.TButton"), top=4)
+        t.frame(self.body, height=t.s(24)).pack()
+
+    @staticmethod
+    def _quiet_notes(commit, rec):
+        """What was left out, not done or undone."""
+        def count(n, one, many):
+            return f"{n} {one if n == 1 else many}"
+        out = []
+        if rec.get("evidence"):
+            out.append(count(len(rec["evidence"]), "entry was", "entries were")
+                       + " already there; this session was added as another source.")
+        if rec.get("left_out"):
+            out.append("Left out: " + count(rec["left_out"], "suggestion", "suggestions") + " that couldn't be traced to "
+                       "your own words, or that you had disagreed with before.")
+        if rec.get("omitted_turns"):
+            out.append(f"The first {count(rec['omitted_turns'], 'message', 'messages')} didn't fit and "
+                       "weren't read by the sub-agent.")
+        jobs = rec.get("jobs", {})
+        for state, text in (("failed", "Didn't work"), ("skipped", "Skipped")):
+            names = [agents.PURPOSES[k] for k, v in jobs.items() if v == state and k in agents.PURPOSES]
+            if names:
+                out.append(f"{text}: {'; '.join(names)}.")
+        if rec.get("unconfirmed"):
+            out.append(count(len(rec["unconfirmed"]), "suggestion", "suggestions") + " from the chat you didn't confirm "
+                       + ("was" if len(rec["unconfirmed"]) == 1 else "were") + " left out.")
+        out += [f"Not saved: {x}." for x in rec.get("skipped", [])]
+        if commit and commit["undone_utc"]:
+            out.append("What this session had added was undone.")
+        return out
 
     # ------------------------------------------------------------------ actions
     def _done(self, action, message):
+        """Runs an action that saves. Returns True when it worked."""
         try:
             action()
         except Exception as e:  # noqa: BLE001 - a disk error or a changed session: nothing was written
             self.app.announce(f"Not saved: {e}")
             self.refresh()
-            return
-        self.app.announce(message)
-        self.app.after_review()
-
-    def _retry(self):
+            return False
         self.failed.pop(self.sid, None)
-        self.ctl.start_draft(self.sid, self.ctl.session(self.sid)["revision"])
-        self.app.pump()
-        self.refresh()
+        self.app.announce(message)
+        return True
 
-    def _stop_and_write(self):
-        self.writing.add(self.sid)
-        if self.ctl.review_job:
-            self.ctl.review_job.cancel()
-        self.refresh()
+    def _act(self, action):
+        self.failed.pop(self.sid, None)
+        try:
+            action()
+        except (ValueError, RuntimeError) as e:
+            self.app.announce(str(e))
+            return
+        self.app.pump()
+        if self.ctl.processing_for(self.sid):          # else it was saved, and the event already refreshed the page
+            self.refresh()
+            self.scroll.to_top()
+
+    def _prepare(self):
+        self._act(lambda: self.ctl.start_draft(self.sid, self.ctl.session(self.sid)["revision"]))
+
+    def _stop(self):
+        p = self.ctl.processing_for(self.sid)
+        if p and p.token:
+            p.token.cancel()
+            self.app.pump()
 
     def _write_myself(self):
-        self.failed.pop(self.sid, None)
-        self.writing.add(self.sid)
+        self._stop()
+        self.writing.setdefault(self.sid, "")
         self.refresh()
 
     def _close_without(self):
-        self.failed.pop(self.sid, None)
-        self._done(lambda: self.ctl.close_without_summary(self.sid), "Session ended without a summary")
+        if self._done(lambda: self.ctl.close_without_summary(self.sid), "Session ended without a summary"):
+            self.writing.pop(self.sid, None)
+            self.app.after_review()
 
     def _undo(self):
         try:
@@ -238,7 +386,7 @@ class ReviewPage:
             return
         msg = "Undone."
         if out["kept"]:
-            msg += f" Edited since, so kept as they are: {', '.join(out['kept'])}."
+            msg += f" Changed since, so some entries stay in: {', '.join(out['kept'])}."
         self.app.announce(msg)
         self.app.after_review()
 
@@ -254,15 +402,13 @@ class ReviewPage:
 
     def _return_to_chat(self):
         self.failed.pop(self.sid, None)
-        self.writing.discard(self.sid)
+        self.writing.pop(self.sid, None)
         self.ctl.return_to_chat(self.sid)
         self.app.after_return_to_chat()
 
     # ------------------------------------------------------------------ controller events
     def on_review_event(self, event):
-        if event.kind == "review_failed":
-            code = event.data.get("code", "failed")
-            if not (code == "stopped" and event.session_id in self.writing):
-                self.failed[event.session_id] = code
+        if event.kind == "review_failed" and event.data.get("code") != "partial":
+            self.failed[event.session_id] = (event.data.get("code", "failed"), event.data.get("message", ""))
         else:
             self.failed.pop(event.session_id, None)

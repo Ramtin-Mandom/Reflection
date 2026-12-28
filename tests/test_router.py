@@ -1,12 +1,11 @@
-"""The router (app/router.py) and word matching (app/matching.py): gate, rules, the routing call, the task text
-and splitting an answer into its parts. The local model is faked; all names and text are synthetic."""
+"""The router (app/router.py) and word matching (app/matching.py): gate, rules, the sub-agent's routing answer, the
+task text and splitting an answer into its parts. All names and text are synthetic."""
 import json
 
 import pytest
 
 from app import matching, router
 from app import proposals as proposals_mod
-from app.ollama_client import CancelToken, Cancelled, ModelError
 
 GOALS = [
     {"goal": {"id": "g-exam", "text": "Pass the statistics exam", "status": "active", "outcome": ""},
@@ -20,22 +19,11 @@ CONTEXTS = [{"id": "c-study", "name": "Study", "version": 3}]
 CAT = matching.build_catalog(GOALS, CONTEXTS)
 
 
-class FakeLocal:
-    def __init__(self, *replies):
-        self.replies = list(replies)
-        self.calls = []
-
-    def chat(self, model, messages, num_predict, token, **kw):
-        self.calls.append((messages, kw))
-        reply = self.replies.pop(0)
-        if isinstance(reply, BaseException):
-            raise reply
-        return (reply if isinstance(reply, str) else json.dumps(reply)), 5
+NAMES = [g["goal"]["text"] for g in GOALS]
 
 
-def route(message, *replies):
-    local = FakeLocal(*replies)
-    return router.route(local, "m", message, CAT, [], CancelToken()), local
+def route(message, answer):
+    return router.from_helper(answer, message, NAMES)
 
 
 # ---------------------------------------------------------------- catalog and matching
@@ -98,6 +86,7 @@ def test_explicit_dot_requests_are_ruled(message):
 @pytest.mark.parametrize("message", [
     "My schedule feels too full", "I wore my polka dot shirt", "That song reminds me of home",
     "remind me why I wanted this",                        # a reflection, not a reminder: only the model decides
+    "remind me to be kinder to myself", "My sister said remind me to call on Monday",
 ])
 def test_talking_about_time_is_not_ruled_a_dot_request(message):
     assert router.rules(message).dot is False
@@ -115,59 +104,52 @@ def test_goal_rules(message, expected):
     assert router.rules(message, CAT.names_in(message)).goals is expected
 
 
-# ---------------------------------------------------------------- the routing call
+# ---------------------------------------------------------------- the sub-agent's routing answer
 
-def test_plain_talk_makes_no_model_call():
-    r, local = route("I feel tired and a bit flat today")
-    assert r == router.Route() and not r.any() and local.calls == []
-
-
-def test_the_model_routes_with_a_schema_and_the_user_s_goals():
-    r, local = route("I'm drained. Put a rest day on my calendar and pause my running goal.",
-                     {"dot": "Put a rest day on my calendar", "goals": "pause my running goal"})
-    assert r == router.Route(True, True, "model")
-    assert (r.dot_request, r.goals_request) == ("Put a rest day on my calendar", "pause my running goal")
-    messages, kw = local.calls[0]
-    assert messages[0]["content"] == router.ROUTE_SYSTEM and kw["json_schema"] == router.ROUTE_SCHEMA
-    assert kw["temperature"] == 0 and "G2 goal (active): Run a 5k" in messages[1]["content"]
-    assert "<<I'm drained." in messages[1]["content"]
+def test_the_request_holds_the_message_and_the_goal_names_only():
+    assert json.loads(router.helper_request("Pause my running goal.", NAMES)) == {"message": "Pause my running goal.",
+                                                                                  "goals": NAMES}
 
 
-def test_the_model_saying_no_is_trusted_except_for_explicit_commands():
-    assert route("My schedule is too full this month", {"dot": "", "goals": ""})[0].any() is False
-    r = route("Please delete my reading goal", {"dot": "", "goals": ""})[0]
+def test_the_quotes_become_the_route():
+    r = route("I'm drained. Put a rest day on my calendar and pause my running goal.",
+              {"dot": "Put a rest day on my calendar", "goals": "pause my running goal"})
+    assert r == router.Route(True, True, "helper", "Put a rest day on my calendar", "pause my running goal")
+
+
+def test_saying_no_is_trusted_except_for_explicit_commands():
+    assert route("My schedule is too full this month", {"dot": "", "goals": ""}).any() is False
+    r = route("Please delete my reading goal", {"dot": "", "goals": ""})
     assert r.goals is True and r.goals_request == "Please delete my reading goal"
     # a "done" report is left to the model: a rule can't tell it from someone else's news
-    assert route("My sister booked the exam hall for her wedding", {"dot": "", "goals": ""})[0].goals is False
-    r = route("I'm fine. Send this to Dot: hi", {"dot": "", "goals": ""})[0]
+    assert route("My sister booked the exam hall for her wedding", {"dot": "", "goals": ""}).goals is False
+    r = route("I'm fine. Send this to Dot: hi", {"dot": "", "goals": ""})
     assert r.dot is True and r.dot_request == "Send this to Dot: hi"
 
 
-@pytest.mark.parametrize("answer", [
-    {"dot": "Book a flight to Paris on Monday", "goals": ""},     # words the message doesn't contain
-    {"dot": True, "goals": True},                                  # a yes without the words that ask
-    ["not", "an", "object"],
-])
-def test_a_quote_must_come_from_the_message(answer):
-    r, _ = route("My calendar is a mess this week and my goals feel far away", answer)
+def test_a_quote_must_come_from_the_message():
+    r = route("My calendar is a mess this week and my goals feel far away",
+              {"dot": "Book a flight to Paris on Monday", "goals": ""})
     assert r.any() is False
 
 
-def test_a_lightly_reworded_quote_is_kept():
-    r, _ = route("ugh. can you please put a run on my calendar for sunday morning",
-                 {"dot": "put a run on my calendar for Sunday morning.", "goals": ""})
-    assert r.dot and r.dot_request == "put a run on my calendar for Sunday morning."
+@pytest.mark.parametrize("answer", [{"dot": True, "goals": True}, ["not", "an", "object"], None, "text", {"dot": ""}])
+def test_another_format_is_refused(answer):
+    with pytest.raises(ValueError):
+        route("Send this to Dot: hi", answer)
 
 
-@pytest.mark.parametrize("failure", ["not json", ModelError("unavailable"), "{\"dot\": "])
-def test_the_rules_route_when_the_model_cannot(failure):
-    r, _ = route("Send this to Dot: Hello Dot. Also delete my reading goal.", failure)
-    assert r == router.Route(True, True, "rules")
+def test_the_case_of_a_quote_does_not_matter():
+    r = route("ugh. can you please put a run on my calendar for sunday morning",
+              {"dot": "Put a run on my calendar for Sunday morning", "goals": ""})
+    assert r.dot and r.dot_request == "Put a run on my calendar for Sunday morning"
 
 
-def test_cancel_propagates():
-    with pytest.raises(Cancelled):
-        route("Send this to Dot: hi", Cancelled())
+def test_the_rules_route_without_a_sub_agent():
+    r = router.rules("Send this to Dot: Hello Dot. Also delete my reading goal.", NAMES)
+    assert r == router.Route(True, True, "rules", r.dot_request, r.goals_request)
+    assert r.dot_request.startswith("Send this to Dot") and "delete my reading goal" in r.goals_request
+    assert router.rules("I feel tired and a bit flat today", NAMES).any() is False
 
 
 def test_route_json_round_trip_and_old_records():
@@ -185,8 +167,9 @@ def test_task_text_for_each_route():
     assert router.task_text(router.Route(dot=True)) == router.DOT_TASK
     quoted = router.task_text(router.Route(dot=True, dot_request="Put a run on Sunday on my calendar."))
     assert quoted == router.DOT_TASK + ' Their request: "Put a run on Sunday on my calendar."'
-    both = router.task_text(router.Route(True, True), with_guide=True)
-    assert router.DOT_TASK in both and router.GOALS_TASK in both and "\"goal_status\"" in both
+    both = router.task_text(router.Route(True, True))
+    assert router.DOT_TASK in both and router.GOALS_TASK in both
+    assert router.DOT_REVIEW_TASK in router.task_text(router.Route(dot=True), review_dot=True)
     assert router.OUTPUT_SCHEMA["required"] == ["answer", "dot", "proposals"]
 
 
@@ -238,12 +221,6 @@ def test_split_needs_an_answer(bad):
 
 def test_split_reads_the_earlier_reply_key():
     assert router.split({"reply": "Hi.", "proposals": []}, router.Route(), LABELS).answer == "Hi."
-
-
-def test_parse_json_finds_the_object_in_raw_text():
-    assert router.parse_json('Sure: {"answer": "x", "dot": "", "proposals": []}')["answer"] == "x"
-    with pytest.raises(proposals_mod.ProposalError):
-        router.parse_json("no json here")
 
 
 def test_dot_card():

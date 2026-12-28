@@ -2,13 +2,13 @@
 
 A session's mode is chosen before its first message and fixed after that: formal (reflection, the default and
 every session from before modes existed) or yapping. A yapping session has a style instead of a guided
-reflection approach (Debate, Learn or Explore), uses the local model only, takes the user's selected contexts
+reflection approach (Debate, Learn or Explore), is answered by the main agent, takes the user's selected contexts
 as optional background, and is never routed: no message for Dot and no goal changes. Closing it writes
 nothing: no summary and no commit to contexts or goals.
 
 Yapping is meant to be just the user and the model talking, so the prompt (`instructions`) is only how to
-lay out an answer, plus the chosen style and depth, the same for the local model and for a remote provider
-(which is also told to list its sources at the end). `tidy_answer` cleans up remote answers. A safety note is added only
+lay out an answer, plus the chosen style and depth, and a list of
+sources at the end. `tidy_answer` cleans up remote answers. A safety note is added only
 when the app flags the message (the help card shows either way). Styles are stored by `id`; like
 approaches, never rename or reuse one.
 """
@@ -17,7 +17,6 @@ import re
 from dataclasses import dataclass
 
 from app.domain import Depth
-from app.prompts import ReplyLimits
 
 MODES = ("formal", "yapping")
 
@@ -71,15 +70,6 @@ DEPTH_GUIDE = {
                 "most one question.",
 }
 
-LIMITS = {Depth.LIGHT: ReplyLimits(220, 900), Depth.STANDARD: ReplyLimits(420, 1800),
-          Depth.DEEP: ReplyLimits(700, 3000)}
-
-
-def reply_limits(settings):
-    """Yapping replies can be longer than reflection replies; the feeling plays no part."""
-    return LIMITS[settings.depth]
-
-
 GUIDE = """You are a knowledgeable conversation partner. The user is talking for fun about history, politics, ideas
 and anything else they're curious about. It is not therapy, so don't steer toward feelings or plans.
 
@@ -99,7 +89,7 @@ CLOSE_RULE = "- End with at most one question."
 
 
 def instructions(settings, web=False):
-    """The yapping prompt: how to answer, then the style and the depth. `web`: the model can search (remote)."""
+    """The yapping prompt: how to answer, then the style and the depth. `web`: the model can search."""
     rules = [GUIDE] + ([SOURCES_RULE] if web else []) + [CLOSE_RULE]
     return "\n".join(rules) + f"\n\n{resolve(settings.style).instruction}\n{DEPTH_GUIDE[settings.depth]}"
 
@@ -141,28 +131,3 @@ def safety_note(flags=()):
     if "medical" in flags:
         notes.append("Don't diagnose or give medication names, doses or changes.")
     return " ".join(notes)
-
-
-def system_prompt(settings, flags=(), contexts=()):
-    parts = [instructions(settings)]
-    note = safety_note(flags)
-    if note:
-        parts.append(note)
-    for c in contexts:
-        parts.append(f"Background, {c['name']}:\n{c['body'] or '(empty)'}")
-    return "\n\n".join(parts)
-
-
-def chat_messages(settings, turns, flags=(), omitted=0, contexts=()):
-    messages = [{"role": "system", "content": system_prompt(settings, flags, contexts)}]
-    if omitted:
-        messages.append({"role": "system", "content": f"({omitted} earlier turns of this conversation are not "
-                                                      "shown.)"})
-    for t in turns:
-        if t["role"] == "assistant":
-            messages.append({"role": "assistant", "content": t["text"]})
-        elif t["role"] == "journal":
-            messages.append({"role": "user", "content": "(A note I wrote, no reply needed yet.)\n" + t["text"]})
-        else:
-            messages.append({"role": "user", "content": t["text"]})
-    return messages

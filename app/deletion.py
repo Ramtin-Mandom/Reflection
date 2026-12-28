@@ -5,6 +5,7 @@ the chat. By default records whose only source is this chat are removed too. The
 them as standalone confirmed records marked "Source chat deleted". Records that also cite other
 chats keep those sources and lose only this chat's evidence.
 """
+from app import mental_repo, personal_repo
 from app.memory_repo import SOURCE_DELETED_NOTE
 
 
@@ -43,7 +44,10 @@ def preview(store, session_conn, session_id):
                                   (session_id,)).fetchone()[0]
     only, shared = _derived(store, session_id)
     return {"title": s["title"], "turns": turns, "has_summary": bool(s["summary"]), "drafts": drafts,
-            "derived_only": _describe(store, only), "shared": _describe(store, shared)}
+            "derived_only": _describe(store, only) + [
+                {"id": d["id"], "type": "section history", "kind": "entry", "text": d["text"]}
+                for d in personal_repo.from_session(store, session_id)],
+            "shared": _describe(store, shared), "mental": mental_repo.count_from_session(store, session_id)}
 
 
 def delete_session(store, session_conn, session_id, keep_derived=False):
@@ -60,6 +64,8 @@ def delete_session(store, session_conn, session_id, keep_derived=False):
                 store.execute("DELETE FROM progress WHERE id = ?", (rid,))
         for rid in shared:
             store.execute("DELETE FROM evidence WHERE record_id = ? AND session_id = ?", (rid, session_id))
+        personal_repo.forget_session(store, session_id, keep_derived, SOURCE_DELETED_NOTE)
+        mental_repo.forget_session(store, session_id, keep_derived)
         if store is session_conn:
             store.execute("DELETE FROM sessions WHERE id = ?", (session_id,))
     if store is not session_conn:

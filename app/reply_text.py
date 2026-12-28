@@ -1,5 +1,4 @@
 import re
-import json
 
 class ReplyError(ValueError):
     pass
@@ -58,21 +57,3 @@ def sanitize_reply(text: str, max_chars: int) -> str:
 
 def count_questions(text: str) -> int:
     return len(re.findall(r"\?+", text))
-
-def looks_like_tool_request(text: str) -> bool:
-    # True if "<tool_call>" or "<function_call>" appears anywhere (case-insensitive)
-    if re.search(r"<tool_call>|<function_call>", text, re.IGNORECASE):
-        return True
-    
-    stripped = text.strip()
-    if stripped.startswith("{"):
-        try:
-            data = json.loads(stripped)
-            if isinstance(data, dict):
-                keys = {"tool", "tools", "tool_call", "function", "function_call", "action", "command"}
-                if any(key in data for key in keys):
-                    return True
-        except (json.JSONDecodeError, ValueError):
-            pass
-            
-    return False

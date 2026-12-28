@@ -7,14 +7,6 @@ import pytest
 from app.controller import Controller
 
 
-class NoModel:
-    def list_models(self):
-        return []
-
-    def chat(self, *a, **kw):
-        raise AssertionError("no model call expected")
-
-
 @pytest.fixture
 def page(tmp_path):
     from app.ui.app_window import AppWindow
@@ -28,7 +20,7 @@ def page(tmp_path):
     else:
         pytest.skip(f"no display for Tk: {error}")
     root.withdraw()
-    ctl = Controller(str(tmp_path), client=NoModel())
+    ctl = Controller(str(tmp_path))
     app = AppWindow(root, ctl)
     conv = app.conversation
     conv.sent = []

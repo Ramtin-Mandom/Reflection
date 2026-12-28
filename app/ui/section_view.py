@@ -1,0 +1,281 @@
+"""The two views of a context: "Summary & recent" and "Full history". `ContextsPage` places it in the open context.
+
+Both views stay built while the context is open, so switching between them keeps unsaved text."""
+import tkinter as tk
+from datetime import date, timedelta
+from tkinter import messagebox, simpledialog, ttk
+
+from app import personal_repo
+from app.ui.widgets import WrapLabel, clear
+
+RECENT_DAYS, RECENT_COUNT = 30, 3
+STATUS = {"tentative": "not confirmed", "disputed": "you disagreed", "archived": "archived"}
+STANCE = {"contradict": "speaks against an earlier entry", "clarify": "update to an earlier entry"}
+
+
+class SectionView:
+    def __init__(self, parent, app, context, tab="summary", on_tab=None):
+        self.app, self.ctl, self.theme, self.context, self.on_tab = app, app.ctl, app.theme, context, on_tab
+        t = self.theme
+        tabs = t.frame(parent, "panel")
+        tabs.pack(fill="x", pady=(t.s(8), t.s(4)))
+        self.tab = tk.StringVar(value=tab)
+        for value, label in (("summary", "Summary & recent"), ("history", "Full history")):
+            ttk.Radiobutton(tabs, text=label, value=value, variable=self.tab, style="Panel.TRadiobutton",
+                            command=self._switch).pack(side="left", padx=(0, t.s(14)))
+        holder = t.frame(parent, "panel")
+        holder.pack(fill="x")
+        self.summary, self.history = t.frame(holder, "panel"), t.frame(holder, "panel")
+        view = self.ctl.section_overview(context["id"])
+        by = ". Written by the sub-agent from dated entries; what you change here becomes yours" \
+            if view and view["origin"] != "user_entry" else ""
+        WrapLabel(self.summary, text=f"Overview (short; this is what an agent sees first){by}",
+                  style="Panel.Muted.TLabel").pack(fill="x")
+        self.saved_overview = view["overview"] if view else ""
+        self.overview = tk.Text(self.summary, height=4, wrap="word", relief="flat", highlightthickness=1, bd=0,
+                                padx=t.s(8), pady=t.s(6), font=t.fonts["body"], undo=True)
+        t.paint(self.overview, bg="background", fg="text", insertbackground="text", highlightbackground="border",
+                highlightcolor="focus", selectbackground="accent", selectforeground="background")
+        self.overview.insert("1.0", self.saved_overview)
+        self.overview.pack(fill="x")
+        self.stale = t.frame(self.summary, "panel")
+        self.stale.pack(fill="x")
+        self.recent = t.frame(self.summary, "panel")
+        self.recent.pack(fill="x", pady=(t.s(6), 0))
+        self.refresh_entries()
+        self._switch()
+
+    def _switch(self):
+        shown, hidden = (self.summary, self.history) if self.tab.get() == "summary" else (self.history, self.summary)
+        hidden.pack_forget()
+        shown.pack(fill="x")
+        if self.on_tab:
+            self.on_tab(self.tab.get())
+
+    def save_overview(self):
+        """Raises ValueError when it is too long. Called by the page's Save."""
+        text = self.overview.get("1.0", "end-1c").strip()
+        if text != self.saved_overview:
+            self.ctl.set_section_overview(self.context["id"], text)
+            self.saved_overview = text
+
+    # ================================================================ entries
+    def refresh_entries(self):
+        t, cid = self.theme, self.context["id"]
+        entries = self.ctl.section_history(cid)
+        clear(self.stale)
+        self.stale.configure(height=1)
+        view = self.ctl.section_overview(cid)
+        if view and view["stale"]:
+            ttk.Button(self.stale, text="It's still right", style="Panel.Link.TButton", command=self._still_right).pack(
+                side="right")
+            WrapLabel(self.stale, text="Something here changed after this overview was written, so dated entries are "
+                                       "used instead of it.", style="Panel.Muted.TLabel").pack(side="left", fill="x",
+                                                                                                expand=True)
+        clear(self.recent)
+        since = (date.today() - timedelta(days=RECENT_DAYS)).isoformat()
+        recent = [e for e in entries if len(e.date) == 10 and e.date >= since
+                  and e.status not in ("archived", "disputed")][-RECENT_COUNT:]
+        ttk.Label(self.recent, text=f"Recent changes (last {RECENT_DAYS} days)", style="Panel.Muted.TLabel").pack(
+            anchor="w")
+        for e in reversed(recent):
+            WrapLabel(self.recent, text=f"{personal_repo.date_label(e.date)} · {e.text}", style="Panel.TLabel").pack(
+                fill="x")
+        if not recent:
+            ttk.Label(self.recent, text="None", style="Panel.TLabel").pack(anchor="w")
+
+        clear(self.history)
+        head = t.frame(self.history, "panel")
+        head.pack(fill="x")
+        ttk.Button(head, text="Add an entry…", command=self._add).pack(side="right")
+        dated = sum(1 for e in entries if e.date)
+        WrapLabel(head, style="Panel.Muted.TLabel", text=(
+            f"{len(entries)} entr{'y' if len(entries) == 1 else 'ies'}, oldest first; {len(entries) - dated} without a "
+            "date. Everything is kept, corrections and exceptions too.")).pack(side="left", fill="x", expand=True)
+        items = self.ctl.section_items(cid)
+        if items:
+            ttk.Label(self.history, text="Entries about the same thing", style="Panel.Muted.TLabel").pack(
+                anchor="w", pady=(t.s(8), 0))
+        for item in items:
+            self._item(item)
+        for e in entries:
+            self._entry(e)
+
+    def _item(self, item):
+        t = self.theme
+        row = t.frame(self.history, "panel")
+        row.pack(fill="x")
+        button = ttk.Menubutton(row, text="Change", style="Menubutton.TMenubutton")
+        menu = t.menu(button)
+        button.configure(menu=menu)
+        button.pack(side="right", anchor="n")
+        menu.add_command(label="Rename…", command=lambda: self._rename_item(item))
+        for status, label in (("confirmed", "Confirm"), ("disputed", "Disagree"), ("archived", "Archive")):
+            if item["status"] != status:
+                menu.add_command(label=label, command=lambda s=status: self._change_item(item, status=s))
+        menu.add_separator()
+        menu.add_command(label="Delete the group…", command=lambda: self._delete_item(item))
+        notes = [f"{item['count']} entr{'y' if item['count'] == 1 else 'ies'}", STATUS.get(item["status"], "")]
+        if item["related"]:
+            notes.append("connected with " + ", ".join(f"“{x}”" for x in item["related"]))
+        WrapLabel(row, text=" · ".join(x for x in (item["title"], *notes) if x), style="Panel.TLabel").pack(
+            side="left", fill="x", expand=True)
+
+    def _change_item(self, item, **changes):
+        try:
+            self.ctl.update_item(item["id"], item["version"], **changes)
+        except (ValueError, personal_repo.Conflict) as e:
+            self.app.announce(f"Not saved: {e}")
+        self.refresh_entries()
+
+    def _rename_item(self, item):
+        title = simpledialog.askstring("Rename", "What are these entries about?", initialvalue=item["title"],
+                                       parent=self.history)
+        if title and title.strip():
+            self._change_item(item, title=title)
+
+    def _delete_item(self, item):
+        if messagebox.askyesno("Delete the group", f"Delete “{item['title']}”? Its entries stay in the history.",
+                               parent=self.history):
+            self.ctl.delete_item(item["id"])
+            self.refresh_entries()
+
+    def _entry(self, e):
+        t = self.theme
+        row = t.frame(self.history, "panel")
+        row.pack(fill="x", pady=(t.s(8), 0))
+        head = t.frame(row, "panel")
+        head.pack(fill="x")
+        notes = [personal_repo.date_label(e.date)] + [x for x in (STATUS.get(e.status), STANCE.get(e.stance)) if x]
+        if e.origin == "model_inference":
+            notes.append("suggested by an agent")
+        if e.source == "context":
+            notes.append("from the background text")
+        ttk.Label(head, text=" · ".join(notes), style="Panel.Muted.TLabel").pack(side="left")
+        if e.source == "observation":
+            button = ttk.Menubutton(head, text="Change", style="Menubutton.TMenubutton")
+            menu = t.menu(button)
+            button.configure(menu=menu)
+            button.pack(side="right")
+            menu.add_command(label="Correct…", command=lambda: self._correct(e))
+            menu.add_command(label="It has changed since…", command=lambda: self._changed(e))
+            menu.add_separator()
+            if e.status != "confirmed":
+                menu.add_command(label="Confirm", command=lambda: self._status(e, "confirmed"))
+            if e.status != "disputed":
+                menu.add_command(label="Disagree", command=lambda: self._status(e, "disputed"))
+            if e.status != "archived":
+                menu.add_command(label="Archive", command=lambda: self._status(e, "archived"))
+            if e.version > 1:
+                menu.add_command(label="Earlier versions…", command=lambda: self._versions(e))
+            if e.session_id:
+                menu.add_command(label="Open the conversation", command=lambda: self.app.open_session(e.session_id))
+            menu.add_separator()
+            menu.add_command(label="Delete…", command=lambda: self._delete(e))
+        WrapLabel(row, text=e.text, style="Panel.TLabel").pack(fill="x")
+
+    def _still_right(self):
+        text = self.overview.get("1.0", "end-1c").strip()
+        try:
+            self.ctl.set_section_overview(self.context["id"], text)
+        except ValueError as e:
+            self.app.announce(str(e))
+            return
+        self.saved_overview = text
+        self.refresh_entries()
+
+    def _status(self, e, status):
+        self.ctl.set_observation_status(e.id, status)
+        self.refresh_entries()
+
+    def _add(self):
+        def save(text, day, contexts):
+            self.ctl.add_observation(contexts, text, day)
+        entry_dialog(self.app, "Add an entry", save, chosen=[self.context["id"]])
+        self.refresh_entries()
+
+    def _correct(self, e):
+        o = self.ctl.observation(e.id)
+
+        def save(text, day, contexts):
+            self.ctl.correct_observation(e.id, text, day, contexts, o["version"])
+        entry_dialog(self.app, "Correct this entry", save, o["text"], o["event_date"] or "", o["context_ids"],
+                     "Use this when the entry was wrong. The earlier wording stays under Earlier versions.")
+        self.refresh_entries()
+
+    def _changed(self, e):
+        def save(text, day, _contexts):
+            self.ctl.add_observation_change(e.id, text, day)
+        entry_dialog(self.app, "It has changed since", save, day=date.today().isoformat(), about=(
+            f"The earlier entry stays true for its time: “{e.text[:200]}”. Write what is true now and since when."))
+        self.refresh_entries()
+
+    def _versions(self, e):
+        lines = [f"{r['created_utc'][:10]} · {r['old'].get('text', '')}" for r in self.ctl.record_revisions(e.id)
+                 if r["old"].get("text")]
+        messagebox.showinfo("Earlier versions", "\n\n".join(lines) or "Only its status, date or contexts changed.",
+                            parent=self.history)
+
+    def _delete(self, e):
+        if messagebox.askyesno("Delete entry", f"Delete “{e.text[:200]}” and its earlier versions, in every context it "
+                               "belongs to? This can't be undone. Archive keeps it without using it.",
+                               parent=self.history):
+            self.ctl.delete_observation(e.id)
+            self.refresh_entries()
+
+
+def entry_dialog(app, title, save, text="", day="", chosen=None, about=""):
+    """Text, date and contexts of one entry. `save(text, day, context_ids)` may raise; the dialog then stays open with
+    the reason. `chosen` None leaves the contexts out."""
+    t = app.theme
+    win = tk.Toplevel(app.root)
+    win.title(title)
+    win.transient(app.root)
+    t.paint(win, bg="background")
+    body = t.frame(win)
+    body.pack(fill="both", expand=True, padx=t.s(20), pady=t.s(16))
+    ttk.Label(body, text=title, style="Title.TLabel").pack(anchor="w")
+    if about:
+        ttk.Label(body, text=about, style="Muted.TLabel", wraplength=t.s(480), justify="left").pack(anchor="w")
+    box = tk.Text(body, height=5, width=56, wrap="word", relief="flat", highlightthickness=1, bd=0, padx=t.s(8),
+                  pady=t.s(6), font=t.fonts["body"], undo=True)
+    t.paint(box, bg="background", fg="text", insertbackground="text", highlightbackground="border",
+            highlightcolor="focus", selectbackground="accent", selectforeground="background")
+    box.insert("1.0", text)
+    box.pack(fill="x", pady=(t.s(8), 0))
+    row = t.frame(body)
+    row.pack(fill="x", pady=(t.s(8), 0))
+    ttk.Label(row, text="When it happened").pack(side="left")
+    when = ttk.Entry(row, width=12, font=t.fonts["label"])
+    when.insert(0, day)
+    when.pack(side="left", padx=(t.s(8), t.s(8)))
+    ttk.Label(row, text="2026, 2026-05 or 2026-05-31; empty if unknown", style="Muted.TLabel").pack(side="left")
+    checks = {}
+    if chosen is not None:
+        grid = t.frame(body)
+        grid.pack(fill="x", pady=(t.s(8), 0))
+        for i, c in enumerate(app.ctl.contexts()):
+            checks[c["id"]] = tk.BooleanVar(value=c["id"] in chosen)
+            ttk.Checkbutton(grid, text=c["name"], variable=checks[c["id"]]).grid(row=i // 3, column=i % 3, sticky="w",
+                                                                              padx=(0, t.s(12)))
+    problem = ttk.Label(body, wraplength=t.s(480), justify="left")
+    problem.pack(anchor="w", pady=(t.s(6), 0))
+    buttons = t.frame(body)
+    buttons.pack(fill="x", pady=(t.s(8), 0))
+
+    def submit():
+        try:
+            save(box.get("1.0", "end-1c"), when.get(), [c for c, v in checks.items() if v.get()])
+        except (ValueError, personal_repo.Conflict) as e:
+            problem.configure(text=f"Not saved: {e}")
+            return
+        win.destroy()
+
+    ttk.Button(buttons, text="Save", style="Accent.TButton", command=submit).pack(side="left")
+    ttk.Button(buttons, text="Cancel", command=win.destroy).pack(side="left", padx=(t.s(8), 0))
+    win.bind("<Escape>", lambda e: win.destroy())
+    win.update_idletasks()
+    win.geometry(f"+{app.root.winfo_rootx() + t.s(60)}+{app.root.winfo_rooty() + t.s(60)}")
+    win.grab_set()
+    box.focus_set()
+    app.root.wait_window(win)

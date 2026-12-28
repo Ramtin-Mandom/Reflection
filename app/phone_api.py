@@ -1,11 +1,11 @@
 """Phone access: what a logged-in phone may do with the reflection data, as controller intents.
 
 Every method runs on the UI thread (the HTTP server hands requests over through `phone_server.Bridge`), so the
-controller stays the only owner of the database and its state. The phone sees saved sessions only:
-session-only chats stay on the PC. It can read a session's transcript, talk in it, change its feeling, depth and
-contexts and reflection approach, stop a reply, End session (the same commit to contexts and goals as on the
-PC), undo that commit's changes and continue a finished session. It can read contexts and active goals, tick
-milestones, and change two settings: the default approach for new sessions and the local model.
+controller stays the only owner of the database and its state. The phone sees saved sessions only: session-only
+chats stay on the PC. It can read a session's transcript, talk in it, change its feeling, depth and contexts and
+reflection approach, stop a reply, End session (the user then reviews on the PC what the sub-agent reads, as
+always), undo that commit's changes and continue a finished session. It can read contexts and active goals, tick
+milestones, and change the default approach for new sessions.
 
 It also acts on the cards a routed reply leaves (goal and context changes, notes, notices: accept, dismiss or
 close; a note's text can be edited and a new goal given contexts first; other adjustments stay on the PC; a
@@ -13,12 +13,13 @@ message for Dot is only shown), renames sessions, adds goals, milestones, notes 
 completes goals whose milestones are all met. Deleting, exports, backups and every setting that holds credentials
 stay on the PC.
 
-The phone and the PC window are one user's two views of the same chat: when the phone talks in a session,
-the PC switches to it. A session's route (local or remote-assisted) works as on the PC: for a remote turn the PC
-builds the request and, when it needs review (`remote_request.needs_review`), hands the exact request to the
-phone, which approves it (optionally without some blocks) or declines it. Then the PC sends it to the provider
-and stores the answer as usual. Nothing reaches the provider without that approval or an earlier one for the
-same destination and sources.
+The phone and the PC window are one user's two views of the same chat: when the phone talks in a session, the PC
+switches to it. Replies come from the main agent (route "remote"). Earlier phone apps can still ask for the
+route "local", which was a model on the PC: that is refused with an explanation before anything changes, and
+never turned into a remote request. For a remote turn the PC builds the request and, when it needs review
+(`remote_request.needs_review`), hands the exact request to the phone, which approves it (optionally without
+some blocks) or declines it. Then the PC sends it to the provider and stores the answer as usual. Nothing
+reaches the provider without that approval or an earlier one for the same destination and sources.
 
 Errors: ValueError is a bad request, KeyError an unknown session, RuntimeError a conflict (something is
 already in progress).
@@ -34,6 +35,9 @@ from app.domain import Depth, Feeling
 MAX_MESSAGE = 8000
 MAX_TEXT = 4000                   # a note, a context's text, a goal's outcome
 REQUESTED = "You asked for this."
+NO_LOCAL = ("Reflection no longer runs a model on the PC, so nothing was sent. For a reply, choose Remote under "
+            "“Replies from”, or write without a reply on the PC.")
+REVIEW_ON_PC = "Open Session summary on the PC to finish: you review there what the sub-agent reads."
 
 
 class PhoneApi:
@@ -52,7 +56,7 @@ class PhoneApi:
             self.remote_error.pop(event.session_id, None)
         if event.kind == "review_failed":
             self.review_failed[event.session_id] = event.data.get("code", "failed")
-        elif event.kind == "review_ready":
+        elif event.kind in ("review_ready", "session_review"):
             self.review_failed.pop(event.session_id, None)
 
     # ------------------------------------------------------------------ reading
@@ -82,12 +86,14 @@ class PhoneApi:
             if sid in self.review_failed:
                 review = "failed"
             else:
-                review = "drafting" if self.ctl.review_job is not None else "waiting"
+                p = self.ctl.processing_for(sid)
+                review = "drafting" if p is not None and p.state == "running" else "waiting"
         commit = None
         c = session_commit.latest(self.ctl.store, sid) if s["state"] == "reviewed" else None
         if c is not None:
             rec = c["record"]
-            commit = {"summary": c["summary"], "contexts": [x["name"] for x in rec.get("contexts", [])],
+            sections = session_commit.details(self.ctl.store, self.ctl.store, c)["sections"]
+            commit = {"summary": c["summary"], "contexts": [x["name"] for x in sections],
                       "notes": len(rec.get("notes", [])), "milestones": len(rec.get("milestones", [])),
                       "undone": bool(c["undone_utc"])}
         return {"session": {"id": s["id"], "title": s["title"], "state": s["state"], "feeling": s["feeling"],
@@ -189,6 +195,8 @@ class PhoneApi:
         spec = providers.spec(ctl.session_provider_id(sid))
         out = {"state": None, "provider": spec.label if spec else "", "request": None,
                "error": self.remote_error.get(sid)}
+        if spec:
+            out["provider"] = providers.describe(spec, ctl.main_effort(spec.id))
         p = ctl.prepared
         if ctl.current.id != sid:
             return out
@@ -202,6 +210,8 @@ class PhoneApi:
                     for x in p.request.sections]}
             else:
                 out["state"] = "review_on_pc"
+        elif ctl.helper_prepared is not None:
+            out["state"] = "review_on_pc"
         return out
 
     # ------------------------------------------------------------------ acting
@@ -209,17 +219,15 @@ class PhoneApi:
         ctl = self.ctl
         if ctl.pending is not None or ctl.preparing is not None:
             raise RuntimeError("A reply is already being prepared. Wait for it or stop it.")
-        if ctl.prepared is not None:
+        if ctl.prepared is not None or ctl.helper_prepared is not None:
             raise RuntimeError("A remote request is waiting for review. Send or cancel it first.")
-        if ctl.review_job is not None:
-            raise RuntimeError("A summary is being written. Try again in a moment.")
 
     def _make_current(self, sid):
         """Switches the PC to this session (None: a new saved one)."""
         ctl = self.ctl
         if sid is not None and ctl.current.id == sid:
             return
-        if ctl.prepared is not None:
+        if ctl.prepared is not None or ctl.helper_prepared is not None:
             raise RuntimeError("A remote message is waiting for your review on the PC.")
         self.before_switch()
         if sid is None:
@@ -263,9 +271,9 @@ class PhoneApi:
 
     def send(self, sid, text, feeling=None, depth=None, context_ids=None, approach=None, mode=None, style=None,
              route=None):
-        """A message in a session; sid None starts a new saved session, formal unless mode is "yapping". In a
-        remote-assisted session (or with route "remote") the PC prepares a remote request instead of a local
-        reply: the result has "remote" True and no turn yet; the turn appears once the request is sent."""
+        """A message in a session; sid None starts a new saved session, formal unless mode is "yapping". The PC
+        prepares a request for the main agent: the result has "remote" True and no turn yet; the turn appears once
+        the request is sent. A session that isn't remote-assisted gets no reply, and its text is never sent on."""
         if not isinstance(text, str) or not text.strip():
             raise ValueError("Write a message first.")
         text = text.strip()
@@ -288,6 +296,8 @@ class PhoneApi:
             raise ValueError("Only yapping sessions have a style.")
         if route is not None and route not in ("local", "remote"):
             raise ValueError("The route is local or remote.")
+        if (route or (s.get("route") if sid is not None else None) or "local") != "remote":
+            raise ValueError(NO_LOCAL + (f"\n\n{safety.HELP_TEXT}" if safety.danger_cue(text) else ""))
         self._idle()
         self._make_current(sid)
         ctl = self.ctl
@@ -297,20 +307,12 @@ class PhoneApi:
             ctl.set_settings(feeling=feeling, depth=depth, approach=approach, style=style)
         if context_ids is not None:
             self._apply_contexts(context_ids)
-        if route is not None:
-            ctl.set_route(route)
-        if ctl.current.route == "remote":
-            reason = ctl.remote_block_reason()
-            if reason:
-                raise ValueError(reason)
-            if ctl.current.settings.feeling is None and ctl.current.mode != "yapping":
-                raise ValueError("Choose a feeling before the first message.")
-            ctl.set_draft(text)                    # gives a new session its row, so the phone can follow it
-            ctl.prepare_remote(text, origin="phone")
-            return {"session_id": ctl.current.id, "turn_id": None, "danger": safety.danger_cue(text), "remote": True}
-        result = ctl.send(text)
-        return {"session_id": ctl.current.id, "turn_id": result["turn_id"], "danger": result["danger"],
-                "remote": False}
+        ctl.set_route("remote")                    # ValueError with the reason when it can't be used
+        if ctl.current.settings.feeling is None and ctl.current.mode != "yapping":
+            raise ValueError("Choose a feeling before the first message.")
+        ctl.set_draft(text)                        # gives a new session its row, so the phone can follow it
+        ctl.prepare_remote(text, origin="phone")
+        return {"session_id": ctl.current.id, "turn_id": None, "danger": safety.danger_cue(text), "remote": True}
 
     def _phone_review(self, sid):
         self._saved(sid)
@@ -343,21 +345,25 @@ class PhoneApi:
         return {}
 
     def end(self, sid):
-        """End session: the local model writes the summary and the commit to contexts and goals in the
-        background; a summary that failed or never finished is started again. A yapping session is just
-        closed: nothing is written."""
+        """End session pauses the session and prepares the summary. Nothing is sent from here: the user reviews on the
+        PC what the sub-agent reads, or writes the summary there. A yapping session is just closed."""
         s = self._saved(sid)
         if s["state"] == "reviewed":
             raise ValueError("This session is already saved.")
         if s["state"] == "draft":
             raise ValueError("There is nothing to end yet.")
+        if s["state"] == "ended":
+            p = self.ctl.processing_for(sid)
+            if p is None or p.state in ("blocked", "stopped"):
+                self.review_failed.pop(sid, None)
+                self.ctl.start_draft(sid, s["revision"])
+            if self.ctl.processing_for(sid) is not None:         # else there was nothing new to read: it is saved
+                raise RuntimeError(REVIEW_ON_PC)
+            return {}
         self._idle()
         self.review_failed.pop(sid, None)
-        if s["state"] == "ended":
-            self.ctl.start_draft(sid, s["revision"])
-        else:
-            self._make_current(sid)
-            self.ctl.end_session()
+        self._make_current(sid)
+        self.ctl.end_session()
         return {}
 
     def set_options(self, sid, feeling=None, depth=None, context_ids=None, approach=None, style=None,
@@ -404,39 +410,32 @@ class PhoneApi:
                                for a in approaches.APPROACHES],
                 "yapping_styles": [{"id": s.id, "label": s.label, "description": s.description}
                                    for s in yapping.STYLES],
-                "default_approach": ctl.default_approach(), "model": ctl.pref("model"),
-                "models": list(ctl.available_models), "model_status": ctl.model_status,
+                "default_approach": ctl.default_approach(),
+                # What earlier phone apps show for the model on the PC, which no longer exists.
+                "model": "", "models": [], "model_status": "unavailable",
                 "remote": self._remote_settings()}
 
     def _remote_settings(self):
-        """The remote provider chosen on the PC (Settings → Providers) and whether it can be used."""
+        """The remote provider chosen on the PC (Settings → AI agents) and whether it can be used."""
         ctl = self.ctl
         spec = providers.spec(ctl.remote_provider_id())
         if spec is None:
             return {"provider": "", "available": False,
-                    "reason": "Choose a remote provider on the PC under Settings → Providers."}
-        av = ctl.provider_status.get(spec.id)
-        if av is not None and not av.ok:
-            return {"provider": spec.label, "available": False, "reason": f"{spec.label} is unavailable: {av.reason}"}
-        return {"provider": spec.label, "available": True, "reason": ""}
+                    "reason": "Choose the main agent on the PC under Settings → AI agents."}
+        reason = ctl.role_block_reason("main", persistence="saved")
+        return {"provider": providers.describe(spec, ctl.profile("main").effort), "available": not reason,
+                "reason": reason}
 
     def set_settings(self, default_approach=None, model=None):
-        """The default approach for new sessions, and the local model (one Ollama has installed)."""
+        """The default approach for new sessions. `model` is what earlier phone apps send to choose a local model."""
         ctl = self.ctl
         if default_approach is not None and not (isinstance(default_approach, str)
                                                  and approaches.is_known(default_approach)):
             raise ValueError("Unknown reflection approach.")
         if model is not None:
-            if not isinstance(model, str) or model not in ctl.available_models:
-                raise ValueError("Choose one of the models installed in Ollama on the PC.")
-            if ctl.pending is not None or ctl.review_job is not None:
-                raise RuntimeError("Wait for the reply or summary in progress before changing the model.")
+            raise ValueError("Reflection no longer runs a model on the PC. Agents are chosen there under Settings.")
         if default_approach is not None:
             ctl.set_default_approach(default_approach)
-        if model is not None and model != ctl.pref("model"):
-            ctl.set_pref("model", model)
-            ctl.model_status = "checking"
-            ctl.check_model()
         self.settings_changed()
         return self.settings()
 

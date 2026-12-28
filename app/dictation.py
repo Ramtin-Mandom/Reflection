@@ -211,7 +211,7 @@ class Transcriber:
 
     def transcribe(self, audio, token, language=None):
         """Text for 16 kHz mono audio. Checks `token` between segments (raises Cancelled)."""
-        from app.ollama_client import Cancelled
+        from app.cancel import Cancelled
         if not self.installed():
             raise EngineMissing("Download the speech model in Settings → Dictation first.")
         model = self._load()

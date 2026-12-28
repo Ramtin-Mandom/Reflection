@@ -78,7 +78,7 @@ class FakeSpeech:
         if self.gate is not None:
             while not self.gate.wait(0.01):
                 if token.cancelled:
-                    from app.ollama_client import Cancelled
+                    from app.cancel import Cancelled
                     raise Cancelled()
         return self.text
 
@@ -94,18 +94,10 @@ def settle(ctl, timeout=5):
     raise AssertionError("background work did not finish")
 
 
-class NoModel:
-    def list_models(self):
-        return []
-
-    def chat(self, *a, **kw):
-        raise AssertionError("dictation must never ask a model for a reply")
-
-
 @pytest.fixture
 def env(tmp_path):
     audio, events = FakeAudio(), []
-    ctl = Controller(str(tmp_path), listener=events.append, client=NoModel(), audio=lambda: audio,
+    ctl = Controller(str(tmp_path), listener=events.append, audio=lambda: audio,
                      transcriber=FakeSpeech)
     ctl.set_settings(feeling=Feeling.READY)
     yield ctl, audio, events
@@ -195,7 +187,7 @@ def test_selected_mic_is_saved_and_an_unplugged_one_is_reported(env, tmp_path):
     ctl, audio, _ = env
     assert ctl.mic_choice() == dictation.SYSTEM_DEFAULT
     ctl.set_mic("Microphone (USB microphone)")
-    again = Controller(str(tmp_path), client=NoModel(), audio=lambda: audio, transcriber=FakeSpeech)
+    again = Controller(str(tmp_path), audio=lambda: audio, transcriber=FakeSpeech)
     assert again.mic_choice() == "Microphone (USB microphone)"            # survives a restart
     again.shutdown()
     audio.devices = audio.devices[1:]                                     # unplugged

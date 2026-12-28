@@ -1,33 +1,54 @@
-# Personal reflection and follow-through
+# Reflection
 
-This is a plan for a private, Windows-first desktop app. A conversation can be useful on its own. When you end a session, what came out of it is saved into your contexts and goals, which later conversations use.
+Reflection is a local-first Windows app for conversations, reusable contexts and goals. The optional Android client uses the PC's saved data. Desktop development leads each milestone and Android catches up once the feature is approved.
+
+[Run the app](#running-the-app) · [Privacy and providers](#where-the-words-go) · [Android](#phone-access) · [Development workflow](#development-workflow) · [Roadmap](docs/roadmap.md)
 
 ## One session
 
 1. Choose **Tired**, **Deep**, and **Talk it through**, and optionally your **Study** context. The three controls are independent. Tired keeps each reply short. Deep lets you stay with one concern over several turns. You can change any control as you go.
-2. Start with “I keep putting off my practice sheet.” Replies use only your selected contexts and the goals in them, such as studying twice this week. A reply might say, “Getting started sounds tiring. What part feels hardest today?” You can pause here.
-3. Later you say, “Opening just the first question helped yesterday.” If you connect Schedule Maxing, the app can show whether tomorrow already looks busy. You decide to try one question for ten minutes tomorrow. In the first release nothing is written to the scheduler.
-4. Select **End session**. The app writes a detailed summary and adds what came out of the conversation to your Study context, for example “Opening just the first question helped.” There is nothing to approve. The Study context now carries it into future conversations, and **Undo** is there if you don't want it.
+2. Start with “I keep putting off my practice sheet.” The model uses recent chat and the contexts and goals in view. It might ask, “What part feels hardest today?” You can pause here.
+3. Later you say, “Opening just the first question helped yesterday.” You decide to try one question for ten minutes tomorrow. Schedule Maxing is not connected.
+4. Select **End session**. You see exactly what the sub-agent would read and allow it, or write the summary yourself. The result is saved in one step: a summary, and a dated entry in your Study context such as “Opening just the first question helped.” **Undo** is there if you don't want it.
 5. Next time, you can report “I opened the sheet but stopped there.” The Study context already holds what you learnt last time, and the end of this session adds today's part.
 
 ## Where the words go
 
-**Local only** is the default. Replies come from the model running on this computer (Ollama), and nothing leaves the device. Saved chats, contexts, goals and reviewed memories live in your private app folder. A **session-only** chat stays in working memory and is lost when the app closes unless you explicitly save selected items. If the model is unavailable, you can still write, review your goals and end the session manually.
+Saved chats, contexts, goals, check-ins and older reviewed memories live in your app folder on this computer. Session-only conversations stay in memory. Explicitly saved changes to shared records can survive closing the window. Slack delivery to Dot and the optional phone server are separate connections. Without any agent you can still write, check in, edit your contexts and history, review goals, end the session manually and open Help.
 
-**Remote-assisted** is a choice you make per session in the composer's mode menu, after picking a provider in **Settings → Providers**. For each remote turn:
+**AI replies on the PC come from the agents you choose in Settings → AI agents.** Each of the two rows has its own model and intensity:
 
-1. The model on this computer reads your message first and decides what it needs besides an answer: a message for Dot, a change to your goals, or nothing (see **How a message is handled** below). The app builds the request from your message, the selected contexts, the goals linked to them and any earlier turns the provider hasn't seen, as you wrote them, names and details included. When you asked for something, an **APP REQUEST** section tells the provider what to include.
-2. Before the first send, and again whenever the destination changes or a new source is included, you review that request. You can remove a context or edit any part. Nothing is sent until you choose **Send**. **Show what was sent last** in the mode menu, and **What was sent** under each remote message, show the exact request later.
-3. Only that request reaches the provider. It runs through the provider's own app on this computer with every tool, plugin and integration turned off, in an empty folder, so it has no access to Reflection's database, files, credentials or Schedule Maxing.
+- **Main agent** talks with you. Each session keeps one conversation with it.
+- **Sub-agent** is optional. It does small separate jobs: finding which of your selected contexts a message is about, checking for a request about a goal or Dot when a word suggests one, and reading a session after **End session**. Every job is a new conversation with no tools and no web search.
 
-In every remote-assisted chat, formal or yapping, the provider may search the web to answer (its only tool), for example when you ask about current events or sources. What it searches for is up to the model, based on the conversation you approved. Names and details are not hidden from the provider: read the preview, and remove or edit anything you don't want to share. What earlier turns sent stays in the provider's conversation even if you later remove a context or tag. If you decline, nothing is sent and your words stay in the composer, where you can reply locally or write without a reply. Remote-assisted chat works even when the local model is unavailable; fixed rules then decide what the message needs.
+Choosing an agent sends nothing. A provider chosen in an earlier version is only a suggestion until you select **Use this model**. New sessions on the PC then start with **AI replies**. The menu above the message box switches a session to **Writing only**. Sessions that were local before stay writing only until you turn AI replies on. For each message:
 
-| Provider | What it keeps |
+1. A local check for danger cues comes first and opens Help before anything else happens.
+2. If the session uses the sub-agent, you review its exact input: the message and the names of your selected contexts (and of goals, when it looks for a request). Allow it for the session or for one message, use all selected contexts instead, or go without background. Declining sends it nothing.
+3. The app picks short, dated excerpts from the matching contexts. Staying on a topic brings in a little more of its history each time, and changing the subject stops that. Goals linked to those contexts can be included. For a goal change the request can include **all goals outside Achievements**, including paused and closed ones.
+4. You review the main agent's request separately whenever its destination or any record in it is new. You can remove or edit parts. A context you remove stays out of the rest of the session. **What was sent**, **What was sent last** and **What the sub-agent received** show the exact text later.
+5. The installed client runs in an empty working folder. The app does not provide an OS-level isolation guarantee. See [the evidence and limits](docs/research/feasibility.md).
+
+Web search is off in reflection sessions unless you turn it on in Settings, and always available to the main agent in Yapping. Names and details are not hidden from the provider, so read the preview. What earlier turns sent stays in the provider's conversation even if you later remove a context. If you decline, your words stay in the composer.
+
+No language model runs on this computer any more, and Reflection doesn't need Ollama. If you installed it only for Reflection, you can remove it yourself. The app doesn't touch it. Dictation still recognises speech locally.
+
+| Provider | Storage considerations |
 | --- | --- |
-| Claude Opus 5.5 or Sonnet 5.5, medium effort (high in yapping sessions), through Claude Code | Claude Code keeps a plaintext transcript of the conversation on this computer (under `.claude\projects` in your user folder) for 30 days by default so it can be resumed. Anthropic keeps it according to your account: on consumer plans 30 days, or up to five years if you allow your chats to be used for training; on commercial plans 30 days by default. |
-| Codex GPT-6.2 Sol, medium reasoning, through the Codex app's command-line client | Codex keeps the conversation on this computer so it can be resumed. OpenAI's documentation does not state how long Codex conversations are kept or whether they are used for training when you sign in with ChatGPT, so Codex is not offered for session-only chats. |
+| Claude Opus 5.5 or Sonnet 5.5 via Claude Code | The client can retain a local conversation transcript for resume. Provider retention depends on the account and settings. |
+| Codex GPT-6.2 Sol via the Codex client | Conversations can persist outside Reflection. Codex is unavailable for session-only chats. |
 
-Each Reflection session has one provider conversation. Once something was sent, its provider stays fixed for that session, and reopening a saved session continues the same conversation. If that conversation can't be continued, the session becomes local only; the app never quietly starts a new one. **Session only** controls what Reflection stores; what happens on the provider's side depends on the provider. The help card works the same in every mode. A separate choice controls connecting to a hosted scheduler. Neither connection is required for journaling.
+Each Reflection session uses one provider conversation. After a send, the provider stays fixed. Reopening a saved session continues the same conversation. If continuation fails, the session becomes writing only. **Session only** controls Reflection's local storage. Check the installed client's settings and current account terms before sending. The offline help card remains available.
+
+## Contexts and their history
+
+Each context has two views. **Summary & recent** holds a short overview you write, the last few dated changes and the background text. **Full history** lists every entry in time order. You can add an entry, correct one that was wrong, record that something **has changed since** (the earlier entry stays true for its time), confirm, disagree, archive or delete. One entry can belong to several contexts. Text from before this version shows as undated background and isn't given invented dates. Entries added by End session say so and link to the conversation. Similar entries from different days can be grouped into a longer-lived note, which you can rename, confirm, disagree with or delete. An overview written by the sub-agent is labelled and never replaces yours.
+
+## Mental State
+
+**Mental State**, in the links at the bottom right, is a private timeline of how you feel. A check-in takes a few seconds: pick one or more feelings and, if you like, add a strength, your words, energy, hope, distress, what helped or a safety concern. Opposite feelings on one day are both kept. Days without an entry stay blank. You can backdate, edit and delete entries and view a day, week, month or any range up to a year. There are no scores, streaks or diagnoses.
+
+Check-ins work offline and no agent sees them. Two switches under **From your sessions** are off until you turn them on: adding the feeling you chose for a session, and letting the sub-agent look for feelings you stated outright when a session ends. Whatever it isn't sure about, and every safety concern, waits for you to confirm or delete it. If you turn on sharing there, up to three entries from the last seven days are offered when you ask about your mental state or tick them in the **Context** menu, and you review them every time. Safety concerns are never included. Ordinary exports leave the timeline out. **Export Mental State…** writes it to a separate file. Backups include it. Under **My plan for hard moments** you can write what helps and whom to reach, which then shows with Help. Nobody monitors entries, and the app can't reliably detect an emergency.
 
 ## Yapping mode
 
@@ -42,32 +63,34 @@ In a yapping session:
   You can change the style and depth during the session.
 - Add contexts under **Context** if you want background. They're sent as reference only and never changed. Goals aren't sent.
 - The model gets a short guide on laying out answers (the direct answer first, short paragraphs, one per person, book or period, accurate and fair on contested topics) plus the style and depth, and nothing about the app's workflow. In Debate it argues a side and says that it's arguing.
-- Replies come from the local model, or from Claude or Codex when you switch the session to **Remote-assisted** (bottom right of the composer), the same as in formal sessions. A remote yapping turn is just you and the model talking: the model gets the same short guide, style and depth, and is asked to list its sources at the end, and the request is your message as you wrote it, after any contexts you selected and earlier conversation the model hasn't seen, never your goals. The model may search the web to answer, thinks at high effort instead of medium, and its answer is plain text; links are moved to a Sources list at the end. You review it before the first send, and again whenever it would include something new.
-- Messages aren't routed (the local model doesn't read them first), so nothing goes to Dot and no goal changes are suggested, even if the remote answer tries to suggest some.
+- Replies come from the main agent at the intensity set for it. A yapping turn is just you and the main agent talking: the model gets the same short guide, style and depth, and is asked to list its sources at the end, and the request is your message as you wrote it, after any contexts you selected and earlier conversation the model hasn't seen, never your goals. The model may search the web to answer, and its answer is plain text; links are moved to a Sources list at the end. You review it before the first send, and again whenever it would include something new.
+- Messages aren't routed and the sub-agent never sees them, so nothing goes to Dot and no goal changes are suggested, even if the remote answer tries to suggest some.
 - The safety rules are the same as in formal sessions: the help card for danger cues, and no diagnosis or medication advice.
 - **Close session** writes nothing: no summary, no commit, and no changes to contexts or goals, so there's nothing to undo. The transcript stays saved (unless the session is session-only), and **Continue session** reopens it.
 
 ## Ending and continuing a session
 
-**End session** works like a commit, with nothing to approve item by item. The model on this computer reads the conversation and saves, all at once:
+**End session** pauses the session and shows what the sub-agent would read. Nothing is sent until you choose **Send and save the results**. There are up to three jobs, and you can turn each one off:
 
-- a **detailed summary**: several paragraphs on what you talked about, how you felt, what you decided or paused, next steps and open questions;
-- the **resolution for each context** the conversation touched, as a dated entry in your own voice, for example “6 Dec 2026: I booked the exam for 14 June. I'll revise chapter 4 first.” Only your existing contexts are updated; one change can go to several (an extra work shift to pay rent goes to both Work and Home);
-- a **note on each goal** it concerned, and the milestones you said are done.
+- **Summary**: the new part of the conversation and your open goals. It returns a detailed summary, a note on each goal it concerned and the milestones you said are done.
+- **New entries**: your own messages and the names of the selected contexts. It returns dated entries, each with the exact words they come from. The app drops an entry when those words aren't in your message. A reading of what you said, rather than your own statement, is marked **not confirmed**.
+- **Feelings**, only when you turned that on in Mental State: your messages that mention how you feel.
 
-The Session summary page shows exactly what was added. **Undo changes to contexts and goals** reverses it, except in a context you edited since, which keeps your text. Suggestion cards you didn't confirm in the chat are left out. A session-only chat asks once, **Save to this device** or **Don't save**, because your contexts are on this device. If the local model can't write the summary, you can retry, write it yourself, or end without one.
+If a new entry resembles earlier ones, or a context could get a fresh overview, a second review shows exactly which earlier entries would be read. You can skip it. The app then saves everything in one step, or nothing.
 
-The summary is always written on this computer, also in remote-assisted sessions. It takes about 15–20 seconds with qwen3.5:9b. It can still overstate a detail (for example “decided” where you said “might”); the context entries are short, so check them on the summary page.
+The Session summary page lists what was added and from which jobs. **Undo what was added** takes it back, except entries you changed since. Your own context text is never edited. Suggestion cards you didn't confirm in the chat are left out. If a job fails, the others are kept: try again, or save without it. You can always **Write summary myself** or **End without a summary**, also without any agent. A session-only chat asks once more, **Save to this device** or **Don't save**, because your contexts are on this device.
 
-The session isn't closed for good: open it again and choose **Continue session** to keep talking. In a remote-assisted session the same Claude or Codex conversation continues. The next **End session** covers only what came after the last one, and its summary is added after the earlier summary.
+The sub-agent can miss something or overstate it, so read the entries on the summary page. How well real providers do this hasn't been measured. See [what was measured](docs/research/personal_model_measurements.md).
 
-Replies use only your contexts and goals: the contexts you select for the session, and the goals linked to them (or your pinned goal when none is selected). Memory saved by earlier versions isn't used any more; you can still see and delete it under Settings → Privacy & storage.
+The session isn't closed for good: open it again and choose **Continue session** to keep talking. In a session with AI replies the same Claude or Codex conversation continues. The next **End session** covers only what came after the last one, and its summary is added after the earlier summary.
+
+For ordinary formal replies the app uses recent turns, excerpts of selected contexts and linked goals, or the pinned goal when no context is selected. Request matching can use the wider catalog. Earlier reviewed memories are still available under Settings → Privacy & storage and no longer enter prompts.
 
 In the composer, **Enter** sends. **Shift+Enter** or **Ctrl+Shift+Enter** starts a new line.
 
 ## Asking for changes in the chat
 
-You can ask for changes to your goals in your own words, in local and remote-assisted chats alike:
+You can ask for changes to your goals in your own words:
 
 | You say, for example | The app offers |
 | --- | --- |
@@ -81,35 +104,35 @@ You can ask for changes to your goals in your own words, in local and remote-ass
 | “Delete the reading goal” | Deleting it, after a second confirmation that says what goes with it. |
 | “Note on my running goal: ran 3 km” | A dated note. |
 | “Add to my Study context that the exam moved to June” | A context addition, saved when you choose **Add to context**. |
-| “I'm exhausted, put a rest day on my calendar for Friday” / “Send this to Dot: …” | A message for Dot, sent to Dot right away (see Send to Dot below). |
+| “I'm exhausted, put a rest day on my calendar for Friday” / “Send this to Dot: …” | A message for Dot, shown on a card for you to send (see Send to Dot below). |
 
-Each change is a card under the answer, and nothing changes until you confirm it. The answer mentions the card in a sentence. If the answer leaves out the change you asked for, a card says so; ask again, or make it on the Goals page.
+Goal and context proposals wait for confirmation. A missing requested change can produce a notice. A message for Dot is a separate action. On the PC it waits for your click. For a message from the phone it is sent immediately when Slack is configured.
 
 ### How a message is handled
 
-The model on this computer is the go-between for you, the model that answers, the app and Dot. For every message:
+Formal sessions use three steps. Yapping skips routing.
 
-1. **Route.** A quick check on this computer skips messages that don't mention a goal, milestone, note or context, the name of one of your goals or milestones, or Dot, a schedule, calendar or reminder: they get a normal answer with no extra step. For the rest, the local model reads the message and your goal list and decides what it needs besides an answer: **Dot** (something to pass to Dot) and/or **goals** (a change to your goals, milestones, notes or contexts). It has to quote the words in your message that ask for it, and the app checks the quote is really yours, so “my calendar is a mess” doesn't count. Clear commands such as “send this to Dot”, “put … on my calendar” or “pause my running goal” always count; when the local model is unavailable, fixed rules decide.
-2. **Ask.** The answering model is Claude or Codex in a remote-assisted chat, or the local model in a local chat. It gets the instruction for what was routed, with your quoted request, and answers in one fixed format: `answer` (what you read), `dot` (the message for Dot) and `proposals` (the changes, naming goals by their labels G1, M1, C1). Claude Code and Codex enforce that format, and so does Ollama.
-3. **Split.** The app takes the output apart without a model: the answer goes into the chat, the Dot part goes to Slack (see Send to Dot below), and each proposal becomes a card you confirm. A part that wasn't asked for is dropped, so an answer can't message Dot or delete a goal on its own initiative. If the answer leaves out the message for Dot, your own quoted request is sent instead; a missing goal change becomes a notice. If the local model breaks the format, it answers again in plain text and the same rules apply.
+1. **Route.** A quick check on this computer skips messages that don't mention a goal, milestone, note or context, the name of one of your goals or milestones, or Dot, a schedule, calendar or reminder: they get a normal answer with no extra step. For the rest, the sub-agent reads the message and the names of the goals in view, with your permission, and decides what it needs besides an answer: **Dot** (something to pass to Dot) and/or **goals** (a change to your goals, milestones, notes or contexts). It has to quote the words in your message that ask for it, and the app checks the quote is really yours, so “my calendar is a mess” doesn't count. Clear commands such as “send this to Dot”, “put … on my calendar” or “pause my running goal” always count; without a sub-agent, and in turns from the phone, only those count.
+2. **Ask.** The main agent returns `answer`, `dot` and `proposals`. The app matches changes to known labels such as G1, M1 and C1.
+3. **Split.** The app displays the answer and turns valid changes into cards. A remote answer can suggest limited changes on its own. Dot delivery and destructive goal requests require routing. If the message for Dot is missing, the app can send the quoted request instead.
 
-On synthetic tests with qwen3.5:9b, the router routed 32 of 32 tuning phrasings, 20 of 20 held-out phrasings and 14 of 14 messages about Dot as expected, with no false positives on plain talk, in about 0.6 s per message (`tools\eval_requests.py --set tuning|held-out|dot`; add `--answer` to see the local model's answer and message for Dot). In local chats the 9-billion-parameter model's wording for Dot varies more than Claude's or Codex's would: it sometimes reuses your own words or adds a detail such as a reminder time.
+The sub-agent's routing hasn't been measured with real providers. The fixed rules alone found 23 of 32 tuning phrasings, 15 of 20 held-out phrasings and 12 of 14 messages about Dot, with no false positives on plain talk. What they miss is mostly reports such as “I bought the shoes”, where the main agent can still suggest the milestone itself. Run `tools\eval_requests.py` to repeat this, and add `--sub claude-sonnet-5-5` to test a real sub-agent with the same made-up messages.
 
 ## Voice dictation
 
 Click the microphone button (**Dictate**) next to **Write without a reply** and speak. A bar shows **● Recording** with a timer; click the button again (it shows a stop square: **Stop dictation**) when you're done, or **Cancel** to throw the recording away and keep your draft as it was. The words are added to your draft at the cursor, and anything you type meanwhile is kept. Dictation never sends anything: edit the text, then press **Send** as usual, and it follows the same privacy path as typed text.
 
-Speech is recognised on this computer by Whisper (faster-whisper), a dedicated speech recognizer. The local chat model can't do it: `qwen3.5:9b` is text and vision only. Audio stays in memory, the microphone is released the moment you stop or cancel, the recording is discarded right after transcription, and neither audio nor text is logged. A recording stops by itself after five minutes.
+Speech is recognised on this computer by Whisper (faster-whisper), a dedicated speech recognizer. Audio stays in memory, the microphone is released the moment you stop or cancel, the recording is discarded right after transcription, and neither audio nor text is logged. A recording stops by itself after five minutes.
 
-**Setup (once):** Settings → Dictation → **Download speech model**. This downloads the multilingual Whisper *small* model, about 485 MB, from Hugging Face into the app's data folder. After that dictation works offline. Setting the language under **Language** makes it faster (about 2 s for 7 s of speech, against 3.7 s with automatic detection, measured on this computer). It runs on the CPU by default, so it works while the chat model fills the GPU (on an 8 GB card like the 3060 Ti); **GPU** is an option when NVIDIA's CUDA libraries are installed, and falls back to the CPU if they aren't. Pick a microphone under **Microphone** (**System default** until you choose). The choice is remembered by name; if that microphone is unplugged, the app says so before recording and you can pick another.
+**Setup (once):** Settings → Dictation → **Download speech model**. This downloads the multilingual Whisper *small* model, about 485 MB, from Hugging Face into the app's data folder. After that dictation works offline. Setting the language under **Language** makes it faster (about 2 s for 7 s of speech, against 3.7 s with automatic detection, measured on this computer). It runs on the CPU by default. **GPU** is an option when NVIDIA's CUDA libraries are installed, and falls back to the CPU if they aren't. Pick a microphone under **Microphone** (**System default** until you choose). The choice is remembered by name; if that microphone is unplugged, the app says so before recording and you can pick another.
 
 **Check it yourself on Windows:** choose your microphone in Settings → Dictation. Type “Today I felt ” in the message box, click the microphone button, say “calmer than yesterday”, and click it again to stop. The words appear after “felt”. Edit them, and confirm that nothing appears in the conversation and no reply starts until you press **Send**.
 
 ## Send to Dot
 
-Dot is your scheduling assistant in Slack. Ask for it in the middle of a chat, in your own words and alongside anything else you're saying: “I'm wiped out this week, put a rest day on my calendar for Friday”, “remind me to call the dentist tomorrow at 9”, or “send this to Dot: Hello Dot”. You get the normal answer to everything you said, and the message for Dot is sent to your DM with Dot straight away.
+Dot is your scheduling assistant in Slack. Ask for it in the middle of a chat, in your own words and alongside anything else you're saying: “I'm wiped out this week, put a rest day on my calendar for Friday”, “remind me to call the dentist tomorrow at 9”, or “send this to Dot: Hello Dot”. You get the normal answer to everything you said, and a card with the message for Dot. **Send to Dot** on the card posts it to your DM with Dot. A request from the phone is posted straight away.
 
-How it works: the local model sees that the message has a request for Dot (step 1 above). The answering model (Claude or Codex in a remote-assisted chat, the local model in a local chat) writes its answer and, separately, the message for Dot, in the user's voice with only what Dot needs: what, when, how long. The app splits the two, shows the answer, and posts exactly the Dot part, as you, to your Slack DM with Dot: never the conversation, contexts, goals or notes. A **Message for Dot** card under the answer shows that text and how the send went. Reflection doesn't read Slack.
+How it works: the app finds the request for Dot (step 1 above). The main agent writes its answer and, separately, the message for Dot, in the user's voice with only what Dot needs: what, when, how long. The app splits the two, shows the answer, and posts exactly the Dot part, as you, to your Slack DM with Dot: never the conversation, contexts, goals or notes. A **Message for Dot** card under the answer shows that text and how the send went. Reflection doesn't read Slack.
 
 **Known issue (2026-12-07):** Dot doesn't act on messages the app posts. A message posted through Slack's API reaches Dot's DM (or a channel, where a test @mention also arrived) and shows as written by you, but Slack marks it as sent by an app, and Dot ignores app-posted messages: it only starts a turn for messages you type. So **Sent to Dot** means Slack delivered it, not that Dot acted on it. Until Dot accepts messages from your Reflection Slack app (a change in Dot's own backend: allow messages from your user ID posted through that app), use **Copy and open Slack** on the card and paste the message yourself.
 
@@ -136,13 +159,13 @@ If the answer leaves out the message for Dot, your own words that asked for it a
 ## Phone access
 
 Use Reflection from the phone app (`android-app/`) while everything stays on this computer. After logging in, the phone works on the PC's data:
-- **Talk**: chat with the local model, with feeling, depth, reflection approach and contexts under **Session options**, **Rename session**, and **End session**. Goal-change cards under a reply work as on the PC: accept, dismiss or close them; a note can be edited before saving, and a new goal suggested without a context gets one here. Adjusting a goal change (**Adjust…**) and sending a message for Dot again stay on the PC; the phone shows where Dot's message stands.
+- **Talk**: chat with the main agent (choose **Remote** under **Replies from**), with feeling, depth, reflection approach and contexts under **Session options**, **Rename session**, and **End session**. Goal-change cards under a reply work as on the PC: accept, dismiss or close them; a note can be edited before saving, and a new goal suggested without a context gets one here. Adjusting a goal change (**Adjust…**) and sending a message for Dot again stay on the PC; the phone shows where Dot's message stands.
 - **Sessions**: your saved sessions by name. Open one to continue it on Talk, or start a **New session**.
 - **Goals**: your active goals, Achievements and contexts. Tick a milestone to mark it met; when every milestone is met, the phone offers **Complete goal**. **New goal**, **Add milestone**, **Add note** (progress, note or setback), **New context** and **Edit** on a context save on the PC. If the context changed on the PC while you edited it, the phone says so and you edit it again.
 - **Summary**: what End session saved, with **Undo changes to contexts and goals**, **Continue session** and **New session**.
-- **Settings**: the PC's default reflection approach for new sessions, the local model (one of those installed in Ollama on the PC), and **Log out**.
+- **Settings**: the PC's default reflection approach for new sessions and **Log out**. The local model shown there no longer exists on the PC.
 
-End session runs the same commit as on the PC. The phone keeps nothing: the login and everything it fetched are kept in memory only, and are gone when the app closes.
+**End session** on the phone ends the session, and you finish it on the PC: the review of what the sub-agent reads is shown only there. The phone keeps nothing: the login and everything it fetched are kept in memory only, and are gone when the app closes.
 
 **Setup on the PC:** Settings → **Phone access** → enter a username and a password (at least 8 characters, typed twice) → **Create account** → **Start phone server**. The section shows the address to type into the phone, for example `http://192.168.1.20:8765`. Windows may ask whether to allow Reflection on private networks the first time; allow it. **Stop phone server** logs every phone out, and so does closing the app.
 
@@ -153,44 +176,47 @@ Good to know:
 - The password is stored as a salted PBKDF2 hash in Windows Credential Manager (`Reflection:phone_account`), never in the database, exports or backups.
 - The connection is plain HTTP, so use it on your own Wi-Fi. From elsewhere, put the PC and the phone on an encrypted private network such as [Tailscale](https://tailscale.com) and use the PC's Tailscale address. Don't forward the port on your router.
 - The phone sees saved sessions only; session-only chats stay on the PC.
-- **Remote models from the phone.** Under Session options → **Replies from**, choose **Local model on your PC** or **Remote** (the provider chosen on the PC under Settings → Providers). For a remote turn, the PC builds the request exactly as it does for its own messages. When it needs your review (the first send, or when it would include something new), the request appears on the phone: leave out any context, goal or earlier-conversation block, then **Send** or **Cancel**. Cancel returns the message to the composer, and nothing is sent. Then the PC sends the request to Claude or Codex and the reply appears as usual. The PC window doesn't open its own review for requests from the phone.
-- Deleting sessions, goals, milestones, notes and contexts happens on the PC, as do adjusting a suggested goal change and pausing or editing a goal. So do the settings that hold credentials or touch files: Phone access, Send to Dot, remote providers, export, backup and restore.
+- **Remote models from the phone.** Under Session options → **Replies from**, choose **Remote** (the main agent, once confirmed on the PC under Settings → AI agents). The installed phone app still offers **Local model on your PC**, and starts new sessions with it. A message sent that way is refused with an explanation, nothing is saved or sent, and it is never passed on to the main agent instead. For a remote turn, the PC builds the request without a sub-agent, because the phone can't show that review: it uses short excerpts of every selected context. When it needs your review (the first send, or when it would include something new), the request appears on the phone: leave out any context, goal or earlier-conversation block, then **Send** or **Cancel**. Cancel returns the message to the composer, and nothing is sent. Then the PC sends the request to Claude or Codex and the reply appears as usual. The PC window doesn't open its own review for requests from the phone.
+- The PC handles direct deletion, goal adjustment, credentials, file operations, backup and restore. **Chat cards are an exception.** The phone can confirm a goal deletion or accept a change that removes milestones. See [Android differences](android-app/README.md#not-on-the-phone-yet) and the [open policy issue](docs/feature_parity.md#destructive-cards).
 - When the phone talks in a session, the PC window switches to that session, so both show the same chat. One reply is prepared at a time across the PC and the phone.
 
-**Check it yourself:** start the phone server, log in from the phone on the same Wi-Fi, open a session on the Sessions tab, send a message on Talk and wait for the reply. The PC window shows the same turns. Then **End session** on the phone. The summary appears on the Summary tab, and the session shows as saved on the PC with its context updates. Tick a milestone on Goals, and the PC's progress panel shows it.
+**Check it yourself:** start the phone server, log in from the phone on the same Wi-Fi, open a session on the Sessions tab, choose **Remote** under **Replies from**, send a message on Talk and wait for the reply. The PC window shows the same turns. Then **End session** on the phone and finish the review on the PC. The summary then appears on the Summary tab. Tick a milestone on Goals, and the PC's progress panel shows it.
 
 ## Contexts, goals and Achievements
 
-- **Contexts** are short documents about parts of your life, such as Study, Work or Family, in your own words. Pick one or more for a session from **Context (n)** above the composer; they appear as tags you can remove with ✕. A chat works fine with none. Selected contexts are used in local and remote replies. Manage them under **Contexts** in the right panel.
-- **Context updates.** Each context is brought up to date when you end a session (see above), or straight away when you ask for it in the chat.
-- **Goals** belong to one or more contexts and are stored once, so every context shows the same progress. Each goal has milestones with an observable way to tell they're done, optional dated notes (note, progress or setback), and is active until completed. Progress is counted from milestones you confirm, for example **2 of 4 milestones met**. In remote-assisted chat the reflection side can suggest a new goal (**Accept**, **Adjust**, **Dismiss**), a change to an existing goal, a met milestone (**Confirm**, **Not yet**) or a note; nothing is saved until you accept. Setbacks are notes; a met milestone only reopens when you untick it yourself. In local chat these suggestions come from the end-of-session review.
+- **Contexts** are short documents about parts of your life, such as Study, Work or Family, in your own words. Pick one or more for a session from **Context (n)** above the composer; they appear as tags you can remove with ✕. A chat works fine with none. Manage them under **Contexts** in the right panel.
+- **Context updates.** New entries are added when you end a session (see above), or straight away when you ask for it in the chat.
+- **Goals** belong to one or more contexts and are stored once, so every context shows the same progress. Each goal has milestones with an observable way to tell they're done, optional dated notes (note, progress or setback), and is active until completed. Progress is counted from milestones you confirm, for example **2 of 4 milestones met**. In a chat the main agent can suggest a new goal (**Accept**, **Adjust**, **Dismiss**), a change to an existing goal, a met milestone (**Confirm**, **Not yet**) or a note; nothing is saved until you accept. Setbacks are notes; a met milestone only reopens when you untick it yourself.
 - **Changing a goal in chat.** Ask, for example, to turn a 5k goal into a 10k. The suggestion shows each change against the goal as it is now: a new title or outcome, and milestones to add, reword or remove. Choose **Accept change**, **Adjust…** to edit it first, or **Dismiss**. A reworded milestone keeps its met or open status. If a milestone it names was removed since, or the goal was completed, it can't be applied. You can always edit a goal yourself on the Goals page.
 - **Achievements.** When every milestone of a goal is met, the app offers to complete it. Completed goals move to **Achievements** in the right panel, with their completion date, milestones, notes and contexts, and leave the active list and reply context.
 - **Deleting.** Deleting a context removes its text from this computer. Goals linked to it keep their milestones and notes but lose the link, and sessions stop including it. A context that is an active goal's only context can't be deleted until the goal is linked to another one. Deleting can't take back anything already sent to a provider. Deleting a chat leaves context changes, goals and milestone updates you approved from it in place.
 
 The app supports self-guided reflection and planning. For diagnosis or medication questions it can help you write down observations or questions to discuss with a qualified clinician. If you indicate immediate danger, the app offers brief, locally available guidance to seek immediate human help. You control whether to contact anyone.
 
-## First release
+## Current scope
 
-The usable MVP includes local chat, pause/resume, all five feeling labels and three depths, ten guided reflection approaches, end-of-session commits to contexts and goals, editable goals and progress, and optional read-only Schedule Maxing context. Remote adapters depend on proving their isolation. Approved scheduler writes can follow.
+The 0.2 milestone is in progress. AI replies from agents you choose, reusable contexts with a history, Mental State check-ins, goals, summaries, undo and companion phone access are implemented. [Schedule Maxing remains deferred](docs/roadmap.md). The Slack integration is separate.
 
 The guided reflection approaches are **Talk it through** (person-centered, the default), **Examine a thought** (CBT-informed), **Reconnect with what matters** (ACT-informed), **Find a next step** (solution-focused), **Try a small activity** (behavioral activation), **Think through a change** (motivational interviewing), **Explore your story** (narrative), **Practice a skill** (DBT-informed skills), **Explore meaning and choices** (existential) and **Notice recurring patterns** (psychodynamic-informed). They shape the kind of questions you're asked. They are not therapy, and any exercise stays optional.
 
 ## Running the app
 
-Everything above works except the Schedule Maxing connection.
+For a source checkout, follow [local setup](docs/development.md#local-setup) first. Use a synthetic profile for development.
 
-1. Install [Ollama](https://ollama.com) and pull a model, for example `ollama pull qwen3.5:9b`. Without a model you can still write, review goals and end sessions manually.
+1. For AI replies, sign in once to Claude Code (`claude`) or to the Codex app. Without either you can still write, check in and end sessions by hand.
 2. Start `dist\Reflection.exe`, or run `.venv\Scripts\python -m app` from source.
 3. Data is stored in `%LOCALAPPDATA%\Reflection\reflection.db`. Settings → Privacy & storage has export, backup and restore. To delete a chat, right-click it in the session list.
 4. Choose the default reflection approach in **Settings → Sessions**. New sessions start with it, and a resumed session keeps the approach it was saved with. To change it for one session, open **Session options → Reflection approach**. The change applies from your next message. A reply that is already being prepared keeps the approach it started with.
-5. Optional remote-assisted chat: sign in once to Claude Code (`claude`) or to the Codex app, then choose the provider in **Settings → Providers**, which shows whether each one is available and why not. It works without the Ollama model; fixed rules then route each message.
+5. Choose a main agent, and a sub-agent if you want one, in **Settings → AI agents**. It shows whether each one is available and why not, and **Test connection** tries it with a made-up message.
 
-Developer commands are listed in [AGENTS.md](AGENTS.md). The local-worker experiment that produced part of the code is described in [worker_performance.md](docs/research/worker_performance.md).
+## Development workflow
 
-- [Roadmap and acceptance criteria](docs/roadmap.md)
-- [First milestone feasibility worksheet](docs/research/feasibility.md)
-- [Architecture, data flows and integration contract](docs/architecture.md)
-- [Decisions, sources and feasibility checks](docs/decision.md)
-- [Desktop layout and interaction design](docs/UI%20design.md)
-- [Visual asset inventory and theme previews](logos/README.md)
+We built the Windows app with Python, Tk/ttk and SQLite, then connected an Expo and React Native client through the PC's HTTP API. The PC handles storage, model calls and shared rules. For example, marking a milestone complete on Android uses the same logic as clicking it on the desktop.
+
+1. **Build on desktop first.** Try the feature with synthetic data, refine the interaction and run [focused checks](docs/development.md) for the behavior that changed. Reuse passing results until the relevant code or inputs change.
+2. **Keep existing phones working.** When shared behavior changes, check the affected API path against the existing client and record any Android gap in the [feature ledger](docs/feature_parity.md).
+3. **Sync at an approved milestone.** Port the settled features together, adapt them for touch and [verify the desktop and Android builds together](docs/mobile_app_synchornization.md). Record which versions worked and any remaining gaps.
+
+We use AI coding assistants for implementation, debugging and UI review. The [project instructions](AGENTS.md) and [local skills](docs/README.md#project-local-skills) keep those tasks scoped. Milestone approval stays with the developer.
+
+**Current status.** Both apps exist. The phone API does not automatically check build compatibility, and we have yet to record the first verified release pair.
