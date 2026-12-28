@@ -1,6 +1,8 @@
 # Milestone 1 feasibility record
 
-**Status: partly tested** (offline model, local redaction, Claude Code and Codex pass for the configurations recorded below; Schedule Maxing untested). Use this worksheet to decide which routes can enter implementation on the target Windows machine. The existing CLI flags and Schedule Maxing source findings are recorded in the [decision record](decision.md). The checks below collect the runtime evidence those findings leave open.
+**Status: partly tested** (offline model, local redaction, Claude Code and Codex pass for the configurations recorded below; Schedule Maxing untested). Use this worksheet to decide which routes can enter implementation on the target Windows machine. The existing CLI flags and Schedule Maxing source findings are recorded in the [decision record](../decision.md). The checks below collect the runtime evidence those findings leave open.
+
+These are historical probes. Redaction was removed and remote web search was enabled afterwards. The observations below cannot establish current client isolation or provider policies. See [current architecture](../architecture.md) for runtime behavior.
 
 ## Record a run
 

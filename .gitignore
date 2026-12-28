@@ -12,5 +12,5 @@ dist/
 *.restore
 reflection-export*
 
-# Local worker run logs (paths and generated code); summaries go in worker_performance.md
+# Local worker run logs (paths and generated code); summaries go in docs/research/worker_performance.md
 worker_logs/

@@ -19,7 +19,7 @@ During development, run focused unit checks on the changed logic. At each comple
 
 | Milestone | Status |
 | --- | --- |
-| 1. Feasibility | Offline model latency measured and passing with Ollama ([feasibility.md](feasibility.md)). Remote CLI isolation and Schedule Maxing profiles are untested. |
+| 1. Feasibility | Offline model latency measured and passing with Ollama ([feasibility.md](research/feasibility.md)). Remote CLI isolation and Schedule Maxing profiles are untested. |
 | 2. Local chat | Done: composer, saved and session-only modes, turn IDs, route label, context picker, Stop, retry or edit, draft autosave and resume, writing without a reply, and the help card. The danger, dosage and diagnosis checks run locally with automated fixtures. The manual check with networking disconnected has not been run. |
 | 3. End and review | Done: frozen revisions, persisted drafts, atomic commit with replay, return to chat, writing the summary yourself, and closing without a summary. Since 2026-12-06 End session is a commit with no per-item review: the local model writes a detailed summary and each context's and goal's update, saved in one transaction with Undo (schema 4); **Continue session** reopens the session in the same provider conversation, and the next commit covers only later turns. Measured with qwen3.5:9b on a synthetic ten-turn chat: 255–375-word summaries, all three contexts updated correctly in three runs, 16–19 s. Automated crash-injection tests are not written yet. |
 | 4. Goals and progress | Done: goal editor, pinning, dated progress and setbacks, next step, scoped deletion with preview, JSON and Markdown export, backup and verified restore. |
@@ -36,7 +36,7 @@ During development, run focused unit checks on the changed logic. At each comple
 
 ## Provider feasibility check
 
-Record observations for both provider and scheduler checks in the [milestone 1 feasibility worksheet](feasibility.md). Keep source-inspected features and measured outcomes distinguishable when deciding which routes to enable.
+Record observations for both provider and scheduler checks in the [milestone 1 feasibility worksheet](research/feasibility.md). Keep source-inspected features and measured outcomes distinguishable when deciding which routes to enable.
 
 Benchmark a locally loaded model with external network blocked on the intended hardware. Record peak memory, time to first reply and cancellation latency alongside human review of short-turn listening and summary fidelity. Start with a target of a first reply within 15 seconds and cancellation feedback within one second. If unsuitable, try a smaller licensed model and repeat. Manual journaling can ship separately while chat remains pending.
 

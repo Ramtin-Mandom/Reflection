@@ -1,41 +1,8 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+# Reflection Android
 
-## Expo has changed — do not trust your training data
+Follow [root instructions](../AGENTS.md). Work here for requested Android changes or an approved [sync](../docs/mobile_app_synchornization.md). Check [feature parity](../docs/feature_parity.md) for scope and intentional PC-only operations.
 
-Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
-
-1. Read the major version of the `expo` package in `package.json`.
-2. Fetch the matching versioned docs: `https://docs.expo.dev/versions/v<major>.0.0/`
-3. For anything else, fetch https://docs.expo.dev/llms.txt — an index of all Expo docs with corrections to common LLM misconceptions. Follow its links to the specific page you need; never answer from memory.
-
-## Commands
-
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
-
-```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
-npx expo-doctor             # diagnose dependency and config issues
-npx expo install --fix      # fix incompatible package versions
-```
-
-Run lint and typecheck before declaring any task done.
-
-## Navigation & Routing
-
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
-
-## Building with EAS
-
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
-Docs: https://docs.expo.dev/eas/index.md
-
-## Rules
-
-- If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
-- Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+- Use npm from `android-app/`. Check the Expo major in `package.json` before changing Expo, EAS or React Native APIs. Consult the matching [Expo SDK reference](https://docs.expo.dev/versions/v58.0.0/) for the affected API. Use `npx expo install` for Expo dependencies and config plugins for native changes. Keep generated native folders out of source control.
+- Keep Expo Router files in `src/app/`, screen bodies in `src/screens/`, shared controls in `src/components/`, PC requests in `src/pc/client.ts` and session state in `src/state/reflection-store.tsx`. Keep login and fetched data in memory. The PC owns persistence, consent and model calls.
+- Match the desktop outcome with touch controls. Preserve drafts, reading position, accessibility and recovery after a lost connection. Check older PC responses before relying on a new field.
+- For code, lint changed files once, e.g. `npx eslint src/screens/talk.tsx`. Use `npx tsc --noEmit` once for changed types, shared contracts, cross-file changes or milestone integration. Run Expo Doctor only for dependency, SDK or config issues. Docs-only edits need no app checks. No automatic builds, uploads, publishing or E2E.

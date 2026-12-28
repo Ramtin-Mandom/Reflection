@@ -119,7 +119,7 @@ When the summary is ready, a saved session is committed at once and the status l
 
 ## Appearance and input
 
-Use the [asset inventory and theme previews](logos/README.md) when choosing files. Select the light or dark variant for the surface underneath it. The app mark stands alone until a product name is confirmed. The feeling selector pairs each icon with its text label. Reserve the session-complete illustration for a finished review; an interrupted save keeps the review and its recovery action visible.
+Use the [asset inventory and theme previews](../logos/README.md) when choosing files. Select the light or dark variant for the surface underneath it. The app mark stands alone until a product name is confirmed. The feeling selector pairs each icon with its text label. Reserve the session-complete illustration for a finished review; an interrupted save keeps the review and its recovery action visible.
 
 Default to **Light**. Settings → Appearance changes the theme immediately while preserving input and focus. Use flat surfaces, 1 px borders on fields, a 6 px corner radius where supported, and a solid accent fill only for the primary action in each region. Space adjacent controls by 8 px, groups by 16 px and speaker turns by 24 px. Prefer native rectangular controls where a custom shape would compromise accessibility.
 

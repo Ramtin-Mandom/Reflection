@@ -1,5 +1,7 @@
 # Job tracker performance improvements
 
+Historical results for a separate Tk application. See [Reflection measurements](../frontend_method.md#earlier-isolated-comparison) for the local comparison. Use this note when profiling similar symptoms.
+
 The Job tracker felt slow: clicking a job, scrolling the list, resizing the window and dragging the divider
 all stuttered or froze. With only 15 tracked jobs the data layer was never the problem. Reading the database,
 the details cache and the background reader and writer threads together cost a few milliseconds. Almost all

@@ -2,6 +2,14 @@
 
 @AGENTS.md
 
+For requests to execute an existing plan, use [implement](.agents/skills/implement/SKILL.md). The project command is `/implement "path to plan.md"` with an optional phase. Load the other [repository skills](.agents/skills/) only for relevant UI review, phone synchronization or diagnosis. For phone work also read [Android instructions](android-app/AGENTS.md).
+
+Use `/wrap` for an explicit [local commit and PR handoff](.agents/skills/wrap/SKILL.md). Keep implementation and wrapping separate. Print the push command without executing it.
+
+## Attribution
+
+Do not credit Claude or Claude Code as an author, co-author or contributor. Omit AI attribution from commit messages (including `Co-authored-by` trailers), pull requests and contributor lists. Preserve existing human credits.
+
 ## Local worker
 
 When I say **use worker**, invoke the installed `local-worker` skill for suitable parts of the task, using the local Ollama model `qwen3.5:9b` to save Claude credits. Follow the skill's `SKILL.md` for exit codes, review and escalation. Claude owns the task, tests, review and final result.
@@ -20,5 +28,5 @@ When I say **use worker**, invoke the installed `local-worker` skill for suitabl
 
    Pass as `--context` the file being edited and the project modules the new code imports. For a large module, pass only the lines needed: `--context app/db.py:40-75` or `--context-grep "CREATE TABLE goals" app/db.py`. Use the same path for `--out` when editing an existing file. Use the task name as `--label`. Summarize the log with `.venv\Scripts\python tools\worker_report.py`.
 
-4. Read the full change even when the worker passes, starting with the report's `REVIEW FLAGS`, fix what is needed, and rerun the focused unit tests. Never weaken a test. If both models fail, fix it directly or implement it yourself, and rewrite the spec first when the report says `LIKELY SPEC PROBLEM`. Keep worker execution on local Ollama with no hosted fallback. If the skill or Ollama is unavailable, finish directly and report the blocker.
+4. Read the full change even when the worker passes, starting with the report's `REVIEW FLAGS`, fix what is needed, and rerun only checks affected by the fix. Reuse the worker’s passing results when the inputs are unchanged. Never weaken a test. If both models fail, fix it directly or implement it yourself, and rewrite the spec first when the report says `LIKELY SPEC PROBLEM`. Keep worker execution on local Ollama with no hosted fallback. If the skill or Ollama is unavailable, finish directly and report the blocker.
 5. Report what was delegated, whether the worker passed, what Claude changed or verified, and where the result was saved. The testing rules in `AGENTS.md` still apply at every stage.

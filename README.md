@@ -186,11 +186,11 @@ Everything above works except the Schedule Maxing connection.
 4. Choose the default reflection approach in **Settings → Sessions**. New sessions start with it, and a resumed session keeps the approach it was saved with. To change it for one session, open **Session options → Reflection approach**. The change applies from your next message. A reply that is already being prepared keeps the approach it started with.
 5. Optional remote-assisted chat: sign in once to Claude Code (`claude`) or to the Codex app, then choose the provider in **Settings → Providers**, which shows whether each one is available and why not. It works without the Ollama model; fixed rules then route each message.
 
-Developer commands are listed in [AGENTS.md](AGENTS.md). The local-worker experiment that produced part of the code is described in [worker_performance.md](worker_performance.md).
+Developer commands are listed in [AGENTS.md](AGENTS.md). The local-worker experiment that produced part of the code is described in [worker_performance.md](docs/research/worker_performance.md).
 
-- [Roadmap and acceptance criteria](roadmap.md)
-- [First milestone feasibility worksheet](feasibility.md)
-- [Architecture, data flows and integration contract](architecture.md)
-- [Decisions, sources and feasibility checks](decision.md)
-- [Desktop layout and interaction design](UI%20design.md)
+- [Roadmap and acceptance criteria](docs/roadmap.md)
+- [First milestone feasibility worksheet](docs/research/feasibility.md)
+- [Architecture, data flows and integration contract](docs/architecture.md)
+- [Decisions, sources and feasibility checks](docs/decision.md)
+- [Desktop layout and interaction design](docs/UI%20design.md)
 - [Visual asset inventory and theme previews](logos/README.md)

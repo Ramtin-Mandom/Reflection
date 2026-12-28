@@ -1,5 +1,7 @@
 # Local worker performance: building version 0.1.0
 
+Historical local-worker evaluation. Commands refer to the Reflection repository root. Use the [current worker instructions](../../CLAUDE.md) only when requested.
+
 This note covers what happened when routine coding for the first version was delegated to local Ollama models through the `local-worker` skill. Claude supervised: it wrote the tests and specifications, reviewed every result, and fixed or escalated failures. All numbers come from `worker_logs/runs.jsonl`, which `tools/run_worker.py` records around the unchanged skill. Regenerate the table with `.venv\Scripts\python tools\worker_report.py`.
 
 ## Summary

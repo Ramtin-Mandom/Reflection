@@ -1,6 +1,6 @@
 # Folded-paper asset kit
 
-A lifted page corner forms the app symbol. Its curved cut separates the two faces of a fold and remains visible in a 16 px icon. The notebook, paper flag, index slips and paper boat carry that gesture into larger illustrations. The project documents do not confirm a product name. The horizontal wordmark is pending that decision.
+A lifted page corner forms the app symbol. Its curved cut separates the two faces of a fold and remains visible in a 16 px icon. The notebook, paper flag, index slips and paper boat carry that gesture into larger illustrations. The product name is Reflection. Use the [development guide](../docs/development.md#occasional-operations) to refresh desktop assets. Review phone artwork at the next approved sync if the visual identity changes.
 
 [Light contact sheet](previews/contact-sheet-light.png) · [Dark contact sheet](previews/contact-sheet-dark.png)
 
@@ -68,4 +68,4 @@ The five original spot illustrations were generated with OpenAI ImageGen and exp
 
 Both contact sheets were reviewed at native resolution, including the 16 and 32 px icons, labeled feeling choices and a 232 px panel. All PNGs decoded, SVGs parsed, and theme pairs resolved. Transparent artwork has clear corners and space around its visible silhouette. Both ICO containers decoded at all seven sizes and matched the corresponding exported PNG pixels. The larger 512 px desktop icon is supplied separately.
 
-The solid accent ink has at least 6.03:1 contrast on the light canvas and panel, and 8.66:1 on the dark surfaces. The muted emotion strokes reach 5.80:1 and 7.35:1 respectively. Use the matching theme variant for each surface. See the [UI specification](../UI%20design.md) for focus and control behavior.
+The solid accent ink has at least 6.03:1 contrast on the light canvas and panel, and 8.66:1 on the dark surfaces. The muted emotion strokes reach 5.80:1 and 7.35:1 respectively. Use the matching theme variant for each surface. See the [UI specification](../docs/UI%20design.md) for focus and control behavior.
