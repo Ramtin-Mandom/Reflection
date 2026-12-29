@@ -1,0 +1,88 @@
+[
+ {
+  "id": "M10",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "fam",
+   "study"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "feeling tied to an existing event"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I told Marco again that I only do Easter, and I felt guilty."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "M20",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "fam",
+   "love"
+  ],
+  "mental_share": true,
+  "mental_record": false,
+  "covers": [
+   "feeling tied to an existing event",
+   "allowed sharing"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": true,
+    "turns": [
+     "What did I note in my check-in last Thursday? Was that because of Marco and Christmas?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "X10",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "love",
+   "fam",
+   "study"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "ambiguous follow-up",
+   "personal names"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Peter promised to proofread my flood chapter by Friday."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Dario promised to bring the tables for Easter."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "What was it he promised me?"
+    ]
+   }
+  ]
+ }
+]

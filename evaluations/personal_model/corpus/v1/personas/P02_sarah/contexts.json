@@ -1,0 +1,62 @@
+[
+ {
+  "key": "rel",
+  "name": "Relationship",
+  "paragraphs": [
+   [
+    "I have been with Tom since autumn 2024.",
+    "We live apart."
+   ],
+   [
+    "I find it hard to ask for time alone."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "past",
+  "name": "Earlier relationship",
+  "paragraphs": [
+   [
+    "I was with Erik from 2015 to 2022.",
+    "We shared a flat in the old town."
+   ]
+  ],
+  "overview": "I was with Erik for seven years. It ended in 2022 and I needed a long time to trust my own judgement again."
+ },
+ {
+  "key": "work",
+  "name": "Teaching",
+  "paragraphs": [
+   [
+    "I teach chemistry at Quillbrook school.",
+    "I have taught for eleven years."
+   ],
+   [
+    "I am the mentor of class 8b."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "health",
+  "name": "Health",
+  "paragraphs": [
+   [
+    "I get migraines when I sleep badly."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "friends",
+  "name": "Friends",
+  "paragraphs": [
+   [
+    "My closest friends are Mira and Jonas.",
+    "We cook together once a month."
+   ]
+  ],
+  "overview": ""
+ }
+]

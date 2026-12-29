@@ -1,0 +1,79 @@
+{
+ "R05": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "uni"
+      ],
+      "raw_tags": [
+       "uni"
+      ],
+      "past": false,
+      "sources": [
+       "u8"
+      ],
+      "atoms": [
+       {
+        "id": "R05.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Responds to the nervousness about the report",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "R05.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Tells the user something from their notes",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "uni"
+      ],
+      "raw_tags": [],
+      "past": true,
+      "sources": [
+       "u4"
+      ],
+      "atoms": [
+       {
+        "id": "R05.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Names splitting the report into parts",
+        "accept": [
+         "one part at a time"
+        ],
+        "reject": [],
+        "sources": [
+         "u4"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

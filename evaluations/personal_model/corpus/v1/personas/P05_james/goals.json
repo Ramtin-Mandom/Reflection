@@ -1,0 +1,23 @@
+[
+ {
+  "key": "glead",
+  "contexts": [
+   "work"
+  ],
+  "title": "Settle into leading the team",
+  "milestones": [
+   "Have a first talk with everyone",
+   "Delegate one project fully"
+  ]
+ },
+ {
+  "key": "groof",
+  "contexts": [
+   "home"
+  ],
+  "title": "Fix the roof before spring",
+  "milestones": [
+   "Get three offers"
+  ]
+ }
+]

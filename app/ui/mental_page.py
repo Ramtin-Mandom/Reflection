@@ -1,9 +1,9 @@
 """Mental State: quick check-ins and their timeline. Everything on this page is local and works offline."""
 import tkinter as tk
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from tkinter import filedialog, messagebox, ttk
 
-from app import mental_repo
+from app import clock, mental_repo
 from app.ui.help_card import HelpPanel
 from app.ui.planning_pages import _Page
 from app.ui.widgets import WrapLabel, clear
@@ -24,7 +24,7 @@ class MentalStatePage(_Page):
         super().__init__(parent, app)
         t = self.theme
         self.window = "week"
-        self.anchor = date.today().isoformat()
+        self.anchor = clock.today().isoformat()
         self.custom = None                    # (start, end) once the user asked for a range
         self.editing = None                   # the entry open in the form
         pad = {"padx": t.s(24)}
@@ -182,7 +182,8 @@ class MentalStatePage(_Page):
 
     def fields(self):
         self._show_intensity()
-        return {"day": self.day.get(), "time": self.time.get(), "end_day": self.end_day.get().strip(),
+        undated = self.editing and self.editing["day"] is None and not self.day.get().strip()       # still not known
+        return {"day": mental_repo.UNKNOWN if undated else self.day.get(), "time": self.time.get(), "end_day": self.end_day.get().strip(),
                 "emotions": [(n, v.get()) for n, v in self.intensity.items()],
                 "words": self.words.get("1.0", "end-1c"), **{r: v.get() for r, v in self.ratings.items()},
                 "support": self.support.get(), "links": [(k, e.get()) for k, e in self.links.items()],
@@ -196,7 +197,7 @@ class MentalStatePage(_Page):
 
     def reset_form(self, entry=None):
         """Clears the form for a new check-in, or fills it with an entry to edit."""
-        now = datetime.now()
+        now = clock.now()
         e = entry or {"day": now.date().isoformat(), "time": now.strftime("%H:%M"), "end_day": "", "emotions": [],
                       "words": "", "support": "", "links": [], "safety_text": "", "safety_when": "",
                       "safety_about": "me", **{r: None for r in mental_repo.RATINGS}}
@@ -276,10 +277,12 @@ class MentalStatePage(_Page):
         self.range_lbl.pack(fill="x", pady=(t.s(6), 0), **pad)
         self.list = t.frame(self.body)
         self.list.pack(fill="x", **pad)
+        self.undated = t.frame(self.body)
+        self.undated.pack(fill="x", **pad)
 
     def _range(self):
         """The days shown. Days that haven't happened yet are left out."""
-        today = date.today().isoformat()
+        today = clock.today().isoformat()
         start, end = self.custom if self.window == "custom" else mental_repo.window(self.window, self.anchor)
         return start, max(start, min(end, today))
 
@@ -309,7 +312,7 @@ class MentalStatePage(_Page):
     def _move(self, step):
         start, end = mental_repo.window(self.window, self.anchor)
         day = date.fromisoformat(end) + timedelta(days=1) if step > 0 else date.fromisoformat(start) - timedelta(days=1)
-        self.anchor = min(day, date.today()).isoformat()
+        self.anchor = min(day, clock.today()).isoformat()
         self.show_timeline()
 
     def show_timeline(self):
@@ -321,7 +324,7 @@ class MentalStatePage(_Page):
         self.range_lbl.configure(text=(
             f"{span}. {n['entries']} entr{'y' if n['entries'] == 1 else 'ies'} on {n['days']} of {n['of']} "
             f"day{'s' if n['of'] != 1 else ''}. A day without an entry is unknown."))
-        custom, today = self.window == "custom", date.today().isoformat()
+        custom, today = self.window == "custom", clock.today().isoformat()
         self.prev_btn.state(["disabled" if custom else "!disabled"])
         self.next_btn.state(["disabled" if custom or end >= today else "!disabled"])
         clear(self.list)
@@ -341,14 +344,30 @@ class MentalStatePage(_Page):
                 for e in found:
                     self._entry_card(e)
 
-    def _entry_card(self, e):
+        self._show_undated()
+
+    def _show_undated(self):
+        """Below the timeline, whatever period it shows: these belong to none until they get a date."""
+        clear(self.undated)
+        self.undated.configure(height=1)
+        found = self.ctl.undated_check_ins()
+        if not found:
+            return
+        ttk.Label(self.undated, text="Without a date", style="Heading.TLabel").pack(anchor="w", pady=(self.theme.s(16), 0))
+        WrapLabel(self.undated, style="Muted.TLabel", text=(
+            "You wrote about these feelings without saying when. They count for no day and are never shared. Edit an entry to "
+            "add its date.")).pack(fill="x")
+        for e in found:
+            self._entry_card(e, self.undated)
+
+    def _entry_card(self, e, parent=None):
         t = self.theme
-        card = t.frame(self.list, highlightthickness=1)
+        card = t.frame(parent or self.list, highlightthickness=1)
         t.paint(card, highlightbackground="border")
         card.pack(fill="x", pady=t.s(3))
         head = t.frame(card)
         head.pack(fill="x", padx=t.s(10), pady=(t.s(4), 0))
-        when = mental_repo.when_text(e) if e["end_day"] else e["time"] or "No time given"
+        when = mental_repo.when_text(e) if e["end_day"] or not e["day"] else mental_repo.time_text(e) or "No time given"
         notes = [when, {"session_feeling": "chosen for a session", "conversation": "from a session"}.get(e["source"], ""),
                  "" if e["status"] == "confirmed" else "not confirmed"]
         ttk.Label(head, text=" · ".join(x for x in notes if x), style="Muted.TLabel").pack(side="left")
@@ -382,7 +401,7 @@ class MentalStatePage(_Page):
         self.words.focus_set()
 
     def _delete(self, e):
-        if not messagebox.askyesno("Delete entry", f"Delete the entry from {mental_repo.when_text(e)}? This can't be "
+        if not messagebox.askyesno("Delete entry", f"Delete {'the entry from ' + mental_repo.when_text(e) if e['day'] else 'this entry without a date'}? This can't be "
                                    "undone. Exports and earlier backups are not affected.", parent=self.frame):
             return
         self.ctl.delete_check_in(e["id"])
@@ -452,7 +471,7 @@ class MentalStatePage(_Page):
                                       "timeline out; backups include it.", parent=self.frame):
             return
         path = filedialog.asksaveasfilename(parent=self.frame, defaultextension=".json",
-                                            initialfile=f"mental-state-{date.today().isoformat()}.json",
+                                            initialfile=f"mental-state-{clock.today().isoformat()}.json",
                                             filetypes=[("JSON", "*.json")])
         if not path:
             return

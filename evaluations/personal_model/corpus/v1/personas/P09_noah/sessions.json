@@ -1,0 +1,14 @@
+[
+ {
+  "key": "past1",
+  "day": "2026-11-30",
+  "contexts": [
+   "mood"
+  ],
+  "messages": [
+   "I bought tickets for a concert in March.",
+   "I have not planned that far ahead in a long time."
+  ],
+  "reply": "You bought tickets for a concert in March."
+ }
+]

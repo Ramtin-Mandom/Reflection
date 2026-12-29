@@ -1,0 +1,14 @@
+[
+ {
+  "key": "past1",
+  "day": "2026-11-26",
+  "contexts": [
+   "study"
+  ],
+  "messages": [
+   "The presentation went well.",
+   "I spoke without notes for the first time."
+  ],
+  "reply": "You gave your presentation about the flood."
+ }
+]

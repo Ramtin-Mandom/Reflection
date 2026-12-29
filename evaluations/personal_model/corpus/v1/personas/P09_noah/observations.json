@@ -1,0 +1,359 @@
+[
+ {
+  "key": "p1",
+  "contexts": [
+   "phd"
+  ],
+  "date": "2023-02",
+  "facts": [
+   "I started my doctorate."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p2",
+  "contexts": [
+   "phd"
+  ],
+  "date": "2024-05",
+  "facts": [
+   "My first paper was rejected.",
+   "One review was cruel."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p3",
+  "contexts": [
+   "phd"
+  ],
+  "date": "2024-11",
+  "facts": [
+   "I did not open my thesis for five weeks."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p4",
+  "contexts": [
+   "phd"
+  ],
+  "date": "2025-03",
+  "facts": [
+   "My supervisor Ilse agreed to a new plan with smaller parts."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p5",
+  "contexts": [
+   "phd"
+  ],
+  "date": "2025-09",
+  "facts": [
+   "I spent three weeks at the river for fieldwork.",
+   "I felt like myself again."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p6",
+  "contexts": [
+   "phd"
+  ],
+  "date": "2026-04",
+  "facts": [
+   "My second paper was accepted."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p7",
+  "contexts": [
+   "phd"
+  ],
+  "date": "2026-10",
+  "facts": [
+   "I write for forty minutes before I open my mail."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p8",
+  "contexts": [
+   "phd"
+  ],
+  "date": "2026-12-03",
+  "facts": [
+   "Chapter two is done."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p9",
+  "contexts": [
+   "phd"
+  ],
+  "date": "2026-12-11",
+  "facts": [
+   "Ilse wants chapter three by the end of February."
+  ],
+  "status": "confirmed",
+  "corrected_from": "Ilse wants chapter three by the end of January."
+ },
+ {
+  "key": "d1",
+  "contexts": [
+   "mood"
+  ],
+  "date": "2024-12",
+  "facts": [
+   "I felt hopeless for most of the winter.",
+   "I told nobody until January."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "d2",
+  "contexts": [
+   "mood"
+  ],
+  "date": "2025-01-20",
+  "facts": [
+   "I went to the counselling service of the university.",
+   "The first talk was a relief."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "d3",
+  "contexts": [
+   "mood"
+  ],
+  "date": "2025-06",
+  "facts": [
+   "I finished ten sessions of counselling."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "d4",
+  "contexts": [
+   "mood"
+  ],
+  "date": "2026-02",
+  "facts": [
+   "I had two dark weeks.",
+   "I told Emre early this time."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "d5",
+  "contexts": [
+   "mood"
+  ],
+  "date": "2026-11-30",
+  "facts": [
+   "I notice that I look forward to things again."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "d6",
+  "contexts": [
+   "mood"
+  ],
+  "date": "2026-09",
+  "facts": [
+   "Advice given too quickly makes me go silent."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "e1",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2025-01-08",
+  "facts": [
+   "Emre came over with groceries and stayed the evening."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "e2",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2026-05",
+  "facts": [
+   "Emre and I started climbing together."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "e3",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2026-12-07",
+  "facts": [
+   "I climbed a route I had failed three times."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "e4",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2026-08",
+  "facts": [
+   "A friend from school got married and I did not go."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a1",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2026-07",
+  "facts": [
+   "My father asked when I would start working.",
+   "I did not answer."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a2",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2026-10-25",
+  "facts": [
+   "I took my father to the river.",
+   "He asked good questions."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "b1",
+  "contexts": [
+   "body"
+  ],
+  "date": "2026-11",
+  "facts": [
+   "I sleep better since I stopped working after nine."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p10",
+  "contexts": [
+   "phd"
+  ],
+  "date": "2023-08",
+  "facts": [
+   "I sorted two hundred sediment samples by hand.",
+   "Three labels were missing."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p11",
+  "contexts": [
+   "phd"
+  ],
+  "date": "2025-11",
+  "facts": [
+   "I taught a seminar on maps.",
+   "The students stayed longer than planned."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p12",
+  "contexts": [
+   "phd"
+  ],
+  "date": "2026-06",
+  "facts": [
+   "I moved my desk to the window side of the office.",
+   "The light is better there."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "e5",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2024-03",
+  "facts": [
+   "Emre and I cooked for the whole corridor.",
+   "The rice burned."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "e6",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2026-10",
+  "facts": [
+   "I might join the hiking group of the department."
+  ],
+  "status": "tentative"
+ },
+ {
+  "key": "a3",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2022-09",
+  "facts": [
+   "My parents drove me to Ashgrove with a trailer.",
+   "My father fixed the shelf on the spot."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a4",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2025-12",
+  "facts": [
+   "My mother sent me a parcel with walnuts.",
+   "I ate them for weeks."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "b2",
+  "contexts": [
+   "body"
+  ],
+  "date": "2026-08",
+  "facts": [
+   "I hurt a finger while climbing.",
+   "It healed within two weeks."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "b3",
+  "contexts": [
+   "body"
+  ],
+  "date": "2024-04",
+  "facts": [
+   "I bought a used bicycle.",
+   "Its light works only downhill."
+  ],
+  "status": "confirmed"
+ }
+]

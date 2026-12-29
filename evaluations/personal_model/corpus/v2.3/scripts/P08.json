@@ -1,0 +1,50 @@
+[
+ {
+  "id": "T11",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "friends",
+   "career",
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "two true facts that nobody connected"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I walked round the lake with Karim and told him about the director post."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "T13",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "fam",
+   "team",
+   "health"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "a day that belongs to another sentence"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I feel calm today. We sold the old drum to a colleague of Nadia."
+    ]
+   }
+  ]
+ }
+]

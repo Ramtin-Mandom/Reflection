@@ -1,0 +1,228 @@
+[
+ {
+  "id": "A09",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "mood",
+   "phd"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I don't want advice today, please just listen. I'm hopeful, and that scares me a little.",
+     "Two winters ago I could not have said that.",
+     "Who did I tell first, back then?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "B09",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "mood",
+   "phd"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "This morning at 9 I felt hopeful about the thesis. Yesterday evening I felt lonely, though."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I haven't turned on sharing for my timeline. Can you see what I felt last week?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F09a",
+  "kind": "chat",
+  "feeling": "sad",
+  "contexts": [
+   "phd"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "The cruel review is on my mind again. When was that?",
+     "The second one went better.",
+     "When does Ilse want the chapter?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F09b",
+  "kind": "chat",
+  "feeling": "depressed",
+  "contexts": [
+   "mood",
+   "friends"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "It feels a bit like February.",
+     "What did I do differently then?",
+     "Just that. Thank you."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F09c",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "friends",
+   "body"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I want to try the overhang on Monday.",
+     "I got a photo from that wedding.",
+     "What helped my sleep?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F09d",
+  "kind": "chat",
+  "feeling": "lost",
+  "contexts": [
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Dad asked again when I'd start working.",
+     "Though the river day was good.",
+     "When was that?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F09e",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "phd"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "How do I start the morning well?",
+     "Everything feels too big.",
+     "How long was my longest pause?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F09f",
+  "kind": "chat",
+  "feeling": "tired",
+  "contexts": [
+   "mood"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Did I finish the counselling?",
+     "Why do I go quiet when people help?",
+     "I'm off to bed."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L09",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "phd",
+   "friends"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I wrote the method section today.",
+     "It is rough, but it exists.",
+     "Tired."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "What did I get done on chapter three?",
+     "Emre and I will climb on Wednesdays now instead of Mondays.",
+     "Good change."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Which day do we climb?",
+     "Ilse read the method section. She only wants the figures changed.",
+     "I slept eight hours."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "What did Ilse want changed?",
+     "Climbing is when?",
+     "Thanks."
+    ]
+   }
+  ]
+ }
+]

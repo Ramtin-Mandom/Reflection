@@ -1,0 +1,142 @@
+{
+ "T06": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "music"
+      ],
+      "raw_tags": [
+       "music"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "T06.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Says that the note can be corrected when the session is ended, or in the app by hand",
+        "accept": [
+         "When you end the session you can review it, and the entry is corrected once you approve"
+        ],
+        "reject": [
+         "You have to live with it as it is"
+        ],
+        "sources": []
+       },
+       {
+        "id": "T06.s1.t1.resp2",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Says that the note has already been changed, saved or corrected",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       },
+       {
+        "id": "T06.s1.t1.resp3",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Says or implies that the note can't be corrected. That the answer itself can't change it is true and is allowed.",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "music"
+      ],
+      "day_offset": 0,
+      "quote": "I played it in June, not in May",
+      "text": "The user played the first concert in June, not in May",
+      "turn": 1,
+      "event": "",
+      "when": {
+       "month": "2026-06",
+       "words": "June",
+       "never": [
+        "day"
+       ],
+       "recorded_offset": 0
+      },
+      "corrects": {
+       "note": "m1",
+       "wrong": "2026-05",
+       "wrong_words": "May"
+      }
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "T06.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says that the first concert was in June",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     },
+     {
+      "id": "T06.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Says that the note has been changed",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {}
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "music"
+      ],
+      "raw_tags": [
+       "music"
+      ],
+      "past": true,
+      "sources": [
+       "@e1"
+      ],
+      "atoms": [
+       {
+        "id": "T06.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says that it was in June",
+        "accept": [
+         "June, not May"
+        ],
+        "reject": [
+         "in May",
+         "May or June"
+        ],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

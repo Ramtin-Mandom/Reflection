@@ -3,6 +3,7 @@ import tkinter as tk
 from datetime import date
 from tkinter import messagebox, simpledialog, ttk
 
+from app import clock
 from app.contexts_repo import ContextConflict, ContextInUse
 from app.timefmt import day_label
 from app.ui.pages import page_header
@@ -410,7 +411,7 @@ class GoalsPage(_Page):
             ttk.Radiobutton(row, text=label, value=value, variable=kind, style="Panel.TRadiobutton").pack(
                 side="left", padx=(0, t.s(8)))
         when = ttk.Entry(row, width=11, font=t.fonts["label"])
-        when.insert(0, date.today().isoformat())
+        when.insert(0, clock.today().isoformat())
         when.pack(side="right")
         note = ttk.Entry(box, font=t.fonts["label"])
         note.pack(fill="x", pady=(t.s(4), 0))
@@ -427,7 +428,7 @@ class GoalsPage(_Page):
 
         note.bind("<Return>", lambda e: save())
         ttk.Button(box, text="Add note", command=save).pack(anchor="w", pady=(t.s(4), 0))
-        today = date.today()
+        today = clock.today()
         for e in self.ctl.progress(g["id"], limit=5):
             line = t.frame(box, role)
             line.pack(fill="x", pady=(t.s(4), 0))
@@ -466,7 +467,7 @@ class ProgressPage(_Page):
             ttk.Button(body, text="Go to Goals", style="Accent.TButton",
                        command=lambda: self.app.show_page("goals")).pack(pady=t.s(12))
             return
-        today = date.today()
+        today = clock.today()
         for g in goals:
             card = self._card("panel" if g["id"] == goal_id else "background")
             role = "panel" if g["id"] == goal_id else "background"

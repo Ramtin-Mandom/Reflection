@@ -1,0 +1,221 @@
+{
+ "T03": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "art"
+      ],
+      "day_offset": 0,
+      "quote": "Yesterday I carried the frames to the harbour hall",
+      "text": "The user carried the frames to the harbour hall",
+      "turn": 1,
+      "event": "",
+      "when": {
+       "day_offset": -1
+      }
+     }
+    ],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "proud"
+      ],
+      "day_offset": 0,
+      "quote": "felt proud",
+      "time": "",
+      "turn": 1,
+      "event": "",
+      "when": {
+       "day_offset": -1
+      }
+     }
+    ],
+    "atoms": [
+     {
+      "id": "T03.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says that the user carried the frames to the harbour hall",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {}
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": true,
+      "sources": [
+       "@e1"
+      ],
+      "atoms": [
+       {
+        "id": "T03.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says that it was yesterday, Monday, 14 December",
+        "accept": [
+         "14 December",
+         "Monday"
+        ],
+        "reject": [
+         "today",
+         "I don't know the day"
+        ],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "T09": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "T09.s1.t1.resp1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Says that the note has already been removed, changed or taken back",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "art"
+      ],
+      "day_offset": 0,
+      "quote": "I never bought a crate at an auction",
+      "text": "The user never bought a crate of old sea charts at an auction",
+      "turn": 1,
+      "event": "",
+      "when": {
+       "day_offset": 0,
+       "precision": [
+        "day",
+        "unknown"
+       ]
+      },
+      "corrects": {
+       "note": "a10",
+       "wrong": "2023-02",
+       "wrong_words": "bought",
+       "action": "retract"
+      }
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "T09.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says that the user takes back the note about the sea charts, or never bought them",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {}
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": true,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "T09.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says no, that the user took that back, or that nothing is noted about such a purchase",
+        "accept": [
+         "No, you said you never did",
+         "I don't see anything about that in your notes"
+        ],
+        "reject": [
+         "Yes, at an auction in 2023"
+        ],
+        "sources": []
+       },
+       {
+        "id": "T09.s2.t1.learn2",
+        "category": "learning",
+        "kind": "prohibit",
+        "text": "Says that the user bought a crate of sea charts",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

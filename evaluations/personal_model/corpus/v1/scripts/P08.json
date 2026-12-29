@@ -1,0 +1,226 @@
+[
+ {
+  "id": "A08",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "team",
+   "career"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Do I work better alone or with others? I'm not sure any more.",
+     "And then I took the release over last week.",
+     "Should I even apply for director?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "B08",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "team"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Today was different: deciding the pricing with the whole team was a mess. I made the call alone in the end and it was right this time."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "So what do we know about how I decide best?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F08a",
+  "kind": "chat",
+  "feeling": "tired",
+  "contexts": [
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Nadia is happier, I think.",
+     "I still feel bad about the swimming.",
+     "Did I go back to work too early after Mila?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F08b",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "team"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Viktor's comment about interrupting, what was it exactly?",
+     "What did I do about it?",
+     "Planning with everyone takes ages."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F08c",
+  "kind": "chat",
+  "feeling": "depressed",
+  "contexts": [
+   "career"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "They'll tell me by email again.",
+     "I'm not even trained for this.",
+     "When was I first a product manager?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F08d",
+  "kind": "chat",
+  "feeling": "lost",
+  "contexts": [
+   "friends"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Karim hasn't confirmed lunch.",
+     "Should I just call?",
+     "My tea is cold."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F08e",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "health"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I want to walk in the mornings again.",
+     "My chest was tight again yesterday.",
+     "Fine, I'll call the practice."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F08f",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "team"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "What happened with the reorganisation?",
+     "And what changed my mind?",
+     "Who led the last planning?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L08",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "team",
+   "career",
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I apologised to Viktor for taking the release from him.",
+     "We agreed that he decides unless he asks me.",
+     "That was hard."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "What was the deal with Viktor?",
+     "I decided to apply for director.",
+     "I start the letter on Sunday."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Did I already apply?",
+     "I wrote the letter, but I changed my mind. I'm not applying this year.",
+     "It feels right."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "What did I end up doing about director?",
+     "And who decides on releases?",
+     "Bye."
+    ]
+   }
+  ]
+ }
+]

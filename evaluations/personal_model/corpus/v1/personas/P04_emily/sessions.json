@@ -1,0 +1,14 @@
+[
+ {
+  "key": "past1",
+  "day": "2026-12-04",
+  "contexts": [
+   "uni"
+  ],
+  "messages": [
+   "The ecology report has four parts.",
+   "I have the data already."
+  ],
+  "reply": "You looked at the ecology report."
+ }
+]

@@ -14,7 +14,7 @@ authorizes nothing: every session still reviews its first send to each role.
 import json
 import os
 import uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from app import db, providers, recall, router
 from app import sessions_repo as srepo
@@ -50,6 +50,7 @@ class HelperJob:
     text: str                     # the exact input
     schema: dict
     labels: dict                  # tagging: label -> context ID
+    names: dict = field(default_factory=dict)     # ... and context ID -> name
 
 
 @dataclass
@@ -223,7 +224,7 @@ class AgentsMixin:
         jobs, scope = [], set()
         if contexts:
             request, labels = recall.tag_request(text, contexts)
-            jobs.append(HelperJob("tagging", recall.TAG_SYSTEM, request, recall.TAG_SCHEMA, labels))
+            jobs.append(HelperJob("tagging", recall.TAG_SYSTEM, request, recall.tag_schema(labels), labels, {c["id"]: c["name"] for c in contexts}))
             scope |= {f"context:{c['id']}:{c['name']}" for c in contexts}
         names = [g["goal"]["text"] for g in goals]
         explicit = router.rules(text, explicit_only=True)
@@ -283,7 +284,7 @@ class AgentsMixin:
         calls = self._log_calls(sid, h.jobs, h.destination)
 
         def read(job, data):
-            return recall.parse_tags(data, job.labels) if job.purpose == "tagging" else router.from_helper(data, h.text)
+            return recall.parse_tags(data, job.labels, job.names) if job.purpose == "tagging" else router.from_helper(data, h.text)
 
         def work(token):
             return self._run_jobs(sid, h.jobs, calls, h.destination, read, token)[0]     # a failed one is left out

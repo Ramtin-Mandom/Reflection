@@ -1,0 +1,51 @@
+[
+ {
+  "id": "R15",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "fam",
+   "study",
+   "home"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "an old note that matters more than new ones",
+   "one fact among many"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "When did Marco break his arm, and why does that still sit with me?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "R16",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "garden",
+   "home",
+   "study"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "ambiguous reference that needs a question"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Should I do it or not?"
+    ]
+   }
+  ]
+ }
+]

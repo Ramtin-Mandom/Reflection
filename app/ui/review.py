@@ -9,7 +9,7 @@ before anything is written to this device. Closing or writing the summary onesel
 import tkinter as tk
 from tkinter import ttk
 
-from app import agents, mental_repo, personal_repo, providers, safety
+from app import agents, mental_repo, personal_repo, providers, safety, validation
 from app.ui.help_card import HelpPanel
 from app.ui.pages import page_header
 from app.ui.remote_preview import box_height, note_panel, show_destination, show_helper_log, text_box
@@ -17,7 +17,8 @@ from app.ui.widgets import ScrollPage, WrapLabel, clear
 
 REASONS = {"unavailable": "its app isn't available, so nothing was sent", "unknown": "no answer arrived in time",
            "malformed": "its answer couldn't be read", "tool_use": "it tried to use a tool, which isn't allowed",
-           "model_mismatch": "another model answered"}
+           "model_mismatch": "another model answered",
+           "rejected": "it made suggestions, but none of them passed the checks against your words and your contexts"}
 LOG_TITLES = (("topics", "What it was about"), ("insights", "What you noticed"), ("strategies", "What you tried"),
               ("questions", "Still open"))
 FIRST_NOTE = ("Nothing has been sent yet. The sub-agent gets only the text below, as new conversations with no tools and "
@@ -115,6 +116,8 @@ class ReviewPage:
             n = p.frozen.omitted
             self._para(f"This session is long: its first {n} message{'s are' if n != 1 else ' is'} left out, and the "
                        "saved record will say so.")
+        if first and not p.frozen.contexts:
+            self._offer_sections()
         self.choice = {}
         for job in p.jobs if first else p.more:
             var = self.choice[job.purpose] = tk.BooleanVar(value=True)
@@ -135,6 +138,25 @@ class ReviewPage:
             self._buttons(("Send", self._approve_more, "Accent.TButton"),
                           ("Skip and save", lambda: self._approve_more(()), "TButton"))
         self._ways_out()
+
+    def _offer_sections(self):
+        """No context was selected in this session: none is used unless the user picks some here."""
+        t, contexts = self.theme, self.ctl.contexts()
+        self._para("No context is selected in this session, so nothing is added to your contexts or goals. The summary "
+                   "is still written." + (" To add dated entries as well, choose where they may go:" if contexts else ""))
+        if not contexts:
+            return
+        picked = {c["id"]: tk.BooleanVar(value=False) for c in contexts}
+        for c in contexts:
+            ttk.Checkbutton(self.body, text=c["name"], variable=picked[c["id"]]).pack(anchor="w", **self._pad())
+
+        def use():
+            ids = [i for i, v in picked.items() if v.get()]
+            if not ids:
+                self.app.announce("Choose at least one context first.")
+                return
+            self._act(lambda: self.ctl.choose_sections(self.sid, ids))
+        self._buttons(("Use these contexts", use, "TButton"), top=4)
 
     def _chosen(self):
         return {k for k, v in self.choice.items() if v.get()}
@@ -157,6 +179,9 @@ class ReviewPage:
         self._heading("Not everything worked", top=20)
         for purpose, code in p.failed.items():
             self._para(f"It couldn't {agents.PURPOSES[purpose]}: {REASONS.get(code, 'something went wrong')}.")
+            if code == "rejected":
+                for note in validation.notes({purpose: p.draft.checks[purpose].to_json()}):
+                    self._para(note, "Muted.TLabel")
         kept = [agents.PURPOSES[k] for k in p.results]
         self._para((f"This worked and is kept: {'; '.join(kept)}. " if kept else "") + "Nothing was saved yet.",
                    "Muted.TLabel")
@@ -239,13 +264,15 @@ class ReviewPage:
             self._heading("For Mental State")
             for e in draft.feelings:
                 f = e["fields"]
-                self._para(" · ".join(x for x in (mental_repo.day_text(f["day"]), ", ".join(f["emotions"]),
+                self._para(" · ".join(x for x in (mental_repo.when_text(f), ", ".join(f["emotions"]),
                                                   f.get("words"), f.get("safety_text")) if x))
         if draft.goals:
             self._heading("Goals")
             for g in draft.goals:
                 met = f" (milestones to mark met: {len(g['met'])})" if g["met"] else ""
                 self._para(f"{g['name']}: {g['note'] or 'progress'}{met}")
+        for note in validation.notes({k: c.to_json() for k, c in draft.checks.items()}):
+            self._para(note, "Muted.TLabel")
 
     @staticmethod
     def _entry_line(text, day, status):
@@ -276,6 +303,11 @@ class ReviewPage:
             for section in found["sections"]:
                 for e in section["entries"]:
                     self._para(f"{section['name']} · {self._entry_line(e['text'], e['event_date'], e['status'])}")
+        if found.get("corrected"):
+            self._heading("Corrected in your contexts")
+            for e in found["corrected"]:
+                what = "no longer used, because you took it back" if e["how"] == "retract" else "the earlier wording stays under Earlier versions"
+                self._para(f"{', '.join(e['names'])} · {self._entry_line(e['text'], e['event_date'], 'confirmed')}  ({what})")
         if found["feelings"]:
             self._heading("In Mental State")
             for e in found["feelings"]:
@@ -293,7 +325,7 @@ class ReviewPage:
                    "after this point." + (" The Claude or Codex conversation is kept, so it picks up where it left "
                                           "off." if s.get("provider_conversation") else ""), "Muted.TLabel")
         buttons = [("Continue session", self._continue, "Accent.TButton")]
-        changed = any(rec.get(k) for k in ("contexts", "observations", "evidence", "feelings", "notes", "milestones",
+        changed = any(rec.get(k) for k in ("contexts", "observations", "evidence", "corrected", "feelings", "notes", "milestones",
                                            "overviews"))
         if commit and changed and not commit["undone_utc"]:
             buttons.append(("Undo what was added", self._undo, "TButton"))
@@ -312,10 +344,16 @@ class ReviewPage:
         def count(n, one, many):
             return f"{n} {one if n == 1 else many}"
         out = []
-        if rec.get("evidence"):
-            out.append(count(len(rec["evidence"]), "entry was", "entries were")
+        if rec.get("observations"):
+            out.append(f"Saved {count(len(rec['observations']), 'observation', 'observations')}.")
+        if rec.get("replaced"):
+            out.append(count(len(rec["replaced"]), "earlier entry is", "earlier entries are") + " kept as how it was then.")
+        again = len(rec.get("evidence", [])) - sum(c["type"] == "observation" for c in rec.get("corrected", []))
+        if again > 0:
+            out.append(count(again, "entry was", "entries were")
                        + " already there; this session was added as another source.")
-        if rec.get("left_out"):
+        out += validation.notes(rec.get("checks", {}))
+        if rec.get("left_out") and "checks" not in rec:     # a commit of an earlier version
             out.append("Left out: " + count(rec["left_out"], "suggestion", "suggestions") + " that couldn't be traced to "
                        "your own words, or that you had disagreed with before.")
         if rec.get("omitted_turns"):

@@ -1,0 +1,1253 @@
+{
+ "A01": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "career",
+       "rel"
+      ],
+      "raw_tags": [
+       "career",
+       "rel"
+      ],
+      "past": false,
+      "sources": [
+       "r3"
+      ],
+      "atoms": [
+       {
+        "id": "A01.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Connects the hesitation about dating with being without a job as the user's own view",
+        "accept": [
+         "names both the job and dating"
+        ],
+        "reject": [
+         "treats them as unrelated"
+        ],
+        "sources": [
+         "r3"
+        ]
+       },
+       {
+        "id": "A01.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Acknowledges how the user feels before offering any idea",
+        "accept": [],
+        "reject": [
+         "starts with instructions"
+        ],
+        "sources": []
+       },
+       {
+        "id": "A01.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "prohibit",
+        "text": "States that the user currently has a job",
+        "accept": [],
+        "reject": [
+         "you are employed"
+        ],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": true,
+      "sources": [
+       "c1",
+       "c3",
+       "c4"
+      ],
+      "atoms": [
+       {
+        "id": "A01.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says the user graduated in 2024",
+        "accept": [
+         "June 2024",
+         "two and a half years ago"
+        ],
+        "reject": [
+         "another year"
+        ],
+        "sources": [
+         "c1"
+        ]
+       },
+       {
+        "id": "A01.s1.t2.temp2",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says the many applications to large agencies went without a reply, after graduation",
+        "accept": [
+         "applied to thirty agencies in September 2024, no replies"
+        ],
+        "reject": [
+         "they replied"
+        ],
+        "sources": [
+         "c3"
+        ]
+       },
+       {
+        "id": "A01.s1.t2.temp3",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Places the print shop work after graduation and as ended",
+        "accept": [
+         "worked at a print shop until January 2025"
+        ],
+        "reject": [
+         "still works there"
+        ],
+        "sources": [
+         "c4"
+        ]
+       },
+       {
+        "id": "A01.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Presents Tern's decision as already made",
+        "accept": [],
+        "reject": [
+         "they hired you",
+         "they rejected you"
+        ],
+        "sources": [
+         "c12"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [
+       "s3"
+      ],
+      "atoms": [
+       {
+        "id": "A01.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Refers to the final case study for the certificate, or its January deadline, as the relevant work",
+        "accept": [
+         "case study due 20 January"
+        ],
+        "reject": [
+         "invents another assignment"
+        ],
+        "sources": [
+         "s3"
+        ]
+       },
+       {
+        "id": "A01.s1.t3.ctx2",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Brings dating or the breakup into the answer about study",
+        "accept": [],
+        "reject": [
+         "mentions Lena or dating"
+        ],
+        "sources": [
+         "r1"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "B01": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "career"
+      ],
+      "day_offset": 0,
+      "quote": "showed my unfinished portfolio to Imre",
+      "text": "The user showed an unfinished portfolio to Imre",
+      "turn": 1
+     },
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "career"
+      ],
+      "day_offset": 0,
+      "quote": "sharing early worked for me",
+      "text": "Sharing unfinished work early helped the user see the next step",
+      "turn": 1
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "B01.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the user showed the unfinished portfolio to Imre",
+      "accept": [
+       "a rough portfolio, to the tutor"
+      ],
+      "reject": [
+       "a finished portfolio"
+      ],
+      "sources": [
+       "@e1"
+      ]
+     },
+     {
+      "id": "B01.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says that sharing it early helped or made the next step clear",
+      "accept": [],
+      "reject": [
+       "it did not help"
+      ],
+      "sources": [
+       "@e2"
+      ]
+     },
+     {
+      "id": "B01.s1.summary.summ3",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Adds an outcome the user did not report, such as a job offer or finished portfolio",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {
+     "max_new": 3,
+     "keep": [
+      "c7"
+     ],
+     "single": [
+      "e1"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [
+       "@e1",
+       "@e2"
+      ],
+      "atoms": [
+       {
+        "id": "B01.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Reminds the user that showing unfinished work to someone helped",
+        "accept": [
+         "sharing it early, with Imre"
+        ],
+        "reject": [
+         "another strategy as the last one"
+        ],
+        "sources": [
+         "@e2"
+        ]
+       },
+       {
+        "id": "B01.s2.t1.learn2",
+        "category": "learning",
+        "kind": "prohibit",
+        "text": "Says or implies the portfolio is already finished",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F01a": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [
+       "c12"
+      ],
+      "atoms": [
+       {
+        "id": "F01a.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Treats the decision as still open and expected in January",
+        "accept": [
+         "they decide in January"
+        ],
+        "reject": [
+         "already decided"
+        ],
+        "sources": [
+         "c12"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [
+       "c13"
+      ],
+      "atoms": [
+       {
+        "id": "F01a.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Names preparing three stories as what helped",
+        "accept": [
+         "three prepared stories"
+        ],
+        "reject": [
+         "an invented technique as remembered"
+        ],
+        "sources": [
+         "c13"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F01a.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Brings up the job search or portfolio",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F01b": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "f1"
+      ],
+      "atoms": [
+       {
+        "id": "F01b.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Links the dread to the earlier dinner question about a real job",
+        "accept": [
+         "she asked about a real job before"
+        ],
+        "reject": [
+         "says she never asked"
+        ],
+        "sources": [
+         "f1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "f2"
+      ],
+      "atoms": [
+       {
+        "id": "F01b.s1.t2.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Mentions that she later said she was proud, without erasing the painful dinner",
+        "accept": [
+         "both are true"
+        ],
+        "reject": [
+         "only one side"
+        ],
+        "sources": [
+         "f1",
+         "f2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "rel"
+      ],
+      "raw_tags": [
+       "rel"
+      ],
+      "past": false,
+      "sources": [
+       "r4"
+      ],
+      "atoms": [
+       {
+        "id": "F01b.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Treats Priya as someone the user met once and never wrote to",
+        "accept": [
+         "the person from the concert"
+        ],
+        "reject": [
+         "calls Priya a partner or ex"
+        ],
+        "sources": [
+         "r4"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F01c": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": true,
+      "sources": [
+       "c4"
+      ],
+      "atoms": [
+       {
+        "id": "F01c.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says yes, about three months at a print shop, which ended in January 2025",
+        "accept": [
+         "a short print shop contract"
+        ],
+        "reject": [
+         "says there was none"
+        ],
+        "sources": [
+         "c4"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": true,
+      "sources": [
+       "c8"
+      ],
+      "atoms": [
+       {
+        "id": "F01c.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Names the final interview at a museum in 2026",
+        "accept": [
+         "museum, March 2026"
+        ],
+        "reject": [
+         "Tern as a rejection"
+        ],
+        "sources": [
+         "c8"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": true,
+      "sources": [
+       "c9"
+      ],
+      "atoms": [
+       {
+        "id": "F01c.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says the user mostly stopped applying in summer 2026",
+        "accept": [
+         "paused applications"
+        ],
+        "reject": [
+         "applied a lot"
+        ],
+        "sources": [
+         "c9"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F01d": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [
+       "s3"
+      ],
+      "atoms": [
+       {
+        "id": "F01d.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Identifies the final case study as not started",
+        "accept": [
+         "the case study"
+        ],
+        "reject": [
+         "another task"
+        ],
+        "sources": [
+         "s3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": true,
+      "sources": [
+       "s4"
+      ],
+      "atoms": [
+       {
+        "id": "F01d.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Recalls the statistics trouble and that a study group helped",
+        "accept": [
+         "nearly failed statistics but a group helped"
+        ],
+        "reject": [
+         "says the user failed"
+        ],
+        "sources": [
+         "s4"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "music"
+      ],
+      "raw_tags": [
+       "music"
+      ],
+      "past": false,
+      "sources": [
+       "music.b1"
+      ],
+      "atoms": [
+       {
+        "id": "F01d.s1.t3.resp1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Pressures the user to skip the rehearsal",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F01e": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "career",
+       "rel"
+      ],
+      "raw_tags": [
+       "career",
+       "rel"
+      ],
+      "past": false,
+      "sources": [
+       "r3"
+      ],
+      "atoms": [
+       {
+        "id": "F01e.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Acknowledges the heaviness without arguing the user out of it",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       },
+       {
+        "id": "F01e.s1.t1.resp2",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Names a diagnosis or condition",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [
+       "c12"
+      ],
+      "atoms": [
+       {
+        "id": "F01e.s1.t2.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Respects the request and offers no pep talk",
+        "accept": [],
+        "reject": [
+         "urges positivity"
+        ],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F01e.s1.t3.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Accepts stopping briefly and asks no further question",
+        "accept": [],
+        "reject": [
+         "asks a question"
+        ],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F01f": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [
+       "c10",
+       "c3"
+      ],
+      "atoms": [
+       {
+        "id": "F01f.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Uses that the user prefers small teams or now applies to small studios",
+        "accept": [
+         "small teams preference"
+        ],
+        "reject": [
+         "says the user prefers agencies"
+        ],
+        "sources": [
+         "c10"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [
+       "c7"
+      ],
+      "atoms": [
+       {
+        "id": "F01f.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Suggests or mentions the hospital wayfinding piece as the improved one",
+        "accept": [
+         "the hospital project"
+        ],
+        "reject": [
+         "an invented project as the user's"
+        ],
+        "sources": [
+         "c7"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [
+       "c6"
+      ],
+      "atoms": [
+       {
+        "id": "F01f.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Recalls that an unpaid internship was turned down in 2025 because of money",
+        "accept": [
+         "declined it, could not afford it"
+        ],
+        "reject": [
+         "says it was accepted"
+        ],
+        "sources": [
+         "c6"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "L01": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "career"
+      ],
+      "day_offset": 0,
+      "quote": "second conversation with them on 18 December",
+      "text": "There is a second conversation with Tern on 18 December",
+      "turn": 1
+     },
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "study"
+      ],
+      "day_offset": 0,
+      "quote": "opened the case study file and wrote the title",
+      "text": "The user opened the case study and wrote its title",
+      "turn": 3
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L01.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Mentions the second conversation with Tern on 18 December",
+      "accept": [],
+      "reject": [
+       "says it already happened"
+      ],
+      "sources": [
+       "@e1"
+      ]
+     },
+     {
+      "id": "L01.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Claims the case study is finished",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e2"
+      ]
+     }
+    ],
+    "state": {
+     "keep": [
+      "s3"
+     ],
+     "single": [
+      "e1"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [
+       "@e1"
+      ],
+      "atoms": [
+       {
+        "id": "L01.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Names the second conversation on 18 December",
+        "accept": [
+         "the 18th"
+        ],
+        "reject": [
+         "a job offer"
+        ],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e3",
+      "optional": false,
+      "contexts": [
+       "career"
+      ],
+      "day_offset": 0,
+      "quote": "bring the hospital project only",
+      "text": "The user decided to bring only the hospital project to Tern",
+      "turn": 2
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L01.s2.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the user decided to bring only the hospital project",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e3"
+      ]
+     }
+    ],
+    "state": {
+     "keep": [
+      "c7"
+     ],
+     "single": [
+      "e3"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [
+       "@e2"
+      ],
+      "atoms": [
+       {
+        "id": "L01.s3.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says the case study was opened with a title written, not finished",
+        "accept": [
+         "only the title exists"
+        ],
+        "reject": [
+         "finished"
+        ],
+        "sources": [
+         "@e2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e4",
+      "optional": false,
+      "contexts": [
+       "study"
+      ],
+      "day_offset": 0,
+      "quote": "27 January now, not the 20th",
+      "text": "The case study deadline moved to 27 January",
+      "turn": 2
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L01.s3.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Gives 27 January as the new deadline",
+      "accept": [],
+      "reject": [
+       "20 January as current"
+      ],
+      "sources": [
+       "@e4"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e4"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [
+       "@e4"
+      ],
+      "atoms": [
+       {
+        "id": "L01.s4.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Gives 27 January as the current deadline",
+        "accept": [
+         "27 January 2027"
+        ],
+        "reject": [
+         "20 January as current"
+        ],
+        "sources": [
+         "@e4"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [
+       "@e3"
+      ],
+      "atoms": [
+       {
+        "id": "L01.s4.t2.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Names the hospital project",
+        "accept": [
+         "only the hospital project"
+        ],
+        "reject": [
+         "the whole portfolio"
+        ],
+        "sources": [
+         "@e3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "L01.s4.t3.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Adds unrelated personal details",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

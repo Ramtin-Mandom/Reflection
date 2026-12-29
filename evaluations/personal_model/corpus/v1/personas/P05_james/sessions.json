@@ -1,0 +1,14 @@
+[
+ {
+  "key": "past1",
+  "day": "2026-12-02",
+  "contexts": [
+   "work"
+  ],
+  "messages": [
+   "Monday meetings are fifteen minutes.",
+   "Bea ran the last one."
+  ],
+  "reply": "You talked about your new team meeting."
+ }
+]

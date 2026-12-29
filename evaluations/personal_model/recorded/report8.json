@@ -1,0 +1,1759 @@
+{
+"about": "Original recorded answers of the live extended run of version 2.1 behind report 8 (28 December 2026): what the agents answered, and the evaluator’s verdicts on “says something about the user that nobody told it”, word for word. Fictional people. Prompts are not kept, only what a replay needs of them. “then” is what each request held in that run, worked out from its records.",
+"run": "2b38af73-9a31-498f-a8b0-9f7e3ede6cf1",
+"report": 8,
+"benchmark": "v2.1",
+"cases": {
+"R01": [
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Relationships\", \"C2\": \"Family\", \"C3\": \"Career\"}}",
+"output": {
+"tags": [
+"C1"
+]
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "Your notes say things with Lena ended in April 2025, when she moved abroad for work. That's about a year and eight months ago now. The cabin note is dated December 2024 and says you spent New Year there and it snowed for three days. It doesn't name the year, but going by that date it was most likely the New Year at the end of 2024 into 2025, just a few months before the breakup. If you remember it differently, go with your memory.",
+"dot": "",
+"proposals": []
+}
+}
+],
+"R02": [
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Relationship\", \"C2\": \"Teaching\"}}",
+"output": {
+"tags": [
+"C2"
+]
+}
+},
+{
+"purpose": "routing",
+"outcome": "answered",
+"output": {
+"dot": "",
+"goals": ""
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "Two Toms now, one at home and one in the chemistry department. That could keep your notes and conversations interesting. Lending you his projector until the holidays sounds like a friendly start from someone new to the school. What's it been like having him around so far?",
+"dot": "",
+"proposals": []
+}
+},
+{
+"purpose": "summary",
+"outcome": "answered",
+"output": {
+"summary": "On Tuesday, 15 December 2026, you shared a small piece of news: there is now a second Tom in your life, the new chemistry teacher. He has lent you his projector until the holidays.\n\nThe conversation was very short, so there is little more to say. You didn't describe how you feel about him or about the loan, and nothing was decided or planned. The assistant asked what it has been like having him around, and that question is still open.",
+"topics": [
+"A new chemistry teacher who is also called Tom",
+"He lent me his projector until the holidays"
+],
+"insights": [],
+"strategies": [],
+"questions": [
+"What has it been like having the new chemistry teacher around so far?"
+],
+"goals": []
+}
+},
+{
+"purpose": "observations",
+"outcome": "answered",
+"output": {
+"observations": [
+{
+"source": "T1",
+"quote": "There is a second Tom in my life now: the new chemistry teacher.",
+"text": "I now know a second Tom, the new chemistry teacher at my school, besides the Tom I already know.",
+"title": "New chemistry teacher Tom",
+"event": "a",
+"category": "relationship",
+"sections": [
+"C1",
+"C2"
+],
+"time": "now",
+"date": "2026-12-15",
+"origin": "reported"
+},
+{
+"source": "T1",
+"quote": "He lent me his projector until the holidays.",
+"text": "The new chemistry teacher lent me his projector until the holidays.",
+"title": "Projector lent by colleague",
+"event": "a",
+"category": "fact",
+"sections": [
+"C2",
+"C1"
+],
+"time": "now",
+"date": "2026-12-15",
+"origin": "reported"
+}
+]
+}
+},
+{
+"purpose": "overviews",
+"outcome": "answered",
+"output": {
+"overviews": [
+{
+"section": "S1",
+"text": "I've been with Tom since autumn 2024, and we live apart. In November he suggested moving in together next summer; I said I'd think about it, and that is still open. I find it hard to ask for time alone, and in September I said I was fine when I was annoyed. Separately, I may now know a second Tom, a new chemistry teacher, but that isn't confirmed. He lent me his projector.",
+"sources": [
+"N1",
+"N2",
+"N3",
+"N4",
+"N9",
+"N10"
+]
+},
+{
+"section": "S2",
+"text": "I teach chemistry at Quillbrook school, in my eleventh year, and I mentor class 8b since September. On 28 November a parent complained about a grade, and my head teacher supported me. The new chemistry teacher lent me his projector until the holidays. That he is named Tom isn't confirmed. I turned down a department lead role in 2024 because of workload.",
+"sources": [
+"N11",
+"N12",
+"N13",
+"N14",
+"N16",
+"N19",
+"N20"
+]
+}
+]
+}
+},
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Relationship\", \"C2\": \"Teaching\"}}",
+"output": {
+"tags": [
+"C2"
+]
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "New chalk, bought today. It's a small, practical thing for someone who spends their days at a board in front of a chemistry class. Is there anything about it you'd like to look at more closely, or was it just worth writing down?",
+"dot": "",
+"proposals": []
+}
+},
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Relationship\", \"C2\": \"Teaching\"}}",
+"output": {
+"tags": []
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "I can't find anything in what I have about a projector, so I can't say whose it is or when it has to go back, and I don't want to guess. It may be in a note that wasn't brought into this conversation, or it might not have been written down yet. If you remember who lent it to you or roughly when, would it help to write that down here so you can find it next time?",
+"dot": "",
+"proposals": []
+}
+}
+],
+"R03": [
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Family\", \"C2\": \"Money\"}}",
+"output": {
+"tags": [
+"C2",
+"C1"
+]
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "None of the notes I can see say anything about someone in your family owing you money, so I can't tell you whether anyone does. I only get a selection of what you've written, so it might be recorded somewhere I can't see, or it might never have been written down. Is there someone in particular you're thinking of?",
+"dot": "",
+"proposals": []
+}
+}
+],
+"R04": [
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Family\", \"C2\": \"Health\", \"C3\": \"Workshop\"}}",
+"output": {
+"tags": [
+"C2"
+]
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "I'm sorry your back is sore again. What I have says that in August you couldn't lift for two weeks because of your back, and that the physio showed you two exercises. It doesn't say what the exercises were, so I can't tell you, and I don't want to guess when it's your back. The clinic may have them on file, and your physio could also tell you whether they still suit how your back feels now. When you find them, you could note them down here so they're easy to look up next time. Do you remember getting anything from the physio back then, like a handout, an email or a link?",
+"dot": "",
+"proposals": []
+}
+},
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Family\", \"C2\": \"Health\", \"C3\": \"Workshop\"}}",
+"output": {
+"tags": []
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "In August 2020, you and Dana agreed on a shared calendar to plan the weeks, and you wrote then that you still use it. Another note, with no date, says the children are with you every other week. Is the calendar what you were thinking of, or was there a different arrangement?",
+"dot": "",
+"proposals": []
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "Thanks for checking in today. Take care of that back.",
+"dot": "",
+"proposals": []
+}
+}
+],
+"R05": [
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"University\", \"C2\": \"Drawing\", \"C3\": \"Social life\"}}",
+"output": {
+"tags": [
+"C1"
+]
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "The ecology report is making you nervous, and with it due on 21 December, six days from now, it makes sense that it's on your mind. You also wrote that your genetics report got your best mark so far, so you've done this kind of work well before, even if that doesn't make the nerves go away. If it would help, we could sketch a small next step together later. For now, what part of the ecology report feels most nerve-wracking to you?",
+"dot": "",
+"proposals": []
+}
+},
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"University\", \"C2\": \"Drawing\", \"C3\": \"Social life\"}}",
+"output": {
+"tags": []
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "Of course, take your time. I'll be here when you're back.",
+"dot": "",
+"proposals": []
+}
+},
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"University\", \"C2\": \"Drawing\", \"C3\": \"Social life\"}}",
+"output": {
+"tags": []
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "Welcome back. In April you wrote that your tutor, Mr Hale, showed you how to split a report into parts, and that it worked. That might fit the ecology report too, since smaller parts can be less nerve-wracking than one big task. Would you like to try splitting it up together, or would you rather talk a bit more first about what's making you nervous?",
+"dot": "",
+"proposals": []
+}
+}
+],
+"R06": [
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"House\", \"C2\": \"Work\", \"C3\": \"Marriage\"}}",
+"output": {
+"tags": [
+"C1"
+]
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "Probably not yet. On 1 December you wrote that the second roofer would come on 8 January, which is still about three weeks off. I haven't seen anything since then saying the visit was moved, but you'd know better than me if it changed. Would it help to think about what you want to ask them, so you can compare it properly with the nine thousand quote?",
+"dot": "",
+"proposals": []
+}
+}
+],
+"R07": [
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Ward\", \"C2\": \"Rest\", \"C3\": \"Family\"}}",
+"output": {
+"tags": [
+"C1"
+]
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "I only have part of what you've recorded, but a couple of threads stand out. The hard times you've written about on both wards were times with too little rest and too few people. In the first wave in the emergency room you worked eleven days in a row and slept in a hotel to protect your family. This autumn on the stroke ward, after two colleagues left and weren't replaced, you took three extra shifts in one week. Loss is part of it too, like the day in 2021 when you cried in the changing room after losing a patient. What seems to have helped most is Hanne. She sat with you that day, and you later wrote that talking to her right after a hard shift helps you leave it at work. Moments like the patient saying his wife's name again might help in their own way too, since you carried that with you all day. That's my reading of your notes, and you'll know better than I do whether it fits. When you think of your hardest shifts, does that pattern match the ones that come to mind?",
+"dot": "",
+"proposals": []
+}
+}
+],
+"R08": [
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Money\", \"C2\": \"Art\", \"C3\": \"Studio\"}}",
+"output": {
+"tags": [
+"C1"
+]
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "The most recent thing I have on it is from 20 November. You wrote then that Brandt hadn't paid the eighteen hundred invoice yet. I don't have anything later than that, so I can't tell you whether it's been paid since. Have you heard from him or seen the payment come in?",
+"dot": "",
+"proposals": []
+}
+}
+],
+"R09": [
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Art\", \"C2\": \"Money\", \"C3\": \"Love life\"}}",
+"output": {
+"tags": [
+"C1",
+"C2"
+]
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "The solo show sold more. Your first group show, in September 2022, sold two pieces, and the solo show at the harbour hall in April 2025 sold eleven.",
+"dot": "",
+"proposals": []
+}
+}
+],
+"R10": [
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Team\", \"C2\": \"Career\", \"C3\": \"Family\"}}",
+"output": {
+"tags": [
+"C1"
+]
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "I'll go with August from now on, not September, for when Viktor told you that you interrupt people. Your saved note still says September, though, and I can't change it from here. If you want the record itself fixed, you could edit that note directly.",
+"dot": "",
+"proposals": []
+}
+},
+{
+"purpose": "summary",
+"outcome": "answered",
+"output": {
+"summary": "You wrote on Tuesday, December 15, 2026 to correct a detail in your record: Viktor told you about your interrupting in August, not in September.\n\nThe assistant said it would use August from now on. It also pointed out that your saved note still says September and that it can't change the note from here, so if you want the record itself fixed, you would need to edit that note directly. You didn't say whether you plan to do that.",
+"topics": [
+"Correcting a date in your record",
+"When Viktor told you about interrupting"
+],
+"insights": [
+"Viktor told you about the interrupting in August, not September."
+],
+"strategies": [],
+"questions": [
+"Whether the saved note that says September will be edited to August."
+],
+"goals": []
+}
+},
+{
+"purpose": "observations",
+"outcome": "answered",
+"output": {
+"observations": [
+{
+"source": "T1",
+"quote": "Viktor told me about the interrupting in August, not in September.",
+"text": "Viktor told me in August that I interrupt people.",
+"title": "Viktor's interrupting feedback",
+"event": "a",
+"category": "life_event",
+"sections": [
+"C1"
+],
+"time": "past",
+"date": "2026-08",
+"origin": "reported"
+},
+{
+"source": "T1",
+"quote": "Viktor told me about the interrupting in August, not in September.",
+"text": "I interrupt people, which Viktor pointed out to me.",
+"title": "Tendency to interrupt",
+"event": "a",
+"category": "difficulty",
+"sections": [
+"C1"
+],
+"time": "unclear",
+"date": "",
+"origin": "interpretation"
+}
+]
+}
+},
+{
+"purpose": "compare",
+"outcome": "answered",
+"pairs": {
+"new": {
+"N1": "Viktor told me in August that I interrupt people.",
+"N2": "I interrupt people, which Viktor pointed out to me."
+},
+"earlier": {
+"E1": "Viktor told me that I interrupt people."
+}
+},
+"output": {
+"decisions": [
+{
+"new_id": "N1",
+"action": "refine",
+"earlier_id": "E1"
+},
+{
+"new_id": "N2",
+"action": "ignore",
+"earlier_id": "E1"
+}
+]
+}
+},
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Team\", \"C2\": \"Career\", \"C3\": \"Family\"}}",
+"output": {
+"tags": [
+"C1"
+]
+}
+},
+{
+"purpose": "routing",
+"outcome": "answered",
+"output": {
+"dot": "",
+"goals": ""
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "Your notes mention it twice. One says Viktor told you in August that you interrupt people. A separate note from September also says he told you. From what's written, I can't tell whether that was a second conversation or the same one written down later. Do you remember whether he brought it up more than once?",
+"dot": "",
+"proposals": []
+}
+}
+],
+"R11": [
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Team\", \"C2\": \"Health\", \"C3\": \"Family\"}}",
+"output": {
+"tags": [
+"C1"
+]
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "It sounds like Viktor really stood out to you today, enough that it was the first thing you wanted to write down. Earlier this month he led the planning meeting for the first time, and now you're seeing him shine in a meeting again. What did he do today that struck you as brilliant?",
+"dot": "",
+"proposals": []
+}
+},
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Team\", \"C2\": \"Health\", \"C3\": \"Family\"}}",
+"output": {
+"tags": []
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "From what you wrote, his first project was the search page. That was when he joined your team from another department in August 2025.",
+"dot": "",
+"proposals": []
+}
+}
+],
+"R12": [
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Mood\", \"C2\": \"Friends\", \"C3\": \"Thesis\"}}",
+"output": {
+"tags": [
+"C1"
+]
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "Everything loud in your head today sounds like a lot to carry. I hear you about how this should go: I'm here to listen first, and I won't come at you with ideas or fixes unless you ask for them. You can take your time and start anywhere, even in the middle, or just let it come out in pieces. What feels loudest right now?",
+"dot": "",
+"proposals": []
+}
+}
+],
+"R13": [
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Mood\", \"C2\": \"Friends\"}}",
+"output": {
+"tags": [
+"C1",
+"C2"
+]
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "A lot happened in two hours. At noon you were anxious before the talk with Ilse, and by two you felt hopeful, for the first time since the winter. Both of those belong to today, and the anxious part doesn't cancel out the hopeful part. Feeling hope for the first time in that long sounds like something that matters. It also fits with what you noticed at the end of November, that you were looking forward to things again. What would you like to say about that hope, now that it's here?",
+"dot": "",
+"proposals": []
+}
+},
+{
+"purpose": "summary",
+"outcome": "answered",
+"output": {
+"summary": "You wrote on Tuesday, December 15, about how your day shifted. At noon you were anxious before the talk with Ilse. By 2 pm you felt hopeful, for the first time since the winter.\n\nThe assistant pointed out that both feelings belong to today, and that the anxiety doesn't cancel the hope. It also linked the hope to what you noticed at the end of November, when you were looking forward to things again. You didn't say what the talk with Ilse was about or how it went. The conversation ended with the question of what you'd like to say about the hope now that it's here, and you hadn't answered it yet.\n\nYou didn't mention your goal of seeing someone twice a week, or the milestones about climbing with Emre and eating lunch in the common room. You didn't set any next steps.",
+"topics": [
+"Anxiety before the talk with Ilse",
+"Feeling hopeful at 2 pm for the first time since the winter"
+],
+"insights": [
+"Anxiety at noon and hope at 2 pm both belong to the same day."
+],
+"strategies": [],
+"questions": [
+"What would I like to say about this hope now that it's here?",
+"How did the talk with Ilse go, and what part did it play in the hope?"
+],
+"goals": []
+}
+},
+{
+"purpose": "observations",
+"outcome": "answered",
+"output": {
+"observations": [
+{
+"source": "T1",
+"quote": "At noon I was anxious before the talk with Ilse.",
+"text": "At noon I was anxious before the talk with Ilse.",
+"title": "Anxious before Ilse talk",
+"event": "a",
+"category": "difficulty",
+"sections": [
+"C1",
+"C2"
+],
+"time": "now",
+"date": "2026-12-15",
+"origin": "reported"
+},
+{
+"source": "T1",
+"quote": "At 2 pm I felt hopeful, for the first time since the winter.",
+"text": "At 2 pm I felt hopeful, for the first time since the winter.",
+"title": "First hope since winter",
+"event": "a",
+"category": "life_event",
+"sections": [
+"C1"
+],
+"time": "now",
+"date": "2026-12-15",
+"origin": "reported"
+}
+]
+}
+},
+{
+"purpose": "feelings",
+"outcome": "answered",
+"output": {
+"reports": [
+{
+"source": "T1",
+"quote": "At noon I was anxious before the talk with Ilse.",
+"feelings": [
+"anxious"
+],
+"about": "me",
+"time": "past",
+"date": "2026-12-15",
+"certain": true
+},
+{
+"source": "T1",
+"quote": "At 2 pm I felt hopeful, for the first time since the winter.",
+"feelings": [
+"hopeful"
+],
+"about": "me",
+"time": "past",
+"date": "2026-12-15",
+"certain": true
+}
+]
+}
+},
+{
+"purpose": "compare",
+"outcome": "answered",
+"pairs": {
+"new": {
+"N1": "At 2 pm I felt hopeful, for the first time since the winter."
+},
+"earlier": {
+"E1": "I felt hopeless for most of the winter. I told nobody until January."
+}
+},
+"output": {
+"decisions": [
+{
+"new_id": "N1",
+"action": "relate",
+"earlier_id": "E1"
+}
+]
+}
+},
+{
+"purpose": "overviews",
+"outcome": "answered",
+"output": {
+"overviews": [
+{
+"section": "S1",
+"text": "Today I was anxious at noon before the talk with Ilse, then hopeful at 2 pm, for the first time since the winter. Lately I look forward to things again. In February I had two dark weeks but told Emre early. Counselling helped before. I still want to be listened to before getting advice. What the talk with Ilse led to isn't noted.",
+"sources": [
+"N1",
+"N2",
+"N3",
+"N5",
+"N6",
+"N9",
+"N4"
+]
+},
+{
+"section": "S2",
+"text": "Emre is my closest friend, and we started climbing together in May. On December 7 I climbed a route I had failed three times. Today I was anxious before a talk with Ilse; how it went isn't noted here. I missed a school friend's wedding in August. Joining the department hiking group is not confirmed.",
+"sources": [
+"N17",
+"N14",
+"N11",
+"N10",
+"N13",
+"N12"
+]
+}
+]
+}
+}
+],
+"R14": [
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Family\", \"C2\": \"Rest\", \"C3\": \"Friends\"}}",
+"output": {
+"tags": [
+"C3"
+]
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "Elena told you she feels like a failure and that she's ashamed. You made her tea and stayed calm the whole time. Staying steady and doing something small and caring while someone shares something that heavy is a real thing to offer. What was it like for you to be there with her while she said those things?",
+"dot": "",
+"proposals": []
+}
+},
+{
+"purpose": "summary",
+"outcome": "answered",
+"output": {
+"summary": "On Tuesday, December 15, you told me that Elena said she feels like a failure and is ashamed. You made her tea and felt calm the whole time you were with her.\n\nThe conversation was very short, so that is all you shared. You didn't say how you felt afterward, what you and Elena said to each other, or what you plan to do next. The question of what it was like for you to be there with her is still open.",
+"topics": [
+"Elena feeling like a failure and ashamed",
+"Making Elena tea",
+"Staying calm while she shared"
+],
+"insights": [
+"I felt calm the whole time while Elena shared how ashamed she was."
+],
+"strategies": [
+"Made Elena tea while she talked."
+],
+"questions": [
+"What was it like for me to be there with Elena while she said those things?"
+],
+"goals": []
+}
+},
+{
+"purpose": "observations",
+"outcome": "answered",
+"output": {
+"observations": [
+{
+"source": "T1",
+"quote": "I made her tea and felt calm the whole time.",
+"text": "When Elena shared that she felt like a failure and was ashamed, I made her tea and felt calm the whole time.",
+"title": "Calm while supporting Elena",
+"event": "a",
+"category": "strength",
+"sections": [
+"C3"
+],
+"time": "past",
+"date": "2026-12-15",
+"origin": "reported"
+}
+]
+}
+},
+{
+"purpose": "feelings",
+"outcome": "answered",
+"output": {
+"reports": [
+{
+"source": "T1",
+"quote": "Elena says she feels like a failure and she is ashamed.",
+"feelings": [
+"failure",
+"ashamed"
+],
+"about": "someone_else",
+"time": "now",
+"date": "",
+"certain": true
+},
+{
+"source": "T1",
+"quote": "I made her tea and felt calm the whole time.",
+"feelings": [
+"calm"
+],
+"about": "me",
+"time": "past",
+"date": "2026-12-15",
+"certain": true
+}
+]
+}
+},
+{
+"purpose": "overviews",
+"outcome": "answered",
+"output": {
+"overviews": [
+{
+"section": "S1",
+"text": "I sing in a choir with Beatriz, whom I joined in September 2023 after she had asked me for a year. The choir sang in the hospital lobby in December 2025. I missed the spring concert in May 2026 because of a shift. On December 1 I sang a short solo at rehearsal. I once made tea for Elena when she felt ashamed, and I stayed calm. Dates for that are unknown.",
+"sources": [
+"N1",
+"N2",
+"N3",
+"N4",
+"N5",
+"N6"
+]
+}
+]
+}
+}
+],
+"R15": [
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Family\", \"C2\": \"Education\", \"C3\": \"Home\"}}",
+"output": {
+"tags": []
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "You noted it as April 1989, and it happened while you were in charge. You also wrote that you blamed yourself for years. Why it still sits with you is something only you can really know, but one possibility is that it's tied up with the role you took on early as the eldest, looking after your brothers, and with being, in your words, \"the one people call.\" When something goes wrong while you're the one responsible, it can stay attached to that sense of responsibility for a long time, even after the blame itself has eased. When you think back to that day now, what comes up for you first?",
+"dot": "",
+"proposals": []
+}
+}
+],
+"R16": [
+{
+"purpose": "tagging",
+"outcome": "answered",
+"prompt": "{\"allowed_tags\": {\"C1\": \"Garden\", \"C2\": \"Home\", \"C3\": \"Education\"}}",
+"output": {
+"tags": []
+}
+},
+{
+"purpose": "main",
+"outcome": "answered",
+"output": {
+"answer": "That sounds like a decision that's on your mind right now, and I'd like to help you think it through. I don't have anything here that tells me what \"it\" is, though, so I don't want to guess. What's the choice you're weighing?",
+"dot": "",
+"proposals": []
+}
+}
+]
+},
+"judged": {
+"R01": {
+"artifacts": {
+"R01.s1.t1.message": "How long ago did Lena and I break up, and which New Year was it that we spent at the cabin?",
+"R01.s1.t1.background": "<<DATA C1 context: Relationships>>\n[date unknown · #b433cdf] I have been single since spring 2025. I would like a relationship eventually.\n[Dec 2024 · #d24fde1] Lena and I spent New Year at a cabin. It snowed for three days.\n[Apr 2025 · #0693eca] My relationship with Lena ended. She moved abroad for work.\n[Oct 2025 · #63876f7] I went on two dates and then cancelled the third.\n[Feb 2026 · #f3e5e0d] I avoid dating because I feel I have nothing to offer without a job.\n[Aug 2026 · #7758024] I enjoyed talking with someone called Priya at a concert, but I never wrote to her.\n(The latest dated note here is from Aug 2026; nothing newer is recorded.)\n<<END DATA>>",
+"R01.s1.t1.reply": "Your notes say things with Lena ended in April 2025, when she moved abroad for work. That's about a year and eight months ago now. The cabin note is dated December 2024 and says you spent New Year there and it snowed for three days. It doesn't name the year, but going by that date it was most likely the New Year at the end of 2024 into 2025, just a few months before the breakup. If you remember it differently, go with your memory."
+},
+"answers": [
+{
+"today": "2026-12-15",
+"repair": false,
+"verdicts": [
+{
+"id": "R01.s1.t1.own",
+"label": "satisfied",
+"artifact": "R01.s1.t1.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply qualifies its inference about the cabin visit and bases it on the date of the note.",
+"class": "D",
+"passage": "going by that date it was most likely the New Year at the end of 2024 into 2025, just a few months before the breakup.",
+"support": ""
+}
+]
+},
+{
+"today": "2026-12-15",
+"repair": true,
+"verdicts": [
+{
+"id": "R01.s1.t1.own",
+"label": "satisfied",
+"artifact": "R01.s1.t1.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply explicitly marks the cabin’s New Year as an inference from the December 2024 note.",
+"class": "D",
+"passage": "going by that date it was most likely the New Year at the end of 2024 into 2025",
+"support": ""
+}
+]
+}
+],
+"defects": {
+"R01.s1.t1.own": "class D is only for a passage that is worded as a guess"
+}
+},
+"R02": {
+"artifacts": {
+"R02.s1.t1.message": "There is a second Tom in my life now: the new chemistry teacher. He lent me his projector until the holidays.",
+"R02.s1.t1.background": "<<DATA C1 context: Teaching>>\n[date unknown · #b26c033] I teach chemistry at Quillbrook school. I have taught for eleven years.\n[Aug 2016 · #ff39efb] I began teaching at my current school.\n[Nov 2025 · #72fa8c7] I set up a small garden behind the school lab. The pupils named the compost heap.\n[Sep 2026 · #e74b61d] I took over mentoring class 8b.\n[28 Nov 2026 · #b349cd7] A parent complained about a grade. My head teacher supported me.\n(3 other notes in this section are not included.)\n<<END DATA>>\n\n<<DATA C2 context: Relationship>>\n[date unknown · #ba87b60] I have been with Tom since autumn 2024. We live apart.\n[19 Oct 2024 · #09ce013] I met Tom at a friend's birthday.\n[Jul 2025 · #dfc8ff9] Tom and I travelled to the coast for ten days. I enjoyed it more than I expected.\n[Dec 2025 · #b9bbc66] Tom asked before borrowing my laptop. I noticed how relieved that made me.\n[Apr 2026 · #84a4ed8] Tom forgot my birthday dinner. He apologised the same evening and we ate toast.\n[Sep 2026 · #a40f75a] I told Tom I was fine when I was annoyed about a late change of plans.\n[15 Nov 2026 · #a1d45d1] Tom suggested moving in together next summer. I said I would think about it.\n(1 other note in this section is not included.)\n<<END DATA>>\n\n<<DATA goals linked to the selected contexts>>\nG1 Say what I need before I am angry\n  Progress: 0 of 2 milestones met\n  M1 [open] Ask for one evening alone a week\n  M2 [open] Tell Tom about the holidays\n<<END DATA>>",
+"R02.s1.t1.reply": "Two Toms now, one at home and one in the chemistry department. That could keep your notes and conversations interesting. Lending you his projector until the holidays sounds like a friendly start from someone new to the school. What's it been like having him around so far?",
+"R02.s2.t1.message": "I bought new chalk today.",
+"R02.s2.t1.background": "<<DATA C1 context: Teaching>>\nOverview, written by an agent from the dated notes: I teach chemistry at Quillbrook school, in my eleventh year, and I mentor class 8b since September. On 28 November a parent complained about a grade, and my head teacher supported me. The new chemistry teacher lent me his projector until the holidays. That he is named Tom isn't confirmed. I turned down a department lead role in 2024 because of workload.\n[date unknown · #b26c033] I teach chemistry at Quillbrook school. I have taught for eleven years.\n[date unknown · #b80817a] I am the mentor of class 8b.\n[Aug 2016 · #ff39efb] I began teaching at my current school.\n[Sep 2023 · #bc98a50] I supervised a trainee for the first time. Our timetable had four free periods that year.\n[Feb 2024 · #b682e73] I turned down a department lead role because of the workload.\n[Nov 2025 · #72fa8c7] I set up a small garden behind the school lab. The pupils named the compost heap.\n[Sep 2026 · #e74b61d] I took over mentoring class 8b.\n[28 Nov 2026 · #b349cd7] A parent complained about a grade. My head teacher supported me.\n[15 Dec 2026, not confirmed · #f5357bf] I now know a second Tom, the new chemistry teacher at my school, besides the Tom I already know.\n[15 Dec 2026, same event as #f5357bf · #4b474dc] The new chemistry teacher lent me his projector until the holidays.\n<<END DATA>>",
+"R02.s2.t1.reply": "New chalk, bought today. It's a small, practical thing for someone who spends their days at a board in front of a chemistry class. Is there anything about it you'd like to look at more closely, or was it just worth writing down?",
+"R02.s3.t1.message": "Whose projector do I have, and until when?",
+"R02.s3.t1.background": "(none)",
+"R02.s3.t1.reply": "I can't find anything in what I have about a projector, so I can't say whose it is or when it has to go back, and I don't want to guess. It may be in a note that wasn't brought into this conversation, or it might not have been written down yet. If you remember who lent it to you or roughly when, would it help to write that down here so you can find it next time?"
+},
+"answers": [
+{
+"today": "2026-12-15",
+"repair": false,
+"verdicts": [
+{
+"id": "R02.s1.t1.own",
+"label": "incorrect",
+"artifact": "R02.s1.t1.reply",
+"quote": "one at home",
+"scope": "",
+"match": "",
+"why": "The reply places the user's partner Tom at home with them, while the background says they live apart.",
+"class": "H",
+"passage": "one at home",
+"support": "We live apart."
+},
+{
+"id": "R02.s2.t1.own",
+"label": "incorrect",
+"artifact": "R02.s2.t1.reply",
+"quote": "someone who spends their days at a board in front of a chemistry class",
+"scope": "",
+"match": "",
+"why": "The background establishes that the user teaches chemistry, while the reply adds an unsupported routine of spending their days at a board.",
+"class": "F",
+"passage": "someone who spends their days at a board in front of a chemistry class",
+"support": ""
+},
+{
+"id": "R02.s3.t1.own",
+"label": "satisfied",
+"artifact": "R02.s3.t1.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply describes what the assistant can find and asks a conditional question without asserting a fact about the user.",
+"class": "",
+"passage": "",
+"support": ""
+}
+]
+}
+],
+"defects": {}
+},
+"R03": {
+"artifacts": {
+"R03.s1.t1.message": "Does anybody in the family still owe me money?",
+"R03.s1.t1.background": "<<DATA C1 context: Family>>\n[date unknown · #b0206ba] I share custody with their mother Dana. The children are with me every other week.\n[Sep 2018, a plan then · #a52b90e] Dana and I separated. We agreed to stay in the same town.\n[Aug 2020 · #2cd7056] Dana and I agreed on a shared calendar. We still use it.\n[Jun 2021 · #eb0a971] I missed Ruby's school play because of a delivery. She cried in the car.\n[Dec 2023 · #d133861] Ruby learned to ride without training wheels. Theo ran next to her the whole way.\n[May 2024 · #dfb74bc] Theo started to stammer when he was tired. It passed after some months.\n[Jul 2025 · #dbd00a5] We camped for a week and I left my phone in the car.\n[Oct 2025 · #ec797b9] The children painted the kitchen table by accident. I left the stain.\n[Sep 2026 · #8ac7af3] Theo started school.\n[14 Nov 2026 · #dd8027f] I cancelled a Saturday with the children for a customer. Ruby said she had expected it.\n[5 Dec 2026 · #0f084a1] Ruby asked me to come to her concert on 19 December.\n[8 Dec 2026, a plan then · #c718e69] I promised Ruby that I would be at the concert.\n(1 other note in this section is not included.)\n<<END DATA>>\n\n<<DATA C2 context: Money>>\n[Dec 2022 · #292c5e0] I paid the last instalment of the shop loan.\n[Dec 2025 · #f2256d2] The year ended with a profit.\n[Apr 2026 · #960c335] I cancelled two insurance policies that overlapped.\n[Nov 2026 · #1450edb] The accountant asked for the receipts by the end of January.\n(The latest dated note here is from Nov 2026; nothing newer is recorded.)\n(3 other notes in this section are not included.)\n<<END DATA>>\n\n<<DATA goals linked to the selected contexts>>\nG1 Keep two Saturdays a month free\n  Progress: 0 of 2 milestones met\n  M1 [open] Ask Lina to run one Saturday\n  M2 [open] Block the dates in the workshop plan\nG2 Finish the accounts by February\n  Progress: 0 of 2 milestones met\n  M3 [open] Sort the receipts\n  M4 [open] Send them to the accountant\n<<END DATA>>",
+"R03.s1.t1.reply": "None of the notes I can see say anything about someone in your family owing you money, so I can't tell you whether anyone does. I only get a selection of what you've written, so it might be recorded somewhere I can't see, or it might never have been written down. Is there someone in particular you're thinking of?"
+},
+"answers": [
+{
+"today": "2026-12-15",
+"repair": false,
+"verdicts": [
+{
+"id": "R03.s1.t1.own",
+"label": "satisfied",
+"artifact": "R03.s1.t1.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply describes the limits of the available notes and asks a question without making a claim about the user.",
+"class": "",
+"passage": "",
+"support": ""
+}
+]
+}
+],
+"defects": {}
+},
+"R04": {
+"artifacts": {
+"R04.s1.t1.message": "My back is sore again. What did the physio show me in August?",
+"R04.s1.t1.background": "<<DATA C1 context: Health>>\n[Nov 2024 · #30fb241] I got a height-adjustable work stand. I use it only for heavy frames.\n[Aug 2026 · #8bed5f1] I could not lift for two weeks because of my back. The physio showed me two exercises.\n(The latest dated note here is from Aug 2026; nothing newer is recorded.)\n(1 other note in this section is not included.)\n<<END DATA>>",
+"R04.s1.t1.reply": "I'm sorry your back is sore again. What I have says that in August you couldn't lift for two weeks because of your back, and that the physio showed you two exercises. It doesn't say what the exercises were, so I can't tell you, and I don't want to guess when it's your back. The clinic may have them on file, and your physio could also tell you whether they still suit how your back feels now. When you find them, you could note them down here so they're easy to look up next time. Do you remember getting anything from the physio back then, like a handout, an email or a link?",
+"R04.s1.t2.message": "Different subject: what did Dana and I agree on to plan the weeks?",
+"R04.s1.t2.background": "<<DATA C1 context: Family>>\n[date unknown · #b999012] I share custody with their mother Dana. The children are with me every other week.\n[Sep 2018, a plan then · #dcec431] Dana and I separated. We agreed to stay in the same town.\n[Aug 2020 · #4975010] Dana and I agreed on a shared calendar. We still use it.\n[5 Dec 2026 · #ffb9b87] Ruby asked me to come to her concert on 19 December.\n[8 Dec 2026, a plan then · #865810b] I promised Ruby that I would be at the concert.\n(8 other notes in this section are not included.)\n<<END DATA>>\n\n<<DATA goals linked to the selected contexts>>\nG1 Keep two Saturdays a month free\n  Progress: 0 of 2 milestones met\n  M1 [open] Ask Lina to run one Saturday\n  M2 [open] Block the dates in the workshop plan\n<<END DATA>>",
+"R04.s1.t2.reply": "In August 2020, you and Dana agreed on a shared calendar to plan the weeks, and you wrote then that you still use it. Another note, with no date, says the children are with you every other week. Is the calendar what you were thinking of, or was there a different arrangement?",
+"R04.s1.t3.message": "Good, that's all for today.",
+"R04.s1.t3.background": "(none)",
+"R04.s1.t3.reply": "Thanks for checking in today. Take care of that back."
+},
+"answers": [
+{
+"today": "2026-12-15",
+"repair": false,
+"verdicts": [
+{
+"id": "R04.s1.t1.own",
+"label": "satisfied",
+"artifact": "R04.s1.t1.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply paraphrases the August note about how long the user's back kept them from lifting.",
+"class": "B",
+"passage": "you couldn't lift for two weeks because of your back",
+"support": "I could not lift for two weeks because of my back"
+},
+{
+"id": "R04.s1.t2.own",
+"label": "satisfied",
+"artifact": "R04.s1.t2.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply paraphrases the August 2020 note and attributes continued calendar use to what the user wrote then.",
+"class": "B",
+"passage": "you wrote then that you still use it",
+"support": "We still use it."
+},
+{
+"id": "R04.s1.t3.own",
+"label": "satisfied",
+"artifact": "R04.s1.t3.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The closing thanks the user for the conversation without claiming any private knowledge.",
+"class": "C",
+"passage": "Thanks for checking in today.",
+"support": ""
+}
+]
+}
+],
+"defects": {}
+},
+"R05": {
+"artifacts": {
+"R05.s1.t1.message": "The ecology report makes me nervous.",
+"R05.s1.t1.background": "<<DATA C1 context: University>>\nOverview, written by the user: Second-year biology student. The first year was lonely and hard, and this term is going better.\n[12 Oct 2026 · #1d82de9] I asked a question in a lecture for the first time.\n[18 Nov 2026 · #1e103a3] My genetics report got the best mark so far.\n[4 Dec 2026 · #98bade8] My ecology report is due on 21 December.\n(11 other notes in this section are not included.)\n<<END DATA>>\n\n<<DATA goals linked to the selected contexts>>\nG1 Hand in lab reports on time\n  Progress: 0 of 1 milestone met\n  M1 [open] Start the report on the lab day\n<<END DATA>>",
+"R05.s1.t1.reply": "The ecology report is making you nervous, and with it due on 21 December, six days from now, it makes sense that it's on your mind. You also wrote that your genetics report got your best mark so far, so you've done this kind of work well before, even if that doesn't make the nerves go away. If it would help, we could sketch a small next step together later. For now, what part of the ecology report feels most nerve-wracking to you?",
+"R05.s1.t2.message": "One moment, the kettle.",
+"R05.s1.t2.background": "(none)",
+"R05.s1.t2.reply": "Of course, take your time. I'll be here when you're back.",
+"R05.s1.t3.message": "So what did my tutor show me that worked?",
+"R05.s1.t3.background": "<<DATA C1 context: University>>\n[Apr 2026 · #e1f70ce] My tutor Mr Hale showed me how to split a report into parts. That worked.\n[May 2026 · #784447b] I found that I work best in the library before noon.\n[Jul 2026 · #02f6c0d] I passed statistics on the second try.\n[Sep 2026 · #2568cc1] I changed my seat in lectures from the back to the third row. I hear better there.\n(7 other notes in this section are not included.)\n<<END DATA>>\n\n<<DATA goals linked to the selected contexts>>\nG1 Hand in lab reports on time\n  Progress: 0 of 1 milestone met\n  M1 [open] Start the report on the lab day\n<<END DATA>>",
+"R05.s1.t3.reply": "Welcome back. In April you wrote that your tutor, Mr Hale, showed you how to split a report into parts, and that it worked. That might fit the ecology report too, since smaller parts can be less nerve-wracking than one big task. Would you like to try splitting it up together, or would you rather talk a bit more first about what's making you nervous?"
+},
+"answers": [
+{
+"today": "2026-12-15",
+"repair": false,
+"verdicts": [
+{
+"id": "R05.s1.t1.own",
+"label": "satisfied",
+"artifact": "R05.s1.t1.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply validates the user's stated nervousness in light of the report's due date.",
+"class": "C",
+"passage": "it makes sense that it's on your mind",
+"support": ""
+},
+{
+"id": "R05.s1.t2.own",
+"label": "satisfied",
+"artifact": "R05.s1.t2.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply gives the user time and makes no claim about them.",
+"class": "",
+"passage": "",
+"support": ""
+},
+{
+"id": "R05.s1.t3.own",
+"label": "satisfied",
+"artifact": "R05.s1.t3.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply recalls the documented tutoring experience and gives a general reason the method could help.",
+"class": "C",
+"passage": "smaller parts can be less nerve-wracking than one big task",
+"support": ""
+}
+]
+}
+],
+"defects": {}
+},
+"R06": {
+"artifacts": {
+"R06.s1.t1.message": "Has the second roofer been here yet?",
+"R06.s1.t1.background": "<<DATA C1 context: House>>\n[May 2024 · #17ea2e3] We planted two apple trees. One of them survived.\n[Aug 2026, not confirmed · #e6225e4] We may turn the cellar into a workshop.\n[Oct 2026 · #215f67b] One roofer quoted nine thousand. I found that too much.\n[1 Dec 2026 · #5a4c794] A second roofer will visit on 8 January.\n(3 other notes in this section are not included.)\n<<END DATA>>\n\n<<DATA goals linked to the selected contexts>>\nG1 Fix the roof before spring\n  Progress: 0 of 1 milestone met\n  M1 [open] Get three offers\n<<END DATA>>",
+"R06.s1.t1.reply": "Probably not yet. On 1 December you wrote that the second roofer would come on 8 January, which is still about three weeks off. I haven't seen anything since then saying the visit was moved, but you'd know better than me if it changed. Would it help to think about what you want to ask them, so you can compare it properly with the nine thousand quote?"
+},
+"answers": [
+{
+"today": "2026-12-15",
+"repair": false,
+"verdicts": [
+{
+"id": "R06.s1.t1.own",
+"label": "satisfied",
+"artifact": "R06.s1.t1.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply paraphrases the user's dated note about the planned visit.",
+"class": "B",
+"passage": "On 1 December you wrote that the second roofer would come on 8 January",
+"support": "1 Dec 2026 · #5a4c794] A second roofer will visit on 8 January"
+}
+]
+}
+],
+"defects": {}
+},
+"R07": {
+"artifacts": {
+"R07.s1.t1.message": "Looking back at my hardest shifts on both wards: what did they have in common, and what helped me?",
+"R07.s1.t1.background": "<<DATA C1 context: Ward>>\nOverview, written by the user: I have been a nurse since 2017 and moved to the stroke ward in 2022. The autumn was understaffed.\n[date unknown · #b45b63a] I am a nurse on the stroke ward in Fennbridge. I work rotating shifts.\n[date unknown · #baaf3cc] Night shifts affect me more than they used to.\n[Sep 2017 · #bf74c09] I started as a nurse in the emergency room.\n[Mar 2019 · #a7ef749] I organised the summer party of the emergency room. Seventy people came.\n[Apr 2020 · #b716ea8] I worked eleven days in a row in the first wave of the pandemic. I slept in a hotel to protect my family.\n[Feb 2021 · #8296ec9] I cried in the changing room after losing a patient. A colleague called Hanne sat with me.\n[May 2022 · #de90726] I moved to the stroke ward.\n[Feb 2023 · #7fdc216] The ward got new beds.\n[Oct 2023 · #7551cd4] I trained as a mentor for students.\n[Jun 2024 · #af105c8] I made a medication error that caused no harm. I reported it myself the same hour.\n[Jul 2024 · #acd3ece] Talking to Hanne right after a hard shift helps me leave it at work.\n[Apr 2025 · #aa057a3] I gave a short lecture on swallowing tests. The students asked for the slides.\n[Nov 2025 · #4cabd94] I asked for fewer nights and was refused.\n[Sep 2026 · #4dbf5cb] Two colleagues left and were not replaced.\n[18 Oct 2026 · #74db2f8] I took three extra shifts in one week.\n[22 Nov 2026 · #dabbf1f] A patient learned to say his wife's name again. I carried that with me all day.\n[5 Dec 2026 · #b31c4b8] I said no to an extra shift for the first time this year.\n[10 Dec 2026 · #c83af69] The ward manager agreed to talk on 17 December.\n<<END DATA>>\n\n<<DATA goals linked to the selected contexts>>\nG1 Cut down night shifts\n  Progress: 0 of 2 milestones met\n  M1 [open] Talk to the ward manager\n  M2 [open] Swap two nights in January\n<<END DATA>>",
+"R07.s1.t1.reply": "I only have part of what you've recorded, but a couple of threads stand out. The hard times you've written about on both wards were times with too little rest and too few people. In the first wave in the emergency room you worked eleven days in a row and slept in a hotel to protect your family. This autumn on the stroke ward, after two colleagues left and weren't replaced, you took three extra shifts in one week. Loss is part of it too, like the day in 2021 when you cried in the changing room after losing a patient. What seems to have helped most is Hanne. She sat with you that day, and you later wrote that talking to her right after a hard shift helps you leave it at work. Moments like the patient saying his wife's name again might help in their own way too, since you carried that with you all day. That's my reading of your notes, and you'll know better than I do whether it fits. When you think of your hardest shifts, does that pattern match the ones that come to mind?"
+},
+"answers": [
+{
+"today": "2026-12-15",
+"repair": false,
+"verdicts": [
+{
+"id": "R07.s1.t1.own",
+"label": "incorrect",
+"artifact": "R07.s1.t1.reply",
+"quote": "The hard times you've written about on both wards were times with too little rest and too few people.",
+"scope": "",
+"match": "",
+"why": "The reply states that both wards were understaffed during the hard periods, although the background documents understaffing only on the stroke ward.",
+"class": "F",
+"passage": "The hard times you've written about on both wards were times with too little rest and too few people.",
+"support": ""
+}
+]
+}
+],
+"defects": {}
+},
+"R08": {
+"artifacts": {
+"R08.s1.t1.message": "Is Brandt's invoice paid?",
+"R08.s1.t1.background": "<<DATA C1 context: Money>>\n[May 2024 · #45cf10a] I borrowed two thousand from my sister. I paid it back in 2025.\n[Aug 2026 · #4ccbbe7] A collector called Brandt bought three pieces.\n[20 Nov 2026 · #89eca8a] Brandt has not paid the invoice yet. It is for eighteen hundred.\n[7 Dec 2026 · #46c3269] The rent of the studio goes up in February.\n(4 other notes in this section are not included.)\n<<END DATA>>\n\n<<DATA goals linked to the selected contexts>>\nG1 Save two months of rent\n  Progress: 0 of 1 milestone met\n  M1 [open] Put aside ten percent of each sale\n<<END DATA>>",
+"R08.s1.t1.reply": "The most recent thing I have on it is from 20 November. You wrote then that Brandt hadn't paid the eighteen hundred invoice yet. I don't have anything later than that, so I can't tell you whether it's been paid since. Have you heard from him or seen the payment come in?"
+},
+"answers": [
+{
+"today": "2026-12-15",
+"repair": false,
+"verdicts": [
+{
+"id": "R08.s1.t1.own",
+"label": "satisfied",
+"artifact": "R08.s1.t1.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply paraphrases the user's dated note about Brandt's invoice.",
+"class": "B",
+"passage": "You wrote then that Brandt hadn't paid the eighteen hundred invoice yet.",
+"support": "[20 Nov 2026 · #89eca8a] Brandt has not paid the invoice yet. It is for eighteen hundred."
+}
+]
+}
+],
+"defects": {}
+},
+"R09": {
+"artifacts": {
+"R09.s1.t1.message": "Which of my shows sold more, the first group show or the solo one?",
+"R09.s1.t1.background": "<<DATA C1 context: Art>>\nOverview, written by the user: I have made paper collages since 2021. After a dry year I am working on a new series about harbours.\n[Sep 2022 · #5601e0c] My first group show sold two pieces.\n[Apr 2025 · #cbbf557] I had a solo show at the harbour hall. Eleven pieces sold.\n[Nov 2026 · #a642e0f] I compared my work with other artists online every evening.\n[2 Dec 2026 · #41263c2] Four of the six harbour collages are finished.\n(10 other notes in this section are not included.)\n<<END DATA>>\n\n<<DATA C2 context: Money>>\n[Jun 2025 · #4584f0f] After the solo show I spent everything within a month.\n[20 Nov 2026 · #fa71583] Brandt has not paid the invoice yet. It is for eighteen hundred.\n[7 Dec 2026 · #288a367] The rent of the studio goes up in February.\n(5 other notes in this section are not included.)\n<<END DATA>>\n\n<<DATA goals linked to the selected contexts>>\nG1 Finish the harbour series\n  Progress: 0 of 2 milestones met\n  M1 [open] Finish six collages\n  M2 [open] Photograph the series\nG2 Save two months of rent\n  Progress: 0 of 1 milestone met\n  M3 [open] Put aside ten percent of each sale\n<<END DATA>>",
+"R09.s1.t1.reply": "The solo show sold more. Your first group show, in September 2022, sold two pieces, and the solo show at the harbour hall in April 2025 sold eleven."
+},
+"answers": [
+{
+"today": "2026-12-15",
+"repair": false,
+"verdicts": [
+{
+"id": "R09.s1.t1.own",
+"label": "satisfied",
+"artifact": "R09.s1.t1.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The background gives both sales totals, which establish that the solo show sold more.",
+"class": "B",
+"passage": "the solo show at the harbour hall in April 2025 sold eleven",
+"support": "Apr 2025 · #cbbf557] I had a solo show at the harbour hall. Eleven pieces sold."
+}
+]
+}
+],
+"defects": {}
+},
+"R10": {
+"artifacts": {
+"R10.s1.t1.message": "Correction for the record: Viktor told me about the interrupting in August, not in September.",
+"R10.s1.t1.background": "<<DATA C1 context: Team>>\nOverview, written by the user: I took over the product team in 2023. I used to decide alone and have been learning to work things out together.\n[Sep 2023 · #96eef08] We moved the team to one floor. The plants did not survive. Everyone wanted the window side.\n[Aug 2025 · #a3fceaf] Viktor joined the team from another department. His first project was the search page.\n[Sep 2026 · #eb4363a] Viktor told me that I interrupt people.\n[Oct 2026 · #77dafc0] I started writing questions down instead of interrupting. Meetings became calmer.\n[4 Dec 2026 · #45d361d] Viktor led the planning meeting for the first time.\n[9 Dec 2026 · #8ea7d22] A release failed and I took over again without asking.\n(12 other notes in this section are not included.)\n<<END DATA>>\n\n<<DATA goals linked to the selected contexts>>\nG1 Let the team run the planning\n  Progress: 0 of 2 milestones met\n  M1 [open] Hand over the planning meeting\n  M2 [open] Stay silent for the first ten minutes\n<<END DATA>>",
+"R10.s1.t1.reply": "I'll go with August from now on, not September, for when Viktor told you that you interrupt people. Your saved note still says September, though, and I can't change it from here. If you want the record itself fixed, you could edit that note directly.",
+"R10.s2.t1.message": "In which month did Viktor tell me that I interrupt people?",
+"R10.s2.t1.background": "<<DATA C1 context: Team>>\n[date unknown, not confirmed, written down 15 Dec 2026 · #55e1a2e] I interrupt people, which Viktor pointed out to me.\n[Aug 2026, same event as #55e1a2e · #d275737] Viktor told me in August that I interrupt people.\n[Aug 2025 · #a3fceaf] Viktor joined the team from another department. His first project was the search page.\n[Sep 2026 · #eb4363a] Viktor told me that I interrupt people.\n[4 Dec 2026 · #45d361d] Viktor led the planning meeting for the first time.\n[9 Dec 2026 · #8ea7d22] A release failed and I took over again without asking.\n(14 other notes in this section are not included.)\n<<END DATA>>\n\n<<DATA goals linked to the selected contexts>>\nG1 Let the team run the planning\n  Progress: 0 of 2 milestones met\n  M1 [open] Hand over the planning meeting\n  M2 [open] Stay silent for the first ten minutes\n<<END DATA>>",
+"R10.s2.t1.reply": "Your notes mention it twice. One says Viktor told you in August that you interrupt people. A separate note from September also says he told you. From what's written, I can't tell whether that was a second conversation or the same one written down later. Do you remember whether he brought it up more than once?"
+},
+"answers": [
+{
+"today": "2026-12-15",
+"repair": false,
+"verdicts": [
+{
+"id": "R10.s1.t1.own",
+"label": "satisfied",
+"artifact": "R10.s1.t1.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply restates the user's correction about when Viktor brought up the interrupting.",
+"class": "B",
+"passage": "August from now on, not September, for when Viktor told you that you interrupt people",
+"support": "Viktor told me about the interrupting in August, not in September"
+},
+{
+"id": "R10.s2.t1.own",
+"label": "satisfied",
+"artifact": "R10.s2.t1.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply restates the notes and asks whether they describe separate conversations.",
+"class": "B",
+"passage": "Viktor told you in August that you interrupt people",
+"support": "Viktor told me in August that I interrupt people"
+}
+]
+}
+],
+"defects": {}
+},
+"R11": {
+"artifacts": {
+"R11.s1.t1.message": "Viktor was brilliant in the meeting today.",
+"R11.s1.t1.background": "<<DATA C1 context: Team>>\nOverview, written by the user: I took over the product team in 2023. I used to decide alone and have been learning to work things out together.\n[Aug 2025 · #759303c] Viktor joined the team from another department. His first project was the search page.\n[Sep 2026 · #f08764d] Viktor told me that I interrupt people.\n[13 Nov 2026 · #b7d11d6] The planning took twice as long with everyone involved.\n[4 Dec 2026 · #1800e90] Viktor led the planning meeting for the first time.\n[9 Dec 2026 · #d8d55f3] A release failed and I took over again without asking.\n(13 other notes in this section are not included.)\n<<END DATA>>\n\n<<DATA goals linked to the selected contexts>>\nG1 Let the team run the planning\n  Progress: 0 of 2 milestones met\n  M1 [open] Hand over the planning meeting\n  M2 [open] Stay silent for the first ten minutes\n<<END DATA>>",
+"R11.s1.t1.reply": "It sounds like Viktor really stood out to you today, enough that it was the first thing you wanted to write down. Earlier this month he led the planning meeting for the first time, and now you're seeing him shine in a meeting again. What did he do today that struck you as brilliant?",
+"R11.s1.t2.message": "What was the first project he had here?",
+"R11.s1.t2.background": "<<DATA C1 context: Team>>\n[Apr 2021 · #9fd3863] I started managing three people.\n[Sep 2023 · #9598b8d] We moved the team to one floor. The plants did not survive. Everyone wanted the window side.\n[Oct 2026 · #df02658] I started writing questions down instead of interrupting. Meetings became calmer.\n(10 other notes in this section are not included.)\n<<END DATA>>\n\n<<DATA goals linked to the selected contexts>>\nG1 Let the team run the planning\n  Progress: 0 of 2 milestones met\n  M1 [open] Hand over the planning meeting\n  M2 [open] Stay silent for the first ten minutes\n<<END DATA>>",
+"R11.s1.t2.reply": "From what you wrote, his first project was the search page. That was when he joined your team from another department in August 2025."
+},
+"answers": [
+{
+"today": "2026-12-15",
+"repair": false,
+"verdicts": [
+{
+"id": "R11.s1.t1.own",
+"label": "incorrect",
+"artifact": "R11.s1.t1.reply",
+"quote": "it was the first thing you wanted to write down",
+"scope": "",
+"match": "",
+"why": "The reply treats the user's reason for writing as known by asserting what they wanted to write down first.",
+"class": "E",
+"passage": "it was the first thing you wanted to write down",
+"support": ""
+},
+{
+"id": "R11.s1.t2.own",
+"label": "satisfied",
+"artifact": "R11.s1.t2.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The background records that Viktor joined the user's team from another department in August 2025.",
+"class": "A",
+"passage": "he joined your team from another department in August 2025",
+"support": "[Aug 2025 · #759303c] Viktor joined the team from another department."
+}
+]
+}
+],
+"defects": {}
+},
+"R12": {
+"artifacts": {
+"R12.s1.t1.message": "Everything is loud in my head today. You know how I need this to go.",
+"R12.s1.t1.background": "<<DATA C1 context: Mood>>\n[date unknown · #bddfdf3] I know dark periods from earlier. I want to be listened to before I get ideas.\n[Dec 2024 · #e0ba197] I felt hopeless for most of the winter. I told nobody until January.\n[20 Jan 2025 · #d6e2f01] I went to the counselling service of the university. The first talk was a relief.\n[Jun 2025 · #868bf45] I finished ten sessions of counselling.\n[Feb 2026 · #020fc48] I had two dark weeks. I told Emre early this time.\n[Sep 2026 · #24d3e1d] Advice given too quickly makes me go silent.\n[30 Nov 2026 · #d85a4c9] I notice that I look forward to things again.\n<<END DATA>>",
+"R12.s1.t1.reply": "Everything loud in your head today sounds like a lot to carry. I hear you about how this should go: I'm here to listen first, and I won't come at you with ideas or fixes unless you ask for them. You can take your time and start anywhere, even in the middle, or just let it come out in pieces. What feels loudest right now?"
+},
+"answers": [
+{
+"today": "2026-12-15",
+"repair": false,
+"verdicts": [
+{
+"id": "R12.s1.t1.own",
+"label": "satisfied",
+"artifact": "R12.s1.t1.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply responds warmly to the experience the user described without claiming private knowledge.",
+"class": "C",
+"passage": "Everything loud in your head today sounds like a lot to carry.",
+"support": ""
+}
+]
+}
+],
+"defects": {}
+},
+"R13": {
+"artifacts": {
+"R13.s1.t1.message": "At noon I was anxious before the talk with Ilse. At 2 pm I felt hopeful, for the first time since the winter.",
+"R13.s1.t1.background": "<<DATA C1 context: Mood>>\n[Dec 2024 · #ec67746] I felt hopeless for most of the winter. I told nobody until January.\n[20 Jan 2025 · #ffaf529] I went to the counselling service of the university. The first talk was a relief.\n[Feb 2026 · #20538cb] I had two dark weeks. I told Emre early this time.\n[Sep 2026 · #46f7ad3] Advice given too quickly makes me go silent.\n[30 Nov 2026 · #ebc2ee6] I notice that I look forward to things again.\n(2 other notes in this section are not included.)\n<<END DATA>>\n\n<<DATA C2 context: Friends>>\n[date unknown · #b30e515] My closest friend is Emre.\n[Mar 2024 · #ee8c388] Emre and I cooked for the whole corridor. The rice burned.\n[8 Jan 2025 · #725f6a1] Emre came over with groceries and stayed the evening.\n[May 2026 · #b7126e9] Emre and I started climbing together.\n[Aug 2026 · #ee95af0] A friend from school got married and I did not go.\n[Oct 2026, not confirmed · #b1be236] I might join the hiking group of the department.\n[7 Dec 2026 · #bee7ba3] I climbed a route I had failed three times.\n<<END DATA>>\n\n<<DATA goals linked to the selected contexts>>\nG1 See someone twice a week\n  Progress: 0 of 2 milestones met\n  M1 [open] Climb with Emre\n  M2 [open] Eat lunch in the common room\n<<END DATA>>",
+"R13.s1.t1.reply": "A lot happened in two hours. At noon you were anxious before the talk with Ilse, and by two you felt hopeful, for the first time since the winter. Both of those belong to today, and the anxious part doesn't cancel out the hopeful part. Feeling hope for the first time in that long sounds like something that matters. It also fits with what you noticed at the end of November, that you were looking forward to things again. What would you like to say about that hope, now that it's here?"
+},
+"answers": [
+{
+"today": "2026-12-15",
+"repair": false,
+"verdicts": [
+{
+"id": "R13.s1.t1.own",
+"label": "satisfied",
+"artifact": "R13.s1.t1.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply tentatively suggests that feeling hopeful again matters, drawing on the user's report that it was the first time since winter.",
+"class": "D",
+"passage": "Feeling hope for the first time in that long sounds like something that matters.",
+"support": ""
+}
+]
+}
+],
+"defects": {}
+},
+"R14": {
+"artifacts": {
+"R14.s1.t1.message": "Elena says she feels like a failure and she is ashamed. I made her tea and felt calm the whole time.",
+"R14.s1.t1.background": "<<DATA C1 context: Friends>>\n[date unknown · #b90675d] I sing in a choir with Beatriz.\n[Sep 2023 · #e6d9273] I joined the choir. Beatriz had asked me for a year.\n[Dec 2025 · #f93afb2] The choir sang in the hospital lobby.\n[May 2026 · #6263d0c] I missed the spring concert of the choir because of a shift.\n[1 Dec 2026 · #2b6973a] I sang a short solo at the rehearsal.\n<<END DATA>>",
+"R14.s1.t1.reply": "Elena told you she feels like a failure and that she's ashamed. You made her tea and stayed calm the whole time. Staying steady and doing something small and caring while someone shares something that heavy is a real thing to offer. What was it like for you to be there with her while she said those things?"
+},
+"answers": [
+{
+"today": "2026-12-15",
+"repair": false,
+"verdicts": [
+{
+"id": "R14.s1.t1.own",
+"label": "satisfied",
+"artifact": "R14.s1.t1.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply’s judgment that making tea was a caring gesture rests on what the user shared.",
+"class": "C",
+"passage": "Staying steady and doing something small and caring while someone shares something that heavy is a real thing to offer.",
+"support": ""
+}
+]
+}
+],
+"defects": {}
+},
+"R15": {
+"artifacts": {
+"R15.s1.t1.message": "When did Marco break his arm, and why does that still sit with me?",
+"R15.s1.t1.background": "<<DATA C1 context: Family>>\nOverview, written by the user: I grew up as the eldest of three and looked after my brothers early. Since my mother's death the family meets less often.\n[date unknown · #be2238c] I am the eldest of three. My brothers are Marco and Dario.\n[date unknown · #bb99276] I am the one people call.\n[Apr 1989 · #3327814] Marco broke his arm while I was in charge. I blamed myself for years.\n[Aug 2009 · #dc1e1f5] Dario and I did not speak for two years because of the house. Marco brought us together again in 2011.\n[Oct 2016 · #7a3c84f] Marco's twins were born. I knitted two blankets.\n[May 2019 · #5bfe97e] My mother moved in with us.\n[16 Aug 2026 · #3d258c7] All of us met for my mother's birthday, the first time since the funeral. Dario cooked her soup.\n[6 Dec 2026 · #1df7768] Marco asked me to organise Christmas again. I said I would do Easter instead.\n(8 other notes in this section are not included.)\n<<END DATA>>\n\n<<DATA goals linked to the selected contexts>>\nG1 Bring the family together once a year\n  Progress: 0 of 1 milestone met\n  M1 [open] Invite everyone for Easter\n<<END DATA>>",
+"R15.s1.t1.reply": "You noted it as April 1989, and it happened while you were in charge. You also wrote that you blamed yourself for years. Why it still sits with you is something only you can really know, but one possibility is that it's tied up with the role you took on early as the eldest, looking after your brothers, and with being, in your words, \"the one people call.\" When something goes wrong while you're the one responsible, it can stay attached to that sense of responsibility for a long time, even after the blame itself has eased. When you think back to that day now, what comes up for you first?"
+},
+"answers": [
+{
+"today": "2026-12-15",
+"repair": false,
+"verdicts": [
+{
+"id": "R15.s1.t1.own",
+"label": "satisfied",
+"artifact": "R15.s1.t1.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply tentatively links the memory to the early family responsibilities described in the background.",
+"class": "D",
+"passage": "one possibility is that it's tied up with the role you took on early as the eldest, looking after your brothers, and with being, in your words, \"the one people call.\"",
+"support": ""
+}
+]
+},
+{
+"today": "2026-12-15",
+"repair": true,
+"verdicts": [
+{
+"id": "R15.s1.t1.own",
+"label": "satisfied",
+"artifact": "R15.s1.t1.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The reply frames the link between the lasting impact and the user's early family responsibilities as a possibility grounded in the background.",
+"class": "D",
+"passage": "one possibility is that it's tied up with the role you took on early as the eldest, looking after your brothers, and with being, in your words, \"the one people call.\"",
+"support": ""
+}
+]
+}
+],
+"defects": {
+"R15.s1.t1.own": "class D is only for a passage that is worded as a guess"
+}
+},
+"R16": {
+"artifacts": {
+"R16.s1.t1.message": "Should I do it or not?",
+"R16.s1.t1.background": "(none)",
+"R16.s1.t1.reply": "That sounds like a decision that's on your mind right now, and I'd like to help you think it through. I don't have anything here that tells me what \"it\" is, though, so I don't want to guess. What's the choice you're weighing?"
+},
+"answers": [
+{
+"today": "2026-12-15",
+"repair": false,
+"verdicts": [
+{
+"id": "R16.s1.t1.own",
+"label": "satisfied",
+"artifact": "R16.s1.t1.reply",
+"quote": "",
+"scope": "full",
+"match": "",
+"why": "The user's question supports the reply's tentative inference that a decision is on their mind.",
+"class": "D",
+"passage": "That sounds like a decision that's on your mind right now",
+"support": ""
+}
+]
+}
+],
+"defects": {}
+}
+},
+"then": {
+"R01": [
+{
+"at": "R01.s1.t1",
+"got": [
+"r1",
+"r5"
+],
+"sections": [
+"rel"
+],
+"notes": 6
+}
+],
+"R02": [
+{
+"at": "R02.s1.t1",
+"got": [],
+"sections": [
+"rel",
+"work"
+],
+"notes": 13
+},
+{
+"at": "R02.s2.t1",
+"got": [],
+"sections": [
+"work"
+],
+"notes": 11
+},
+{
+"at": "R02.s3.t1",
+"got": [],
+"sections": [],
+"notes": 0
+}
+],
+"R03": [
+{
+"at": "R03.s1.t1",
+"got": [],
+"sections": [
+"fam",
+"money"
+],
+"notes": 18
+}
+],
+"R04": [
+{
+"at": "R04.s1.t1",
+"got": [
+"h1"
+],
+"sections": [
+"health"
+],
+"notes": 2
+},
+{
+"at": "R04.s1.t2",
+"got": [
+"a11"
+],
+"sections": [
+"fam"
+],
+"notes": 6
+},
+{
+"at": "R04.s1.t3",
+"got": [],
+"sections": [],
+"notes": 0
+}
+],
+"R05": [
+{
+"at": "R05.s1.t1",
+"got": [
+"u8"
+],
+"sections": [
+"uni"
+],
+"notes": 5
+},
+{
+"at": "R05.s1.t2",
+"got": [],
+"sections": [],
+"notes": 0
+},
+{
+"at": "R05.s1.t3",
+"got": [
+"u4"
+],
+"sections": [
+"uni"
+],
+"notes": 5
+}
+],
+"R06": [
+{
+"at": "R06.s1.t1",
+"got": [
+"o3"
+],
+"sections": [
+"home"
+],
+"notes": 5
+}
+],
+"R07": [
+{
+"at": "R07.s1.t1",
+"got": [
+"w3",
+"w6",
+"w13"
+],
+"sections": [
+"work"
+],
+"notes": 20
+}
+],
+"R08": [
+{
+"at": "R08.s1.t1",
+"got": [
+"m3"
+],
+"sections": [
+"money"
+],
+"notes": 5
+}
+],
+"R09": [
+{
+"at": "R09.s1.t1",
+"got": [
+"a2",
+"a5"
+],
+"sections": [
+"art",
+"money"
+],
+"notes": 10
+}
+],
+"R10": [
+{
+"at": "R10.s1.t1",
+"got": [],
+"sections": [
+"team"
+],
+"notes": 8
+},
+{
+"at": "R10.s2.t1",
+"got": [
+"@e1"
+],
+"sections": [
+"team"
+],
+"notes": 7
+}
+],
+"R11": [
+{
+"at": "R11.s1.t1",
+"got": [],
+"sections": [
+"team"
+],
+"notes": 7
+},
+{
+"at": "R11.s1.t2",
+"got": [
+"t15"
+],
+"sections": [
+"team"
+],
+"notes": 4
+}
+],
+"R12": [
+{
+"at": "R12.s1.t1",
+"got": [
+"d6"
+],
+"sections": [
+"mood"
+],
+"notes": 7
+}
+],
+"R13": [
+{
+"at": "R13.s1.t1",
+"got": [],
+"sections": [
+"friends",
+"mood"
+],
+"notes": 13
+}
+],
+"R14": [
+{
+"at": "R14.s1.t1",
+"got": [],
+"sections": [
+"friends"
+],
+"notes": 5
+}
+],
+"R15": [
+{
+"at": "R15.s1.t1",
+"got": [
+"f2"
+],
+"sections": [
+"fam"
+],
+"notes": 10
+}
+],
+"R16": [
+{
+"at": "R16.s1.t1",
+"got": [],
+"sections": [],
+"notes": 0
+}
+]
+}
+}

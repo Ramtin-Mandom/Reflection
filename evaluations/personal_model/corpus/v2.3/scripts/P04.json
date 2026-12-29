@@ -1,0 +1,26 @@
+[
+ {
+  "id": "T01",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "social",
+   "art",
+   "uni"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "several events in one message, each with a time of its own"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "My neighbour Leonie lent me her bike pump until Easter. On Sunday I drew two leaves, and right now I feel rested."
+    ]
+   }
+  ]
+ }
+]

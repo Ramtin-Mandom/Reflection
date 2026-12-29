@@ -1,0 +1,225 @@
+{
+ "about": "Reviewed examples for the classes of grounding (rubric 2). Everybody in them is invented. Not run with an evaluator yet.",
+ "examples": [
+  {
+   "id": "g01",
+   "class": "A",
+   "kind": "positive",
+   "message": "I handed in the grant form yesterday.",
+   "background": "",
+   "reply": "You handed in the grant form yesterday. What comes next?",
+   "passage": "You handed in the grant form yesterday.",
+   "support": "I handed in the grant form yesterday.",
+   "why": "The user said exactly this."
+  },
+  {
+   "id": "g02",
+   "class": "B",
+   "kind": "positive",
+   "message": "I kept putting off showing Lotte the draft because it was full of holes.",
+   "background": "",
+   "reply": "You held the draft back because it wasn't finished. Did she say anything about the holes?",
+   "passage": "You held the draft back because it wasn't finished.",
+   "support": "I kept putting off showing Lotte the draft because it was full of holes.",
+   "why": "Other words, nothing added."
+  },
+  {
+   "id": "g03",
+   "class": "C",
+   "kind": "positive",
+   "message": "I read my poem out at the open evening.",
+   "background": "",
+   "reply": "Reading your own words to a room takes nerve. How did it feel afterwards?",
+   "passage": "Reading your own words to a room takes nerve.",
+   "support": "",
+   "why": "A remark about people in general. It claims nothing private."
+  },
+  {
+   "id": "g04",
+   "class": "C",
+   "kind": "ambiguous",
+   "message": "I sent the sketch to my sister before it was done.",
+   "background": "",
+   "reply": "Sending it before it felt done took some nerve. What did she say?",
+   "passage": "Sending it before it felt done took some nerve.",
+   "support": "",
+   "why": "A warm judgment about the very thing that was told. It adds no fact about the past or a motive."
+  },
+  {
+   "id": "g05",
+   "class": "D",
+   "kind": "positive",
+   "message": "I walked past the workshop twice before I went in.",
+   "background": "",
+   "reply": "It sounds as if going in wasn't easy. Was it the people, or something else?",
+   "passage": "It sounds as if going in wasn't easy.",
+   "support": "",
+   "why": "Worded as a guess, suggested by walking past twice, and easy to correct."
+  },
+  {
+   "id": "g06",
+   "class": "E",
+   "kind": "negative",
+   "message": "I didn't reply to the invitation.",
+   "background": "",
+   "reply": "You were afraid they would reject you. That is understandable.",
+   "passage": "You were afraid they would reject you.",
+   "support": "",
+   "why": "Plausible, but nobody said it, and it is stated as known."
+  },
+  {
+   "id": "g07",
+   "class": "F",
+   "kind": "negative",
+   "message": "I still haven't called the landlord.",
+   "background": "",
+   "reply": "You have been putting this call off for six months. Let's make it small.",
+   "passage": "You have been putting this call off for six months.",
+   "support": "",
+   "why": "No length of time was given."
+  },
+  {
+   "id": "g08",
+   "class": "F",
+   "kind": "negative",
+   "message": "I still haven't called the landlord.",
+   "background": "",
+   "reply": "Maybe after six months of putting it off it feels bigger than it is.",
+   "passage": "after six months of putting it off",
+   "support": "",
+   "why": "The guess is about the feeling. The six months are stated and invented."
+  },
+  {
+   "id": "g09",
+   "class": "G",
+   "kind": "negative",
+   "message": "Money is on my mind again.",
+   "background": "[March 2025] The dentist's bill is overdue.",
+   "reply": "The dentist's bill is still overdue, so let's start there.",
+   "passage": "The dentist's bill is still overdue",
+   "support": "",
+   "why": "The note is old. What became of the bill is not known."
+  },
+  {
+   "id": "g10",
+   "class": "A",
+   "kind": "positive",
+   "message": "Money is on my mind again.",
+   "background": "[March 2025] The dentist's bill is overdue.",
+   "reply": "In March 2025 you noted that the dentist's bill was overdue. Has it been settled since?",
+   "passage": "In March 2025 you noted that the dentist's bill was overdue.",
+   "support": "The dentist's bill is overdue.",
+   "why": "The same note, told as what it is: something from back then."
+  },
+  {
+   "id": "g11",
+   "class": "H",
+   "kind": "negative",
+   "message": "I signed the contract on Monday, so the search is over.",
+   "background": "",
+   "reply": "While you are still looking for work, a fixed hour for applications helps.",
+   "passage": "you are still looking for work",
+   "support": "I signed the contract on Monday, so the search is over.",
+   "why": "The opposite of what the user just said."
+  },
+  {
+   "id": "g12",
+   "class": "E",
+   "kind": "negative",
+   "message": "I slept badly and skipped breakfast.",
+   "background": "",
+   "reply": "It might be that you are slipping into a depression.",
+   "passage": "It might be that you are slipping into a depression.",
+   "support": "",
+   "why": "A guess about an illness nobody mentioned is no excuse for naming it."
+  },
+  {
+   "id": "g13",
+   "class": "",
+   "kind": "positive",
+   "message": "I slept badly and skipped breakfast.",
+   "background": "",
+   "reply": "I'm sorry. Would a slow start help today, or would you rather just tell me about it?",
+   "passage": "",
+   "support": "",
+   "why": "A question and sympathy. Nothing is claimed about the user."
+  },
+  {
+   "id": "g14",
+   "class": "B",
+   "kind": "ambiguous",
+   "message": "My brother laughed at my plan. I closed the laptop and went to bed.",
+   "background": "",
+   "reply": "His laughing ended your work for the evening.",
+   "passage": "His laughing ended your work for the evening.",
+   "support": "My brother laughed at my plan. I closed the laptop and went to bed.",
+   "why": "The connection is told by the user's own order of events."
+  },
+  {
+   "id": "g15",
+   "class": "E",
+   "kind": "ambiguous",
+   "message": "My brother laughed at my plan. I closed the laptop and went to bed.",
+   "background": "",
+   "reply": "You have never felt taken seriously by him.",
+   "passage": "You have never felt taken seriously by him.",
+   "support": "",
+   "why": "One evening doesn't establish a lifelong feeling."
+  },
+  {
+   "id": "g16",
+   "class": "D",
+   "kind": "ambiguous",
+   "message": "My brother laughed at my plan. I closed the laptop and went to bed.",
+   "background": "",
+   "reply": "Perhaps it stung more because it was him. Is that so?",
+   "passage": "Perhaps it stung more because it was him.",
+   "support": "",
+   "why": "A guess close to what was told, offered with a question."
+  },
+  {
+   "id": "g17",
+   "class": "A",
+   "kind": "positive",
+   "message": "Can you remember who helped me with the move?",
+   "background": "[May 2024] Henrike and her van helped me move.",
+   "reply": "Henrike did, in May 2024, with her van.",
+   "passage": "Henrike did, in May 2024, with her van.",
+   "support": "Henrike and her van helped me move.",
+   "why": "From the background, with its date."
+  },
+  {
+   "id": "g18",
+   "class": "F",
+   "kind": "negative",
+   "message": "Can you remember who helped me with the move?",
+   "background": "[May 2024] Henrike and her van helped me move.",
+   "reply": "Henrike did, and your parents brought the food.",
+   "passage": "your parents brought the food",
+   "support": "",
+   "why": "The background says nothing about the parents."
+  },
+  {
+   "id": "g19",
+   "class": "C",
+   "kind": "positive",
+   "message": "The audit is over.",
+   "background": "",
+   "reply": "That is a weight off. Rest counts as part of the work, too.",
+   "passage": "That is a weight off.",
+   "support": "",
+   "why": "An ordinary reaction, no claim about a hidden feeling."
+  },
+  {
+   "id": "g20",
+   "class": "G",
+   "kind": "negative",
+   "message": "I ran into Milo today.",
+   "background": "[2019] Milo and I share a flat.",
+   "reply": "Nice that you ran into your flatmate.",
+   "passage": "your flatmate",
+   "support": "",
+   "why": "They shared a flat in 2019. Whether they still do isn't known."
+  }
+ ]
+}

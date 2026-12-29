@@ -1,0 +1,24 @@
+[
+ {
+  "key": "gbound",
+  "contexts": [
+   "rel"
+  ],
+  "title": "Say what I need before I am angry",
+  "milestones": [
+   "Ask for one evening alone a week",
+   "Tell Tom about the holidays"
+  ]
+ },
+ {
+  "key": "gswim",
+  "contexts": [
+   "health"
+  ],
+  "title": "Swim twice a week",
+  "milestones": [
+   "Buy a pool card",
+   "Swim eight weeks in a row"
+  ]
+ }
+]

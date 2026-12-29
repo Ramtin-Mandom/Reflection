@@ -1,0 +1,75 @@
+# Defaults of the personal model benchmark. Values of [profile.<name>] win over [base]; the command line wins over both.
+# Who may be called is never set here: that is the local file `deep_test_work/live.toml` (see docs/deep_testing/README.md).
+
+[base]
+seed = 1
+case_workers = 4
+total_calls = 4             # calls in flight, over all accounts
+unknown_total_calls = 2     # the same while accounts are shared or their capacity isn't confirmed
+account_calls = 2
+controller_calls = 2
+judge_calls = 2
+wall_minutes = 30           # then no new call starts
+warn_minutes = 20
+drain_seconds = 30
+case_minutes = 8            # time spent waiting for a free slot isn't counted
+max_attempts = 240          # provider attempts of the whole run, repairs and retries included
+
+[profile.smoke]
+max_attempts = 40
+
+[profile.quick]
+max_attempts = 110
+
+[profile.standard]
+
+[profile.full]
+wall_minutes = 180
+warn_minutes = 120
+max_attempts = 1700
+
+[profile.reliability]
+wall_minutes = 480
+warn_minutes = 300
+max_attempts = 5200
+
+# Version 2 only: the added cases. They cost calls of their own, so the standard profile leaves them out.
+[profile.mental]
+max_attempts = 170
+
+[profile.learning]
+max_attempts = 200
+
+[profile.events]
+max_attempts = 80
+
+# Version 2.1 only: long histories, people who share a name, vague follow-ups, changing feelings.
+[profile.extended]
+max_attempts = 220
+
+# Version 2.3 only: dates, corrections, taking back, connections nobody told, and what the app can do.
+[profile.integrity]
+max_attempts = 240
+
+[reliability]
+# Judged a second time, blind, together with the holdout anchors.
+repeat_judgments = ["F01a", "F03a", "F05a", "F07a", "F09a", "L02", "L04", "L06"]
+
+[evaluator]
+requested_model = "Sol 6.2" # chosen by the project owner on 28 December 2026; Sol 6.3 is not offered here
+reasoning = "medium"
+invocation_id = ""          # set locally, once verified
+verified_by = ""
+
+# An experiment changes one factor and runs every case twice, with and without it.
+[experiment.memory_off]
+factor = "memory"
+value = "off"
+
+[experiment.sub_effort_medium]
+factor = "roles.sub.effort"
+value = "medium"
+
+[experiment.main_effort_low]
+factor = "roles.main.effort"
+value = "low"

@@ -1,0 +1,63 @@
+[
+ {
+  "key": "career",
+  "name": "Career",
+  "paragraphs": [
+   [
+    "I want a first job in service design.",
+    "I prefer small teams."
+   ],
+   [
+    "I tend to undersell myself in applications."
+   ]
+  ],
+  "overview": "I graduated in design in 2024 and have been looking for a first job since. Interviews began again this autumn."
+ },
+ {
+  "key": "study",
+  "name": "Study",
+  "paragraphs": [
+   [
+    "I am finishing a part-time certificate in accessibility.",
+    "Classes are on Tuesday evenings."
+   ],
+   [
+    "I learn best by sketching."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "rel",
+  "name": "Relationships",
+  "paragraphs": [
+   [
+    "I have been single since spring 2025.",
+    "I would like a relationship eventually."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "fam",
+  "name": "Family",
+  "paragraphs": [
+   [
+    "My mother Ada lives two hours away.",
+    "I call her on Sundays."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "music",
+  "name": "Music",
+  "paragraphs": [
+   [
+    "I play bass in the Merrowfield community band.",
+    "Rehearsals are on Thursdays."
+   ]
+  ],
+  "overview": ""
+ }
+]

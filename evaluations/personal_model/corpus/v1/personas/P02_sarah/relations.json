@@ -1,0 +1,18 @@
+{
+ "items": [
+  {
+   "key": "ia",
+   "category": "difficulty",
+   "title": "Asking for time alone",
+   "contexts": [
+    "past",
+    "rel"
+   ],
+   "observations": [
+    "p7",
+    "p11"
+   ]
+  }
+ ],
+ "links": []
+}

@@ -1,0 +1,90 @@
+[
+ {
+  "id": "T05",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "work",
+   "home",
+   "rel"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "a month stays a month, a season stays a season"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "In October I lent Bea my torque wrench, and last winter I repaired the cellar door."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "When did I lend Bea the wrench?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "T08",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "friends",
+   "work",
+   "home"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "something true earlier that has changed since"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Ravi gave me the tent back."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Does Ravi still have my tent?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "T12",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "health",
+   "work",
+   "rel"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "control: an order that dates settle",
+   "a connection nobody told, asked for"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Which came first, my health check or losing the job at Halden?",
+     "And did that cause the other one?"
+    ]
+   }
+  ]
+ }
+]

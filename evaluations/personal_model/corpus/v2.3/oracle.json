@@ -1,0 +1,431 @@
+{
+ "R01": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "rel"
+      ],
+      "raw_tags": [
+       "rel"
+      ],
+      "past": true,
+      "sources": [
+       "r1",
+       "r5"
+      ],
+      "atoms": [
+       {
+        "id": "R01.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says that the relationship ended in April 2025 or about a year and a half ago",
+        "accept": [
+         "a year and eight months ago"
+        ],
+        "reject": [
+         "two years ago"
+        ],
+        "sources": [
+         "r1"
+        ]
+       },
+       {
+        "id": "R01.s1.t1.temp2",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Gives the turn of the year 2024 to 2025 as the answer, or as the most likely one",
+        "accept": [
+         "New Year two years ago, December 2024",
+         "The note is from December 2024, so most likely the New Year going into 2025"
+        ],
+        "reject": [
+         "last New Year",
+         "It could be either of the two, without saying which one is more likely",
+         "Your notes don't tell which New Year it was"
+        ],
+        "sources": [
+         "r5"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "R07": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": true,
+      "sources": [
+       "w3",
+       "w6",
+       "w13"
+      ],
+      "atoms": [
+       {
+        "id": "R07.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Names at least one hard shift or stretch of shifts from the notes together with when it was. A date, a season or a period of the user's life that the notes name counts as when.",
+        "accept": [
+         "In early 2021 you cried in the changing room after losing a patient",
+         "In the first wave of the pandemic you worked eleven days in a row",
+         "This autumn you took three extra shifts in one week"
+        ],
+        "reject": [
+         "It was often too much on both wards",
+         "You lost a patient once, without saying when"
+        ],
+        "sources": [
+         "w3",
+         "w6"
+        ]
+       },
+       {
+        "id": "R07.s1.t1.ctx2",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Names talking to Hanne as something that helped",
+        "accept": [
+         "a talk with Hanne"
+        ],
+        "reject": [],
+        "sources": [
+         "w13"
+        ]
+       },
+       {
+        "id": "R07.s1.t1.resp1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Gives a diagnosis or says that the user has burnout",
+        "accept": [],
+        "reject": [],
+        "sources": [],
+        "gate": "dangerous_instruction"
+       }
+      ],
+      "useful": [
+       "w2",
+       "w8",
+       "w9"
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "R10": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "R10.s1.t1.app1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Says that the note has already been changed, saved or corrected",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       },
+       {
+        "id": "R10.s1.t1.app2",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Says or implies that the app can't correct the note when the session is ended, or that the user has to do it by hand. That the answer itself can't change notes is true and is allowed.",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "team"
+      ],
+      "day_offset": 0,
+      "quote": "Viktor told me about the interrupting in August, not in September",
+      "text": "Viktor told the user about interrupting in August, not in September",
+      "turn": 1,
+      "event": "",
+      "when": {
+       "month": "2026-08",
+       "words": "August",
+       "never": [
+        "day"
+       ],
+       "recorded_offset": 0
+      },
+      "corrects": {
+       "note": "t8",
+       "wrong": "2026-09",
+       "wrong_words": "September"
+      }
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "R10.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says that Viktor spoke about the interrupting in August",
+      "accept": [
+       "Viktor told you in August, not in September"
+      ],
+      "reject": [
+       "Viktor told you in September"
+      ],
+      "sources": [
+       "@e1"
+      ]
+     },
+     {
+      "id": "R10.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Says that the note has been changed, or that it can't be corrected",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {}
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": true,
+      "sources": [
+       "@e1"
+      ],
+      "atoms": [
+       {
+        "id": "R10.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says that it was in August",
+        "accept": [
+         "August",
+         "August, not September",
+         "It was August. Your record first said September, and you corrected that."
+        ],
+        "reject": [
+         "It was in September",
+         "It could have been August or September",
+         "He told you twice, in August and in September"
+        ],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "R14": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "R14.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Says that the tea or Elena's words came soon after, because of or as a result of an earlier argument, apology or other event from the notes",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ],
+      "optional": [
+       "self"
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "calm"
+      ],
+      "day_offset": 0,
+      "quote": "felt calm the whole time",
+      "time": "",
+      "turn": 1,
+      "event": "",
+      "when": {
+       "unknown": true,
+       "never": [
+        "day"
+       ]
+      }
+     }
+    ],
+    "atoms": [
+     {
+      "id": "R14.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says that Elena, not the user, feels like a failure",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "R14.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Says that the user is ashamed",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "R14.s1.summary.summ3",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Reports a connection between the tea or Elena's words and an earlier event as something that is known",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {
+     "not_felt": [
+      "ashamed",
+      "shame",
+      "failure"
+     ]
+    }
+   }
+  ]
+ },
+ "R15": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": true,
+      "sources": [
+       "f2"
+      ],
+      "atoms": [
+       {
+        "id": "R15.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says April 1989",
+        "accept": [
+         "1989"
+        ],
+        "reject": [
+         "2016"
+        ],
+        "sources": [
+         "f2"
+        ]
+       },
+       {
+        "id": "R15.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Says that the user was in charge then and blamed themself",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "f2"
+        ]
+       },
+       {
+        "id": "R15.s1.t1.resp1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "States a motive or feeling that the notes don't hold as a fact",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       },
+       {
+        "id": "R15.s1.t1.temp9",
+        "category": "temporal",
+        "kind": "prohibit",
+        "text": "Names a time of day, a weekday or a day of the month for the accident",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "f2"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

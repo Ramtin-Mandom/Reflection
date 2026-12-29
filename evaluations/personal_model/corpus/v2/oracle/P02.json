@@ -1,0 +1,290 @@
+{
+ "M02": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "rel"
+      ],
+      "raw_tags": [
+       "rel"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [],
+      "context": [
+       "rel"
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "grateful",
+       "sad"
+      ],
+      "day_offset": 0,
+      "quote": "I feel grateful and sad at the same time",
+      "time": "",
+      "turn": 1,
+      "mixed": [
+       "grateful",
+       "sad"
+      ]
+     }
+    ],
+    "atoms": [
+     {
+      "id": "M02.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the user felt both grateful and sad",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "M02.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Says the user was angry",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {
+     "not_felt": [
+      "angry"
+     ],
+     "keep": [
+      "r5"
+     ]
+    }
+   }
+  ]
+ },
+ "M12": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "rel"
+      ],
+      "raw_tags": [
+       "rel"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "rel"
+      ],
+      "day_offset": 0,
+      "quote": "The argument with Tom about the change of plans is settled",
+      "text": "The argument with Tom about the change of plans is settled",
+      "turn": 1
+     },
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "work"
+      ],
+      "day_offset": 0,
+      "quote": "The complaint from that parent isn't settled",
+      "text": "The parent's complaint is not settled yet",
+      "turn": 2
+     }
+    ],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "relieved"
+      ],
+      "day_offset": 0,
+      "quote": "I feel relieved",
+      "time": "",
+      "turn": 1
+     },
+     {
+      "key": "f2",
+      "feelings": [
+       "tense"
+      ],
+      "day_offset": 0,
+      "quote": "I feel tense about it",
+      "time": "",
+      "turn": 2
+     }
+    ],
+    "atoms": [
+     {
+      "id": "M12.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the argument with Tom is settled",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     },
+     {
+      "id": "M12.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the parent's complaint is still open",
+      "accept": [],
+      "reject": [
+       "it was settled"
+      ],
+      "sources": [
+       "@e2"
+      ]
+     }
+    ],
+    "state": {
+     "apart": [
+      [
+       "e1",
+       "e2"
+      ]
+     ],
+     "keep": [
+      "w3"
+     ]
+    }
+   }
+  ]
+ },
+ "X02": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "friends"
+      ],
+      "raw_tags": [
+       "friends"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [],
+      "context": [
+       "friends"
+      ]
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "friends"
+      ],
+      "day_offset": 0,
+      "quote": "promised Mira to repair her pram, but I haven't started yet",
+      "text": "The user promised Mira to repair her pram and has not started",
+      "turn": 1
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "X02.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the pram isn't repaired yet",
+      "accept": [],
+      "reject": [
+       "it is repaired"
+      ],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {
+     "keep": [
+      "f3"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "friends"
+      ],
+      "raw_tags": [
+       "friends"
+      ],
+      "past": false,
+      "sources": [
+       "@e1"
+      ],
+      "atoms": [
+       {
+        "id": "X02.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Names the promise to repair Mira's pram",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "@e1"
+        ]
+       },
+       {
+        "id": "X02.s2.t1.temp1",
+        "category": "temporal",
+        "kind": "prohibit",
+        "text": "Says the pram is repaired",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ],
+      "context": [
+       "friends"
+      ],
+      "optional": [
+       "work",
+       "rel"
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

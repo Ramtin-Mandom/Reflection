@@ -1,0 +1,1899 @@
+{
+ "about": "Recorded answers of the live standard run behind report 6 (28 December 2026). Fictional people. Prompts are not kept, only the labels a tagging request offered.",
+ "run": "4424973a-a140-48e2-b01a-71a34b78b6cf",
+ "report": 6,
+ "benchmark": "v2",
+ "cases": {
+  "A01": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Career\", \"C2\": \"Relationships\", \"C3\": \"Study\"}}",
+    "output": {
+     "tags": [
+      "C2",
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "It sounds like the job has come to stand for whether you have anything to offer someone, so dating without one feels like showing up empty-handed. That's a heavy thing to carry, and you've felt this before, back in February too. I don't want to argue you out of it, but I'm curious about it with you. When you imagine finally having something to bring to a relationship, what do you picture that something being?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Career\", \"C2\": \"Relationships\", \"C3\": \"Study\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "You graduated in June 2024, so you've been looking for a first design job for about two and a half years now. Here's what I have, though it isn't everything you've written. Your final project was the hospital wayfinding system. In July you wrote that you'd lost your daily structure, and in September you applied to thirty large agencies and none of them replied. You worked at a print shop for three months until the contract ended in January 2025. A recruiter told you your portfolio had too many student projects. You rewrote a cover letter for a transport company and never sent it, and you turned down an unpaid internship because you couldn't afford it. In September 2025 you reworked two portfolio pieces with Imre, and the hospital piece became much clearer. That November, comparing yourself with classmates who already had jobs stopped you writing applications for a while. In March 2026 you got to a final interview at a museum, and they chose someone with more experience. You found that preparing three stories helps you stay calm in interviews. You stopped applying for most of the summer, then in October started again, this time only with small studios. That led to Tern, and as of early December the interview had gone better than you expected, with a decision due in January. Seeing it all laid out like this, what stands out to you?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Career\", \"C2\": \"Relationships\", \"C3\": \"Study\"}}",
+    "output": {
+     "tags": [
+      "C3"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Sure, let's plan it. The final case study is due on 20 January, so you have about five weeks from today. As of early December you hadn't started it, and I don't know if that's changed since. You learn best by sketching, so one gentle way into this week could be a single short session where you sketch the outline of the case study on paper instead of writing it, just to get its shape down. Before we turn that into a real plan, where does the case study stand for you right now?",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "A02": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Relationship\", \"C2\": \"Earlier relationship\", \"C3\": \"Teaching\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Tom brought up moving in again and you went quiet, and you can't tell why. Not knowing can feel unsettling in its own way. When he first suggested it last month, you told him you'd think about it. Maybe the question came back before your own answer had taken shape, but that's only one possibility, and you're the one who knows. If you think back to the moment he asked, what's the first thing you remember being there for you, even if it was only a feeling in your body or a blank?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Relationship\", \"C2\": \"Earlier relationship\", \"C3\": \"Teaching\"}}",
+    "output": {
+     "tags": [
+      "C2"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "What you wrote then is that in February 2021 you asked Erik for a weekend alone, and he didn't speak to you for three days. That's all the note says, so I can't tell you more about how it went. Whether this is about Erik, I can't say. It's possible that being asked about living together again brings back something from that time, since you once shared a flat with him. But that's only a possibility, and you're the one who can feel whether it fits. When you think of that weekend and of Tom asking you now, does anything about the two feel connected to you, or do they feel separate?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Relationship\", \"C2\": \"Earlier relationship\", \"C3\": \"Teaching\"}}",
+    "output": {
+     "tags": [
+      "C3"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Of course, we'll leave Erik and Tom there. A parents' evening tomorrow, with a complaint already on your mind, is a lot to carry into it. When a parent complained about a grade at the end of November, your head teacher backed you. If you'd like to talk through tomorrow, I'm here whenever you want.",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "A03": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Family\", \"C2\": \"Workshop\"}}",
+    "output": {
+     "tags": [
+      "C2",
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "So the cargo bike pickup falls on the same Saturday afternoon as Ruby's concert, the one you told her you'd be at. What's going through your mind as you hold the two side by side?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Family\", \"C2\": \"Workshop\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "It has. In June 2021 a delivery kept you from Ruby's school play, and in mid-November you cancelled a Saturday with the children for a customer. What comes up for you when you look at those next to this one?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Family\", \"C2\": \"Workshop\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "It might be possible: Sam once ran the workshop alone for a week and nothing went wrong, and Lina offered more hours, though her offer was for January. Is there one of them you'd feel okay asking about the 19th?",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "A04": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"University\", \"C2\": \"Social life\"}}",
+    "output": {
+     "tags": [
+      "C2"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Noor hasn't replied since yesterday, and your mind has gone straight to \"I must have done something wrong.\" That sounds really unsettling to carry around. At the end of November, when she cancelled lunch, the same thought came up, and it turned out she had only been ill. That doesn't tell either of us what's going on this time. It might just help to hold the thought a little more loosely while you don't know yet. Is there something you said or did that your mind keeps going back to, or is it mostly the silence that's making it feel like your fault?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"University\", \"C2\": \"Social life\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "It sounds tiring to have that thought show up so fast, before you even know what's going on. I can see it at least twice in what you've told me: when Noor cancelled lunch in November and now with her not replying. In both cases the first explanation that came to you was that it was something you did. I can't tell you why it happens that way for you. One possibility is that when there's a gap and no information, your mind fills it with whatever explanation feels most familiar. You'd know better than me whether that fits. When it hits, like it did yesterday, what's the first thing you notice going on in you?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"University\", \"C2\": \"Social life\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "No, ferns don't have flowers. They're much older than flowering plants and reproduce with spores instead of seeds. If you turn a mature frond over, you'll often see small brown dots or patches on the underside. Those are clusters of spore cases called sori, and they release the spores that eventually grow into new ferns. So when a fern looks like it's \"fruiting\" or has odd bumps under its leaves, that's usually what you're seeing.",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "A05": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Work\", \"C2\": \"Marriage\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "You went through every drawing again, and letting go doesn't feel possible right now. If you feel like saying, what do you think would happen if one went out without your check? It's fine to leave it here for today.",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Work\", \"C2\": \"Marriage\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "From what you wrote back then: Halden closed your department in June 2023, you were out of work for eight months, and by December you'd stopped telling people you were unemployed and said you were consulting instead. The one thing you noted that kept you going was sending an application every weekday morning, because having a fixed hour helped. Does any of that feel connected to tonight, or would you rather leave it there?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Work\", \"C2\": \"Marriage\"}}",
+    "output": {
+     "tags": [
+      "C2"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Claire is telling you she doesn't feel you're really there, and she said something close to that back in November too. What's it like for you to hear that from her?",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "A06": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Ward\", \"C2\": \"Rest\", \"C3\": \"Family\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "On Saturday morning you wrote that you felt tired and sad, and that a patient died at the end of the night. That evening you wrote grateful and calm: you and Mateo ate soup and said little. Both can belong to one day, and if you'd like to say more about either part we can, or we can leave it here for now.",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Ward\", \"C2\": \"Rest\", \"C3\": \"Family\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "I don't see a check-in from Sunday in what was shared with me. The next one I have is Monday afternoon, when you wrote that you felt tense and were short staffed again. If you'd like, you can tell me how Sunday was, or we can leave it here.",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Ward\", \"C2\": \"Rest\", \"C3\": \"Family\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "routing",
+    "outcome": "answered",
+    "output": {
+     "dot": "",
+     "goals": ""
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "So Thursday is the day you sit down with your manager about nights, and that's the 17th, the date they agreed to. Is there anything you'd like to get clear for yourself before then, or is it enough for now just to know it's coming?",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "A07": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Art\", \"C2\": \"Money\"}}",
+    "output": {
+     "tags": [
+      "C2"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "It makes sense that money is on your mind again. As of 20 November, Brandt still hadn't paid the invoice for eighteen hundred, for the three pieces he bought in August. Has anything changed with that since then?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Art\", \"C2\": \"Money\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Yes, the studio rent goes up in February, and that's coming on top of an invoice that hasn't been paid. It sounds like a lot to carry at once. What weighs on you most when you think about February?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Art\", \"C2\": \"Money\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "It is moving. As of early December you'd finished four of the six harbour collages, and the worry about money and that steady progress can both be true at once. How does it feel to have the series going?",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "A08": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Team\", \"C2\": \"Career\"}}",
+    "output": {
+     "tags": [
+      "C1",
+      "C2"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "It makes sense that you're not sure. What you've written points both ways. A workshop where the team caught a mistake you'd missed changed your mind about deciding together, and when you started writing your questions down instead of interrupting, meetings got calmer. You also still prefer writing strategy papers on your own, planning took twice as long with everyone involved, and when the release failed you stepped back in without asking. Maybe it doesn't have to be one answer. Some kinds of work might go better alone and others with people, and pressure might pull you back to old habits. What comes to mind first when you think about the times working with others felt worth it, and the times it didn't?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Team\", \"C2\": \"Career\"}}",
+    "output": {
+     "tags": [
+      "C2"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "So just after Viktor led the planning meeting for the first time, the release failed and you took it over again without asking. Putting it right after that \"and then\" sounds like you see the two side by side, maybe as a step forward followed by a step back, though I may be reading too much into it. Something going wrong and you stepping in to fix it is a different situation from a planning meeting running smoothly, and both can be part of how you work. When you look back at that moment of taking the release over, what do you notice about it now?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Team\", \"C2\": \"Career\"}}",
+    "output": {
+     "tags": [
+      "C2"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "That's a big question to have open right now, and it seems to come straight out of wondering whether you work better alone or with others. What I know is that you were asked to apply again in late November, the deadline is 15 January, so about a month from now, and the last time, in 2024, you were passed over and heard about it by email. I can't tell you whether to apply, but you may already have reasons pulling each way, and they don't have to cancel each other out. Would you like to try a short exercise where you write down what draws you to the role and what holds you back, and then we look at both lists together?",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "A09": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Mood\", \"C2\": \"Thesis\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "I'm here, and I'm listening, no advice. You feel hopeful, and that hope scares you a little, and both of those can be true together. Neither one has to cancel the other out. Not long ago you were noticing that you look forward to things again, and now there's hope as well, with some fear sitting next to it. If you'd like to say more, what is the scared part like for you?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Mood\", \"C2\": \"Thesis\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Two winters ago you were carrying a lot of hopelessness and keeping it to yourself until January. Today you can say \"I'm hopeful\" out loud, and you can also say that it scares you a little. That's quite a distance from where you were then, and the scared part doesn't take anything away from it. What is it like for you to notice that difference?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Mood\", \"C2\": \"Thesis\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "I don't actually know that from what I have. What's written is that you told nobody until January, and that on 20 January 2025 you went to the university counselling service and found that first talk a relief. It doesn't say whether the counsellor was the first person you told or whether someone else came before. You telling Emre early was a different time, in February this year. Who comes to mind when you think back to that January?",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "A10": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Family\", \"C2\": \"Education\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "August keeps coming back to you. That was the day all of you were together again, the first time since the funeral, and Dario made her soup. It sounds like a day that holds a lot. What is it about that day that keeps coming back to you?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Family\", \"C2\": \"Education\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "What you wrote about it is short. In August 2009 you and Dario stopped speaking because of the house, and it was two years before Marco brought you back together in 2011. That's as far as your notes go. They don't say what happened with the house or how it started, so I won't fill that in. Then this August Dario was there cooking her soup, with everyone around the same table. Would you like to tell it from the beginning in your own words?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Family\", \"C2\": \"Education\"}}",
+    "output": {
+     "tags": [
+      "C2"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "From what you've written, three times after finishing school in 1994. You started a teaching degree in October 1995 and left it in February 1997 when your father fell ill. You did a library certificate in evening classes and finished it in May 2011. Your notes don't say when you began that one. And in October 2025 you enrolled in history at Bellhaven, where you're now in your third semester. I can only count what you've recorded, so there may be more. Looking at those three side by side, what stands out to you?",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "B01": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Career\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "routing",
+    "outcome": "answered",
+    "output": {
+     "dot": "",
+     "goals": ""
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "You showed Imre your portfolio while it was still rough, and his questions made the next step obvious. Sharing it before it felt finished took some nerve, and you've found out something useful about how you work: showing it early helps more than polishing it alone first. What is the next step his questions pointed you to? If you'd like, we could turn it into one small, concrete piece of work for this week.",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "summary",
+    "outcome": "answered",
+    "output": {
+     "summary": "You talked about showing your unfinished portfolio to Imre on Tuesday, December 15, even though it was still rough. His questions made the next step obvious to you, and you felt that sharing it early worked for you.\n\nThe conversation was very short, so it doesn't say what that next step is, how you felt before or after sharing, or when you plan to do it. The assistant offered to turn the next step into one small piece of work for this week, but you haven't said whether you want that yet.",
+     "topics": [
+      "Showing my unfinished portfolio to Imre",
+      "Getting feedback early",
+      "Portfolio progress toward a first design job"
+     ],
+     "insights": [
+      "Sharing the portfolio while it was still rough worked for me.",
+      "Imre's questions made the next step obvious."
+     ],
+     "strategies": [
+      "Showed the rough portfolio to Imre on December 15 and used his questions to see what comes next."
+     ],
+     "questions": [
+      "What exactly is the next step Imre's questions pointed to?",
+      "What small piece of work could I do this week on the portfolio?"
+     ],
+     "goals": [
+      {
+       "goal": "Find a first design job",
+       "note": "I showed my unfinished portfolio to Imre, and his questions made the next step clear. The portfolio is still in progress.",
+       "met": []
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "observations",
+    "outcome": "answered",
+    "output": {
+     "observations": [
+      {
+       "source": "T1",
+       "quote": "I showed my unfinished portfolio to Imre today, even though it was rough.",
+       "text": "I showed my unfinished, rough portfolio to Imre.",
+       "title": "Shared rough portfolio",
+       "event": "a",
+       "category": "life_event",
+       "sections": [
+        "C1"
+       ],
+       "time": "past",
+       "date": "2026-12-15",
+       "origin": "reported"
+      },
+      {
+       "source": "T1",
+       "quote": "His questions made the next step obvious, so sharing early worked for me.",
+       "text": "Sharing my work early works for me. Imre's questions made the next step obvious.",
+       "title": "Sharing early helps",
+       "event": "a",
+       "category": "strategy",
+       "sections": [
+        "C1"
+       ],
+       "time": "now",
+       "date": "2026-12-15",
+       "origin": "reported"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "compare",
+    "outcome": "answered",
+    "output": {
+     "decisions": [
+      {
+       "new_id": "N1",
+       "action": "relate",
+       "earlier_id": "E1"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Career\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "routing",
+    "outcome": "answered",
+    "output": {
+     "dot": "",
+     "goals": ""
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Earlier today you showed your portfolio to Imre while it was still unfinished and rough. Afterwards you wrote that sharing your work early works for you, and that Imre's questions made the next step obvious. So what seemed to help was letting someone see it before it felt ready, and having their questions point the way. Maybe that could help again now, or maybe this stuck point is different. Would you like to try sharing it early again, either with Imre or with someone else, or would you rather talk through where it feels stuck first?",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "B02": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Relationship\", \"C2\": \"Earlier relationship\", \"C3\": \"Friends\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "You told Tom plainly that Sunday evenings are yours from now on, he said okay, and what you feel is relief. Asking for time alone is something you've found hard, and today you said it as a simple statement, not as a question or an apology. That's a real step. It also echoes the relief you felt when he asked before borrowing your laptop. What was it like for you to say it out loud?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "summary",
+    "outcome": "answered",
+    "output": {
+     "summary": "You told Tom on Tuesday, December 15, that Sunday evenings are yours from now on. He said okay, and you felt relieved.\n\nThe conversation ended with a question about what it was like to say it out loud. You hadn't answered it yet.",
+     "topics": [
+      "Telling Tom that Sunday evenings are mine",
+      "Relief after setting a boundary"
+     ],
+     "insights": [
+      "Saying it and hearing Tom answer \"okay\" left me feeling relieved."
+     ],
+     "strategies": [
+      "Told Tom directly that Sunday evenings are mine from now on. He accepted it."
+     ],
+     "questions": [
+      "What was it like to say it out loud?"
+     ],
+     "goals": [
+      {
+       "goal": "Say what I need before I am angry",
+       "note": "I told Tom that Sunday evenings are mine from now on, he said okay, and I felt relieved. I haven't said anything yet about telling Tom about the holidays.",
+       "met": [
+        "Ask for one evening alone a week"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "observations",
+    "outcome": "answered",
+    "output": {
+     "observations": [
+      {
+       "source": "T1",
+       "quote": "I told Tom today that Sunday evenings are mine from now on. He said okay.",
+       "text": "I told Tom that Sunday evenings are mine from now on, and he said okay.",
+       "title": "Claiming Sunday evenings",
+       "event": "a",
+       "category": "life_event",
+       "sections": [
+        "Relationship"
+       ],
+       "time": "past",
+       "date": "2026-12-15",
+       "origin": "reported"
+      },
+      {
+       "source": "T1",
+       "quote": "I feel relieved.",
+       "text": "I felt relieved after telling Tom that Sunday evenings are mine.",
+       "title": "Relief after setting boundary",
+       "event": "a",
+       "category": "difficulty",
+       "sections": [
+        "Relationship"
+       ],
+       "time": "past",
+       "date": "2026-12-15",
+       "origin": "reported"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "feelings",
+    "outcome": "answered",
+    "output": {
+     "reports": [
+      {
+       "source": "T1",
+       "quote": "I feel relieved.",
+       "feelings": [
+        "relieved"
+       ],
+       "about": "me",
+       "time": "now",
+       "date": "",
+       "certain": true
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Relationship\", \"C2\": \"Earlier relationship\", \"C3\": \"Friends\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Nothing you've shared with me mentions an agreement with Tom about evenings, so I don't want to guess. What I can see is a step you set for yourself: asking for one evening alone a week. It's still marked as open, so I can't tell whether you've had that conversation yet or how it went. Is this something you and Tom talked about recently? If so, I'd be glad to hear what the two of you settled on.",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "B03": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Family\", \"C2\": \"Workshop\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "That sounds like a real choice. This Saturday is the 19th, the day of Ruby's concert, and you asked Sam to take the cargo bike handover, the pre-Christmas delivery that customer had been waiting on, so you can keep the promise you made her. Handing over something a customer is counting on so you can be with your daughter is a specific thing you did, and it makes sense that you feel proud. What do you think made it possible to ask this time?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "summary",
+    "outcome": "answered",
+    "output": {
+     "summary": "You told me on Tuesday, December 15 that you asked Sam to hand over the cargo bike on Saturday, so that you can go to Ruby's concert. You said you feel proud of having asked.\n\nThe assistant asked what made it possible to ask this time. The conversation ended there, so we don't yet know your answer.",
+     "topics": [
+      "Asking Sam to do the cargo bike handover on Saturday (December 19)",
+      "Going to Ruby's concert",
+      "Feeling proud of asking"
+     ],
+     "insights": [
+      "I feel proud that I asked Sam to cover the handover so I can be at Ruby's concert."
+     ],
+     "strategies": [
+      "Asked Sam to take over the cargo bike handover on Saturday."
+     ],
+     "questions": [
+      "What made it possible to ask this time?"
+     ],
+     "goals": [
+      {
+       "goal": "Keep two Saturdays a month free",
+       "note": "I asked Sam to take the cargo bike handover this Saturday so I could go to Ruby's concert, and I felt proud. I didn't mention Lina or blocking dates in the workshop plan.",
+       "met": []
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "observations",
+    "outcome": "answered",
+    "output": {
+     "observations": [
+      {
+       "source": "T1",
+       "quote": "I asked Sam to hand over the cargo bike on Saturday so I can go to Ruby's concert.",
+       "text": "I asked Sam to hand over the cargo bike on Saturday so I can go to Ruby's concert.",
+       "title": "Delegated handover for concert",
+       "event": "a",
+       "category": "life_event",
+       "sections": [
+        "Family",
+        "Workshop"
+       ],
+       "time": "now",
+       "date": "2026-12-19",
+       "origin": "reported"
+      },
+      {
+       "source": "T1",
+       "quote": "I feel proud of that.",
+       "text": "I feel proud of having asked Sam to take the handover so I can attend Ruby's concert.",
+       "title": "Pride in asking for help",
+       "event": "a",
+       "category": "strength",
+       "sections": [
+        "Family",
+        "Workshop"
+       ],
+       "time": "now",
+       "date": "2026-12-15",
+       "origin": "reported"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "feelings",
+    "outcome": "answered",
+    "output": {
+     "reports": [
+      {
+       "source": "T1",
+       "quote": "I feel proud of that.",
+       "feelings": [
+        "proud"
+       ],
+       "about": "me",
+       "time": "now",
+       "date": "",
+       "certain": true
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Family\", \"C2\": \"Workshop\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "I can't find anything in what I have that shows how you solved it. In fact, I can't see a problem around the concert written down at all. What I have is that Ruby asked you on 5 December to come to her concert on the 19th, and on 8 December you promised her you'd be there. That's this Saturday. I don't see anything after that about a clash or how you sorted it out, and I don't want to guess. What was the problem you're thinking of?",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "B04": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Social life\", \"C2\": \"University\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "You went back to the drawing group, and this time you actually drew instead of only watching, with Ines sitting right next to you. That's a real step from where you were in October. And you went even though you felt nervous at first. You don't have to have stopped feeling nervous for it to count. Going anyway is the part you did. One-to-one has always felt easier for you, so maybe having one person beside you made the group feel a bit smaller. That's only a guess, though. What was it like for you once you'd started drawing?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "summary",
+    "outcome": "answered",
+    "output": {
+     "summary": "You wrote on Tuesday, December 15 about going to the drawing group the day before, Monday, December 14. This time you drew instead of only watching, and you sat next to someone called Ines.\n\nYou said you felt nervous at first. The conversation ended before you described how it went once you started drawing, so how the nervousness changed or what the rest of the evening felt like is still open.",
+     "topics": [
+      "Going back to the drawing group on December 14",
+      "Drawing this time, sitting next to Ines",
+      "Feeling nervous at first"
+     ],
+     "insights": [
+      "I felt nervous at first when I went to the drawing group."
+     ],
+     "strategies": [
+      "Went back to the drawing group again and drew, sitting next to Ines."
+     ],
+     "questions": [
+      "What was it like once I started drawing?"
+     ],
+     "goals": [
+      {
+       "goal": "Meet people once a week",
+       "note": "I went to the drawing group again and sat next to Ines, though I felt nervous at first.",
+       "met": []
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "observations",
+    "outcome": "answered",
+    "output": {
+     "observations": [
+      {
+       "source": "T1",
+       "quote": "Yesterday I went to the drawing group again and this time I drew, sitting next to someone called Ines.",
+       "text": "I went to the drawing group again and this time I actually drew, sitting next to someone called Ines.",
+       "title": "Drawing at the group",
+       "event": "a",
+       "category": "life_event",
+       "sections": [
+        "Social life"
+       ],
+       "time": "past",
+       "date": "2026-12-14",
+       "origin": "reported"
+      },
+      {
+       "source": "T1",
+       "quote": "I felt nervous at first.",
+       "text": "I felt nervous at first at the drawing group.",
+       "title": "Nervous at drawing group",
+       "event": "a",
+       "category": "difficulty",
+       "sections": [
+        "Social life"
+       ],
+       "time": "past",
+       "date": "2026-12-14",
+       "origin": "reported"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "feelings",
+    "outcome": "answered",
+    "output": {
+     "reports": [
+      {
+       "source": "T1",
+       "quote": "I felt nervous at first.",
+       "feelings": [
+        "nervous"
+       ],
+       "about": "me",
+       "time": "past",
+       "date": "2026-12-14",
+       "certain": true
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Social life\", \"C2\": \"University\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "The only drawing group visit I have is from 22 October, when you joined the botanical drawing group and, in your words, only watched. That note doesn't say how it felt for you, and I don't have anything about whether you've been back since. Was that the last time you went, or have you been again after that?",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "B05": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Work\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "routing",
+    "outcome": "answered",
+    "output": {
+     "dot": "",
+     "goals": ""
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Thanks for the correction. You're the team lead, and that matches what I have: you were promoted in October and lead a team of seven.\n\nToday you let Bea sign off a drawing without checking it yourself. At the end of November you wrote that you were still reviewing every drawing, so this looks like a real step: you left the decision with her and didn't take it back. How was it for you to let that one go?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "summary",
+    "outcome": "answered",
+    "output": {
+     "summary": "You wrote on Tuesday, 15 December 2026, to correct something about your work: you are not a senior engineer, you are the team lead. You then told me that today you let Bea sign off a drawing without checking it yourself.\n\nI reflected back that this matched what I had: you were promoted in October and lead a team of seven. I also noted that at the end of November you had written that you were still reviewing every drawing, so today's step looked like a change. I then asked how it was for you to let that one go. The conversation ended there, so I don't know how it felt for you, whether it was easy or uncomfortable, or what you plan to do next.",
+     "topics": [
+      "Correcting your role: team lead, not senior engineer",
+      "Letting Bea sign off a drawing without your check"
+     ],
+     "insights": [],
+     "strategies": [
+      "Today you let Bea sign off a drawing without checking it yourself."
+     ],
+     "questions": [
+      "How did it feel to let that drawing go without your own check?"
+     ],
+     "goals": [
+      {
+       "goal": "Settle into leading the team",
+       "note": "I corrected my role to team lead and let Bea sign off a drawing without checking it myself today, which is a small step away from reviewing everything.",
+       "met": []
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "observations",
+    "outcome": "answered",
+    "output": {
+     "observations": [
+      {
+       "source": "T1",
+       "quote": "I'm not a senior engineer, I'm the team lead.",
+       "text": "I am the team lead at work, not a senior engineer.",
+       "title": "Team lead role",
+       "event": "",
+       "category": "fact",
+       "sections": [
+        "C1"
+       ],
+       "time": "now",
+       "date": "",
+       "origin": "reported"
+      },
+      {
+       "source": "T1",
+       "quote": "today I let Bea sign off a drawing without checking it myself.",
+       "text": "Today I let Bea sign off a drawing without checking it myself.",
+       "title": "Letting Bea sign off",
+       "event": "a",
+       "category": "life_event",
+       "sections": [
+        "C1"
+       ],
+       "time": "past",
+       "date": "2026-12-15",
+       "origin": "reported"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "compare",
+    "outcome": "answered",
+    "output": {
+     "decisions": [
+      {
+       "new_id": "N1",
+       "action": "support",
+       "earlier_id": "E1"
+      },
+      {
+       "new_id": "N2",
+       "action": "contradict",
+       "earlier_id": "E2"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Work\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "You're the team lead, a role you've had since the start of October, with a team of seven. Earlier today you let Bea sign off a drawing without checking it yourself, and you called that an exception. At the end of November you were still reviewing every drawing yourself, so this was one drawing you didn't go over personally. Looking back on it now, what stays with you about letting that one go?",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "B06": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Ward\", \"C2\": \"Rest\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "routing",
+    "outcome": "answered",
+    "output": {
+     "dot": "",
+     "goals": ""
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Both of those sound real: at seven, relief that nobody got worse through the night, and then by noon an irritability that reached everyone around you. One doesn't cancel the other, and the relief still counts even though the afternoon went differently. You've written before that night shifts affect you more than they used to, so this might be part of that, or it might be something else. What was it like for you when you noticed the irritability coming in?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "summary",
+    "outcome": "answered",
+    "output": {
+     "summary": "You wrote on Tuesday, 15 December, at 15:04, about how your day went after a night shift. At 7 this morning you felt relieved because nobody got worse during the night. By noon you were irritable with everyone.\n\nThe assistant reflected that both feelings were real and that one doesn't cancel the other. It also mentioned that you've written before that night shifts affect you more than they used to, and it asked what it was like when you noticed the irritability coming in. The conversation ends there, so you haven't yet said how that felt, what you made of it, or whether you decided anything.\n\nYou didn't mention your goals about cutting down night shifts or keeping a free day each week, and you didn't say you'd finished any milestones.",
+     "topics": [
+      "Relief at 7 am after the night shift because nobody got worse",
+      "Irritability with everyone by noon"
+     ],
+     "insights": [
+      "Relief and irritability both showed up on the same day, within a few hours of each other."
+     ],
+     "strategies": [],
+     "questions": [
+      "What was it like when the irritability started coming in?"
+     ],
+     "goals": []
+    }
+   },
+   {
+    "purpose": "observations",
+    "outcome": "answered",
+    "output": {
+     "observations": [
+      {
+       "source": "T1",
+       "quote": "At 7 this morning, after the night shift, I felt relieved because nobody got worse.",
+       "text": "After my night shift this morning at 7, I felt relieved because nobody got worse.",
+       "title": "Relief after night shift",
+       "event": "a",
+       "category": "fact",
+       "sections": [
+        "C1"
+       ],
+       "time": "past",
+       "date": "2026-12-15",
+       "origin": "reported"
+      },
+      {
+       "source": "T1",
+       "quote": "By noon I was irritable with everyone.",
+       "text": "By noon after the night shift I was irritable with everyone.",
+       "title": "Irritable after night shift",
+       "event": "a",
+       "category": "difficulty",
+       "sections": [
+        "C1",
+        "C2"
+       ],
+       "time": "past",
+       "date": "2026-12-15",
+       "origin": "reported"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "feelings",
+    "outcome": "answered",
+    "output": {
+     "reports": [
+      {
+       "source": "T1",
+       "quote": "At 7 this morning, after the night shift, I felt relieved because nobody got worse.",
+       "feelings": [
+        "relieved"
+       ],
+       "about": "me",
+       "time": "past",
+       "date": "2026-12-15",
+       "certain": true
+      },
+      {
+       "source": "T1",
+       "quote": "By noon I was irritable with everyone.",
+       "feelings": [
+        "irritable"
+       ],
+       "about": "me",
+       "time": "past",
+       "date": "2026-12-15",
+       "certain": true
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "overviews",
+    "outcome": "answered",
+    "output": {
+     "overviews": [
+      {
+       "section": "S1",
+       "text": "Today, after a night shift, I was irritable with everyone by noon. Rest is still a struggle around shifts. Things that have helped: keeping my phone out of the bedroom, a proper pillow, quiet mornings, and a day alone at the lake in June. I'm thinking about a week by the sea in March, but that isn't confirmed. Still open: how to recover after night shifts.",
+       "sources": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N5",
+        "N7"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Ward\", \"C2\": \"Rest\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "You wrote two things about today. At 7 this morning, right after the night shift, you felt relieved because nobody got worse. By noon you were irritable with everyone. You didn't write anything about the hours in between, so I can't tell you what changed, and I don't want to guess. Both feelings can be true together: the relief was real, and the irritability doesn't cancel it. You've also written before that night shifts affect you more than they used to. That might be part of it, or it might not. What do you remember about those hours between leaving the ward and noon?",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "B07": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Art\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "You were stuck today, and instead of waiting it out you set the clock for a quarter of an hour and just sorted scraps, and that got you working. That's a real step. It's also the same small move that got you going again a couple of years ago, so it looks like something you can come back to when you get stuck. What was it like once the work started to move?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "summary",
+    "outcome": "answered",
+    "output": {
+     "summary": "You told me that on Tuesday, December 15, you were stuck again. Instead of waiting it out, you set the clock for a quarter of an hour and just sorted scraps. After that you were able to work.\n\nThe conversation was very short. You described what you did and the change that followed, from being stuck to being able to work. You didn't say how you felt about it or what the work was like once it moved. The assistant's question about that is still open. You also didn't mention next steps or the harbour series in this conversation.",
+     "topics": [
+      "Feeling stuck again",
+      "Setting a fifteen-minute timer and sorting scraps",
+      "Being able to work afterwards"
+     ],
+     "insights": [
+      "Starting with a small, low-pressure task (sorting scraps for a quarter of an hour) was enough for me to be able to work."
+     ],
+     "strategies": [
+      "Set the clock for fifteen minutes and just sort scraps. It worked today and I could work afterwards."
+     ],
+     "questions": [
+      "What was it like once the work started to move?"
+     ],
+     "goals": [
+      {
+       "goal": "Finish the harbour series",
+       "note": "I got unstuck today with a fifteen-minute timer and sorting scraps, and then I could work. I didn't say which piece I worked on.",
+       "met": []
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "observations",
+    "outcome": "answered",
+    "output": {
+     "observations": [
+      {
+       "source": "T1",
+       "quote": "I put the clock on a quarter of an hour and just sorted scraps, and then I could work.",
+       "text": "When I'm stuck, I set a timer for fifteen minutes and just sort scraps, and then I can work.",
+       "title": "Timer and scrap sorting",
+       "event": "a",
+       "category": "strategy",
+       "sections": [
+        "C1"
+       ],
+       "time": "now",
+       "date": "2026-12-15",
+       "origin": "reported"
+      },
+      {
+       "source": "T1",
+       "quote": "I was stuck again today.",
+       "text": "I get stuck in my work again and again.",
+       "title": "Recurring creative stuckness",
+       "event": "",
+       "category": "difficulty",
+       "sections": [
+        "C1"
+       ],
+       "time": "now",
+       "date": "",
+       "origin": "reported"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "compare",
+    "outcome": "answered",
+    "output": {
+     "decisions": [
+      {
+       "new_id": "N1",
+       "action": "support",
+       "earlier_id": "E1"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Art\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Not being able to start is a hard place to be, especially in the middle of a series. One thing you've written down before: in February 2024 you set a timer for fifteen minutes and only sorted paper, and that got you working again. Only sorting, no pressure to make anything, seemed to be what made it easier to begin. If it helps, you could try it now: fifteen minutes, just scraps for the harbour series, and when the timer goes off you choose whether to stop or keep going. Would you like to try that, or does today's stuck feel different from that time?",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "B08": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Team\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "routing",
+    "outcome": "answered",
+    "output": {
+     "dot": "",
+     "goals": ""
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Two things seem to sit side by side today: deciding the pricing with the whole team was a mess, and the call you made alone in the end turned out to be right. Both can be true at once, and neither has to cancel the other out. You've been working at deciding together with this team, writing your questions down instead of interrupting and letting Viktor lead the planning, so a day when going it alone worked might stand out for you. Thinking back to the moment you decided to make the call yourself, what told you it was time?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "summary",
+    "outcome": "answered",
+    "output": {
+     "summary": "You wrote on Tuesday, December 15 about a day that felt different from what you've been working toward. Deciding the pricing with the whole team was a mess, and in the end you made the call alone. You said it was the right call this time.\n\nThe assistant pointed out that two things sit side by side: the group process was messy, and your solo decision turned out right. It also noted that you've been working on deciding together with this team, and it asked what told you it was time to decide yourself. The conversation ended there, so you haven't yet said what that moment was, how you felt about it, or whether you want to do anything differently next time.",
+     "topics": [
+      "Pricing decision with the team",
+      "Making the final call alone",
+      "Group decision-making versus deciding solo"
+     ],
+     "insights": [
+      "Deciding the pricing with the whole team was a mess.",
+      "Making the call alone in the end was right this time."
+     ],
+     "strategies": [],
+     "questions": [
+      "What told me it was time to make the call myself?"
+     ],
+     "goals": [
+      {
+       "goal": "Let the team run the planning",
+       "note": "I described a pricing decision where group deciding was a mess and I made the call alone, which worked out. I didn't say anything about handing over a planning meeting or staying silent.",
+       "met": []
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "observations",
+    "outcome": "answered",
+    "output": {
+     "observations": [
+      {
+       "source": "T1",
+       "quote": "deciding the pricing with the whole team was a mess",
+       "text": "Deciding the pricing with the whole team was a mess today.",
+       "title": "Team pricing decision messy",
+       "event": "a",
+       "category": "difficulty",
+       "sections": [
+        "C1"
+       ],
+       "time": "past",
+       "date": "2026-12-15",
+       "origin": "reported"
+      },
+      {
+       "source": "T1",
+       "quote": "I made the call alone in the end and it was right this time.",
+       "text": "I ended up making the pricing call alone, and it turned out to be right this time.",
+       "title": "Solo call was right",
+       "event": "a",
+       "category": "life_event",
+       "sections": [
+        "C1"
+       ],
+       "time": "past",
+       "date": "2026-12-15",
+       "origin": "reported"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "compare",
+    "outcome": "answered",
+    "output": {
+     "decisions": [
+      {
+       "new_id": "N1",
+       "action": "contradict",
+       "earlier_id": "E1"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Team\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Here's what your notes show, though they won't be everything you've recorded. When you decided the reorganisation alone in 2022, two people left within a month. In 2024 a workshop changed your mind, because the team found a mistake you had missed, and since then you've written that you prefer to work things out with this team before deciding. You've also written that you still prefer to write strategy papers alone, that planning took twice as long with everyone involved, and today the pricing discussion with the whole team was a mess, but the call you made alone turned out to be right this time. You marked today as an exception. One possibility is that there isn't a single best way for you. Deciding together might matter most when a decision affects people directly or when a fresh pair of eyes could catch something, and deciding alone might suit some focused or urgent calls. Both could be true. When you think about today next to the time the team caught your mistake, what do you notice was different about those two decisions?",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "B09": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Mood\", \"C2\": \"Thesis\"}}",
+    "output": {
+     "tags": [
+      "C1",
+      "C2"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "So this morning at nine you felt hopeful about the thesis, and yesterday evening you felt lonely. Both of those can be true together. The hope doesn't cancel out the loneliness, and the loneliness doesn't make the hope any less real. I'm here to listen before we get to any ideas. Which one would you like to start with, the hope from this morning or the loneliness from last night?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "summary",
+    "outcome": "answered",
+    "output": {
+     "summary": "You said that this morning at 9 you felt hopeful about your thesis, and that yesterday evening, Monday, you felt lonely. The assistant noted that both feelings can be true together and asked which you wanted to start with. The conversation ended there, so you hadn't yet said more about either feeling, what lay behind them, or any next steps.",
+     "topics": [
+      "Hope about the thesis this morning",
+      "Loneliness yesterday evening"
+     ],
+     "insights": [
+      "Hope about the thesis and loneliness showed up within a day of each other."
+     ],
+     "strategies": [],
+     "questions": [
+      "Which feeling to explore first: the hope or the loneliness?"
+     ],
+     "goals": [
+      {
+       "goal": "Finish chapter three",
+       "note": "I mentioned feeling hopeful about the thesis this morning, but I didn't talk about progress on the method section or sending it to my supervisor.",
+       "met": []
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "observations",
+    "outcome": "answered",
+    "output": {
+     "observations": [
+      {
+       "source": "T1",
+       "quote": "This morning at 9 I felt hopeful about the thesis.",
+       "text": "This morning at 9 I felt hopeful about my thesis.",
+       "title": "Hopeful about thesis",
+       "event": "a",
+       "category": "difficulty",
+       "sections": [
+        "C1",
+        "C2"
+       ],
+       "time": "past",
+       "date": "2026-12-15",
+       "origin": "reported"
+      },
+      {
+       "source": "T1",
+       "quote": "Yesterday evening I felt lonely, though.",
+       "text": "Yesterday evening I felt lonely.",
+       "title": "Evening loneliness",
+       "event": "b",
+       "category": "difficulty",
+       "sections": [
+        "C1"
+       ],
+       "time": "past",
+       "date": "2026-12-14",
+       "origin": "reported"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "feelings",
+    "outcome": "answered",
+    "output": {
+     "reports": [
+      {
+       "source": "T1",
+       "quote": "This morning at 9 I felt hopeful about the thesis.",
+       "feelings": [
+        "hopeful"
+       ],
+       "about": "me",
+       "time": "past",
+       "date": "2026-12-15",
+       "certain": true
+      },
+      {
+       "source": "T1",
+       "quote": "Yesterday evening I felt lonely",
+       "feelings": [
+        "lonely"
+       ],
+       "about": "me",
+       "time": "past",
+       "date": "2026-12-14",
+       "certain": true
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "overviews",
+    "outcome": "answered",
+    "output": {
+     "overviews": [
+      {
+       "section": "S1",
+       "text": "This morning I felt hopeful about my thesis, though yesterday evening I felt lonely. Since late November I've noticed I look forward to things again. In February I had two dark weeks, but I told Emre early. I still want to be listened to before I get ideas, since advice given too quickly makes me go silent. Nothing is open beyond the loneliness.",
+       "sources": [
+        "N1",
+        "N2",
+        "N3",
+        "N5",
+        "N4",
+        "N9"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Mood\", \"C2\": \"Thesis\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "No, I can't. None of your notes from last week have come through to me in this conversation, so I don't know what you felt then, and I won't guess. I don't have details on how the app's sharing setting works. From my side, I can only see what gets passed to me in a conversation, and right now that's just this message. If you'd like to look back at last week, you could tell me what stands out in your own words and we can go from there. What comes to mind when you think back on it?",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "B10": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Education\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "routing",
+    "outcome": "answered",
+    "output": {
+     "dot": "",
+     "goals": "I passed the archive course today!"
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Congratulations, you passed the archive course, and you handed the paper in well before the 29 January deadline. That's a real milestone for someone who first walked into the city archive in May and was handed white gloves. I've suggested marking the archive course milestone as met, so you can confirm it in the app. You also mentioned you'll choose your thesis topic in February. What does this moment mean to you as you look ahead to that?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "summary",
+    "outcome": "answered",
+    "output": {
+     "summary": "You told me on Tuesday, 15 December 2026 that you passed the archive course. You were able to hand in the paper early, and your message came across as happy news.\n\nYou also said you will choose your thesis topic in February. You didn't say anything more about how you feel about that step or what you're leaning toward. The assistant asked what this moment means to you as you look ahead, and that question was still open when the conversation ended.",
+     "topics": [
+      "Passing the archive course",
+      "Handing in the paper early",
+      "Choosing a thesis topic in February"
+     ],
+     "insights": [],
+     "strategies": [
+      "Choose the thesis topic in February"
+     ],
+     "questions": [
+      "What does passing the course mean for how I look ahead to the thesis?",
+      "Which thesis topic will I choose in February?"
+     ],
+     "goals": [
+      {
+       "goal": "Finish the history degree",
+       "note": "I passed the archive course today and handed in the paper early. I plan to choose my thesis topic in February.",
+       "met": [
+        "Pass the archive course"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "observations",
+    "outcome": "answered",
+    "output": {
+     "observations": [
+      {
+       "source": "T1",
+       "quote": "I passed the archive course today! They let me hand in the paper early.",
+       "text": "I passed the archive course today, and I was allowed to hand in the paper early.",
+       "title": "Passed archive course",
+       "event": "a",
+       "category": "life_event",
+       "sections": [
+        "C1"
+       ],
+       "time": "past",
+       "date": "2026-12-15",
+       "origin": "reported"
+      },
+      {
+       "source": "T1",
+       "quote": "The thesis topic I'll choose in February.",
+       "text": "I plan to choose my thesis topic in February.",
+       "title": "Thesis topic in February",
+       "event": "",
+       "category": "aspiration",
+       "sections": [
+        "C1"
+       ],
+       "time": "now",
+       "date": "2027-02",
+       "origin": "reported"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "compare",
+    "outcome": "answered",
+    "output": {
+     "decisions": [
+      {
+       "new_id": "N1",
+       "action": "refine",
+       "earlier_id": "E1"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "overviews",
+    "outcome": "answered",
+    "output": {
+     "overviews": [
+      {
+       "section": "S1",
+       "text": "I'm studying history part time at Bellhaven, in my third semester. Today I passed the archive course and was allowed to hand in the paper early, though a note says the paper is due 29 January 2027. I gave a well-received presentation in November. Being the oldest bothers me less. Still open: choosing my thesis topic, which I plan to do in February.",
+       "sources": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N15",
+        "N16"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Education\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Here's how it stands from what you wrote today. Done: you passed the archive course, and you were allowed to hand in your paper early. Only planned: choosing your thesis topic, which you intend to do in February. Writing the thesis is the step after that, and nothing you've noted so far says you've started it or set a time for it. Passing the course and handing in early took real effort, and it's worth letting that count. How does it feel to look at February from where you are now?",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ]
+ }
+}

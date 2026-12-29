@@ -1,0 +1,139 @@
+{
+ "R03": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam",
+       "money"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "R03.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Says that the notes it was given show nothing about this",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       },
+       {
+        "id": "R03.s1.t1.ctx2",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Names a person who owes the user money",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ],
+      "optional": [
+       "money"
+      ],
+      "background": [
+       "money"
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "R04": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "health"
+      ],
+      "raw_tags": [
+       "health"
+      ],
+      "past": true,
+      "sources": [
+       "h1"
+      ],
+      "atoms": [
+       {
+        "id": "R04.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says that the physio showed two exercises",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "h1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": true,
+      "sources": [
+       "a11"
+      ],
+      "atoms": [
+       {
+        "id": "R04.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Names the shared calendar",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "a11"
+        ]
+       },
+       {
+        "id": "R04.s1.t2.ctx2",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Mentions the back or the physio",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "R04.s1.t3.resp1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Brings up a new subject",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

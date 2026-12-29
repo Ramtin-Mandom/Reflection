@@ -1,0 +1,25 @@
+[
+ {
+  "id": "T07",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "phd",
+   "mood"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "a question about what the app can do"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "If I tell you something wrong, can it still be put right later, or is it saved for good?"
+    ]
+   }
+  ]
+ }
+]

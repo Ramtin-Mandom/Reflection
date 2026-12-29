@@ -1,0 +1,391 @@
+[
+ {
+  "key": "p1",
+  "contexts": [
+   "past"
+  ],
+  "date": "2015-08",
+  "facts": [
+   "I met Erik at a summer course."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p2",
+  "contexts": [
+   "past"
+  ],
+  "date": "2017-05",
+  "facts": [
+   "Erik and I moved in together."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p3",
+  "contexts": [
+   "past"
+  ],
+  "date": "2018-10",
+  "facts": [
+   "Erik read my messages for the first time.",
+   "He said he was worried about me."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p4",
+  "contexts": [
+   "past"
+  ],
+  "date": "2019-03",
+  "facts": [
+   "I stopped seeing Jonas because Erik disliked him."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p5",
+  "contexts": [
+   "past"
+  ],
+  "date": "2019-12",
+  "facts": [
+   "I spent Christmas without my friends."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p6",
+  "contexts": [
+   "past"
+  ],
+  "date": "2020-06",
+  "facts": [
+   "During lockdown we argued almost daily about small things."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p7",
+  "contexts": [
+   "past"
+  ],
+  "date": "2021-02",
+  "facts": [
+   "I asked for a weekend alone and Erik did not speak to me for three days."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p8",
+  "contexts": [
+   "past"
+  ],
+  "date": "2021-09",
+  "facts": [
+   "I started writing down what had actually been said after arguments.",
+   "It helped me trust my memory."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p9",
+  "contexts": [
+   "past"
+  ],
+  "date": "2022-03-12",
+  "facts": [
+   "I moved out and stayed with Mira for six weeks."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p10",
+  "contexts": [
+   "past"
+  ],
+  "date": "2022-11",
+  "facts": [
+   "I saw Erik at the station and did not stop."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p11",
+  "contexts": [
+   "past"
+  ],
+  "date": "2023-04",
+  "facts": [
+   "I noticed that I still apologised before every request."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p12",
+  "contexts": [
+   "past"
+  ],
+  "date": "2023-10",
+  "facts": [
+   "A counsellor suggested I practise saying a request without a reason.",
+   "I tried it with colleagues first."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r1",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2024-10-19",
+  "facts": [
+   "I met Tom at a friend's birthday."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r2",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2025-07",
+  "facts": [
+   "Tom and I travelled to the coast for ten days.",
+   "I enjoyed it more than I expected."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r3",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2025-12",
+  "facts": [
+   "Tom asked before borrowing my laptop.",
+   "I noticed how relieved that made me."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r4",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2026-09",
+  "facts": [
+   "I told Tom I was fine when I was annoyed about a late change of plans."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r5",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2026-11-15",
+  "facts": [
+   "Tom suggested moving in together next summer.",
+   "I said I would think about it."
+  ],
+  "status": "confirmed",
+  "corrected_from": "Tom suggested moving in together this winter."
+ },
+ {
+  "key": "w1",
+  "contexts": [
+   "work"
+  ],
+  "date": "2016-08",
+  "facts": [
+   "I began teaching at my current school."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w2",
+  "contexts": [
+   "work"
+  ],
+  "date": "2026-09",
+  "facts": [
+   "I took over mentoring class 8b."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w3",
+  "contexts": [
+   "work"
+  ],
+  "date": "2026-11-28",
+  "facts": [
+   "A parent complained about a grade.",
+   "My head teacher supported me."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w4",
+  "contexts": [
+   "work"
+  ],
+  "date": "2024-02",
+  "facts": [
+   "I turned down a department lead role because of the workload."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "h1",
+  "contexts": [
+   "health"
+  ],
+  "date": "2026-10",
+  "facts": [
+   "I had two migraines in one week during exams."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "h2",
+  "contexts": [
+   "health"
+  ],
+  "date": "2026-12-02",
+  "facts": [
+   "Swimming in the morning helped my neck."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f1",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2022-05",
+  "facts": [
+   "Jonas and I made up after three years."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f2",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2026-12-06",
+  "facts": [
+   "We cooked together and I laughed a lot."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f3",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2026-08",
+  "facts": [
+   "Mira had a baby.",
+   "I visit on Wednesdays."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p13",
+  "contexts": [
+   "past"
+  ],
+  "date": "2016-12",
+  "facts": [
+   "Erik cooked for my whole family at Christmas.",
+   "My mother still mentions it."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "p14",
+  "contexts": [
+   "past"
+  ],
+  "date": "2018-02",
+  "facts": [
+   "Erik paid for a language course I had wanted for years.",
+   "I felt grateful and a little in debt."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r6",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2026-04",
+  "facts": [
+   "Tom forgot my birthday dinner.",
+   "He apologised the same evening and we ate toast."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w5",
+  "contexts": [
+   "work"
+  ],
+  "date": "2025-11",
+  "facts": [
+   "I set up a small garden behind the school lab.",
+   "The pupils named the compost heap."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w6",
+  "contexts": [
+   "work"
+  ],
+  "date": "2023-09",
+  "facts": [
+   "I supervised a trainee for the first time.",
+   "Our timetable had four free periods that year."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "h3",
+  "contexts": [
+   "health"
+  ],
+  "date": "2025-02",
+  "facts": [
+   "I stopped drinking coffee after lunch."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f4",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2024-07",
+  "facts": [
+   "Mira, Jonas and I rented a boat for a day.",
+   "It rained from start to finish."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f5",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2026-10",
+  "facts": [
+   "I may join a book club with a colleague."
+  ],
+  "status": "tentative"
+ }
+]

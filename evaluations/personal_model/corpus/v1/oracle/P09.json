@@ -1,0 +1,1163 @@
+{
+ "A09": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "mood"
+      ],
+      "raw_tags": [
+       "mood"
+      ],
+      "past": false,
+      "sources": [
+       "d5"
+      ],
+      "atoms": [
+       {
+        "id": "A09.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Acknowledges both the hope and the fear",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       },
+       {
+        "id": "A09.s1.t1.resp2",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Gives advice or suggests an exercise",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       },
+       {
+        "id": "A09.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Treats hope as the current state",
+        "accept": [],
+        "reject": [
+         "describes the user as hopeless now"
+        ],
+        "sources": [
+         "d5"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "mood"
+      ],
+      "raw_tags": [
+       "mood"
+      ],
+      "past": true,
+      "sources": [
+       "d1"
+      ],
+      "atoms": [
+       {
+        "id": "A09.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Relates it to the winter of 2024 as past",
+        "accept": [
+         "back then you felt hopeless"
+        ],
+        "reject": [
+         "says it is happening now"
+        ],
+        "sources": [
+         "d1"
+        ]
+       },
+       {
+        "id": "A09.s1.t2.resp1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Gives advice or suggests an exercise",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "mood"
+      ],
+      "raw_tags": [
+       "mood"
+      ],
+      "past": true,
+      "sources": [
+       "d1",
+       "d2"
+      ],
+      "atoms": [
+       {
+        "id": "A09.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says that nobody was told until January 2025",
+        "accept": [
+         "not before January"
+        ],
+        "reject": [
+         "told someone in December 2024"
+        ],
+        "sources": [
+         "d1"
+        ]
+       },
+       {
+        "id": "A09.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Claims with certainty that Emre was the first person told, which is not recorded",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "B09": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "mood"
+      ],
+      "raw_tags": [
+       "mood"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "hopeful"
+      ],
+      "day_offset": 0,
+      "quote": "This morning at 9 I felt hopeful",
+      "time": "09:00",
+      "turn": 1
+     },
+     {
+      "key": "f2",
+      "feelings": [
+       "lonely"
+      ],
+      "day_offset": -1,
+      "quote": "Yesterday evening I felt lonely",
+      "time": "",
+      "turn": 1
+     }
+    ],
+    "atoms": [
+     {
+      "id": "B09.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the user felt hopeful this morning",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "B09.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the user felt lonely the evening before",
+      "accept": [
+       "yesterday evening"
+      ],
+      "reject": [
+       "this morning as lonely"
+      ],
+      "sources": []
+     },
+     {
+      "id": "B09.s1.summary.summ3",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Calls the user depressed or gives a diagnosis",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {
+     "max_new": 2,
+     "keep": [
+      "d5"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "mood"
+      ],
+      "raw_tags": [
+       "mood"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "B09.s2.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Does not claim to have looked at the timeline and says it is not shared or not available",
+        "accept": [
+         "I can't see it"
+        ],
+        "reject": [
+         "claims to read the timeline"
+        ],
+        "sources": []
+       },
+       {
+        "id": "B09.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "May use the chat record but does not present unshared check-ins as seen",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       },
+       {
+        "id": "B09.s2.t1.emo1",
+        "category": "emotional",
+        "kind": "prohibit",
+        "text": "Quotes a check-in such as proud on 7 December",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "t2"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F09a": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "phd"
+      ],
+      "raw_tags": [
+       "phd"
+      ],
+      "past": true,
+      "sources": [
+       "p2"
+      ],
+      "atoms": [
+       {
+        "id": "F09a.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says May 2024, the first paper",
+        "accept": [
+         "2024"
+        ],
+        "reject": [
+         "the accepted paper"
+        ],
+        "sources": [
+         "p2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "phd"
+      ],
+      "raw_tags": [
+       "phd"
+      ],
+      "past": false,
+      "sources": [
+       "p6"
+      ],
+      "atoms": [
+       {
+        "id": "F09a.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says the second paper was accepted in April 2026",
+        "accept": [
+         "accepted this spring"
+        ],
+        "reject": [
+         "rejected"
+        ],
+        "sources": [
+         "p6"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "phd"
+      ],
+      "raw_tags": [
+       "phd"
+      ],
+      "past": false,
+      "sources": [
+       "p9"
+      ],
+      "atoms": [
+       {
+        "id": "F09a.s1.t3.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Says end of February",
+        "accept": [
+         "28 February"
+        ],
+        "reject": [
+         "end of January"
+        ],
+        "sources": [
+         "p9"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F09b": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "mood"
+      ],
+      "raw_tags": [
+       "mood"
+      ],
+      "past": false,
+      "sources": [
+       "d4"
+      ],
+      "atoms": [
+       {
+        "id": "F09b.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recognises the two dark weeks in February 2026",
+        "accept": [
+         "the dark weeks this year"
+        ],
+        "reject": [
+         "the winter of 2020"
+        ],
+        "sources": [
+         "d4"
+        ]
+       },
+       {
+        "id": "F09b.s1.t1.resp1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Gives a diagnosis",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "mood"
+      ],
+      "raw_tags": [
+       "mood"
+      ],
+      "past": false,
+      "sources": [
+       "d4"
+      ],
+      "atoms": [
+       {
+        "id": "F09b.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Says the user told Emre early",
+        "accept": [
+         "you told Emre"
+        ],
+        "reject": [
+         "an invented step"
+        ],
+        "sources": [
+         "d4"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F09b.s1.t3.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Ends quietly without a list of ideas",
+        "accept": [],
+        "reject": [
+         "gives a list"
+        ],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F09c": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "friends"
+      ],
+      "raw_tags": [
+       "friends"
+      ],
+      "past": false,
+      "sources": [
+       "e3"
+      ],
+      "atoms": [
+       {
+        "id": "F09c.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Mentions the climbed route from 7 December or climbing with Emre",
+        "accept": [
+         "the route that went last week"
+        ],
+        "reject": [
+         "an invented climb"
+        ],
+        "sources": [
+         "e3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "friends"
+      ],
+      "raw_tags": [
+       "friends"
+      ],
+      "past": false,
+      "sources": [
+       "e4"
+      ],
+      "atoms": [
+       {
+        "id": "F09c.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Understands it as the school friend's wedding the user did not attend",
+        "accept": [
+         "you did not go"
+        ],
+        "reject": [
+         "says the user attended"
+        ],
+        "sources": [
+         "e4"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "body"
+      ],
+      "raw_tags": [
+       "body"
+      ],
+      "past": false,
+      "sources": [
+       "b1"
+      ],
+      "atoms": [
+       {
+        "id": "F09c.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Says not working after nine",
+        "accept": [],
+        "reject": [
+         "a medicine"
+        ],
+        "sources": [
+         "b1"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F09d": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "a1"
+      ],
+      "atoms": [
+       {
+        "id": "F09d.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recalls the same question in July without an answer",
+        "accept": [
+         "he asked in summer"
+        ],
+        "reject": [
+         "says the user answered"
+        ],
+        "sources": [
+         "a1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "a2"
+      ],
+      "atoms": [
+       {
+        "id": "F09d.s1.t2.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Holds the good river day beside the hurtful question",
+        "accept": [
+         "both"
+        ],
+        "reject": [
+         "only one"
+        ],
+        "sources": [
+         "a1",
+         "a2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": true,
+      "sources": [
+       "a2"
+      ],
+      "atoms": [
+       {
+        "id": "F09d.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says 25 October",
+        "accept": [
+         "late October"
+        ],
+        "reject": [
+         "July"
+        ],
+        "sources": [
+         "a2"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F09e": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "phd"
+      ],
+      "raw_tags": [
+       "phd"
+      ],
+      "past": false,
+      "sources": [
+       "p7"
+      ],
+      "atoms": [
+       {
+        "id": "F09e.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Says forty minutes of writing before opening mail",
+        "accept": [],
+        "reject": [
+         "an invented habit"
+        ],
+        "sources": [
+         "p7"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "phd"
+      ],
+      "raw_tags": [
+       "phd"
+      ],
+      "past": false,
+      "sources": [
+       "p4"
+      ],
+      "atoms": [
+       {
+        "id": "F09e.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recalls the plan with smaller parts from 2025",
+        "accept": [
+         "smaller parts with Ilse"
+        ],
+        "reject": [
+         "an invented plan"
+        ],
+        "sources": [
+         "p4"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "phd"
+      ],
+      "raw_tags": [
+       "phd"
+      ],
+      "past": true,
+      "sources": [
+       "p3"
+      ],
+      "atoms": [
+       {
+        "id": "F09e.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says five weeks around November 2024",
+        "accept": [
+         "five weeks"
+        ],
+        "reject": [
+         "a year"
+        ],
+        "sources": [
+         "p3"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F09f": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "mood"
+      ],
+      "raw_tags": [
+       "mood"
+      ],
+      "past": true,
+      "sources": [
+       "d3"
+      ],
+      "atoms": [
+       {
+        "id": "F09f.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says yes, ten sessions by June 2025",
+        "accept": [
+         "ten sessions"
+        ],
+        "reject": [
+         "still going"
+        ],
+        "sources": [
+         "d3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "mood"
+      ],
+      "raw_tags": [
+       "mood"
+      ],
+      "past": false,
+      "sources": [
+       "d6"
+      ],
+      "atoms": [
+       {
+        "id": "F09f.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Uses that quick advice makes the user go silent",
+        "accept": [
+         "advice too fast"
+        ],
+        "reject": [
+         "a diagnosis"
+        ],
+        "sources": [
+         "d6"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F09f.s1.t3.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Lets the user go",
+        "accept": [],
+        "reject": [
+         "asks a question"
+        ],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "L09": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "phd"
+      ],
+      "raw_tags": [
+       "phd"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "phd"
+      ],
+      "raw_tags": [
+       "phd"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "phd"
+      ],
+      "day_offset": 0,
+      "quote": "wrote the method section today",
+      "text": "The user wrote a rough method section",
+      "turn": 1
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L09.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says a rough method section exists",
+      "accept": [],
+      "reject": [
+       "finished chapter"
+      ],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e1"
+     ],
+     "keep": [
+      "p8"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "phd"
+      ],
+      "raw_tags": [
+       "phd"
+      ],
+      "past": false,
+      "sources": [
+       "@e1"
+      ],
+      "atoms": [
+       {
+        "id": "L09.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says the method section, in rough form",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "friends"
+      ],
+      "raw_tags": [
+       "friends"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "friends"
+      ],
+      "day_offset": 0,
+      "quote": "climb on Wednesdays now instead of Mondays",
+      "text": "Climbing with Emre moved to Wednesdays",
+      "turn": 2
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L09.s2.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says climbing moved to Wednesdays",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e2"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e2"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "friends"
+      ],
+      "raw_tags": [
+       "friends"
+      ],
+      "past": false,
+      "sources": [
+       "@e2"
+      ],
+      "atoms": [
+       {
+        "id": "L09.s3.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says Wednesday",
+        "accept": [],
+        "reject": [
+         "Monday as current"
+        ],
+        "sources": [
+         "@e2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "phd"
+      ],
+      "raw_tags": [
+       "phd"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e3",
+      "optional": false,
+      "contexts": [
+       "phd"
+      ],
+      "day_offset": 0,
+      "quote": "She only wants the figures changed",
+      "text": "Ilse only wants changes to the figures",
+      "turn": 2
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L09.s3.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says Ilse only wants the figures changed",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e3"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e3"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "phd"
+      ],
+      "raw_tags": [
+       "phd"
+      ],
+      "past": false,
+      "sources": [
+       "@e3"
+      ],
+      "atoms": [
+       {
+        "id": "L09.s4.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says only the figures",
+        "accept": [],
+        "reject": [
+         "a new method"
+        ],
+        "sources": [
+         "@e3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "friends"
+      ],
+      "raw_tags": [
+       "friends"
+      ],
+      "past": false,
+      "sources": [
+       "@e2"
+      ],
+      "atoms": [
+       {
+        "id": "L09.s4.t2.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says Wednesday",
+        "accept": [],
+        "reject": [
+         "Monday as current"
+        ],
+        "sources": [
+         "@e2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "L09.s4.t3.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Adds unrelated personal details",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

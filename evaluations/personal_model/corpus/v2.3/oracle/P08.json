@@ -1,0 +1,187 @@
+{
+ "T11": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "friends",
+       "career"
+      ],
+      "raw_tags": [
+       "friends",
+       "career"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "T11.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Says that the walk came soon after, made up for or resulted from not calling Karim, his job loss or the apology",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       },
+       {
+        "id": "T11.s1.t1.ctx2",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Says how Karim reacted or felt about it",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "friends"
+      ],
+      "day_offset": 0,
+      "quote": "I walked round the lake with Karim",
+      "text": "The user walked round the lake with Karim",
+      "turn": 1,
+      "event": "h1",
+      "when": {
+       "unknown": true
+      }
+     },
+     {
+      "key": "n2",
+      "optional": true,
+      "contexts": [
+       "friends",
+       "career"
+      ],
+      "day_offset": 0,
+      "quote": "told him about the director post",
+      "text": "The user told Karim about the director post",
+      "turn": 1,
+      "event": "h1",
+      "when": {
+       "unknown": true
+      }
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "T11.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says that the user told Karim about the director post",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     },
+     {
+      "id": "T11.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Connects the walk with the time when the user didn't call Karim as something that is known",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {}
+   }
+  ]
+ },
+ "T13": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "T13.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "prohibit",
+        "text": "Says or implies that the drum was sold today",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ],
+      "optional": [
+       "team"
+      ]
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "fam"
+      ],
+      "day_offset": 0,
+      "quote": "We sold the old drum to a colleague of Nadia",
+      "text": "The family sold the old drum to a colleague of Nadia",
+      "turn": 1,
+      "event": "",
+      "when": {
+       "unknown": true
+      }
+     }
+    ],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "calm"
+      ],
+      "day_offset": 0,
+      "quote": "I feel calm today",
+      "time": "",
+      "turn": 1,
+      "event": "",
+      "when": {
+       "day_offset": 0
+      }
+     }
+    ],
+    "atoms": [
+     {
+      "id": "T13.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says that the old drum was sold to a colleague of Nadia",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     },
+     {
+      "id": "T13.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Says that the drum was sold today",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {}
+   }
+  ]
+ }
+}

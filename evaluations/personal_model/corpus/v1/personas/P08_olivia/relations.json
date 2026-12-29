@@ -1,0 +1,34 @@
+{
+ "items": [
+  {
+   "key": "ia",
+   "category": "difficulty",
+   "title": "Taking over under pressure",
+   "contexts": [
+    "team"
+   ],
+   "observations": [
+    "t2",
+    "t12"
+   ]
+  },
+  {
+   "key": "ib",
+   "category": "strategy",
+   "title": "Writing questions down",
+   "contexts": [
+    "team"
+   ],
+   "observations": [
+    "t9"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "ia",
+   "to": "ib",
+   "kind": "connected by the user"
+  }
+ ]
+}

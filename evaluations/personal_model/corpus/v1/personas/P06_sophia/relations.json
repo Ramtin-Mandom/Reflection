@@ -1,0 +1,29 @@
+{
+ "items": [
+  {
+   "key": "ia",
+   "category": "difficulty",
+   "title": "Always stepping in for others",
+   "contexts": [
+    "work",
+    "fam"
+   ],
+   "observations": [
+    "w9",
+    "f3"
+   ]
+  },
+  {
+   "key": "ib",
+   "category": "strategy",
+   "title": "Talking right after a hard shift",
+   "contexts": [
+    "work"
+   ],
+   "observations": [
+    "w13"
+   ]
+  }
+ ],
+ "links": []
+}

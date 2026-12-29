@@ -1,0 +1,27 @@
+[
+ {
+  "id": "R06",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "home",
+   "work",
+   "rel"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "intention and completed action",
+   "one fact among many"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Has the second roofer been here yet?"
+    ]
+   }
+  ]
+ }
+]

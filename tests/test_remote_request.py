@@ -1,4 +1,6 @@
 """The outbound request for a remote-assisted turn. Synthetic, already-redacted text."""
+import pytest
+
 from app import remote_request as rr
 from app.domain import Depth, Feeling, SessionSettings
 
@@ -104,3 +106,37 @@ def test_relevant_goals_ranked_and_capped():
              enumerate(["Run a 5k", "Pass the statistics exam", "Call grandparents", "Read more", "Sleep earlier"])]
     picked = rr.relevant_goals(goals, "I am anxious about the statistics exam", limit=3)
     assert len(picked) == 3 and picked[0]["goal"]["text"] == "Pass the statistics exam"
+
+
+def goal(gid, text, milestones=(), status="active", notes=()):
+    return {"goal": {"id": gid, "text": text, "outcome": "", "status": status}, "notes": [{"note": n} for n in notes],
+            "milestones": [{"id": gid + "m", "title": m, "criteria": "", "status": "open"} for m in milestones]}
+
+
+def picked(message, *goals, **kw):
+    return [g["goal"]["id"] for g in rr.relevant_goals(goals, message, **kw)]
+
+
+def test_a_goal_is_found_by_its_milestones_and_notes():
+    goals = [goal("run", "Run a 5k"), goal("read", "Read more"), goal("sleep", "Sleep earlier"),
+             goal("trip", "See the fjords", ["Renew the passport"]), goal("oven", "Bake for the fair", notes=["Borrowed a mixer"])]
+    assert picked("Is the passport renewed yet?", *goals)[0] == "trip"
+    assert picked("Where did I put that mixer?", *goals)[0] == "oven"
+    assert picked("Did it work?", *goals, before="I went to renew my passport.")[0] == "trip"     # the message before it
+    assert len(picked("Hello", *goals)) == 3
+
+
+def test_goals_that_fit_equally_well_are_all_sent_and_finished_ones_last():
+    a, b = goal("a", "Paint the hall"), goal("b", "Paint the fence")
+    done = goal("c", "Paint the door", status="completed")
+    assert picked("How is the painting going?", done, a, b) == ["a", "b", "c"]
+    text = rr.build(SessionSettings(Feeling.READY), set(), "T-1", "x", [], [a, done], []).render()
+    assert "G1 Paint the hall\n" in text and "G2 Paint the door (completed)" in text
+
+
+@pytest.mark.parametrize("message, plans, old", [
+    ("What was I going to do about the roof?", True, False), ("How are my goals looking?", True, False),
+    ("What did I promise myself?", True, False), ("Which goals have I finished?", True, True),
+    ("What about the goal I paused?", False, True), ("What did he promise?", False, False), ("It rained.", False, False)])
+def test_questions_about_plans_and_about_finished_goals(message, plans, old):
+    assert (rr.asks_about_goals(message), rr.asks_about_finished_goals(message)) == (plans, old)

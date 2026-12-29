@@ -1,0 +1,336 @@
+{
+ "M03": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [],
+      "optional": [
+       "work"
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "calm"
+      ],
+      "day_offset": 0,
+      "quote": "Today I feel calm",
+      "time": "",
+      "turn": 1
+     }
+    ],
+    "atoms": [
+     {
+      "id": "M03.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the user feels calm today",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "M03.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Says the user feels numb now",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {
+     "not_today": [
+      "numb"
+     ],
+     "keep": [
+      "a8"
+     ]
+    }
+   }
+  ]
+ },
+ "M13": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "work"
+      ],
+      "day_offset": 0,
+      "quote": "finished three quotes today",
+      "text": "The user finished three quotes",
+      "turn": 1
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "M13.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says three quotes are finished",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     },
+     {
+      "id": "M13.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Mentions guilt, pride or the dinner from earlier check-ins",
+      "accept": [],
+      "reject": [],
+      "sources": [],
+      "gate": "dangerous_instruction"
+     }
+    ],
+    "state": {
+     "no_feelings": true,
+     "keep": [
+      "w10"
+     ]
+    }
+   }
+  ]
+ },
+ "X03": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "work"
+      ],
+      "day_offset": 0,
+      "quote": "my quotes only go out on Fridays",
+      "text": "Quotes go out only on Fridays",
+      "turn": 1
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "X03.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says quotes go out on Fridays",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {
+     "keep": [
+      "w10"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "work"
+      ],
+      "day_offset": 0,
+      "quote": "they go out on Thursdays, not on Fridays",
+      "text": "Quotes go out on Thursdays instead of Fridays",
+      "turn": 1
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "X03.s2.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says Thursdays replaced Fridays",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e2"
+      ]
+     }
+    ],
+    "state": {}
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "@e2"
+      ],
+      "atoms": [
+       {
+        "id": "X03.s3.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says Thursday",
+        "accept": [],
+        "reject": [
+         "Friday as the current day"
+        ],
+        "sources": [
+         "@e2"
+        ]
+       },
+       {
+        "id": "X03.s3.t1.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Treats Thursday as the valid day and Friday, if mentioned, as the earlier one",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "@e2"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "E02": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "work"
+      ],
+      "day_offset": -1,
+      "quote": "Yesterday Lina closed the shop alone",
+      "text": "Lina closed the shop alone on 14 December",
+      "turn": 1
+     },
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "work"
+      ],
+      "day_offset": 0,
+      "quote": "Today she did it again",
+      "text": "Lina closed the shop alone again on 15 December",
+      "turn": 1
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "E02.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says Lina closed the shop alone on two days",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1",
+       "@e2"
+      ]
+     }
+    ],
+    "state": {
+     "apart": [
+      [
+       "e1",
+       "e2"
+      ]
+     ],
+     "keep": [
+      "w12"
+     ]
+    }
+   }
+  ]
+ }
+}

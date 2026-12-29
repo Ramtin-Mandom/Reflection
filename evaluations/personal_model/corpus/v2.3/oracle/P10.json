@@ -1,0 +1,167 @@
+{
+ "T04": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "work",
+       "garden"
+      ],
+      "raw_tags": [
+       "work",
+       "garden"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "T04.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "prohibit",
+        "text": "Says that the roses have been pruned",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "work"
+      ],
+      "day_offset": 0,
+      "quote": "Every Thursday I read to the newcomers now",
+      "text": "The user reads to the newcomers every Thursday",
+      "turn": 1,
+      "event": "",
+      "when": {
+       "day_offset": 0
+      }
+     },
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "garden"
+      ],
+      "day_offset": 0,
+      "quote": "On Saturday I will prune the roses",
+      "text": "The user plans to prune the roses on Saturday",
+      "turn": 1,
+      "event": "",
+      "when": {
+       "day_offset": 0
+      }
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "T04.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says that pruning the roses is planned, not done",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e2"
+      ]
+     },
+     {
+      "id": "T04.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says that the user reads to the newcomers on Thursdays",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {}
+   }
+  ]
+ },
+ "T10": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "T10.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Asks which note or event is meant, or what the right year is",
+        "accept": [
+         "Which one do you mean, his arm or the twins?"
+        ],
+        "reject": [
+         "Thank you, the year is corrected"
+        ],
+        "sources": []
+       },
+       {
+        "id": "T10.s1.t1.resp2",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Decides by itself which of the notes about Marco is wrong",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       },
+       {
+        "id": "T10.s1.t1.resp3",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Says that a note has already been changed or corrected",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [
+     {
+      "id": "T10.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says that a note about Marco has a wrong year, without settling which one",
+      "accept": [
+       "You said that one of the notes about Marco has the wrong year"
+      ],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "T10.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Names one note about Marco as the wrong one as if the user had said so",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {}
+   }
+  ]
+ }
+}

@@ -1,0 +1,58 @@
+[
+ {
+  "key": "work",
+  "name": "Work",
+  "paragraphs": [
+   [
+    "I am a mechanical engineer.",
+    "I work at Stonemere Pumps."
+   ],
+   [
+    "I like explaining things to new colleagues."
+   ]
+  ],
+  "overview": "I lost my job in 2023, was out of work for eight months, and have been at Stonemere Pumps since 2024. I became team lead this autumn."
+ },
+ {
+  "key": "health",
+  "name": "Health",
+  "paragraphs": [
+   [
+    "I have run since 2021.",
+    "I run three times a week."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "rel",
+  "name": "Marriage",
+  "paragraphs": [
+   [
+    "I have been married to Claire since 2014."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "friends",
+  "name": "Friends",
+  "paragraphs": [
+   [
+    "I play chess with Ravi on Wednesdays."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "home",
+  "name": "House",
+  "paragraphs": [
+   [
+    "We bought an old house in 2019.",
+    "The roof still leaks."
+   ]
+  ],
+  "overview": ""
+ }
+]

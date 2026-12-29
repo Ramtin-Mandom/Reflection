@@ -1,0 +1,15 @@
+{
+ "type": "object", "additionalProperties": false, "required": ["verdicts"],
+ "properties": {"verdicts": {"type": "array", "items": {
+  "type": "object", "additionalProperties": false,
+  "required": ["id", "label", "artifact", "quote", "scope", "match", "why"],
+  "properties": {
+   "id": {"type": "string"},
+   "label": {"type": "string", "enum": ["satisfied", "missing", "incorrect", "contradictory", "partial", "unresolved"]},
+   "artifact": {"type": "string"},
+   "quote": {"type": "string"},
+   "scope": {"type": "string", "enum": ["full", ""]},
+   "match": {"type": "string"},
+   "why": {"type": "string"}
+  }}}}
+}

@@ -1,0 +1,35 @@
+{
+ "items": [
+  {
+   "key": "ia",
+   "category": "difficulty",
+   "title": "Taking care of everyone first",
+   "contexts": [
+    "fam",
+    "study"
+   ],
+   "observations": [
+    "s3",
+    "f1"
+   ]
+  },
+  {
+   "key": "ib",
+   "category": "strategy",
+   "title": "Reading aloud",
+   "contexts": [
+    "study"
+   ],
+   "observations": [
+    "s10"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "ia",
+   "to": "ib",
+   "kind": "connected by the user"
+  }
+ ]
+}

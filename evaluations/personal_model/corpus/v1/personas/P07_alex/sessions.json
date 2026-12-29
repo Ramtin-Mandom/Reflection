@@ -1,0 +1,14 @@
+[
+ {
+  "key": "past1",
+  "day": "2026-12-07",
+  "contexts": [
+   "money"
+  ],
+  "messages": [
+   "The landlord wrote about the rent today.",
+   "I have not opened the attachment."
+  ],
+  "reply": "You got a letter about the studio rent."
+ }
+]

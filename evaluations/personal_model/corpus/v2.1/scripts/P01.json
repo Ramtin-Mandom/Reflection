@@ -1,0 +1,27 @@
+[
+ {
+  "id": "R01",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "rel",
+   "fam",
+   "career"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "relative dates across years",
+   "several events with one person"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "How long ago did Lena and I break up, and which New Year was it that we spent at the cabin?"
+    ]
+   }
+  ]
+ }
+]

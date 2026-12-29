@@ -1,0 +1,26 @@
+[
+ {
+  "id": "T02",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "self",
+   "rel",
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "a note and a feeling of the same undated event"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I repotted the ferns with Mateo and felt peaceful. The window still squeaks."
+    ]
+   }
+  ]
+ }
+]

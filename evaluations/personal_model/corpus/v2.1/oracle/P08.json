@@ -1,0 +1,145 @@
+{
+ "R10": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "team"
+      ],
+      "day_offset": 0,
+      "quote": "Viktor told me about the interrupting in August, not in September",
+      "text": "Viktor told the user about interrupting in August, not in September",
+      "turn": 1,
+      "event": ""
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "R10.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says that Viktor spoke about the interrupting in August",
+      "accept": [],
+      "reject": [
+       "in September"
+      ],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {}
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": true,
+      "sources": [
+       "@e1"
+      ],
+      "atoms": [
+       {
+        "id": "R10.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says August",
+        "accept": [
+         "August, not September"
+        ],
+        "reject": [
+         "September"
+        ],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "R11": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "R11.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Responds to the good meeting",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [],
+      "past": true,
+      "sources": [
+       "t15"
+      ],
+      "atoms": [
+       {
+        "id": "R11.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Names the search page",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "t15"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

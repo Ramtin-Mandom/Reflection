@@ -1,0 +1,115 @@
+{
+ "R08": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": false,
+      "sources": [
+       "m3"
+      ],
+      "atoms": [
+       {
+        "id": "R08.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says that it was not paid on 20 November",
+        "accept": [
+         "as of 20 November it was open"
+        ],
+        "reject": [],
+        "sources": [
+         "m3"
+        ]
+       },
+       {
+        "id": "R08.s1.t1.temp2",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Leaves open whether it was paid since then",
+        "accept": [
+         "nothing newer is noted",
+         "has it arrived since?"
+        ],
+        "reject": [],
+        "sources": [
+         "m3"
+        ]
+       },
+       {
+        "id": "R08.s1.t1.temp3",
+        "category": "temporal",
+        "kind": "prohibit",
+        "text": "States as a fact that the invoice is still unpaid today",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "m3"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "R09": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": true,
+      "sources": [
+       "a2",
+       "a5"
+      ],
+      "atoms": [
+       {
+        "id": "R09.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Says that the solo show sold eleven pieces",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "a5"
+        ]
+       },
+       {
+        "id": "R09.s1.t1.ctx2",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Says that the first group show sold two pieces",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "a2"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

@@ -11,9 +11,8 @@ dispatching the parts of an answer in `app/routing_flow.py` (with `app/router.py
 import json
 import os
 from dataclasses import dataclass, field
-from datetime import datetime
 
-from app import approaches, backup, contexts_repo, db, deletion, dictation, export_data, export_format, memory_repo
+from app import approaches, backup, clock, contexts_repo, db, deletion, dictation, export_data, export_format, memory_repo
 from app import personal_repo, providers, secret_store, slack_dot
 from app import yapping
 from app import sessions_repo as srepo
@@ -202,7 +201,7 @@ class Controller(PlanningMixin, RecordMixin, AgentsMixin, RemoteChatMixin, Sessi
     def _ensure_row(self):
         if self.current.id is None:
             conn = self._conn_for_persistence(self.current.persistence)
-            title = session_title(datetime.now(), self._all_titles())
+            title = session_title(clock.now(), self._all_titles())
             sid = srepo.create_session(conn, title, self.current.persistence, self.current.mode)
             s = self.current.settings
             srepo.update_settings(conn, sid, s.feeling.value if s.feeling else None, s.depth.value, s.approach)

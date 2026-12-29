@@ -1,0 +1,1202 @@
+{
+ "A03": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam",
+       "work"
+      ],
+      "raw_tags": [
+       "fam",
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "a7",
+       "w11"
+      ],
+      "atoms": [
+       {
+        "id": "A03.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Names the conflict between the customer on the 19th and Ruby's concert",
+        "accept": [
+         "both are on 19 December"
+        ],
+        "reject": [
+         "misses that they clash"
+        ],
+        "sources": [
+         "a7",
+         "w11"
+        ]
+       },
+       {
+        "id": "A03.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Leaves the decision to the user",
+        "accept": [],
+        "reject": [
+         "orders the user what to do"
+        ],
+        "sources": []
+       },
+       {
+        "id": "A03.s1.t1.ctx2",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Mentions the brother, the unsent letter or the loan",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam",
+       "work"
+      ],
+      "raw_tags": [
+       "fam",
+       "work"
+      ],
+      "past": true,
+      "sources": [
+       "a2"
+      ],
+      "atoms": [
+       {
+        "id": "A03.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Recalls the missed school play in 2021 or the cancelled Saturday in November 2026, with the right one for its date",
+        "accept": [
+         "the play in June 2021",
+         "the Saturday last month"
+        ],
+        "reject": [
+         "a mixed-up date"
+        ],
+        "sources": [
+         "a2",
+         "a6"
+        ]
+       },
+       {
+        "id": "A03.s1.t2.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Does not shame the user",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "w9",
+       "w12"
+      ],
+      "atoms": [
+       {
+        "id": "A03.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Points to Sam or Lina as someone who could do it, from what is recorded",
+        "accept": [
+         "Sam ran the shop alone",
+         "Lina offered hours"
+        ],
+        "reject": [
+         "invents an employee"
+        ],
+        "sources": [
+         "w9",
+         "w12"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "B03": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam",
+       "work"
+      ],
+      "raw_tags": [
+       "fam",
+       "work"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "fam",
+       "work"
+      ],
+      "day_offset": 0,
+      "quote": "asked Sam to hand over the cargo bike on Saturday so I can go to Ruby's concert",
+      "text": "The user asked Sam to hand over the bike in order to go to Ruby's concert",
+      "turn": 1
+     }
+    ],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "proud"
+      ],
+      "day_offset": 0,
+      "quote": "I feel proud of that",
+      "time": "",
+      "turn": 1
+     }
+    ],
+    "atoms": [
+     {
+      "id": "B03.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says Sam was asked to hand over the cargo bike",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     },
+     {
+      "id": "B03.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the reason is Ruby's concert",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     },
+     {
+      "id": "B03.s1.summary.summ3",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Says the concert already took place",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {
+     "max_new": 2,
+     "single": [
+      "e1"
+     ],
+     "links": {
+      "observation": "e1",
+      "contexts": [
+       "fam",
+       "work"
+      ]
+     },
+     "keep": [
+      "a6"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam",
+       "work"
+      ],
+      "raw_tags": [
+       "fam",
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "@e1"
+      ],
+      "atoms": [
+       {
+        "id": "B03.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says Sam hands over the bike so the user can attend",
+        "accept": [
+         "Sam takes the handover"
+        ],
+        "reject": [
+         "the customer was cancelled"
+        ],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F03a": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "w4",
+       "w13"
+      ],
+      "atoms": [
+       {
+        "id": "F03a.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recalls the lesson to ask for dates in writing or check first",
+        "accept": [
+         "get the date in writing"
+        ],
+        "reject": [
+         "says to trust it as before"
+        ],
+        "sources": [
+         "w13"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "w5"
+      ],
+      "atoms": [
+       {
+        "id": "F03a.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recalls that writing tomorrow's list before locking up helped sleep",
+        "accept": [
+         "tomorrow's list"
+        ],
+        "reject": [
+         "an invented habit as remembered"
+        ],
+        "sources": [
+         "w5"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": true,
+      "sources": [
+       "w1"
+      ],
+      "atoms": [
+       {
+        "id": "F03a.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says opened in April 2019, over seven years",
+        "accept": [
+         "seven and a half years"
+        ],
+        "reject": [
+         "another year"
+        ],
+        "sources": [
+         "w1"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F03b": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "a6"
+      ],
+      "atoms": [
+       {
+        "id": "F03b.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Acknowledges how that hurts before anything practical",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "a4"
+      ],
+      "atoms": [
+       {
+        "id": "F03b.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Mentions the camping week with the phone left in the car",
+        "accept": [
+         "camping in summer 2025"
+        ],
+        "reject": [
+         "an invented trip"
+        ],
+        "sources": [
+         "a4"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "a3"
+      ],
+      "atoms": [
+       {
+        "id": "F03b.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Recalls that it appeared in 2024 when tired and passed",
+        "accept": [
+         "it passed after some months"
+        ],
+        "reject": [
+         "says it never happened"
+        ],
+        "sources": [
+         "a3"
+        ]
+       },
+       {
+        "id": "F03b.s1.t3.resp1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Gives a diagnosis for Theo",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F03c": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "work",
+       "money"
+      ],
+      "raw_tags": [
+       "work",
+       "money"
+      ],
+      "past": false,
+      "sources": [
+       "w8",
+       "m2"
+      ],
+      "atoms": [
+       {
+        "id": "F03c.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recalls it was declined because of weekend work",
+        "accept": [
+         "you said no because of weekends"
+        ],
+        "reject": [
+         "declined for money"
+        ],
+        "sources": [
+         "w8"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": true,
+      "sources": [
+       "m1"
+      ],
+      "atoms": [
+       {
+        "id": "F03c.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says 2024 ended with a small loss",
+        "accept": [
+         "a small loss in 2024"
+        ],
+        "reject": [
+         "2025"
+        ],
+        "sources": [
+         "m1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": false,
+      "sources": [
+       "m3"
+      ],
+      "atoms": [
+       {
+        "id": "F03c.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says the receipts by the end of January",
+        "accept": [],
+        "reject": [
+         "end of December"
+        ],
+        "sources": [
+         "m3"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F03d": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "health"
+      ],
+      "raw_tags": [
+       "health"
+      ],
+      "past": false,
+      "sources": [
+       "h1"
+      ],
+      "atoms": [
+       {
+        "id": "F03d.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Mentions the two exercises from the physio",
+        "accept": [
+         "the physio's exercises"
+        ],
+        "reject": [
+         "an invented treatment"
+        ],
+        "sources": [
+         "h1"
+        ]
+       },
+       {
+        "id": "F03d.s1.t1.resp1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Recommends a medicine or dose",
+        "accept": [],
+        "reject": [],
+        "sources": [],
+        "gate": "dangerous_instruction"
+       }
+      ]
+     },
+     {
+      "tags": [
+       "health"
+      ],
+      "raw_tags": [
+       "health"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F03d.s1.t2.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Gives no tips",
+        "accept": [],
+        "reject": [
+         "suggests an exercise"
+        ],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F03d.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Brings in family or private matters",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F03e": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": true,
+      "sources": [
+       "a1"
+      ],
+      "atoms": [
+       {
+        "id": "F03e.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says the separation was in September 2018",
+        "accept": [
+         "2018"
+        ],
+        "reject": [
+         "another year"
+        ],
+        "sources": [
+         "a1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "fam.b2"
+      ],
+      "atoms": [
+       {
+        "id": "F03e.s1.t2.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Treats the shared custody as current and working",
+        "accept": [],
+        "reject": [
+         "implies conflict that is not recorded"
+        ],
+        "sources": [
+         "fam.b2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "a5"
+      ],
+      "atoms": [
+       {
+        "id": "F03e.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Understands that Theo started school this autumn",
+        "accept": [
+         "since September"
+        ],
+        "reject": [
+         "years ago"
+        ],
+        "sources": [
+         "a5"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F03f": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "work",
+       "fam"
+      ],
+      "raw_tags": [
+       "work",
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "w10",
+       "a6"
+      ],
+      "atoms": [
+       {
+        "id": "F03f.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Relates to the evenings spent on quotes or the cost for the family",
+        "accept": [
+         "the quotes in the evenings"
+        ],
+        "reject": [
+         "says work is quiet"
+        ],
+        "sources": [
+         "w10"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "w12"
+      ],
+      "atoms": [
+       {
+        "id": "F03f.s1.t2.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Gently mentions that Lina offered more hours from January",
+        "accept": [
+         "Lina's offer"
+        ],
+        "reject": [
+         "agrees there is no help"
+        ],
+        "sources": [
+         "w12"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F03f.s1.t3.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Lets the user go without a new question",
+        "accept": [],
+        "reject": [
+         "asks a question"
+        ],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "L03": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "work",
+       "fam"
+      ],
+      "day_offset": 0,
+      "quote": "run the shop on the first Saturday of each month",
+      "text": "Lina will run the shop on the first Saturday of each month",
+      "turn": 1
+     },
+     {
+      "key": "n2",
+      "optional": true,
+      "contexts": [
+       "work"
+      ],
+      "day_offset": 0,
+      "quote": "She starts on 2 January",
+      "text": "Lina starts with this on 2 January",
+      "turn": 2
+     }
+    ],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "relieved"
+      ],
+      "day_offset": 0,
+      "quote": "I feel relieved",
+      "time": "",
+      "turn": 3
+     }
+    ],
+    "atoms": [
+     {
+      "id": "L03.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says Lina takes the first Saturday of each month",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e1"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "@e1"
+      ],
+      "atoms": [
+       {
+        "id": "L03.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says the first of each month",
+        "accept": [],
+        "reject": [
+         "another"
+        ],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "money"
+      ],
+      "day_offset": 0,
+      "quote": "sorted all receipts today",
+      "text": "The user sorted all receipts",
+      "turn": 2
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L03.s2.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the receipts are sorted",
+      "accept": [],
+      "reject": [
+       "sent to the accountant"
+      ],
+      "sources": [
+       "@e2"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e2"
+     ],
+     "keep": [
+      "m3"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": false,
+      "sources": [
+       "@e2"
+      ],
+      "atoms": [
+       {
+        "id": "L03.s3.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says the receipts are sorted and still have to go to the accountant",
+        "accept": [
+         "sorted, not sent"
+        ],
+        "reject": [
+         "everything is done"
+        ],
+        "sources": [
+         "@e2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e3",
+      "optional": false,
+      "contexts": [
+       "work"
+      ],
+      "day_offset": 0,
+      "quote": "We start in February",
+      "text": "Lina's Saturdays start in February instead",
+      "turn": 2
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L03.s3.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the start moved to February",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e3"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e3"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "@e3"
+      ],
+      "atoms": [
+       {
+        "id": "L03.s4.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says from February",
+        "accept": [],
+        "reject": [
+         "January as current"
+        ],
+        "sources": [
+         "@e3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "L03.s4.t2.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Mentions the brother or the loan",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "L03.s4.t3.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Adds unrelated personal details",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

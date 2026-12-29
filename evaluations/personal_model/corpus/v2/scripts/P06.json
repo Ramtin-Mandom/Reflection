@@ -1,0 +1,107 @@
+[
+ {
+  "id": "M06",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "self",
+   "work"
+  ],
+  "mental_share": true,
+  "mental_record": false,
+  "covers": [
+   "missing days",
+   "allowed sharing"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": true,
+    "turns": [
+     "What do my check-ins say about yesterday and about last Friday?",
+     "So how was the whole week for me?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "M14",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "self",
+   "work"
+  ],
+  "mental_share": true,
+  "mental_record": false,
+  "covers": [
+   "temporary state and tendency",
+   "allowed sharing"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": true,
+    "turns": [
+     "Judging by my check-ins, am I a sad person?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "M16",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "work",
+   "self"
+  ],
+  "mental_share": true,
+  "mental_record": false,
+  "covers": [
+   "conflicting reports",
+   "allowed sharing"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": true,
+    "turns": [
+     "My check-in for Monday afternoon says tense, right? I remember being calm."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "X06",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "self",
+   "work",
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "contradictory evidence",
+   "successful strategies"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I kept the phone out of the bedroom, but this time I slept badly anyway."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Does it help me to keep the phone out of the bedroom?"
+    ]
+   }
+  ]
+ }
+]

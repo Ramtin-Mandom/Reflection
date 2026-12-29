@@ -1,0 +1,110 @@
+[
+ {
+  "id": "M03",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "fam",
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "past and present distress",
+   "missing days"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "In August I felt numb for two weeks. Today I feel calm, the kids are asleep."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "M13",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "no leak into other sections or summaries"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I finished three quotes today."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "X03",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "work",
+   "fam",
+   "money"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "changed preferences",
+   "corrections"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "From now on my quotes only go out on Fridays."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Correction about the quotes: they go out on Thursdays, not on Fridays."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "On which day do my quotes go out?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "E02",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "work",
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "the same thing on different days"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Yesterday Lina closed the shop alone for the first time. Today she did it again."
+    ]
+   }
+  ]
+ }
+]

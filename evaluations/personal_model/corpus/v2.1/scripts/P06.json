@@ -1,0 +1,50 @@
+[
+ {
+  "id": "R07",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "work",
+   "self",
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "a broad question that needs several experiences"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Looking back at my hardest shifts on both wards: what did they have in common, and what helped me?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "fam",
+   "self",
+   "friends"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "another person's feeling"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Elena says she feels like a failure and she is ashamed. I made her tea and felt calm the whole time."
+    ]
+   }
+  ]
+ }
+]

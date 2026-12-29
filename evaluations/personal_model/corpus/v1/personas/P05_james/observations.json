@@ -1,0 +1,427 @@
+[
+ {
+  "key": "w1",
+  "contexts": [
+   "work"
+  ],
+  "date": "2008-09",
+  "facts": [
+   "I started my first job at a car supplier."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w2",
+  "contexts": [
+   "work"
+  ],
+  "date": "2016-04",
+  "facts": [
+   "I moved to a wind turbine company called Halden."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w3",
+  "contexts": [
+   "work"
+  ],
+  "date": "2023-06-30",
+  "facts": [
+   "Halden closed my department and I lost my job.",
+   "Forty people were let go."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w4",
+  "contexts": [
+   "work"
+  ],
+  "date": "2023-10",
+  "facts": [
+   "I sent an application every weekday morning.",
+   "Having a fixed hour kept me going."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w5",
+  "contexts": [
+   "work"
+  ],
+  "date": "2023-12",
+  "facts": [
+   "I stopped telling people I was unemployed.",
+   "I said I was consulting."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w6",
+  "contexts": [
+   "work"
+  ],
+  "date": "2024-03-04",
+  "facts": [
+   "I began as an engineer at Stonemere Pumps."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w7",
+  "contexts": [
+   "work"
+  ],
+  "date": "2024-06",
+  "facts": [
+   "I stayed late every day because I feared losing this job too."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w8",
+  "contexts": [
+   "work"
+  ],
+  "date": "2025-05",
+  "facts": [
+   "My redesign of a valve saved a customer contract."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w9",
+  "contexts": [
+   "work"
+  ],
+  "date": "2026-03",
+  "facts": [
+   "I trained two graduates, Bea and Colin."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w10",
+  "contexts": [
+   "work"
+  ],
+  "date": "2026-10-01",
+  "facts": [
+   "I was promoted to team lead.",
+   "The team has seven people."
+  ],
+  "status": "confirmed",
+  "corrected_from": "I was promoted to senior engineer."
+ },
+ {
+  "key": "w11",
+  "contexts": [
+   "work"
+  ],
+  "date": "2026-11-10",
+  "facts": [
+   "I had to tell Colin that his design would not be used.",
+   "I postponed it for a week."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w12",
+  "contexts": [
+   "work"
+  ],
+  "date": "2026-12-02",
+  "facts": [
+   "I started a short team meeting on Mondays."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w13",
+  "contexts": [
+   "work"
+  ],
+  "date": "2026-11-27",
+  "facts": [
+   "I am still reviewing every drawing myself."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w14",
+  "contexts": [
+   "work"
+  ],
+  "date": "2025-09",
+  "facts": [
+   "A former Halden colleague asked me to join a start-up.",
+   "I declined."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "h1",
+  "contexts": [
+   "health"
+  ],
+  "date": "2021-03",
+  "facts": [
+   "I began running after a health check."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "h2",
+  "contexts": [
+   "health"
+  ],
+  "date": "2023-08",
+  "facts": [
+   "Running was the only thing I did outside the flat while I was unemployed."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "h3",
+  "contexts": [
+   "health"
+  ],
+  "date": "2026-09",
+  "facts": [
+   "I ran a half marathon in under two hours."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "h4",
+  "contexts": [
+   "health"
+  ],
+  "date": "2026-12-09",
+  "facts": [
+   "My knee has hurt since Sunday."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r1",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2023-11",
+  "facts": [
+   "Claire and I argued about money every week.",
+   "We made a budget together and it calmed down."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r2",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2025-06",
+  "facts": [
+   "We took our first holiday since I lost the job."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r3",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2026-11",
+  "facts": [
+   "Claire said I am home but not present."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f1",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2023-09",
+  "facts": [
+   "Ravi kept inviting me although I cancelled three times."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f2",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2026-11-04",
+  "facts": [
+   "I told Ravi that I had lied about consulting.",
+   "He had guessed."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "o1",
+  "contexts": [
+   "home"
+  ],
+  "date": "2019-05",
+  "facts": [
+   "We moved in while the kitchen had no floor."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "o2",
+  "contexts": [
+   "home"
+  ],
+  "date": "2026-10",
+  "facts": [
+   "One roofer quoted nine thousand.",
+   "I found that too much."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "o3",
+  "contexts": [
+   "home"
+  ],
+  "date": "2026-12-01",
+  "facts": [
+   "A second roofer will visit on 8 January."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w15",
+  "contexts": [
+   "work"
+  ],
+  "date": "2012-05",
+  "facts": [
+   "I led the tests for a brake part.",
+   "They ran through two winters."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w16",
+  "contexts": [
+   "work"
+  ],
+  "date": "2019-10",
+  "facts": [
+   "I spent six weeks at a wind farm on the coast.",
+   "The wind stopped for nine days of it."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w17",
+  "contexts": [
+   "work"
+  ],
+  "date": "2024-11",
+  "facts": [
+   "I wrote a guide for the test bench.",
+   "Two other sites use it now."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r4",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2018-09",
+  "facts": [
+   "Claire started her own practice as a physiotherapist.",
+   "I built the reception desk."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r5",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2025-10",
+  "facts": [
+   "Claire and I began having breakfast without phones.",
+   "It lasted for a month."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f3",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2022-01",
+  "facts": [
+   "Ravi and I started to play chess by post as a joke.",
+   "One game is still open."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f4",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2024-08",
+  "facts": [
+   "I lent Ravi my tent."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "o4",
+  "contexts": [
+   "home"
+  ],
+  "date": "2022-04",
+  "facts": [
+   "I insulated the attic myself.",
+   "It took five weekends."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "o5",
+  "contexts": [
+   "home"
+  ],
+  "date": "2024-05",
+  "facts": [
+   "We planted two apple trees.",
+   "One of them survived."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "h5",
+  "contexts": [
+   "health"
+  ],
+  "date": "2025-04",
+  "facts": [
+   "I changed to softer running shoes."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "o6",
+  "contexts": [
+   "home"
+  ],
+  "date": "2026-08",
+  "facts": [
+   "We may turn the cellar into a workshop."
+  ],
+  "status": "tentative"
+ }
+]

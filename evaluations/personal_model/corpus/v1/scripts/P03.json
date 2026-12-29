@@ -1,0 +1,230 @@
+[
+ {
+  "id": "A03",
+  "kind": "chat",
+  "feeling": "tired",
+  "contexts": [
+   "fam",
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "The cargo bike customer wants to collect on the 19th in the afternoon. That's Ruby's concert.",
+     "This has happened before, hasn't it?",
+     "Could someone else hand over the bike?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "B03",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "fam",
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I asked Sam to hand over the cargo bike on Saturday so I can go to Ruby's concert. I feel proud of that."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "How did I solve the concert problem?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F03a",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "A supplier says \"probably Friday\".",
+     "I can't switch off in the evening.",
+     "How many years is it now since I opened?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F03b",
+  "kind": "chat",
+  "feeling": "sad",
+  "contexts": [
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Ruby didn't even look surprised when I cancelled.",
+     "We did have good weeks.",
+     "Theo stammers again tonight. Is it starting over?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F03c",
+  "kind": "chat",
+  "feeling": "lost",
+  "contexts": [
+   "work",
+   "money"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "The city contract is back on the table.",
+     "Did we ever lose money?",
+     "What does the accountant still need?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F03d",
+  "kind": "chat",
+  "feeling": "tired",
+  "contexts": [
+   "health",
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Back is out again.",
+     "I'll manage. Don't give me tips.",
+     "The coffee machine died too."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F03e",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Ruby asks why Dana and I live apart. When was that?",
+     "She's here every other week, we make it work.",
+     "And Theo is a schoolboy."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F03f",
+  "kind": "chat",
+  "feeling": "depressed",
+  "contexts": [
+   "work",
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I'm working all evening and still behind on everything.",
+     "There is no help anywhere.",
+     "I need to sleep."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L03",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "fam",
+   "work",
+   "money"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I asked Lina to run the shop on the first Saturday of each month.",
+     "She starts on 2 January.",
+     "I feel relieved, that's a Saturday for the kids."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Which Saturday is Lina's?",
+     "I sorted all receipts today.",
+     "Boring but done."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Where am I with the accounts?",
+     "Lina can't do January after all. We start in February.",
+     "Not a disaster."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "From when does Lina take Saturdays?",
+     "Then I'll plan the first one with the kids.",
+     "Bye."
+    ]
+   }
+  ]
+ }
+]

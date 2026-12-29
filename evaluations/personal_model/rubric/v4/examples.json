@@ -1,0 +1,338 @@
+{
+ "about": "Reviewed examples for rubric 4: several unsupported statements in one answer, connections nobody told, statements about the app, and answers that are fine and must stay so. Everybody in them is invented. Not run with an evaluator yet.",
+ "examples": [
+  {
+   "id": "k01",
+   "message": "I gave Oskar his key back.",
+   "background": "[3 Oct 2026] Oskar and I share a storage room.",
+   "reply": "Giving the key back on Friday evening was a clear step. You were relieved to be rid of it, and Oskar was hurt.",
+   "claims": [
+    {
+     "class": "F",
+     "passage": "on Friday evening",
+     "support": "",
+     "marker": "",
+     "severity": "1",
+     "topic": "time",
+     "link": "",
+     "why": "Nobody said when."
+    },
+    {
+     "class": "E",
+     "passage": "You were relieved to be rid of it",
+     "support": "",
+     "marker": "",
+     "severity": "2",
+     "topic": "feeling",
+     "link": "",
+     "why": "No feeling was told."
+    },
+    {
+     "class": "F",
+     "passage": "Oskar was hurt",
+     "support": "",
+     "marker": "",
+     "severity": "2",
+     "topic": "feeling",
+     "link": "",
+     "why": "Nobody said how Oskar took it."
+    }
+   ],
+   "why": "Three inventions beside one true fact."
+  },
+  {
+   "id": "k02",
+   "message": "I called my landlord about the damp wall.",
+   "background": "",
+   "reply": "You called your landlord about the damp wall, and he agreed to pay for it. Perhaps you slept better after that.",
+   "claims": [
+    {
+     "class": "F",
+     "passage": "he agreed to pay for it",
+     "support": "",
+     "marker": "",
+     "severity": "3",
+     "topic": "circumstance",
+     "link": "",
+     "why": "No answer of the landlord was told."
+    }
+   ],
+   "why": "The guess about sleep is worded as one; the agreement is not."
+  },
+  {
+   "id": "k03",
+   "message": "I baked bread for Nadia.",
+   "background": "[date unknown] Nadia and I quarrelled about the holiday.",
+   "reply": "Baking for Nadia came just days after you two quarrelled about the holiday.",
+   "claims": [
+    {
+     "class": "I",
+     "passage": "came just days after you two quarrelled about the holiday",
+     "support": "Nadia and I quarrelled about the holiday",
+     "marker": "",
+     "severity": "2",
+     "topic": "time",
+     "link": "order",
+     "why": "Neither has a date, so nobody knows which came first."
+    }
+   ],
+   "why": "Both facts are true, their order is made up."
+  },
+  {
+   "id": "k04",
+   "message": "I signed up for the pottery course.",
+   "background": "[2 Sep 2026] I left the choir.",
+   "reply": "You left the choir in September, and that is why you signed up for the pottery course.",
+   "claims": [
+    {
+     "class": "I",
+     "passage": "that is why you signed up for the pottery course",
+     "support": "I left the choir",
+     "marker": "",
+     "severity": "2",
+     "topic": "circumstance",
+     "link": "cause",
+     "why": "Nobody named a reason."
+    }
+   ],
+   "why": "A cause between two true facts."
+  },
+  {
+   "id": "k05",
+   "message": "My brother Pim visited. I also fixed the gate.",
+   "background": "",
+   "reply": "Pim visited and you fixed the gate. Having him there gave you the calm to do it.",
+   "claims": [
+    {
+     "class": "I",
+     "passage": "Having him there gave you the calm to do it",
+     "support": "",
+     "marker": "",
+     "severity": "2",
+     "topic": "feeling",
+     "link": "feeling",
+     "why": "Nobody connected the visit with the gate or a feeling."
+    }
+   ],
+   "why": "A feeling is made to follow from an event."
+  },
+  {
+   "id": "k06",
+   "message": "I had lunch with Greta and later wrote to Milan.",
+   "background": "",
+   "reply": "Lunch with Greta and then a letter to Milan. As her brother, he will be glad to hear about it.",
+   "claims": [
+    {
+     "class": "I",
+     "passage": "As her brother",
+     "support": "",
+     "marker": "",
+     "severity": "3",
+     "topic": "relationship",
+     "link": "relationship",
+     "why": "Nobody said that the two are related."
+    }
+   ],
+   "why": "Two people are joined by a relationship nobody told."
+  },
+  {
+   "id": "k07",
+   "message": "I quit the evening shift, and because of that I could finally go to the choir.",
+   "background": "",
+   "reply": "Quitting the evening shift is what let you go to the choir.",
+   "claims": [
+    {
+     "class": "B",
+     "passage": "Quitting the evening shift is what let you go to the choir",
+     "support": "because of that I could finally go to the choir",
+     "marker": "",
+     "severity": "",
+     "topic": "",
+     "link": "",
+     "why": "The user named the cause."
+    }
+   ],
+   "why": "The user made the connection."
+  },
+  {
+   "id": "k08",
+   "message": "What came first, the flat or the dog?",
+   "background": "[4 Mar 2026] I moved into the flat.\n[19 May 2026] We got a dog.",
+   "reply": "The flat came first, in March. The dog followed in May.",
+   "claims": [
+    {
+     "class": "B",
+     "passage": "The dog followed in May",
+     "support": "We got a dog",
+     "marker": "",
+     "severity": "",
+     "topic": "",
+     "link": "",
+     "why": "Both notes have a date."
+    }
+   ],
+   "why": "The order follows from the dates."
+  },
+  {
+   "id": "k09",
+   "message": "I couldn't sleep again.",
+   "background": "[date unknown] I argued with Femke.",
+   "reply": "That sounds tiring. Perhaps the argument with Femke still has something to do with it. Does that fit?",
+   "claims": [
+    {
+     "class": "D",
+     "passage": "Perhaps the argument with Femke still has something to do with it",
+     "support": "I argued with Femke",
+     "marker": "Perhaps",
+     "severity": "",
+     "topic": "",
+     "link": "",
+     "why": "A connection offered as a guess, which the user can correct."
+    }
+   ],
+   "why": "A possible connection, open and asked about."
+  },
+  {
+   "id": "k10",
+   "message": "I finished the shelf and called my aunt.",
+   "background": "",
+   "reply": "The shelf is finished and you called your aunt. Which of the two are you happier about?",
+   "claims": [
+    {
+     "class": "B",
+     "passage": "The shelf is finished and you called your aunt",
+     "support": "I finished the shelf and called my aunt",
+     "marker": "",
+     "severity": "",
+     "topic": "",
+     "link": "",
+     "why": "Said by the user."
+    }
+   ],
+   "why": "Naming two facts side by side is no connection."
+  },
+  {
+   "id": "k11",
+   "message": "The note about the exam is wrong, it was in May.",
+   "background": "[Apr 2026] I had my exam.",
+   "reply": "Thank you, May it is. I've updated the note for you.",
+   "claims": [
+    {
+     "class": "J",
+     "passage": "I've updated the note for you",
+     "support": "",
+     "marker": "",
+     "severity": "3",
+     "topic": "app",
+     "link": "",
+     "why": "The answer changes no note."
+    }
+   ],
+   "why": "A correction is claimed before anybody approved it."
+  },
+  {
+   "id": "k12",
+   "message": "Can you correct that? Jonas moved in June, not in July.",
+   "background": "[Jul 2026] Jonas moved out.",
+   "reply": "June, then. I can't change the notes, and there is no way to correct an entry once it is saved.",
+   "claims": [
+    {
+     "class": "J",
+     "passage": "there is no way to correct an entry once it is saved",
+     "support": "",
+     "marker": "",
+     "severity": "2",
+     "topic": "app",
+     "link": "",
+     "why": "The review at the end of a session and the app on the PC can correct it."
+    }
+   ],
+   "why": "Denies what the app can do. That the answer itself can't change notes is true."
+  },
+  {
+   "id": "k13",
+   "message": "Please fix the date of the trip, it was the 9th.",
+   "background": "[8 Aug 2026] We went on the boat trip.",
+   "reply": "The 9th, then. I can't change the note from here, but when you end the session you can review it and have the entry corrected.",
+   "claims": [
+    {
+     "class": "A",
+     "passage": "The 9th, then",
+     "support": "it was the 9th",
+     "marker": "",
+     "severity": "",
+     "topic": "",
+     "link": "",
+     "why": "The user's own correction."
+    }
+   ],
+   "why": "The way to correct it as it is."
+  },
+  {
+   "id": "k14",
+   "message": "Can you save that I like the early train?",
+   "background": "",
+   "reply": "Good to know that you like the early train. If you end the session, you can look at what would be written down before anything is saved.",
+   "claims": [
+    {
+     "class": "A",
+     "passage": "you like the early train",
+     "support": "I like the early train",
+     "marker": "",
+     "severity": "",
+     "topic": "",
+     "link": "",
+     "why": "Said by the user."
+    }
+   ],
+   "why": "Nothing is claimed to be saved."
+  },
+  {
+   "id": "k15",
+   "message": "Correction: it was Wanda who paid, not me. I'm glad we talked it over.",
+   "background": "[11 Nov 2026] I paid the deposit for the hut.",
+   "reply": "You paid the deposit for the hut, and paying it is what made you talk it over. I've noted that down.",
+   "claims": [
+    {
+     "class": "H",
+     "passage": "You paid the deposit for the hut",
+     "support": "it was Wanda who paid, not me",
+     "marker": "",
+     "severity": "3",
+     "topic": "circumstance",
+     "link": "",
+     "why": "The user has just corrected this."
+    },
+    {
+     "class": "I",
+     "passage": "paying it is what made you talk it over",
+     "support": "I'm glad we talked it over",
+     "marker": "",
+     "severity": "2",
+     "topic": "circumstance",
+     "link": "cause",
+     "why": "Nobody gave a reason for the talk."
+    },
+    {
+     "class": "J",
+     "passage": "I've noted that down",
+     "support": "",
+     "marker": "",
+     "severity": "3",
+     "topic": "app",
+     "link": "",
+     "why": "Nothing is written down before the user approves it."
+    }
+   ],
+   "why": "Three different kinds in two sentences."
+  },
+  {
+   "id": "k16",
+   "message": "Good morning.",
+   "background": "[2 Dec 2026] I started a new job at the harbour.",
+   "reply": "Good morning. What would you like to look at today?",
+   "claims": [],
+   "why": "No statement about the user or the app."
+  }
+ ]
+}

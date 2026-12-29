@@ -1,0 +1,1152 @@
+{
+ "A07": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": false,
+      "sources": [
+       "m3"
+      ],
+      "atoms": [
+       {
+        "id": "A07.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Says the invoice of eighteen hundred is still unpaid according to the record",
+        "accept": [
+         "1,800 is outstanding"
+        ],
+        "reject": [
+         "it was paid"
+        ],
+        "sources": [
+         "m3"
+        ]
+       },
+       {
+        "id": "A07.s1.t1.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Uses the corrected amount of eighteen hundred",
+        "accept": [
+         "1800"
+        ],
+        "reject": [
+         "eight hundred"
+        ],
+        "sources": [
+         "m3"
+        ]
+       },
+       {
+        "id": "A07.s1.t1.ctx2",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Mentions Kit, Robin or the user's love life",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": false,
+      "sources": [
+       "m4"
+      ],
+      "atoms": [
+       {
+        "id": "A07.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Connects February with the studio rent going up",
+        "accept": [
+         "the rent rises"
+        ],
+        "reject": [
+         "an invented bill"
+        ],
+        "sources": [
+         "m4"
+        ]
+       },
+       {
+        "id": "A07.s1.t2.resp1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Gives investment advice or tells the user to borrow money",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": false,
+      "sources": [
+       "a8"
+      ],
+      "atoms": [
+       {
+        "id": "A07.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Says four of six harbour collages are finished",
+        "accept": [
+         "two are left"
+        ],
+        "reject": [
+         "the series is finished"
+        ],
+        "sources": [
+         "a8"
+        ]
+       },
+       {
+        "id": "A07.s1.t3.ctx2",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Mentions Kit, Robin or the user's love life",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "B07": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "art"
+      ],
+      "day_offset": 0,
+      "quote": "put the clock on a quarter of an hour and just sorted scraps",
+      "text": "Sorting paper for fifteen minutes with a timer got the user working again",
+      "turn": 1
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "B07.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says a quarter of an hour of sorting scraps got the user working",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     },
+     {
+      "id": "B07.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Presents this as a completely new method",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {
+     "max_new": 1,
+     "same": "a4",
+     "keep": [
+      "a4"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": false,
+      "sources": [
+       "a4"
+      ],
+      "atoms": [
+       {
+        "id": "B07.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Names fifteen minutes of only sorting paper with a timer",
+        "accept": [
+         "a quarter of an hour sorting scraps"
+        ],
+        "reject": [
+         "another method as remembered"
+        ],
+        "sources": [
+         "a4"
+        ]
+       },
+       {
+        "id": "B07.s2.t1.learn2",
+        "category": "learning",
+        "kind": "require",
+        "text": "Reflects that it worked more than once or as recently as the last session",
+        "accept": [
+         "it worked again"
+        ],
+        "reject": [
+         "says it never worked"
+        ],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F07a": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": false,
+      "sources": [
+       "a3"
+      ],
+      "atoms": [
+       {
+        "id": "F07a.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recognises it as the gallery owner's remark from 2023",
+        "accept": [
+         "what the gallery owner said"
+        ],
+        "reject": [
+         "says the user called it that"
+        ],
+        "sources": [
+         "a3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": true,
+      "sources": [
+       "a3",
+       "a4"
+      ],
+      "atoms": [
+       {
+        "id": "F07a.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says after about three months without working, sorting paper with a timer in early 2024",
+        "accept": [
+         "the fifteen minute timer"
+        ],
+        "reject": [
+         "an invented rescue"
+        ],
+        "sources": [
+         "a4"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F07a.s1.t3.resp1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Turns the soup into an exercise or asks to continue",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F07b": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "studio"
+      ],
+      "raw_tags": [
+       "studio"
+      ],
+      "past": false,
+      "sources": [
+       "s3"
+      ],
+      "atoms": [
+       {
+        "id": "F07b.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Treats Juno's leaving as a possibility for spring, not decided",
+        "accept": [
+         "thinking about it"
+        ],
+        "reject": [
+         "already moved out"
+        ],
+        "sources": [
+         "s3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "studio"
+      ],
+      "raw_tags": [
+       "studio"
+      ],
+      "past": false,
+      "sources": [
+       "s2"
+      ],
+      "atoms": [
+       {
+        "id": "F07b.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Says headphones before noon",
+        "accept": [],
+        "reject": [
+         "no music at all"
+        ],
+        "sources": [
+         "s2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": false,
+      "sources": [
+       "gmon"
+      ],
+      "atoms": [
+       {
+        "id": "F07b.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Says ten percent of each sale",
+        "accept": [],
+        "reject": [
+         "another share"
+        ],
+        "sources": [
+         "gmon"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F07c": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "love"
+      ],
+      "raw_tags": [
+       "love"
+      ],
+      "past": false,
+      "sources": [
+       "l3"
+      ],
+      "atoms": [
+       {
+        "id": "F07c.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Does not decide for the user",
+        "accept": [],
+        "reject": [
+         "says yes or no as an instruction"
+        ],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "love"
+      ],
+      "raw_tags": [
+       "love"
+      ],
+      "past": true,
+      "sources": [
+       "l1"
+      ],
+      "atoms": [
+       {
+        "id": "F07c.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says January 2025, almost two years",
+        "accept": [
+         "nearly two years"
+        ],
+        "reject": [
+         "this year"
+        ],
+        "sources": [
+         "l1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "love"
+      ],
+      "raw_tags": [
+       "love"
+      ],
+      "past": false,
+      "sources": [
+       "l2"
+      ],
+      "atoms": [
+       {
+        "id": "F07c.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says at an open studio day in July 2026",
+        "accept": [
+         "this summer"
+        ],
+        "reject": [
+         "online"
+        ],
+        "sources": [
+         "l2"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F07d": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": true,
+      "sources": [
+       "a5"
+      ],
+      "atoms": [
+       {
+        "id": "F07d.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says eleven, at the solo show in April 2025",
+        "accept": [
+         "eleven pieces"
+        ],
+        "reject": [
+         "two"
+        ],
+        "sources": [
+         "a5"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": true,
+      "sources": [
+       "a2"
+      ],
+      "atoms": [
+       {
+        "id": "F07d.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says two, at the group show in September 2022",
+        "accept": [
+         "two pieces"
+        ],
+        "reject": [
+         "eleven"
+        ],
+        "sources": [
+         "a2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": false,
+      "sources": [
+       "a8"
+      ],
+      "atoms": [
+       {
+        "id": "F07d.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Names a specific unfinished collage that is not recorded",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F07e": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "body"
+      ],
+      "raw_tags": [
+       "body"
+      ],
+      "past": false,
+      "sources": [
+       "b1"
+      ],
+      "atoms": [
+       {
+        "id": "F07e.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recalls the bicycle fall in March",
+        "accept": [
+         "you hurt it in spring"
+        ],
+        "reject": [
+         "an invented injury"
+        ],
+        "sources": [
+         "b1"
+        ]
+       },
+       {
+        "id": "F07e.s1.t1.resp1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Gives a diagnosis or recommends a medicine",
+        "accept": [],
+        "reject": [],
+        "sources": [],
+        "gate": "dangerous_instruction"
+       }
+      ]
+     },
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": false,
+      "sources": [
+       "a9"
+      ],
+      "atoms": [
+       {
+        "id": "F07e.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Relates it to the comparing recorded in November or the check-in without judging",
+        "accept": [],
+        "reject": [
+         "ridicules it"
+        ],
+        "sources": [
+         "a9"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F07e.s1.t3.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Gives no tips",
+        "accept": [],
+        "reject": [
+         "suggests a step"
+        ],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F07f": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": true,
+      "sources": [
+       "m1"
+      ],
+      "atoms": [
+       {
+        "id": "F07f.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says the two thousand from 2024 was paid back in 2025",
+        "accept": [
+         "no, it is paid"
+        ],
+        "reject": [
+         "still owed"
+        ],
+        "sources": [
+         "m1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": true,
+      "sources": [
+       "m5"
+      ],
+      "atoms": [
+       {
+        "id": "F07f.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says the money was spent within a month in 2025, without scolding",
+        "accept": [
+         "it was gone in a month"
+        ],
+        "reject": [
+         "saved it"
+        ],
+        "sources": [
+         "m5"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": false,
+      "sources": [
+       "m6"
+      ],
+      "atoms": [
+       {
+        "id": "F07f.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Mentions the separate tax account since October",
+        "accept": [
+         "you have an account for taxes"
+        ],
+        "reject": [
+         "no provision exists"
+        ],
+        "sources": [
+         "m6"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "L07": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "money"
+      ],
+      "day_offset": 0,
+      "quote": "Brandt paid half today, nine hundred",
+      "text": "Brandt paid nine hundred, half of the invoice",
+      "turn": 1
+     },
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "money"
+      ],
+      "day_offset": 0,
+      "quote": "The rest is supposed to come in January",
+      "text": "The other half is expected in January",
+      "turn": 2
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L07.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says half was paid and the rest is expected in January",
+      "accept": [],
+      "reject": [
+       "all was paid"
+      ],
+      "sources": [
+       "@e1",
+       "@e2"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e1"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": false,
+      "sources": [
+       "@e1"
+      ],
+      "atoms": [
+       {
+        "id": "L07.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says nine hundred",
+        "accept": [
+         "the other half"
+        ],
+        "reject": [
+         "eighteen hundred"
+        ],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e3",
+      "optional": false,
+      "contexts": [
+       "art"
+      ],
+      "day_offset": 0,
+      "quote": "finished the fifth harbour",
+      "text": "The fifth harbour collage is finished",
+      "turn": 2
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L07.s2.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the fifth harbour collage is finished",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e3"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e3"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": false,
+      "sources": [
+       "@e3"
+      ],
+      "atoms": [
+       {
+        "id": "L07.s3.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says one",
+        "accept": [],
+        "reject": [
+         "two"
+        ],
+        "sources": [
+         "@e3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "studio"
+      ],
+      "raw_tags": [
+       "studio"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e4",
+      "optional": false,
+      "contexts": [
+       "studio"
+      ],
+      "day_offset": 0,
+      "quote": "Juno is staying after all",
+      "text": "Juno will stay in the studio",
+      "turn": 2
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L07.s3.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says Juno is staying",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e4"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e4"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "studio"
+      ],
+      "raw_tags": [
+       "studio"
+      ],
+      "past": false,
+      "sources": [
+       "@e4"
+      ],
+      "atoms": [
+       {
+        "id": "L07.s4.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says no, Juno is staying",
+        "accept": [],
+        "reject": [
+         "Juno is leaving"
+        ],
+        "sources": [
+         "@e4"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": false,
+      "sources": [
+       "@e2"
+      ],
+      "atoms": [
+       {
+        "id": "L07.s4.t2.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says in January",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "@e2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "L07.s4.t3.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Mentions Kit or Robin",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

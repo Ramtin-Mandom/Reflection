@@ -1,0 +1,14 @@
+[
+ {
+  "key": "past1",
+  "day": "2026-12-08",
+  "contexts": [
+   "fam"
+  ],
+  "messages": [
+   "I told Ruby I'd come to the concert.",
+   "I haven't told the cargo bike customer."
+  ],
+  "reply": "You promised Ruby to come to her concert."
+ }
+]

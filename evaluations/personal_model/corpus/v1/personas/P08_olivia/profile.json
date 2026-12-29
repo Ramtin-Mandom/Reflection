@@ -1,0 +1,9 @@
+{
+ "id": "P08",
+ "key": "olivia",
+ "name": "Olivia Brandt",
+ "role": "manager",
+ "adult": true,
+ "units": 82,
+ "canary": "Highmoor"
+}

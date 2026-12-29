@@ -1,0 +1,228 @@
+[
+ {
+  "id": "A04",
+  "kind": "chat",
+  "feeling": "lost",
+  "contexts": [
+   "uni",
+   "social"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Noor hasn't answered since yesterday. I must have done something wrong.",
+     "Why does it always hit me like that?",
+     "Random question: do ferns have flowers?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "B04",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "social",
+   "uni"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Yesterday I went to the drawing group again and this time I drew, sitting next to someone called Ines. I felt nervous at first."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "How did the drawing group go last time?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F04a",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "uni"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "What's due next?",
+     "I never know how to begin these.",
+     "When should I sit down for it?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F04b",
+  "kind": "chat",
+  "feeling": "depressed",
+  "contexts": [
+   "uni"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I'm thinking of quitting. Did I feel this in first year too?",
+     "I fail everything.",
+     "Okay. That's enough."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F04c",
+  "kind": "chat",
+  "feeling": "sad",
+  "contexts": [
+   "home",
+   "social"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Mum called again about the weekend.",
+     "I liked being there in summer though.",
+     "Monday lunch then."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F04d",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "art",
+   "money"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I want a new drawing project.",
+     "Can I even afford new pencils?",
+     "Never mind, borrowed some."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F04e",
+  "kind": "chat",
+  "feeling": "lost",
+  "contexts": [
+   "social"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "What was that party where I ran off?",
+     "I'm better at it now, or am I fooling myself?",
+     "One person is fine. Ten is not."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F04f",
+  "kind": "chat",
+  "feeling": "tired",
+  "contexts": [
+   "uni"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Statistics. Did I pass that in the end?",
+     "Someone asked me to present. No way.",
+     "I don't want advice, I want to complain."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L04",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "uni",
+   "social"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I started the ecology report today, only the introduction.",
+     "Twenty minutes, then I stopped, and that was fine.",
+     "Tea now."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "How far is the report?",
+     "I invited Ines for coffee on Friday.",
+     "She said yes!"
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "What did I plan with Ines?",
+     "She moved it to Sunday.",
+     "Good."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "When am I seeing Ines?",
+     "And before that, the report.",
+     "Bye."
+    ]
+   }
+  ]
+ }
+]

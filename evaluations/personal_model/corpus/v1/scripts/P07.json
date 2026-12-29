@@ -1,0 +1,228 @@
+[
+ {
+  "id": "A07",
+  "kind": "chat",
+  "feeling": "tired",
+  "contexts": [
+   "art",
+   "money"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I'm worried about money again. What was open with Brandt?",
+     "And February will be worse.",
+     "At least the series is moving."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "B07",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "art"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I was stuck again today. So I put the clock on a quarter of an hour and just sorted scraps, and then I could work."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I can't start. What usually works?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F07a",
+  "kind": "chat",
+  "feeling": "depressed",
+  "contexts": [
+   "art"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Decorative. That word is back.",
+     "How did I get out of it back then?",
+     "I'm going to make soup."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F07b",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "studio",
+   "money"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Juno might leave. Then the rent is all mine.",
+     "What did we settle about the music?",
+     "What was I going to put aside?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F07c",
+  "kind": "chat",
+  "feeling": "lost",
+  "contexts": [
+   "love"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "New Year with Kit. Too soon?",
+     "How long is it since Robin?",
+     "Where did Kit and I even meet?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F07d",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "art"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "How many did I sell at the harbour hall?",
+     "And at the very first show?",
+     "So which one is next?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F07e",
+  "kind": "chat",
+  "feeling": "tired",
+  "contexts": [
+   "body",
+   "art"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "My wrist aches after cutting all day.",
+     "I looked at other people's shows again.",
+     "No tips please."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F07f",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "money"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Do I still owe my sister something?",
+     "What did I do wrong after the solo show?",
+     "And taxes?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L07",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "art",
+   "money",
+   "studio"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Brandt paid half today, nine hundred.",
+     "The rest is supposed to come in January.",
+     "Finally."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "How much is still open with Brandt?",
+     "I finished the fifth harbour.",
+     "One left."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "How many harbours are left?",
+     "Juno is staying after all.",
+     "Phew."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Do I need a new studio partner?",
+     "When does Brandt pay the rest?",
+     "Good."
+    ]
+   }
+  ]
+ }
+]

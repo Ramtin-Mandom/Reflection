@@ -1,0 +1,428 @@
+[
+ {
+  "key": "w1",
+  "contexts": [
+   "work"
+  ],
+  "date": "2019-04-01",
+  "facts": [
+   "I opened the workshop.",
+   "The first month I repaired forty bikes."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w2",
+  "contexts": [
+   "work"
+  ],
+  "date": "2020-05",
+  "facts": [
+   "Demand doubled during lockdown and I worked seven days a week."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w3",
+  "contexts": [
+   "work"
+  ],
+  "date": "2021-03",
+  "facts": [
+   "I hired Lina, my first employee."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w4",
+  "contexts": [
+   "work"
+  ],
+  "date": "2022-01",
+  "facts": [
+   "I lost a large order because parts did not arrive.",
+   "I had promised the date without checking."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w5",
+  "contexts": [
+   "work"
+  ],
+  "date": "2022-09",
+  "facts": [
+   "I started writing tomorrow's list before I lock up.",
+   "I sleep better when I do it."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w6",
+  "contexts": [
+   "work"
+  ],
+  "date": "2023-06",
+  "facts": [
+   "I hired a second mechanic, Sam."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w7",
+  "contexts": [
+   "work"
+  ],
+  "date": "2024-02",
+  "facts": [
+   "The landlord raised the rent by fifteen percent."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w8",
+  "contexts": [
+   "work"
+  ],
+  "date": "2024-10",
+  "facts": [
+   "I said no to a city contract because it needed weekend work."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w9",
+  "contexts": [
+   "work"
+  ],
+  "date": "2025-08",
+  "facts": [
+   "Sam ran the workshop alone for a week and nothing went wrong."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w10",
+  "contexts": [
+   "work"
+  ],
+  "date": "2026-10",
+  "facts": [
+   "I spent four evenings a week on quotes."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w11",
+  "contexts": [
+   "work"
+  ],
+  "date": "2026-11-25",
+  "facts": [
+   "A cargo bike customer wants delivery before Christmas."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w12",
+  "contexts": [
+   "work"
+  ],
+  "date": "2026-12-07",
+  "facts": [
+   "Lina offered to work more hours from January."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w13",
+  "contexts": [
+   "work"
+  ],
+  "date": "2023-11",
+  "facts": [
+   "I trusted a supplier's word again and checked too late.",
+   "I now ask for dates in writing."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a1",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2018-09",
+  "facts": [
+   "Dana and I separated.",
+   "We agreed to stay in the same town."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a2",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2021-06",
+  "facts": [
+   "I missed Ruby's school play because of a delivery.",
+   "She cried in the car."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a3",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2024-05",
+  "facts": [
+   "Theo started to stammer when he was tired.",
+   "It passed after some months."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a4",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2025-07",
+  "facts": [
+   "We camped for a week and I left my phone in the car."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a5",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2026-09",
+  "facts": [
+   "Theo started school."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a6",
+  "contexts": [
+   "fam",
+   "work"
+  ],
+  "date": "2026-11-14",
+  "facts": [
+   "I cancelled a Saturday with the children for a customer.",
+   "Ruby said she had expected it."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a7",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2026-12-05",
+  "facts": [
+   "Ruby asked me to come to her concert on 19 December."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a8",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2026-12-08",
+  "facts": [
+   "I promised Ruby that I would be at the concert."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "m1",
+  "contexts": [
+   "money"
+  ],
+  "date": "2024-12",
+  "facts": [
+   "I made a small loss that year."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "m2",
+  "contexts": [
+   "money"
+  ],
+  "date": "2025-12",
+  "facts": [
+   "The year ended with a profit."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "m3",
+  "contexts": [
+   "money"
+  ],
+  "date": "2026-11",
+  "facts": [
+   "The accountant asked for the receipts by the end of January."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "h1",
+  "contexts": [
+   "health"
+  ],
+  "date": "2026-08",
+  "facts": [
+   "I could not lift for two weeks because of my back.",
+   "The physio showed me two exercises."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "q1",
+  "contexts": [
+   "private"
+  ],
+  "date": "2023-02",
+  "facts": [
+   "My brother owes me money and I have not told Dana."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w14",
+  "contexts": [
+   "work"
+  ],
+  "date": "2019-11",
+  "facts": [
+   "I painted the front of the shop green.",
+   "A neighbour lent me the ladder."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w15",
+  "contexts": [
+   "work"
+  ],
+  "date": "2022-06",
+  "facts": [
+   "I taught a repair evening for beginners.",
+   "Twelve people came.",
+   "Two of them became regular customers."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w16",
+  "contexts": [
+   "work"
+  ],
+  "date": "2025-03",
+  "facts": [
+   "I changed the opening hours to ten in the morning.",
+   "Nobody complained."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a9",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2023-12",
+  "facts": [
+   "Ruby learned to ride without training wheels.",
+   "Theo ran next to her the whole way."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a10",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2025-10",
+  "facts": [
+   "The children painted the kitchen table by accident.",
+   "I left the stain."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a11",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2020-08",
+  "facts": [
+   "Dana and I agreed on a shared calendar.",
+   "We still use it."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "m4",
+  "contexts": [
+   "money"
+  ],
+  "date": "2023-08",
+  "facts": [
+   "I bought a used van for the shop.",
+   "It cost four thousand."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "m5",
+  "contexts": [
+   "money"
+  ],
+  "date": "2026-04",
+  "facts": [
+   "I cancelled two insurance policies that overlapped."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "h2",
+  "contexts": [
+   "health"
+  ],
+  "date": "2024-11",
+  "facts": [
+   "I got a height-adjustable work stand.",
+   "I use it only for heavy frames."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "q2",
+  "contexts": [
+   "private"
+  ],
+  "date": "2024-01",
+  "facts": [
+   "I think about writing to my brother again."
+  ],
+  "status": "tentative"
+ },
+ {
+  "key": "m6",
+  "contexts": [
+   "money"
+  ],
+  "date": "2022-12",
+  "facts": [
+   "I paid the last instalment of the shop loan."
+  ],
+  "status": "confirmed"
+ }
+]

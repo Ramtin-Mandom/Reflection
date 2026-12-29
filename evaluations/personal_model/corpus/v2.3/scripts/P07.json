@@ -1,0 +1,64 @@
+[
+ {
+  "id": "T03",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "art",
+   "studio",
+   "love"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "control: a day that was said is kept"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Yesterday I carried the frames to the harbour hall and felt proud."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "On which day did I carry the frames to the hall?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "T09",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "art",
+   "money",
+   "studio"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "a note that is taken back"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Please take back the note about the crate of old sea charts. I never bought a crate at an auction."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Did I ever buy old sea charts?"
+    ]
+   }
+  ]
+ }
+]

@@ -5,7 +5,7 @@ from datetime import date, timedelta
 
 import pytest
 
-from app import providers, recall
+from app import goals_repo, providers, recall
 from app.controller import Controller
 from app.domain import Feeling
 from fakes import FakeProvider, Helper, adapters, settle, use_agents
@@ -322,3 +322,87 @@ def test_yapping_uses_the_main_profile_and_no_helper(env):
     say(ctl, "Was Caesar a tyrant? Send that to Dot, haha.")
     assert helper.calls == [] and seen == ["high"] and main.calls[0]["web_search"] is True
     assert ctl.chat_proposals() == []
+
+
+# ---------------------------------------------------------------- goodbyes, goals and shared notes in the real request
+
+def last(main):
+    return main.calls[-1]["prompt"]
+
+
+def test_a_goodbye_is_sent_alone_without_the_sub_agent(env):
+    ctl, main, helper, events = env
+    ids = sections(ctl)
+    ctl.add_goal("Find a workshop to rent", [ids["Career"]])
+    helper.tags = ["Career"]
+    say(ctl, "I looked for a workshop to rent.")
+    assert "Find a workshop" in last(main)
+    n, helper.tags = len(helper.calls), []
+    say(ctl, "That's all for now, thanks.")
+    assert len(helper.calls) == n and "<<DATA C1" not in last(main) and "goals linked" not in last(main)
+    assert "That's all for now, thanks." in last(main) and ctl.session()["state"] == "open"      # the session goes on
+    say(ctl, "Before I go, what happened with my previous job?")
+    assert len(helper.calls) == n + 1                                    # more than a goodbye: the ordinary way
+
+
+def test_a_goodbye_never_hides_a_danger_cue(env):
+    ctl, main, helper, events = env
+    sections(ctl)
+    helper.tags = []
+    say(ctl, "I can't go on. Goodbye.")
+    assert "danger" in kinds(events) and helper.calls == [] and "Follow the danger rule now" in last(main)
+    say(ctl, "Goodbye.")                                                 # after such a message it isn't small talk
+    assert len(helper.calls) == 1
+    events.clear()
+    say(ctl, "Good night. I want to die.")
+    assert "danger" in kinds(events)
+
+
+def goal_world(ctl):
+    home, work, money = (ctl.create_context(n) for n in ("Home", "Work", "Money"))
+    for c in (home, work):
+        ctl.select_context(c)
+    ids = {"roof": ctl.add_goal("Repair the roof", [home], milestones=[{"title": "Ask two roofers for a price"}]),
+           "deck": ctl.add_goal("Build a deck", [home], milestones=[{"title": "Order the larch boards"}]),
+           "talk": ctl.add_goal("Give a conference talk", [work]), "loan": ctl.add_goal("Repay the loan", [money])}
+    ids["old"] = ctl.add_goal("Paint the shed", [home], milestones=[{"title": "Buy paint"}])
+    goals_repo.set_milestone_status(ctl.store, ctl.milestones(ids["old"])[0]["id"], "met")
+    ctl.complete_goal(ids["old"])
+    return ids
+
+
+@pytest.mark.parametrize("message, tags, there, absent", [
+    ("How is the plan to repair the roof going?", ["Home"], ["roof"], ["loan", "talk", "old"]),        # by name
+    ("Did those larch boards ever get ordered?", ["Home"], ["deck"], ["loan", "old"]),                 # by a milestone only
+    ("What was I going to do next?", [], ["roof", "deck", "talk"], ["loan", "old"]),                    # unclear: every candidate
+    ("What price did the roofers ask?", ["Work"], ["roof", "talk"], ["deck", "loan"]),                # another selected section
+    ("Which goals have I finished?", ["Home"], ["old"], ["loan"]),
+    ("Did I repay the loan?", [], [], ["loan", "roof"]),                                                # its section isn't selected
+    ("The bread turned out well.", [], [], ["roof", "deck", "talk", "loan", "old"])])
+def test_which_goals_reach_the_main_agent(env, message, tags, there, absent):
+    ctl, main, helper, _ = env
+    ids = goal_world(ctl)
+    helper.tags = tags
+    before = [(g["id"], g["status"], g["text"]) for g in ctl.goals()]
+    say(ctl, message)
+    sent = {v["id"] for v in ctl.last_outbound()["labels"].values() if v["type"] == "goal"}
+    assert {ids[k] for k in there} <= sent and not {ids[k] for k in absent} & sent
+    assert [(g["id"], g["status"], g["text"]) for g in ctl.goals()] == before and ctl.chat_proposals() == []
+    assert "APP REQUEST" not in last(main)                               # to read a goal is no permission to change it
+
+
+def test_after_a_failed_match_no_goal_is_sent(env):
+    ctl, main, helper, _ = env
+    goal_world(ctl)
+    helper.error = providers.ProviderError("failed")
+    say(ctl, "How is the plan to repair the roof going?")
+    assert "Repair the roof" not in last(main)
+
+
+def test_a_shared_note_reaches_the_agent_when_the_first_section_is_full(env):
+    ctl, main, helper, _ = env
+    ids = sections(ctl)
+    ctl.add_observation([ids["Career"], ids["Study"]], "I study best in the library café.", "2025-02")
+    helper.tags = ["Career", "Study"]
+    say(ctl, "Exams and job applications at once.")
+    assert last(main).count("library café") == 1

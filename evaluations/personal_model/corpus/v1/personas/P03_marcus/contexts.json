@@ -1,0 +1,62 @@
+[
+ {
+  "key": "fam",
+  "name": "Family",
+  "paragraphs": [
+   [
+    "I have two children, Ruby and Theo.",
+    "Ruby is nine and Theo is six."
+   ],
+   [
+    "I share custody with their mother Dana.",
+    "The children are with me every other week."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "work",
+  "name": "Workshop",
+  "paragraphs": [
+   [
+    "I own a bicycle workshop called Oakhaven Cycles.",
+    "I have two employees."
+   ],
+   [
+    "I work most Saturdays."
+   ]
+  ],
+  "overview": "I have run my own bicycle workshop since 2019. Winter is slow and I am deciding how to use it."
+ },
+ {
+  "key": "money",
+  "name": "Money",
+  "paragraphs": [
+   [
+    "I keep three months of costs in reserve."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "health",
+  "name": "Health",
+  "paragraphs": [
+   [
+    "My back hurts when I lift frames all day."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "private",
+  "name": "Private",
+  "paragraphs": [
+   [
+    "I wrote my brother a letter I never sent.",
+    "Nobody knows about it."
+   ]
+  ],
+  "overview": ""
+ }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "key": "team",
+  "name": "Team",
+  "paragraphs": [
+   [
+    "I lead a product team of nine at Highmoor Labs.",
+    "I hold one-to-ones on Fridays."
+   ],
+   [
+    "I like clear agendas."
+   ]
+  ],
+  "overview": "I took over the product team in 2023. I used to decide alone and have been learning to work things out together."
+ },
+ {
+  "key": "career",
+  "name": "Career",
+  "paragraphs": [
+   [
+    "I studied law and never practised.",
+    "I became a manager in 2021."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "fam",
+  "name": "Family",
+  "paragraphs": [
+   [
+    "My wife is called Nadia.",
+    "We have a daughter, Mila, who is four."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "health",
+  "name": "Health",
+  "paragraphs": [
+   [
+    "I sleep about six hours."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "friends",
+  "name": "Friends",
+  "paragraphs": [
+   [
+    "I meet my friend Karim for lunch once a month."
+   ]
+  ],
+  "overview": ""
+ }
+]

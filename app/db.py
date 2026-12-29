@@ -12,9 +12,10 @@ version, and add a `_migrate_<n>` step to MIGRATIONS that upgrades the previous 
 import os
 import sqlite3
 import uuid
-from datetime import datetime, timezone
 
-SCHEMA_VERSION = 6
+from app import clock
+
+SCHEMA_VERSION = 8
 
 
 class SchemaTooNew(RuntimeError):
@@ -218,6 +219,7 @@ CREATE TABLE IF NOT EXISTS personal_observations(
     version INTEGER NOT NULL DEFAULT 1,
     recorded_utc TEXT NOT NULL,
     updated_utc TEXT NOT NULL,
+    superseded_by TEXT REFERENCES personal_observations(id) ON DELETE SET NULL,
     UNIQUE(commit_id, source_key)
 );
 CREATE INDEX IF NOT EXISTS personal_observations_item ON personal_observations(item_id);
@@ -310,10 +312,11 @@ CREATE TABLE IF NOT EXISTS helper_calls(
 CREATE INDEX IF NOT EXISTS helper_calls_session ON helper_calls(session_id);
 CREATE TABLE IF NOT EXISTS mental_entries(
     id TEXT PRIMARY KEY,
-    day TEXT NOT NULL,
+    day TEXT CHECK((day IS NULL) = (precision = 'unknown')),
     end_day TEXT,
     time TEXT,
-    precision TEXT NOT NULL CHECK(precision IN ('time', 'day', 'range')),
+    time_text TEXT NOT NULL DEFAULT '',
+    precision TEXT NOT NULL CHECK(precision IN ('time', 'day', 'range', 'unknown')),
     zone TEXT NOT NULL DEFAULT '',
     recorded_utc TEXT NOT NULL,
     source TEXT NOT NULL CHECK(source IN ('check_in', 'session_feeling', 'conversation')),
@@ -351,7 +354,7 @@ CREATE INDEX IF NOT EXISTS mental_links_entry ON mental_links(entry_id);
 
 def utc_now():
     """Current UTC time as an ISO 8601 string with seconds, e.g. '2026-12-05T18:04:11+00:00'."""
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    return clock.utc().replace(microsecond=0).isoformat()
 
 
 def new_id():
@@ -464,7 +467,23 @@ def _migrate_6(conn):
         conn.execute(_table_sql(name))
 
 
-MIGRATIONS = {2: _migrate_2, 3: _migrate_3, 4: _migrate_4, 5: _migrate_5, 6: _migrate_6}
+def _migrate_7(conn):
+    """The user's own wording for when a feeling was, such as "by noon". Earlier entries have none."""
+    if "time_text" not in {r["name"] for r in conn.execute("PRAGMA table_info(mental_entries)")}:    # new since step 6
+        conn.execute("ALTER TABLE mental_entries ADD COLUMN time_text TEXT NOT NULL DEFAULT ''")
+
+
+def _migrate_8(conn):
+    """A note can say which later one took its place, and a reported feeling may have no known day. Nothing that is there changes."""
+    if "superseded_by" not in {r["name"] for r in conn.execute("PRAGMA table_info(personal_observations)")}:
+        conn.execute("ALTER TABLE personal_observations ADD COLUMN superseded_by TEXT REFERENCES personal_observations(id) ON DELETE SET NULL")
+    columns = {r["name"]: r["notnull"] for r in conn.execute("PRAGMA table_info(mental_entries)")}
+    if columns["day"]:
+        _rebuild(conn, "mental_entries", _table_sql("mental_entries"), list(columns))
+
+
+MIGRATIONS = {2: _migrate_2, 3: _migrate_3, 4: _migrate_4, 5: _migrate_5, 6: _migrate_6, 7: _migrate_7,
+              8: _migrate_8}
 
 
 def connect(path=":memory:"):

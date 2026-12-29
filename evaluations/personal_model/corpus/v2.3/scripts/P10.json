@@ -1,0 +1,50 @@
+[
+ {
+  "id": "T04",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "work",
+   "garden",
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "control: a habit and a plan hold today"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Every Thursday I read to the newcomers now. On Saturday I will prune the roses."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "T10",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "fam",
+   "home",
+   "garden"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "a correction that fits several notes"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "One of the notes about Marco has the wrong year."
+    ]
+   }
+  ]
+ }
+]

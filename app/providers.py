@@ -94,19 +94,89 @@ def supported_efforts(provider_spec, availability=None):
     return tuple(e for e in provider_spec.efforts if e in listed) if listed else provider_spec.efforts
 
 
+CALL, CONVERSATION = "call", "conversation"
+
+
+@dataclass(frozen=True)
+class CallMeta:
+    """What was asked for and what the client reported about one call. Numbers and names only, never content. None and
+    () mean "not reported", which is not the same as zero.
+
+    `input_tokens` counts all input, cached parts included. `output_tokens` includes `reasoning_tokens`. `usage_scope`
+    and `cost_scope`: `call`, or `conversation` when the figure can include earlier calls of a resumed conversation;
+    such figures must not be added up. `cost_estimate_usd` is the client's own estimate from list prices, not a bill."""
+    requested_model: str
+    requested_effort: str
+    reported_models: tuple = ()
+    reported_effort: str | None = None
+    input_tokens: int | None = None
+    cached_input_tokens: int | None = None
+    output_tokens: int | None = None
+    reasoning_tokens: int | None = None
+    total_tokens: int | None = None
+    duration_ms: int | None = None
+    cost_estimate_usd: float | None = None
+    usage_scope: str = ""
+    cost_scope: str = ""
+
+    @property
+    def identity(self):
+        """"confirmed", "mismatch", or "not reported": a requested model is never taken for a confirmed one."""
+        if not self.reported_models:
+            return "not reported"
+        return "confirmed" if self.requested_model in self.reported_models else "mismatch"
+
+
+def _number(source, key, kind=int):
+    """A count or amount a client reported, or None when it is missing or not a plain number."""
+    value = source.get(key) if isinstance(source, dict) else None
+    ok = isinstance(value, (int, float) if kind is float else int) and not isinstance(value, bool) and value >= 0
+    return value if ok else None
+
+
+def _sum(*values):
+    return None if None in values else sum(values)
+
+
+def _claude_meta(result, model, effort, create):
+    """From the JSON answer of `claude -p`. `usage` covers this call, and its input leaves out what came from or went to
+    the cache. `modelUsage` and `total_cost_usd` cover the whole conversation when it was resumed."""
+    usage = result.get("usage")
+    models = result.get("modelUsage") if isinstance(result.get("modelUsage"), dict) else {}
+    read, output = _number(usage, "cache_read_input_tokens"), _number(usage, "output_tokens")
+    told = _sum(_number(usage, "input_tokens"), read, _number(usage, "cache_creation_input_tokens"))
+    cost = _number(result, "total_cost_usd", float)
+    return CallMeta(model, effort, tuple(models), None, told, read, output,
+                    _number(models.get(model), "thinkingTokens") if create else None, _sum(told, output),
+                    _number(result, "duration_ms"), cost, CALL if usage else "",
+                    "" if cost is None else CALL if create else CONVERSATION)
+
+
+def _codex_meta(events, model, effort, create):
+    """From the events of `codex exec --json`, which name neither the model nor the effort that served the call. Its
+    input includes the cached part. The client counts from the conversation's running totals, so for a resumed
+    conversation the figures can include earlier turns."""
+    usage = next((e.get("usage") for e in reversed(events) if e.get("type") == "turn.completed"), None)
+    told, output = _number(usage, "input_tokens"), _number(usage, "output_tokens")
+    return CallMeta(model, effort, (), None, told, _number(usage, "cached_input_tokens"), output,
+                    _number(usage, "reasoning_output_tokens"), _sum(told, output),
+                    usage_scope=("" if not usage else CALL if create else CONVERSATION))
+
+
 @dataclass(frozen=True)
 class RemoteResult:
     data: dict
     conversation_id: str
+    meta: CallMeta | None = None
 
 
 class ProviderError(Exception):
     """`code`: unavailable, continuation (cannot resume), exists (ID already used), unknown (it may have been
-    received), model_mismatch, malformed, tool_use, failed."""
+    received), model_mismatch, malformed, tool_use, failed. `meta`: what the client still reported about the call."""
 
-    def __init__(self, code, message=""):
+    def __init__(self, code, message="", meta=None):
         super().__init__(message or code)
-        self.code = code
+        self.code, self.meta = code, meta
 
 
 class RunTimeout(Exception):
@@ -264,22 +334,25 @@ class ClaudeAdapter:
             if code != 0:
                 raise ProviderError("failed", (err or out).strip()[:300] or "Claude Code failed")
             raise ProviderError("malformed", "Claude Code returned an unreadable answer")
+        if not isinstance(result, dict):
+            raise ProviderError("malformed", "Claude Code returned an unreadable answer")
+        meta = _claude_meta(result, s.model, effort or s.default_effort, create)
         if result.get("is_error") or code != 0:
-            raise ProviderError("failed", str(result.get("result") or err or "Claude Code failed")[:300])
-        used = list((result.get("modelUsage") or {}).keys())
-        if s.model not in used:
-            raise ProviderError("model_mismatch", f"Claude answered with {', '.join(used) or 'an unknown model'}")
+            raise ProviderError("failed", str(result.get("result") or err or "Claude Code failed")[:300], meta)
+        if meta.identity != "confirmed":
+            raise ProviderError("model_mismatch", f"Claude answered with {', '.join(meta.reported_models) or 'an unknown model'}",
+                                meta)
         if result.get("session_id") not in (None, conversation_id):
             raise ProviderError("continuation", "Claude answered in a different conversation")
         if schema is None:
             text = result.get("result")
             if not isinstance(text, str) or not text.strip():
-                raise ProviderError("malformed", "Claude returned an empty answer")
-            return RemoteResult({"answer": text}, conversation_id)
+                raise ProviderError("malformed", "Claude returned an empty answer", meta)
+            return RemoteResult({"answer": text}, conversation_id, meta)
         data = result.get("structured_output")
         if not isinstance(data, dict):
-            raise ProviderError("malformed", "Claude did not return the structured reply")
-        return RemoteResult(data, conversation_id)
+            raise ProviderError("malformed", "Claude did not return the structured reply", meta)
+        return RemoteResult(data, conversation_id, meta)
 
 
 CODEX_OFF = ("shell_tool", "apps", "plugins", "browser_use", "browser_use_external", "computer_use",
@@ -356,9 +429,12 @@ class CodexAdapter:
         events = []
         for line in out.splitlines():
             try:
-                events.append(json.loads(line))
+                event = json.loads(line)
             except ValueError:
                 continue
+            if isinstance(event, dict):
+                events.append(event)
+        meta = _codex_meta(events, s.model, effort or s.default_effort, create)
         thread = next((e.get("thread_id") for e in events if e.get("type") == "thread.started"), None)
         if not create and thread and thread != conversation_id:
             raise ProviderError("continuation", "Codex answered in a different conversation")
@@ -367,7 +443,7 @@ class CodexAdapter:
                 msg = (e.get("error") or {}).get("message") if isinstance(e.get("error"), dict) else e.get("message")
                 if not create and "not found" in str(msg).lower():
                     raise ProviderError("continuation", "Codex could not find this session's conversation")
-                raise ProviderError("failed", str(msg or "Codex failed")[:300])
+                raise ProviderError("failed", str(msg or "Codex failed")[:300], meta)
         items = [e["item"] for e in events if e.get("type") == "item.completed" and isinstance(e.get("item"), dict)]
         for it in items:
             kind = it.get("type")
@@ -375,21 +451,21 @@ class CodexAdapter:
                 continue
             if kind == "mcp_tool_call" and (it.get("server"), it.get("tool")) in CODEX_HARMLESS_MCP:
                 continue
-            raise ProviderError("tool_use", f"Codex tried to use a tool ({kind}); the answer was not used")
+            raise ProviderError("tool_use", f"Codex tried to use a tool ({kind}); the answer was not used", meta)
         if code != 0:
             raise ProviderError("failed", (err or "Codex failed").strip()[:300])
         messages = [it.get("text", "") for it in items if it.get("type") == "agent_message"]
         if schema is None:
             if not messages or not messages[-1].strip():
-                raise ProviderError("malformed", "Codex returned an empty answer")
-            return RemoteResult({"answer": messages[-1]}, thread or conversation_id)
+                raise ProviderError("malformed", "Codex returned an empty answer", meta)
+            return RemoteResult({"answer": messages[-1]}, thread or conversation_id, meta)
         try:
             data = json.loads(messages[-1])
         except (IndexError, ValueError):
-            raise ProviderError("malformed", "Codex did not return the structured reply")
+            raise ProviderError("malformed", "Codex did not return the structured reply", meta)
         if not isinstance(data, dict):
-            raise ProviderError("malformed", "Codex did not return the structured reply")
-        return RemoteResult(data, thread or conversation_id)
+            raise ProviderError("malformed", "Codex did not return the structured reply", meta)
+        return RemoteResult(data, thread or conversation_id, meta)
 
 
 def adapter_for(provider_id, runner=None):

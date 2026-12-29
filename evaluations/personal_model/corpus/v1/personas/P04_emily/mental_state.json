@@ -1,0 +1,30 @@
+[
+ {
+  "key": "t1",
+  "day": "2026-12-11",
+  "time": "18:30",
+  "emotions": [
+   "Lonely"
+  ],
+  "words": "Everyone in the residence went out."
+ },
+ {
+  "key": "t2",
+  "day": "2026-12-07",
+  "time": "13:00",
+  "emotions": [
+   "Content"
+  ],
+  "words": "Lunch with Noor."
+ },
+ {
+  "key": "t3",
+  "day": "2026-12-08",
+  "time": "09:15",
+  "emotions": [
+   "Anxious",
+   "Tired"
+  ],
+  "words": "Too little sleep before the lab."
+ }
+]

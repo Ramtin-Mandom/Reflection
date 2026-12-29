@@ -1,0 +1,105 @@
+[
+ {
+  "id": "M07",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "art",
+   "love"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "fiction and quotation",
+   "another person's feeling"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "In the film she says: I am hopeless and empty. Kit was scared the whole time. I just felt content on the sofa."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "M17",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "art",
+   "money"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "recognised progress",
+   "denied sharing"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Seven days without looking at other people's work online. I'm a bit proud."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "X07",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "money",
+   "love",
+   "studio"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "experiences across sections",
+   "future plans"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Kit lent me five hundred for the February rent of the studio. I'll pay it back in April."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Is there anyone I owe money to?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "E04",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "art",
+   "money"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "new evidence for an earlier strategy"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Fifteen minutes on the timer, only sorting paper, and it worked again."
+    ]
+   }
+  ]
+ }
+]

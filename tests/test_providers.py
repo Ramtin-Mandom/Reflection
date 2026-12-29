@@ -236,3 +236,61 @@ def test_codex_web_search_item_is_refused_without_web_search(tmp_path):
             conversation_id=None, create=True, prompt="P", system="H", schema=SCHEMA, cwd="C:/work",
             token=CancelToken())
     assert e.value.code == "tool_use"
+
+
+# ---------------------------------------------------------------- what the clients report about a call (synthetic answers)
+
+CLAUDE_REPORT = {"duration_ms": 2100, "total_cost_usd": 0.0123,
+                 "usage": {"input_tokens": 10, "cache_creation_input_tokens": 200, "cache_read_input_tokens": 3000, "output_tokens": 40},
+                 "modelUsage": {"claude-sonnet-5-5": {"inputTokens": 10, "outputTokens": 40, "thinkingTokens": 25}}}
+
+
+def claude_reports(**changes):
+    code, out, err = claude_ok()
+    return code, json.dumps({**json.loads(out), **CLAUDE_REPORT, **changes}), err
+
+
+def test_claude_usage_is_captured_next_to_what_was_asked_for():
+    m = send(claude(FakeRunner(claude_reports())), effort="high").meta
+    assert (m.requested_model, m.requested_effort, m.reported_models) == ("claude-sonnet-5-5", "high", ("claude-sonnet-5-5",))
+    assert m.identity == "confirmed" and m.reported_effort is None                    # the client doesn't name the effort
+    assert (m.input_tokens, m.cached_input_tokens, m.output_tokens, m.reasoning_tokens, m.total_tokens) == (3210, 3000, 40, 25, 3250)
+    assert (m.duration_ms, m.cost_estimate_usd, m.usage_scope, m.cost_scope) == (2100, 0.0123, "call", "call")
+
+
+def test_a_resumed_claude_conversation_marks_the_cost_as_shared():
+    m = send(claude(FakeRunner(claude_reports())), create=False).meta
+    assert (m.usage_scope, m.cost_scope, m.reasoning_tokens, m.input_tokens) == ("call", "conversation", None, 3210)
+
+
+def test_what_claude_leaves_out_stays_unknown_and_zero_stays_zero():
+    m = send(claude(FakeRunner(claude_ok()))).meta
+    assert {m.input_tokens, m.output_tokens, m.total_tokens, m.duration_ms, m.cost_estimate_usd} == {None} and m.usage_scope == ""
+    m = send(claude(FakeRunner(claude_reports(usage={"input_tokens": 5, "output_tokens": 0}, total_cost_usd=True)))).meta
+    assert (m.output_tokens, m.input_tokens, m.total_tokens, m.cost_estimate_usd) == (0, None, None, None)
+
+
+def test_a_refused_model_still_says_which_one_answered():
+    with pytest.raises(pv.ProviderError) as e:
+        send(claude(FakeRunner(claude_reports(modelUsage={"claude-haiku-5-5": {}}))))
+    assert e.value.code == "model_mismatch" and e.value.meta.identity == "mismatch"
+    assert e.value.meta.reported_models == ("claude-haiku-5-5",) and e.value.meta.requested_model == "claude-sonnet-5-5"
+
+
+@pytest.mark.parametrize("create, scope", [(True, "call"), (False, "conversation")])
+def test_codex_usage_is_captured_without_claiming_a_model(tmp_path, create, scope):
+    code, out, err = codex_events()
+    used = {"input_tokens": 900, "cached_input_tokens": 600, "output_tokens": 50, "reasoning_output_tokens": 30}
+    out = out.replace('{"type": "turn.completed"}', json.dumps({"type": "turn.completed", "usage": used}))
+    m = codex(FakeRunner((code, out, err)), tmp_path).send(
+        conversation_id=None if create else "th-1", create=create, prompt="R", system="H", schema=SCHEMA, cwd="C:/work",
+        token=CancelToken()).meta
+    assert m.identity == "not reported" and m.reported_models == () and m.requested_model == "gpt-6.2-sol"
+    assert (m.input_tokens, m.cached_input_tokens, m.output_tokens, m.reasoning_tokens, m.total_tokens) == (900, 600, 50, 30, 950)
+    assert (m.usage_scope, m.cost_estimate_usd, m.duration_ms) == (scope, None, None)
+
+
+def test_codex_without_usage_reports_nothing(tmp_path):
+    m = codex(FakeRunner(codex_events()), tmp_path).send(conversation_id=None, create=True, prompt="SECRET", system="", schema=SCHEMA,
+                                                         cwd="C:/work", token=CancelToken()).meta
+    assert m.input_tokens is None and m.usage_scope == "" and "SECRET" not in repr(m)

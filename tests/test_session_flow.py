@@ -6,7 +6,7 @@ import time
 
 import pytest
 
-from app import db, providers
+from app import db, providers, session_commit
 from app.controller import Controller
 from app.domain import Feeling
 from fakes import (FakeProvider, Helper, adapters, end_session, observe, run_processing, seen, settle, summary,
@@ -214,7 +214,7 @@ def test_deleting_a_chat_removes_what_only_it_supported(env):
 
 def compared(action):
     def answer(request):
-        return {"decisions": [{"note": n["id"], "action": action, "with": request["earlier"][0]["id"]}
+        return {"decisions": [{"new_id": n["id"], "action": action, "earlier_id": request["earlier"][0]["id"]}
                               for n in request["new"]]}
     return answer
 
@@ -274,6 +274,115 @@ def test_a_wording_the_user_corrected_or_rejected_does_not_come_back(env):
     sid = end_session(ctl)
     assert sorted(texts(ctl, study)) == ["I dislike oral exams.", "I give up easily."]
     assert ctl.last_commit(sid)["record"]["left_out"] == 2
+
+
+# ---------------------------------------------------------------- what a section is called, and what is lost
+
+def raw(*items):
+    """An answer that calls the sections what `items` say, whatever their labels are."""
+    return {"observations": [{"source": "T1", **i} for i in items]}
+
+
+def while_running(ctl, helper, change):
+    """Ends the session and changes something while the sub-agent is still reading."""
+    helper.block = threading.Event()
+    ctl.end_session()
+    sid = ctl.current.id
+    ctl.approve_processing(sid, {"summary", "observations"})
+    change()
+    helper.block.set()
+    settle(ctl)
+    run_processing(ctl, sid)
+    return sid
+
+
+def test_a_section_called_by_its_name_keeps_the_observation(env):
+    ctl, helper, _ = env
+    study, _ = world(ctl)
+    sport = ctl.create_context("Sport", "")
+    ctl.select_context(sport)
+    ctl.write_journal("I ran to the exam and arrived calm.")
+    helper.found = {"observations": raw(seen("I ran to the exam", ["study ", "C2", "Study"]))}
+    sid = end_session(ctl)
+    entry = ctl.last_commit(sid)["record"]["observations"][0]
+    assert set(ctl.observation(entry)["context_ids"]) == {study, sport}
+    checks = ctl.last_commit(sid)["record"]["checks"]["observations"]
+    assert (checks["received"], checks["accepted"], checks["normalized_references"], checks["partially_resolved"]) == (1, 1, 2, 0)
+
+
+def test_a_section_renamed_meanwhile_is_still_the_same_one(env):
+    ctl, helper, _ = env
+    study, _ = world(ctl)
+    ctl.write_journal(BOOKED)
+    helper.found = {"observations": raw(seen(BOOKED, "Study"))}
+    while_running(ctl, helper, lambda: ctl.update_context(study, name="University"))
+    assert texts(ctl, study) == [BOOKED] and ctl.context(study)["name"] == "University"
+
+
+def test_a_section_deleted_meanwhile_takes_no_entry_and_the_record_says_so(env):
+    ctl, helper, _ = env
+    study, _ = world(ctl)
+    sport = ctl.create_context("Sport", "")
+    ctl.select_context(sport)
+    ctl.write_journal(BOOKED + " I also ran.")
+    helper.found = {"observations": raw(seen(BOOKED, ["C1", "C2"]), seen("I also ran.", "Sport"))}
+    sid = while_running(ctl, helper, lambda: ctl.delete_context(sport))
+    record = ctl.last_commit(sid)["record"]
+    assert texts(ctl, study) == [BOOKED] and record["skipped"] == ["an entry whose context was deleted"]
+    assert record["checks"]["commit"]["rejection_reasons"] == {"stale_reference": 1} and record["checks"]["commit"]["partially_resolved"] == 1
+    assert record["unresolved"] == [{"id": record["observations"][0], "references": 1}]
+
+
+def test_an_answer_of_which_nothing_is_usable_is_a_failure_that_can_be_tried_again(env):
+    ctl, helper, events = env
+    study, _ = world(ctl)
+    ctl.create_context("Diary", "Not selected.")
+    ctl.write_journal(BOOKED)
+    helper.found = {"observations": raw(seen(BOOKED, "Diary"), seen("I never said this.", "Study"))}
+    sid = end_session(ctl)
+    p = ctl.processing_for(sid)
+    assert p.state == "partial" and p.failed == {"observations": "rejected"} and events[-1].data["code"] == "partial"
+    assert p.draft.checks["observations"].to_json()["rejection_reasons"] == {"quote_not_found": 1, "unauthorized_section_reference": 1}
+    assert "Diary" not in helper.calls[-1]["prompt"] + json.dumps(helper.calls[-1]["schema"])      # its name was never told
+    helper.found = {"observations": observe(seen(BOOKED, "Study"))}
+    ctl.retry_processing(sid)
+    settle(ctl)
+    run_processing(ctl, sid)
+    record = ctl.last_commit(sid)["record"]
+    assert texts(ctl, study) == [BOOKED] and record["jobs"]["observations"] == "done" and record["left_out"] == 0
+
+
+def test_saving_without_the_rejected_part_keeps_its_reasons(env):
+    ctl, helper, _ = env
+    study, _ = world(ctl)
+    ctl.write_journal(BOOKED)
+    helper.found = {"observations": raw(seen(BOOKED, "Kitchen"))}
+    sid = end_session(ctl)
+    ctl.finish_processing(sid)
+    record = ctl.last_commit(sid)["record"]
+    assert record["jobs"] == {"summary": "done", "observations": "failed"} and texts(ctl, study) == []
+    assert record["checks"]["observations"]["rejection_reasons"] == {"unknown_section_reference": 1} and record["left_out"] == 1
+
+
+def test_what_is_left_out_on_purpose_is_no_failure(env):
+    ctl, helper, _ = env
+    study, _ = world(ctl)
+    ctl.write_journal("I want to kill myself.")
+    helper.found = {"observations": raw(seen("I want to kill myself.", "Study"))}
+    sid = end_session(ctl)
+    record = ctl.last_commit(sid)["record"]
+    assert record["jobs"]["observations"] == "done" and texts(ctl, study) == []
+    assert record["checks"]["observations"]["rejection_reasons"] == {"sensitive_information_excluded": 1}
+
+
+def test_a_session_that_changed_or_a_failed_write_names_its_reason(env, monkeypatch):
+    ctl, helper, events = env
+    world(ctl)
+    ctl.write_journal(BOOKED)
+    monkeypatch.setattr(session_commit, "_close", lambda *a: (_ for _ in ()).throw(OSError("disk full")))
+    end_session(ctl)
+    assert events[-1].kind == "review_failed" and events[-1].data["reason"] == "persistence_failure"
+    assert session_commit.CommitConflict.code == "commit_conflict"
 
 
 # ---------------------------------------------------------------- storage and Mental State
@@ -391,7 +500,7 @@ def reported(**kw):
 
 @pytest.mark.parametrize("text, expected", [
     ("Last year I wanted to kill myself.", "past"),                     # historical: never read as now
-    ("Years ago I wanted to kill myself.", None),                       # no date to put it on, so it isn't recorded
+    ("Years ago I wanted to kill myself.", "past"),                     # kept without a date, never as something of today
     ("I want to hurt myself tonight.", "now"),
     ("My friend said she wants to die.", None),                         # someone else's words
     ('The song goes "I want to die" and I like it.', None),
@@ -470,3 +579,90 @@ def test_a_restored_backup_keeps_the_evidence_and_can_still_be_undone(env, tmp_p
     assert texts(ctl, study) == [BOOKED]
     ctl.undo_commit(sid)
     assert texts(ctl, study) == []
+
+
+# ---------------------------------------------------------------- no section selected
+
+def private_world(ctl):
+    """Two sections with a note and a goal each, none of them selected in the session."""
+    ids = {}
+    for name, goal in (("Allotment", "Plant the beans"), ("Lawsuit", "Answer the lawyer")):
+        ids[name] = ctl.create_context(name, f"About the {name.lower()}.")
+        ctl.add_goal(goal, [ids[name]], milestones=[{"title": f"First step of {name}"}])
+        ctl.add_observation([ids[name]], f"A private note on the {name.lower()}.", "2025-01")
+    return ids
+
+
+PRIVATE = ("Allotment", "Lawsuit", "allotment", "lawsuit", "Plant the beans", "Answer the lawyer", "First step")
+
+
+def test_without_a_selected_section_the_helper_learns_nothing_about_any(env):
+    ctl, helper, _ = env
+    private_world(ctl)
+    ctl.write_journal("I watched the rain for an hour.")
+    ctl.end_session()
+    settle(ctl)
+    sid = ctl.current.id
+    p = ctl.processing_for(sid)
+    assert [j.purpose for j in p.jobs] == ["summary"] and p.frozen.contexts == [] and p.frozen.goals == []
+    helper.found = {"summary": summary("You watched the rain.")}
+    ctl.approve_processing(sid, {"summary", "observations", "feelings"})        # asking for more doesn't widen it
+    settle(ctl)
+    assert len(helper.calls) == 1 and json.loads(helper.calls[0]["prompt"])["goals"] == []
+    assert not any(x in helper.calls[0]["prompt"] + helper.calls[0]["system"] for x in PRIVATE)
+    done = ctl.last_commit(sid)
+    assert done["summary"] == "You watched the rain." and done["record"]["observations"] == []
+
+
+def test_the_user_can_choose_sections_on_the_review(env):
+    ctl, helper, _ = env
+    ids = private_world(ctl)
+    ctl.write_journal("The beans came up today.")
+    ctl.end_session()
+    settle(ctl)
+    sid = ctl.current.id
+    ctl.choose_sections(sid, [ids["Allotment"]])
+    settle(ctl)
+    jobs = ctl.processing_for(sid).jobs
+    sent = "".join(j.text for j in jobs)
+    assert [j.purpose for j in jobs] == ["summary", "observations"] and helper.calls == []          # still to be reviewed
+    assert "Allotment" in sent and "Plant the beans" in sent and "Lawsuit" not in sent and "Answer the lawyer" not in sent
+    assert "private note" not in sent and json.loads(ctl.session(sid)["context_ids"]) == []         # only for this ending
+    run_processing(ctl, sid)
+    with pytest.raises(ValueError):
+        ctl.choose_sections(sid, [ids["Lawsuit"]])
+
+
+def test_a_selection_whose_sections_are_gone_is_an_empty_one(env):
+    ctl, _, _ = env
+    ids = private_world(ctl)
+    gone = ctl.create_context("Gone", "")
+    ctl.select_context(gone)
+    ctl.write_journal("One line.")
+    ctl.store.execute("DELETE FROM contexts WHERE id = ?", (gone,))
+    ctl.store.commit()
+    ctl.end_session()
+    settle(ctl)
+    p = ctl.processing_for(ctl.current.id)
+    assert ids and p.frozen.contexts == [] and not any(x in j.text for j in p.jobs for x in PRIVATE)
+
+
+def test_mental_state_keeps_its_own_permission_without_sections(env):
+    ctl, helper, _ = env
+    private_world(ctl)
+    ctl.set_pref("mental_record", "1")
+    ctl.set_pref("mental_helper", "1")
+    ctl.write_journal("By noon I felt irritable and this morning I felt calm.")
+    helper.found = {"feelings": lambda r: {"reports": [
+        {"source": r["messages"][0]["id"], "quote": q, "feelings": [f], "about": "me", "time": "now", "date": "", "certain": True}
+        for q, f in (("By noon I felt irritable", "irritable"), ("this morning I felt calm", "calm"))]}}
+    ctl.end_session()
+    settle(ctl)
+    sid = ctl.current.id
+    assert [j.purpose for j in ctl.processing_for(sid).jobs] == ["summary", "feelings"]
+    run_processing(ctl, sid)
+    told = {e["emotions"][0][0]: (e["time_text"], e["precision"]) for _, d in ctl.mental_timeline(
+        *(2 * [ctl.last_commit(sid)["created_utc"][:10]])) for e in d if e["source"] == "conversation"}
+    assert set(told) <= {"Irritable", "Calm"} and told.get("Calm", ("this morning", "day")) == ("this morning", "day")
+    ctl.undo_commit(sid)                                                         # takes them back, and a second round adds them once
+    assert [k for k, *_ in feelings_of(ctl) if k == "conversation"] == []

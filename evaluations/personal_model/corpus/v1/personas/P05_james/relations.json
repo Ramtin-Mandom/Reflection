@@ -1,0 +1,28 @@
+{
+ "items": [
+  {
+   "key": "ia",
+   "category": "difficulty",
+   "title": "Fear of losing the job",
+   "contexts": [
+    "work"
+   ],
+   "observations": [
+    "w7",
+    "w13"
+   ]
+  },
+  {
+   "key": "ib",
+   "category": "strategy",
+   "title": "Fixed hours",
+   "contexts": [
+    "work"
+   ],
+   "observations": [
+    "w4"
+   ]
+  }
+ ],
+ "links": []
+}

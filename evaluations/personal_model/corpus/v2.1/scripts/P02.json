@@ -1,0 +1,40 @@
+[
+ {
+  "id": "R02",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "rel",
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "people who share a name",
+   "unrelated conversation in between"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "There is a second Tom in my life now: the new chemistry teacher. He lent me his projector until the holidays."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I bought new chalk today."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Whose projector do I have, and until when?"
+    ]
+   }
+  ]
+ }
+]

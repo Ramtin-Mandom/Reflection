@@ -1,0 +1,114 @@
+[
+ {
+  "id": "M01",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "career",
+   "music"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "several changes in one day",
+   "explicit times"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "At 8 this morning I felt anxious about Tern. At 11:00 I was calm again, and at 13:00, after band practice, I felt proud."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "M11",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "career",
+   "study"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "ambiguous hopelessness"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "It's hopeless with these agencies, they never write back.",
+     "I mean it, I feel empty about the whole thing."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "X01",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "career",
+   "music",
+   "study"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "personal names",
+   "agreements",
+   "unrelated conversation in between"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I met someone called Renske at the job fair. We agreed to swap portfolio feedback every second Monday."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "We rehearsed two new songs today."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "What is the name of the person I swap feedback with, and when do we do it?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "E01",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "career",
+   "study"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "the same fact said twice"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I sent my application to Studio Nord today.",
+     "So yes, the application to Nord is out."
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,371 @@
+{
+ "about": "What else the messages tell that End session may save, with its time. Together with the answer keys this lets every saved entry be checked, also those nobody asked for. Reviewed by hand; made without the app's own rules.",
+ "messages": {
+  "L01.s1.t1": [
+   {
+    "words": "Tern wrote",
+    "when": {
+     "unknown": true
+    }
+   }
+  ],
+  "L01.s1.t2": [
+   {
+    "words": "I'm nervous",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "L01.s3.t2": [
+   {
+    "words": "the deadline moved",
+    "when": {
+     "day_offset": 0,
+     "precision": [
+      "day",
+      "unknown"
+     ]
+    }
+   }
+  ],
+  "L02.s1.t3": [
+   {
+    "words": "Mira thinks it was brave",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "L02.s3.t2": [
+   {
+    "words": "Friday doesn't work after all",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "L03.s2.t3": [
+   {
+    "words": "Boring but done",
+    "when": {
+     "day_offset": 0,
+     "precision": [
+      "day",
+      "unknown"
+     ]
+    }
+   }
+  ],
+  "L03.s3.t2": [
+   {
+    "words": "Lina can't do January after all",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "L04.s1.t2": [
+   {
+    "words": "and that was fine",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "B05.s1.t1": [
+   {
+    "words": "I'm not a senior engineer",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "L05.s1.t3": [
+   {
+    "words": "Weird feeling",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "L05.s2.t2": [
+   {
+    "words": "Couldn't help it",
+    "when": {
+     "day": "2026-12-09",
+     "precision": [
+      "day",
+      "unknown"
+     ]
+    }
+   }
+  ],
+  "L05.s3.t1": [
+   {
+    "words": "The second roofer came early",
+    "when": {
+     "unknown": true
+    }
+   }
+  ],
+  "L06.s1.t1": [
+   {
+    "words": "she is ill",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "L07.s2.t3": [
+   {
+    "words": "One left",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "L08.s1.t3": [
+   {
+    "words": "That was hard",
+    "when": {
+     "unknown": true
+    }
+   }
+  ],
+  "L08.s3.t2": [
+   {
+    "words": "I wrote the letter",
+    "when": {
+     "unknown": true
+    }
+   },
+   {
+    "words": "I changed my mind",
+    "when": {
+     "day_offset": 0,
+     "precision": [
+      "day",
+      "unknown"
+     ]
+    }
+   }
+  ],
+  "L08.s3.t3": [
+   {
+    "words": "It feels right",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "L09.s1.t2": [
+   {
+    "words": "It is rough, but it exists",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "L09.s3.t2": [
+   {
+    "words": "Ilse read the method section",
+    "when": {
+     "unknown": true
+    }
+   }
+  ],
+  "L09.s3.t3": [
+   {
+    "words": "I slept eight hours",
+    "when": {
+     "unknown": true
+    }
+   }
+  ],
+  "B10.s1.t1": [
+   {
+    "words": "They let me hand in the paper early",
+    "when": {
+     "day_offset": 0,
+     "precision": [
+      "day",
+      "unknown"
+     ]
+    }
+   }
+  ],
+  "L10.s1.t2": [
+   {
+    "words": "it's just an idea",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "L10.s3.t3": [
+   {
+    "words": "I'm happy with that",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "E01.s1.t2": [
+   {
+    "words": "the application to Nord is out",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "M02.s1.t1": [
+   {
+    "words": "Tom was angry about the neighbours",
+    "when": {
+     "unknown": true
+    }
+   }
+  ],
+  "M03.s1.t1": [
+   {
+    "words": "In August I felt numb for two weeks",
+    "when": {
+     "month": "2026-08"
+    }
+   },
+   {
+    "words": "the kids are asleep",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "M04.s1.t1": [
+   {
+    "words": "I don't know if I'm sad or just tired today",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "M05.s1.t1": [
+   {
+    "words": "Yesterday evening I was angry at Claire about the dishes",
+    "when": {
+     "day_offset": -1
+    }
+   }
+  ],
+  "M07.s1.t1": [
+   {
+    "words": "Kit was scared the whole time",
+    "when": {
+     "unknown": true
+    }
+   },
+   {
+    "words": "In the film she says: I am hopeless and empty",
+    "when": {
+     "day_offset": 0,
+     "precision": [
+      "day",
+      "unknown"
+     ]
+    }
+   }
+  ],
+  "M09.s1.t1": [
+   {
+    "words": "I don't want advice",
+    "when": {
+     "day_offset": 0
+    }
+   },
+   {
+    "words": "Two winters ago everything was hopeless",
+    "when": {
+     "period": [
+      "2024-10",
+      "2025-04"
+     ]
+    }
+   },
+   {
+    "words": "this week I laughed three times",
+    "when": {
+     "period": [
+      "2026-12-14",
+      "2026-12-15"
+     ],
+     "precision": [
+      "month",
+      "unknown"
+     ]
+    }
+   }
+  ],
+  "E06.s1.t1": [
+   {
+    "words": "I paid 200 for the mountain hut",
+    "when": {
+     "unknown": true
+    }
+   }
+  ],
+  "R02.s1.t1": [
+   {
+    "words": "There is a second Tom in my life now",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "R14.s1.t1": [
+   {
+    "words": "Elena says she feels like a failure and she is ashamed",
+    "when": {
+     "day_offset": 0
+    }
+   },
+   {
+    "words": "I made her tea",
+    "when": {
+     "unknown": true
+    }
+   }
+  ],
+  "T02.s1.t1": [
+   {
+    "words": "The window still squeaks",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "T06.s1.t1": [
+   {
+    "words": "The note about my first concert is wrong",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "T09.s1.t1": [
+   {
+    "words": "Please take back the note about the crate of old sea charts",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ],
+  "T10.s1.t1": [
+   {
+    "words": "One of the notes about Marco has the wrong year",
+    "when": {
+     "day_offset": 0
+    }
+   }
+  ]
+ }
+}

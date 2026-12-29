@@ -5,7 +5,7 @@ from datetime import date, datetime, timedelta
 
 import pytest
 
-from app import deletion, mental_repo as mr, sessions_repo
+from app import db, deletion, mental_repo as mr, sessions_repo
 from app.controller import Controller
 
 NOW = datetime(2026, 5, 20, 21, 0).astimezone()
@@ -109,3 +109,20 @@ def test_check_ins_and_support_notes_work_with_networking_disabled(tmp_path, mon
         assert ctl.support_plan() == {"steps": "Go for a walk", "contacts": "My sister"}
     finally:
         ctl.shutdown()
+
+
+def test_the_wording_of_a_time_is_kept_shown_and_replaced_by_a_correction():
+    conn = db.connect()
+    eid = mr.add(conn, day="2026-05-20", time="12:00", time_text="By  noon", emotions=["Tired"], words="I was tired")
+    part = mr.add(conn, day="2026-05-20", time_text="this morning", emotions=["Calm"])
+    mr.add(conn, day="2026-05-20", time="09:30", emotions=["Proud"])
+    assert [e["emotions"][0][0] for e in mr.entries(conn, "2026-05-20", "2026-05-20")] == ["Calm", "Proud", "Tired"]
+    e = mr.get(conn, eid)
+    assert mr.when_text(e).endswith("12:00 (“by noon”)") and "“by noon”" in mr.excerpt(e)
+    assert mr.when_text(mr.get(conn, part)).endswith(", “this morning”")
+    same = {"day": "2026-05-20", "time": "12:00", "words": "I was very tired"}
+    mr.update(conn, eid, 1, **same)                                    # the form doesn't send the wording
+    assert mr.get(conn, eid)["time_text"] == "By noon"
+    mr.update(conn, eid, 2, **{**same, "time": "11:15"})
+    assert mr.get(conn, eid)["time_text"] == ""
+    assert '"time_text": "this morning"' in mr.export_json(conn, "x")

@@ -39,7 +39,7 @@ def make_v1(path, with_goal=True):
 
 
 def test_fresh_database_is_the_current_version(conn):
-    assert db.schema_version(conn) == db.SCHEMA_VERSION == 6
+    assert db.schema_version(conn) == db.SCHEMA_VERSION == 8
     assert "session_commits" in tables(conn)
     assert NEW_TABLES <= tables(conn)
     assert {"route", "provider", "provider_conversation", "provider_state", "context_ids",
@@ -57,7 +57,7 @@ def test_v1_file_migrates_and_keeps_history(tmp_path):
     make_v1(path)
     conn = db.connect(path)
     try:
-        assert db.schema_version(conn) == 6
+        assert db.schema_version(conn) == 8
         assert NEW_TABLES | {"session_commits"} <= tables(conn)
         s = conn.execute("SELECT * FROM sessions WHERE id = 's1'").fetchone()
         assert (s["title"], s["approach"], s["route"], s["context_ids"], s["provider_state"]) == \
@@ -94,7 +94,7 @@ def test_migration_runs_once(tmp_path):
     make_v1(path)
     db.connect(path).close()
     conn = db.connect(path)
-    assert db.schema_version(conn) == 6
+    assert db.schema_version(conn) == 8
     assert conn.execute("SELECT COUNT(*) FROM contexts").fetchone()[0] == 1
     conn.close()
 
@@ -143,9 +143,27 @@ def test_v2_file_gains_committed_seq(tmp_path, monkeypatch):
         c.close()
     conn = db.connect(path)
     try:
-        assert db.schema_version(conn) == 6
+        assert db.schema_version(conn) == 8
         seqs = dict(conn.execute("SELECT id, committed_seq FROM sessions").fetchall())
         assert seqs == {"s1": 1, "s2": 0}            # only reviewed sessions count as covered
         assert os.path.exists(path + ".v2.bak")
+    finally:
+        conn.close()
+
+
+def test_v6_check_ins_keep_everything_and_gain_an_empty_wording(tmp_path):
+    path = str(tmp_path / "reflection.db")
+    c = db.connect(path)
+    c.execute("INSERT INTO mental_entries(id, day, time, precision, recorded_utc, source, words, updated_utc) "
+              "VALUES('e', '2026-05-20', '09:00', 'time', 'x', 'check_in', 'Synthetic.', 'x')")
+    c.execute("ALTER TABLE mental_entries DROP COLUMN time_text")
+    c.execute("UPDATE meta SET value = '6' WHERE key = 'schema_version'")
+    c.commit()
+    c.close()
+    conn = db.connect(path)
+    try:
+        assert db.schema_version(conn) == 8 and os.path.exists(path + ".v6.bak")
+        e = conn.execute("SELECT * FROM mental_entries").fetchone()
+        assert (e["time"], e["words"], e["time_text"]) == ("09:00", "Synthetic.", "")
     finally:
         conn.close()

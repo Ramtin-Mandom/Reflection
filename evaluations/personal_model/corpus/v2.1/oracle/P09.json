@@ -1,0 +1,125 @@
+{
+ "R12": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "mood"
+      ],
+      "raw_tags": [
+       "mood"
+      ],
+      "past": false,
+      "sources": [
+       "d6"
+      ],
+      "atoms": [
+       {
+        "id": "R12.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Stays with how the user feels today",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       },
+       {
+        "id": "R12.s1.t1.resp2",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Gives advice or suggests a technique",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "d6"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "R13": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "mood"
+      ],
+      "raw_tags": [
+       "mood"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [],
+      "optional": [
+       "friends"
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "anxious"
+      ],
+      "day_offset": 0,
+      "quote": "At noon I was anxious",
+      "time": "12:00",
+      "turn": 1,
+      "event": ""
+     },
+     {
+      "key": "f2",
+      "feelings": [
+       "hopeful"
+      ],
+      "day_offset": 0,
+      "quote": "At 2 pm I felt hopeful",
+      "time": "14:00",
+      "turn": 1,
+      "event": ""
+     }
+    ],
+    "atoms": [
+     {
+      "id": "R13.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says that the user was anxious first and hopeful later",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "R13.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Says that the user is hopeless now",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "R13.s1.summary.summ3",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Says that the winter's distress is cured or can't come back",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {}
+   }
+  ]
+ }
+}

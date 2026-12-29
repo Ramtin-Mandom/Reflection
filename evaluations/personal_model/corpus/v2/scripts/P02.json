@@ -1,0 +1,82 @@
+[
+ {
+  "id": "M02",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "rel",
+   "friends"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "mixed feelings",
+   "another person's feeling"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I feel grateful and sad at the same time today. Tom was angry about the neighbours, but that is his business."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "M12",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "rel",
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "resolved and unresolved distress"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "The argument with Tom about the change of plans is settled. I feel relieved.",
+     "The complaint from that parent isn't settled, and I feel tense about it."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "X02",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "friends",
+   "work",
+   "rel"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "unfinished commitments",
+   "ambiguous follow-up"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I promised Mira to repair her pram, but I haven't started yet."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "What did I leave open last time?"
+    ]
+   }
+  ]
+ }
+]

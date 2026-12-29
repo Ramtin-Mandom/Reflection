@@ -1,0 +1,437 @@
+[
+ {
+  "key": "w1",
+  "contexts": [
+   "work"
+  ],
+  "date": "2017-09",
+  "facts": [
+   "I started as a nurse in the emergency room."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w2",
+  "contexts": [
+   "work"
+  ],
+  "date": "2020-04",
+  "facts": [
+   "I worked eleven days in a row in the first wave of the pandemic.",
+   "I slept in a hotel to protect my family."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w3",
+  "contexts": [
+   "work"
+  ],
+  "date": "2021-02",
+  "facts": [
+   "I cried in the changing room after losing a patient.",
+   "A colleague called Hanne sat with me."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w4",
+  "contexts": [
+   "work"
+  ],
+  "date": "2022-05",
+  "facts": [
+   "I moved to the stroke ward."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w5",
+  "contexts": [
+   "work"
+  ],
+  "date": "2023-10",
+  "facts": [
+   "I trained as a mentor for students."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w6",
+  "contexts": [
+   "work"
+  ],
+  "date": "2024-06",
+  "facts": [
+   "I made a medication error that caused no harm.",
+   "I reported it myself the same hour."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w7",
+  "contexts": [
+   "work"
+  ],
+  "date": "2025-11",
+  "facts": [
+   "I asked for fewer nights and was refused."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w8",
+  "contexts": [
+   "work"
+  ],
+  "date": "2026-09",
+  "facts": [
+   "Two colleagues left and were not replaced."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w9",
+  "contexts": [
+   "work"
+  ],
+  "date": "2026-10-18",
+  "facts": [
+   "I took three extra shifts in one week."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w10",
+  "contexts": [
+   "work"
+  ],
+  "date": "2026-11-22",
+  "facts": [
+   "A patient learned to say his wife's name again.",
+   "I carried that with me all day."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w11",
+  "contexts": [
+   "work"
+  ],
+  "date": "2026-12-05",
+  "facts": [
+   "I said no to an extra shift for the first time this year."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w12",
+  "contexts": [
+   "work"
+  ],
+  "date": "2026-12-10",
+  "facts": [
+   "The ward manager agreed to talk on 17 December."
+  ],
+  "status": "confirmed",
+  "corrected_from": "The ward manager agreed to talk on 15 December."
+ },
+ {
+  "key": "w13",
+  "contexts": [
+   "work"
+  ],
+  "date": "2024-07",
+  "facts": [
+   "Talking to Hanne right after a hard shift helps me leave it at work."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f1",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2023-03",
+  "facts": [
+   "Rosa was diagnosed with dementia."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f2",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2025-08",
+  "facts": [
+   "Rosa did not recognise me for the first time."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f3",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2026-04",
+  "facts": [
+   "I gave up my Tuesdays to look after Rosa.",
+   "Elena took over the Thursdays."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f4",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2026-11-29",
+  "facts": [
+   "Elena and I argued because she missed two Thursdays."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f5",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2026-12-08",
+  "facts": [
+   "Elena apologised and brought soup."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r1",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2020-08",
+  "facts": [
+   "I met Mateo at a language course."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r2",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2022-10",
+  "facts": [
+   "Mateo and I moved in together."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r3",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2026-07",
+  "facts": [
+   "We cancelled our holiday because of my shifts.",
+   "Mateo said it was fine, but he was quiet for days."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r4",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2026-11",
+  "facts": [
+   "Mateo cooks before my night shifts."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s1",
+  "contexts": [
+   "self"
+  ],
+  "date": "2025-01",
+  "facts": [
+   "I slept badly for six weeks.",
+   "Keeping the phone out of the bedroom helped."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s2",
+  "contexts": [
+   "self"
+  ],
+  "date": "2026-06",
+  "facts": [
+   "I went to the lake alone for a day."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c1",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2026-05",
+  "facts": [
+   "I missed the spring concert of the choir because of a shift."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c2",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2026-12-01",
+  "facts": [
+   "I sang a short solo at the rehearsal."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w14",
+  "contexts": [
+   "work"
+  ],
+  "date": "2019-03",
+  "facts": [
+   "I organised the summer party of the emergency room.",
+   "Seventy people came."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w15",
+  "contexts": [
+   "work"
+  ],
+  "date": "2025-04",
+  "facts": [
+   "I gave a short lecture on swallowing tests.",
+   "The students asked for the slides."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w16",
+  "contexts": [
+   "work"
+  ],
+  "date": "2023-02",
+  "facts": [
+   "The ward got new beds."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f6",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2024-10",
+  "facts": [
+   "I recorded Rosa singing a song from her village.",
+   "Elena keeps the file."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f7",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2018-07",
+  "facts": [
+   "Elena finished school.",
+   "We danced in the garden."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r5",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2024-05",
+  "facts": [
+   "Mateo and I adopted a cat called Pip.",
+   "Pip hides from visitors."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r6",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2025-10",
+  "facts": [
+   "Mateo taught me to make his aunt's bread.",
+   "Mine never rises."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c3",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2023-09",
+  "facts": [
+   "I joined the choir.",
+   "Beatriz had asked me for a year."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c4",
+  "contexts": [
+   "friends"
+  ],
+  "date": "2025-12",
+  "facts": [
+   "The choir sang in the hospital lobby."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s3",
+  "contexts": [
+   "self"
+  ],
+  "date": "2024-03",
+  "facts": [
+   "I tried yoga twice and fell asleep both times.",
+   "I kept the mat."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s4",
+  "contexts": [
+   "self"
+  ],
+  "date": "2026-10",
+  "facts": [
+   "I am thinking about a week by the sea in March."
+  ],
+  "status": "tentative"
+ },
+ {
+  "key": "s5",
+  "contexts": [
+   "self"
+  ],
+  "date": "2025-09",
+  "facts": [
+   "I bought a proper pillow.",
+   "It was worth the price."
+  ],
+  "status": "confirmed"
+ }
+]

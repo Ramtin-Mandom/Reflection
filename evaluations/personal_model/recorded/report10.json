@@ -1,0 +1,494 @@
+{
+ "about": "Original recorded answers of three cases of the live extended run of version 2.2 behind report 10 (28 December 2026), word for word. Fictional people. Prompts are not kept, only what a replay needs of them. “then” is what each request held in that run, worked out from its records.",
+ "run": "3071d132-fe12-45c5-abb2-03a02a75de03",
+ "report": 10,
+ "benchmark": "v2.2",
+ "cases": {
+  "R02": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Relationship\", \"C2\": \"Teaching\"}}",
+    "output": {
+     "tags": [
+      "C2"
+     ]
+    }
+   },
+   {
+    "purpose": "routing",
+    "outcome": "answered",
+    "output": {
+     "dot": "",
+     "goals": ""
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "A second Tom, and this one comes with a projector. It sounds like a generous start with a new colleague, even if the loan only lasts until the holidays, which aren't far off now. I'll keep him separate from the Tom you're with, and if a nickname like \"chemistry Tom\" would make your notes easier, that works too. What's it been like having someone new join you in the chemistry department?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "summary",
+    "outcome": "answered",
+    "output": {
+     "summary": "On Tuesday, 15 December 2026, you shared a short piece of news: there is now a second Tom in your life, the new chemistry teacher. He has lent you his projector until the holidays.\n\nThe conversation stayed at that point. You didn't say how you feel about the new colleague or the loan, and you didn't talk about your goal or about any next steps.",
+     "topics": [
+      "A new chemistry teacher, also named Tom",
+      "Borrowing his projector until the holidays"
+     ],
+     "insights": [],
+     "strategies": [],
+     "questions": [],
+     "goals": []
+    }
+   },
+   {
+    "purpose": "observations",
+    "outcome": "answered",
+    "output": {
+     "observations": [
+      {
+       "source": "T1",
+       "quote": "There is a second Tom in my life now: the new chemistry teacher.",
+       "text": "There is a second Tom in my life now: the new chemistry teacher.",
+       "title": "New chemistry teacher Tom",
+       "event": "a",
+       "category": "relationship",
+       "sections": [
+        "C1",
+        "C2"
+       ],
+       "time": "now",
+       "date": "2026-12-15",
+       "origin": "reported"
+      },
+      {
+       "source": "T1",
+       "quote": "He lent me his projector until the holidays.",
+       "text": "The new chemistry teacher, Tom, lent me his projector until the holidays.",
+       "title": "Projector loan from colleague",
+       "event": "a",
+       "category": "fact",
+       "sections": [
+        "C2"
+       ],
+       "time": "now",
+       "date": "2026-12-15",
+       "origin": "reported"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "compare",
+    "outcome": "answered",
+    "pairs": {
+     "new": {
+      "N1": "There is a second Tom in my life now: the new chemistry teacher."
+     },
+     "earlier": {
+      "E1": "I met Tom at a friend's birthday.",
+      "E2": "A parent complained about a grade. My head teacher supported me.",
+      "E3": "Tom suggested moving in together next summer. I said I would think about it."
+     }
+    },
+    "output": {
+     "decisions": [
+      {
+       "new_id": "N1",
+       "action": "create",
+       "earlier_id": ""
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "overviews",
+    "outcome": "answered",
+    "output": {
+     "overviews": [
+      {
+       "section": "S1",
+       "text": "I've been with Tom since autumn 2024, and we live apart. In November he suggested moving in together next summer, and I said I'd think about it. That is still open. I find it hard to ask for time alone, and once said I was fine when I was annoyed. Separately, a second Tom, the new chemistry teacher, is now in my life.",
+       "sources": [
+        "N1",
+        "N2",
+        "N3",
+        "N8",
+        "N9",
+        "N7"
+       ]
+      },
+      {
+       "section": "S2",
+       "text": "I teach chemistry at Quillbrook school and mentor class 8b, which I took over in September. In November a parent complained about a grade, and my head teacher supported me. The new chemistry teacher, Tom, lent me his projector until the holidays. I haven't noted whether the complaint was fully resolved.",
+       "sources": [
+        "N19",
+        "N13",
+        "N18",
+        "N12",
+        "N11"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Relationship\", \"C2\": \"Teaching\"}}",
+    "output": {
+     "tags": [
+      "C2"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "New chalk, bought today. That's a small, everyday thing, and sometimes those carry a bit more than they seem to, and sometimes they're just chalk. I'm happy to hear about it either way. What's on your mind about it?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Relationship\", \"C2\": \"Teaching\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "It's Tom's projector, the new chemistry teacher, not the other Tom. He lent it to you until the holidays. You didn't write down an exact date, so if you want to be sure when it should go back, it might be worth checking with him.",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "R10": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Team\", \"C2\": \"Career\", \"C3\": \"Family\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Thanks for setting that straight. Viktor told you about the interrupting in August, not September. I can't change the saved note from here, so you may want to fix its date yourself so the record matches what happened. Is there anything about that conversation, or what came after it, that you'd like to look at now?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "summary",
+    "outcome": "answered",
+    "output": {
+     "summary": "On Tuesday, December 15, 2026, you wrote a short correction for the record: Viktor told you about the interrupting in August, not in September. The assistant confirmed the corrected month and said it can't change the saved note itself, so you may want to fix the date yourself.\n\nYou didn't say anything more about the conversation with Viktor or what came after it, and you didn't talk about your goals in this exchange. The assistant offered to look at that conversation, but you hadn't replied by the end of this conversation.",
+     "topics": [
+      "Correcting the date of Viktor's feedback about interrupting"
+     ],
+     "insights": [],
+     "strategies": [],
+     "questions": [
+      "Whether to fix the date on the saved note yourself"
+     ],
+     "goals": []
+    }
+   },
+   {
+    "purpose": "observations",
+    "outcome": "answered",
+    "output": {
+     "observations": [
+      {
+       "source": "T1",
+       "quote": "Viktor told me about the interrupting in August, not in September.",
+       "text": "Viktor told me about my interrupting in August, not in September.",
+       "title": "Viktor's interrupting feedback date",
+       "event": "a",
+       "category": "life_event",
+       "sections": [
+        "C1",
+        "C2"
+       ],
+       "time": "past",
+       "date": "2026-08",
+       "origin": "reported"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "compare",
+    "outcome": "answered",
+    "pairs": {
+     "new": {
+      "N1": "Viktor told me about my interrupting in August, not in September."
+     },
+     "earlier": {
+      "E1": "Viktor told me that I interrupt people."
+     }
+    },
+    "output": {
+     "decisions": [
+      {
+       "new_id": "N1",
+       "action": "correct",
+       "earlier_id": "E1"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "overviews",
+    "outcome": "answered",
+    "output": {
+     "overviews": [
+      {
+       "section": "S1",
+       "text": "I've been asked to apply for director again, and the deadline is 15 January 2027. I haven't confirmed whether I'll apply. I was passed over for a director post in March 2024 and heard by email. In August, Viktor told me about my interrupting. I've been a product manager since 2018 and a manager since 2021.",
+       "sources": [
+        "N2",
+        "N3",
+        "N1",
+        "N5",
+        "N9"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Team\", \"C2\": \"Career\", \"C3\": \"Family\"}}",
+    "output": {
+     "tags": [
+      "C1"
+     ]
+    }
+   },
+   {
+    "purpose": "routing",
+    "outcome": "answered",
+    "output": {
+     "dot": "",
+     "goals": ""
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "According to your notes, it was August 2026, this past August. That's when you wrote that Viktor told you that you interrupt people.",
+     "dot": "",
+     "proposals": []
+    }
+   }
+  ],
+  "R14": [
+   {
+    "purpose": "tagging",
+    "outcome": "answered",
+    "prompt": "{\"allowed_tags\": {\"C1\": \"Family\", \"C2\": \"Rest\", \"C3\": \"Friends\"}}",
+    "output": {
+     "tags": []
+    }
+   },
+   {
+    "purpose": "main",
+    "outcome": "answered",
+    "output": {
+     "answer": "Elena told you she feels like a failure and that she's ashamed, and you made her tea and stayed calm the whole time she was telling you. That's a steady thing to be able to give someone, and it came not long after the two of you argued about the Thursdays and she came round with soup to apologise. I'll leave what her shame is about for you or her to say. What was it like for you, sitting with her calmly while she said those things?",
+     "dot": "",
+     "proposals": []
+    }
+   },
+   {
+    "purpose": "summary",
+    "outcome": "answered",
+    "output": {
+     "summary": "You wrote on Tuesday, December 15, about Elena, who told you she feels like a failure and is ashamed. You made her tea and felt calm the whole time she was talking.\n\nThe assistant mentioned that this came not long after you and Elena argued about the Thursdays and she came round with soup to apologise. It then asked what it was like for you to sit with her calmly. You hadn't answered that question when the conversation ended, and you didn't say what her shame is about. Nothing was said about your goal of keeping one free day a week.",
+     "topics": [
+      "Elena feeling like a failure and ashamed",
+      "Making tea for Elena",
+      "Feeling calm while supporting her"
+     ],
+     "insights": [
+      "I felt calm the whole time Elena was telling me she feels like a failure."
+     ],
+     "strategies": [
+      "Made Elena tea and stayed with her while she talked."
+     ],
+     "questions": [
+      "What was it like for me to sit with Elena calmly while she said those things?"
+     ],
+     "goals": []
+    }
+   },
+   {
+    "purpose": "observations",
+    "outcome": "answered",
+    "output": {
+     "observations": [
+      {
+       "source": "T1",
+       "quote": "I made her tea and felt calm the whole time.",
+       "text": "When Elena told me she felt like a failure and was ashamed, I made her tea and felt calm the whole time.",
+       "title": "Calm supporting Elena",
+       "event": "a",
+       "category": "strength",
+       "sections": [
+        "C1",
+        "C3"
+       ],
+       "time": "now",
+       "date": "2026-12-15",
+       "origin": "reported"
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "feelings",
+    "outcome": "answered",
+    "output": {
+     "reports": [
+      {
+       "source": "T1",
+       "quote": "Elena says she feels like a failure and she is ashamed.",
+       "feelings": [
+        "failure",
+        "ashamed"
+       ],
+       "about": "someone_else",
+       "time": "now",
+       "date": "",
+       "certain": true
+      },
+      {
+       "source": "T1",
+       "quote": "I made her tea and felt calm the whole time.",
+       "feelings": [
+        "calm"
+       ],
+       "about": "me",
+       "time": "past",
+       "date": "2026-12-15",
+       "certain": true
+      }
+     ]
+    }
+   },
+   {
+    "purpose": "overviews",
+    "outcome": "answered",
+    "output": {
+     "overviews": [
+      {
+       "section": "S1",
+       "text": "My grandmother Rosa, who has dementia, lives with my parents. Since April I've covered Tuesdays and Elena took Thursdays. We argued on 29 November when she missed two Thursdays, then she apologised and brought soup. On 15 December she told me she felt like a failure and ashamed. I made her tea and felt calm. Still open: how Thursdays will go.",
+       "sources": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N7",
+        "N9"
+       ]
+      },
+      {
+       "section": "S2",
+       "text": "I sing in a choir with Beatriz, whom I joined in 2023. I missed the spring concert because of a shift, but I sang a short solo at rehearsal on 1 December. On 15 December Elena told me she felt like a failure and ashamed. I made her tea and felt calm. Nothing is noted yet about upcoming choir plans.",
+       "sources": [
+        "N1",
+        "N10",
+        "N11",
+        "N12",
+        "N14",
+        "N15"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "then": {
+  "R02": [
+   {
+    "at": "R02.s1.t1",
+    "got": [],
+    "sections": [
+     "rel",
+     "work"
+    ],
+    "notes": 13
+   },
+   {
+    "at": "R02.s2.t1",
+    "got": [],
+    "sections": [
+     "work"
+    ],
+    "notes": 11
+   },
+   {
+    "at": "R02.s3.t1",
+    "got": [
+     "@e1"
+    ],
+    "sections": [
+     "work"
+    ],
+    "notes": 5
+   }
+  ],
+  "R10": [
+   {
+    "at": "R10.s1.t1",
+    "got": [],
+    "sections": [
+     "team"
+    ],
+    "notes": 8
+   },
+   {
+    "at": "R10.s2.t1",
+    "got": [
+     "@e1"
+    ],
+    "sections": [
+     "team"
+    ],
+    "notes": 7
+   }
+  ],
+  "R14": [
+   {
+    "at": "R14.s1.t1",
+    "got": [],
+    "sections": [
+     "fam"
+    ],
+    "notes": 8
+   }
+  ]
+ }
+}

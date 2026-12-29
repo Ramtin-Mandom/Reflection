@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from app import yapping
+from app import clock, yapping
 from app.controller import Controller
 from app.domain import Depth, SessionSettings
 from fakes import MAIN, FakeProvider, Helper, adapters, say, settle, use_agents
@@ -126,7 +126,7 @@ def test_a_yapping_request_is_reviewed_once_and_reads_like_a_chat_message(env):
     settle(ctl)
     sid = ctl.current.id
     call = main.calls[-1]
-    assert call["system"] == yapping.instructions(SessionSettings(style="debate"), web=True)   # layout and style only
+    assert call["system"] == yapping.instructions(SessionSettings(style="debate"), web=True, today=clock.reference())   # layout, style and the date
     turns = ctl.turns(sid)
     assert [t["role"] for t in turns] == ["user", "assistant"] and turns[0]["route"] == "remote"
     assert turns[1]["text"].startswith("Caesar broke") and ctl.session_provider_id() == MAIN

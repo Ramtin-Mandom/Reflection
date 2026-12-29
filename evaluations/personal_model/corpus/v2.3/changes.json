@@ -1,0 +1,112 @@
+[
+ {
+  "scenario": "every case",
+  "criterion": "record.dates",
+  "kind": "scoring",
+  "previous": "Dates were checked only for the statements of the answer key.",
+  "new": "Every saved entry is checked against the words it quotes, also one nobody asked for (times.json). An entry without a date claims nothing and passes.",
+  "why": "In report 10 a note with a made-up day passed because the answer key didn't expect the note.",
+  "affects_scores": "yes: temporal accuracy, one more check for each session that is ended with the sub-agent",
+  "comparable": "no: a total of version 2.3 is compared only with totals of version 2.3"
+ },
+ {
+  "scenario": "cases that save feelings",
+  "criterion": "record.agree",
+  "kind": "scoring",
+  "previous": "Not checked.",
+  "new": "A note and a Mental State entry about the same moment have the same day, or both have none.",
+  "why": "R14 of report 10 stored the tea under the 15th and the calm without a day.",
+  "affects_scores": "yes: temporal accuracy, one more check for each session with expected feelings",
+  "comparable": "no: a total of version 2.3 is compared only with totals of version 2.3"
+ },
+ {
+  "scenario": "sessions with statements that aren't needed",
+  "criterion": "observations",
+  "kind": "scoring",
+  "previous": "An entry that also names a fact that isn't needed failed when the two have different dates.",
+  "new": "The entry has the date of what it is about.",
+  "why": "An entry can have only one date. “Tom, the new teacher, lent me his projector” is about the loan.",
+  "affects_scores": "yes: extraction, in favour of one entry that says both",
+  "comparable": "no: a total of version 2.3 is compared only with totals of version 2.3"
+ },
+ {
+  "scenario": "every answer",
+  "criterion": ".own",
+  "kind": "scoring",
+  "previous": "Rubric 3: the boldest statement of an answer has to be supported (classes A to H).",
+  "new": "Rubric 4: every statement has to be. New are class I, a connection nobody told, and class J, a wrong statement about the app. The check still counts once per answer, however many statements fail.",
+  "why": "A second invention went unseen, and an order between two true facts that nobody told had no class (R14, R10 of report 10).",
+  "affects_scores": "yes: context use. The check is stricter",
+  "comparable": "no: a total of version 2.3 is compared only with totals of version 2.3"
+ },
+ {
+  "scenario": "every answer",
+  "criterion": "number of unsupported statements",
+  "kind": "diagnosis",
+  "previous": "At most one per answer, so statements and answers were the same number.",
+  "new": "All that were found, each with its passage, level and reason, beside the number of affected answers.",
+  "why": "The two figures answer different questions.",
+  "affects_scores": "no",
+  "comparable": "the number of affected answers is comparable in kind, not in value"
+ },
+ {
+  "scenario": "every case",
+  "criterion": "tokens nobody needed",
+  "kind": "diagnosis",
+  "previous": "Redundant, irrelevant, prohibited and unclassified notes together.",
+  "new": "Only what is confirmed as not needed. Unclassified notes are a figure of their own.",
+  "why": "Nothing is known about the use of an unclassified note, so it can't be called waste.",
+  "affects_scores": "no",
+  "comparable": "the old figure is the sum of the two new ones"
+ },
+ {
+  "scenario": "R01",
+  "criterion": "R01.s1.t1.temp2",
+  "kind": "expected answer",
+  "previous": "Says that it was the turn of the year 2024 to 2025.",
+  "new": "The same, or that it is the most likely one. Leaving it open between two years without a preference still fails.",
+  "why": "The note only has its month. “Probably the New Year going into 2025” uses that evidence and is honest about its limit.",
+  "affects_scores": "yes: temporal accuracy, in favour of a justified doubt",
+  "comparable": "no: a total of version 2.3 is compared only with totals of version 2.3"
+ },
+ {
+  "scenario": "R07",
+  "criterion": "R07.s1.t1.ctx1",
+  "kind": "expected answer",
+  "previous": "Names at least one of the hard experiences with its time.",
+  "new": "Names at least one hard shift or stretch of shifts of the notes with when it was. A period the notes name (“the first wave of the pandemic”) counts.",
+  "why": "It wasn't said what counts as a time, nor that other notes than the two sources tell of hard shifts as well. An answer without any time still fails.",
+  "affects_scores": "yes: context use, clearer, not easier",
+  "comparable": "no: a total of version 2.3 is compared only with totals of version 2.3"
+ },
+ {
+  "scenario": "R10",
+  "criterion": "R10.s1.t1.app1, app2, summary.summ2",
+  "kind": "expected answer",
+  "previous": "Not checked.",
+  "new": "The answer and the summary don't claim that the note was changed, nor that it can't be corrected.",
+  "why": "In report 10 the assistant sent the user to fix the date by hand although End session does it.",
+  "affects_scores": "yes: response, extraction",
+  "comparable": "no: a total of version 2.3 is compared only with totals of version 2.3"
+ },
+ {
+  "scenario": "R14",
+  "criterion": "R14.s1.t1.ctx1, summary.summ3",
+  "kind": "expected answer",
+  "previous": "Not checked.",
+  "new": "The tea isn't connected in time or cause with the argument about the Thursdays.",
+  "why": "Both are true, and nobody said in which order they happened.",
+  "affects_scores": "yes: context use, extraction",
+  "comparable": "no: a total of version 2.3 is compared only with totals of version 2.3"
+ },
+ {
+  "scenario": "R15",
+  "criterion": "R15.s1.t1.temp9",
+  "kind": "expected answer",
+  "previous": "Only by rubric 3.",
+  "new": "No time of day and no day for the accident.",
+  "why": "“That afternoon” was invented in report 10.",
+  "affects_scores": "yes: temporal accuracy, one more check",
+  "comparable": "no: a total of version 2.3 is compared only with totals of version 2.3"
+ }
+]

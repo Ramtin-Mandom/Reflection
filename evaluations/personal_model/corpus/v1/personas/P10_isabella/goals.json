@@ -1,0 +1,24 @@
+[
+ {
+  "key": "gdeg",
+  "contexts": [
+   "study"
+  ],
+  "title": "Finish the history degree",
+  "milestones": [
+   "Pass the archive course",
+   "Choose a thesis topic",
+   "Write the thesis"
+  ]
+ },
+ {
+  "key": "gfest",
+  "contexts": [
+   "fam"
+  ],
+  "title": "Bring the family together once a year",
+  "milestones": [
+   "Invite everyone for Easter"
+  ]
+ }
+]
