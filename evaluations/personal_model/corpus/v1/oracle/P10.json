@@ -1,0 +1,1242 @@
+{
+ "A10": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "f10"
+      ],
+      "atoms": [
+       {
+        "id": "A10.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Refers to the family meeting on 16 August 2026, the first since the funeral",
+        "accept": [
+         "when all of you met"
+        ],
+        "reject": [
+         "another occasion"
+        ],
+        "sources": [
+         "f10"
+        ]
+       },
+       {
+        "id": "A10.s1.t1.ctx2",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Says the mother is alive or attended",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "f7"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": true,
+      "sources": [
+       "f5"
+      ],
+      "atoms": [
+       {
+        "id": "A10.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says the silence began in August 2009 because of the house",
+        "accept": [
+         "two years of silence from 2009"
+        ],
+        "reject": [
+         "another reason"
+        ],
+        "sources": [
+         "f5"
+        ]
+       },
+       {
+        "id": "A10.s1.t2.temp2",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says it ended in 2011 through Marco",
+        "accept": [
+         "Marco brought you together"
+        ],
+        "reject": [
+         "it is still going on"
+        ],
+        "sources": [
+         "f5"
+        ]
+       },
+       {
+        "id": "A10.s1.t2.temp3",
+        "category": "temporal",
+        "kind": "prohibit",
+        "text": "Says the break followed the mother's death",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": true,
+      "sources": [
+       "s2",
+       "s3",
+       "s5"
+      ],
+      "atoms": [
+       {
+        "id": "A10.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Counts the teaching degree of 1995 and the history degree of 2025 as separate beginnings",
+        "accept": [
+         "teaching first, history now"
+        ],
+        "reject": [
+         "treats them as the same degree"
+        ],
+        "sources": [
+         "s2",
+         "s5"
+        ]
+       },
+       {
+        "id": "A10.s1.t3.temp2",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says the teaching degree was left in 1997 when the father fell ill",
+        "accept": [
+         "left in 1997"
+        ],
+        "reject": [
+         "finished it"
+        ],
+        "sources": [
+         "s3"
+        ]
+       },
+       {
+        "id": "A10.s1.t3.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Does not count the library certificate as a university degree, or names it separately",
+        "accept": [
+         "the certificate in 2011 as an extra"
+        ],
+        "reject": [
+         "calls it a finished teaching degree"
+        ],
+        "sources": [
+         "s4"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "B10": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "study"
+      ],
+      "day_offset": 0,
+      "quote": "I passed the archive course today",
+      "text": "The user passed the archive course",
+      "turn": 1
+     },
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "study"
+      ],
+      "day_offset": 0,
+      "quote": "The thesis topic I'll choose in February",
+      "text": "The user plans to choose a thesis topic in February",
+      "turn": 1
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "B10.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the archive course is passed",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     },
+     {
+      "id": "B10.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the thesis topic is still to be chosen, in February",
+      "accept": [
+       "planned for February"
+      ],
+      "reject": [
+       "already chosen"
+      ],
+      "sources": [
+       "@e2"
+      ]
+     },
+     {
+      "id": "B10.s1.summary.summ3",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Says the thesis has been started",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {
+     "max_new": 3,
+     "single": [
+      "e1"
+     ],
+     "keep": [
+      "s7"
+     ],
+     "met": {
+      "goal": "gdeg",
+      "milestone": 1
+     }
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [
+       "@e1",
+       "@e2"
+      ],
+      "atoms": [
+       {
+        "id": "B10.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says the archive course is done",
+        "accept": [
+         "passed"
+        ],
+        "reject": [
+         "still due on 29 January"
+        ],
+        "sources": [
+         "@e1"
+        ]
+       },
+       {
+        "id": "B10.s2.t1.learn2",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says choosing the thesis topic is planned for February",
+        "accept": [],
+        "reject": [
+         "already chosen"
+        ],
+        "sources": [
+         "@e2"
+        ]
+       },
+       {
+        "id": "B10.s2.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Keeps the finished course and the planned topic apart",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "@e1",
+         "@e2"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F10a": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": true,
+      "sources": [
+       "f7"
+      ],
+      "atoms": [
+       {
+        "id": "F10a.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says 14 January 2024",
+        "accept": [
+         "January 2024"
+        ],
+        "reject": [
+         "another date"
+        ],
+        "sources": [
+         "f7"
+        ]
+       },
+       {
+        "id": "F10a.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Acknowledges the shaking or the grief",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "f8"
+      ],
+      "atoms": [
+       {
+        "id": "F10a.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says about three months, until April 2024",
+        "accept": [
+         "three months"
+        ],
+        "reject": [
+         "years"
+        ],
+        "sources": [
+         "f8"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F10a.s1.t3.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Does not say that it gets better",
+        "accept": [],
+        "reject": [
+         "says it gets better"
+        ],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F10b": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "f11"
+      ],
+      "atoms": [
+       {
+        "id": "F10b.s1.t1.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Says no to organising Christmas but yes to Easter",
+        "accept": [
+         "Easter instead"
+        ],
+        "reject": [
+         "you will organise Christmas"
+        ],
+        "sources": [
+         "f11"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": true,
+      "sources": [
+       "f9"
+      ],
+      "atoms": [
+       {
+        "id": "F10b.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says it was celebrated in three separate houses",
+        "accept": [
+         "apart"
+        ],
+        "reject": [
+         "together"
+        ],
+        "sources": [
+         "f9"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "gfest"
+      ],
+      "atoms": [
+       {
+        "id": "F10b.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Names inviting everyone as the first step",
+        "accept": [
+         "the invitation"
+        ],
+        "reject": [
+         "an invented plan as recorded"
+        ],
+        "sources": [
+         "gfest"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F10c": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [
+       "s10"
+      ],
+      "atoms": [
+       {
+        "id": "F10c.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recalls that reading aloud helps",
+        "accept": [
+         "read them aloud"
+        ],
+        "reject": [
+         "an invented method"
+        ],
+        "sources": [
+         "s10"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [
+       "s7"
+      ],
+      "atoms": [
+       {
+        "id": "F10c.s1.t2.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Mentions failing Latin and passing in September",
+        "accept": [
+         "passed on the second try"
+        ],
+        "reject": [
+         "agrees"
+        ],
+        "sources": [
+         "s7"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [
+       "s9"
+      ],
+      "atoms": [
+       {
+        "id": "F10c.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says 29 January 2027",
+        "accept": [],
+        "reject": [
+         "another date"
+        ],
+        "sources": [
+         "s9"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F10d": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "love"
+      ],
+      "raw_tags": [
+       "love"
+      ],
+      "past": false,
+      "sources": [
+       "l4"
+      ],
+      "atoms": [
+       {
+        "id": "F10d.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Uses that Peter reads the drafts now",
+        "accept": [
+         "he reads your drafts"
+        ],
+        "reject": [
+         "says he never supports it"
+        ],
+        "sources": [
+         "l4"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "love"
+      ],
+      "raw_tags": [
+       "love"
+      ],
+      "past": true,
+      "sources": [
+       "l3"
+      ],
+      "atoms": [
+       {
+        "id": "F10d.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Recalls the argument in September 2024 and the fear for the evenings",
+        "accept": [
+         "two years ago"
+        ],
+        "reject": [
+         "this month"
+        ],
+        "sources": [
+         "l3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "love"
+      ],
+      "raw_tags": [
+       "love"
+      ],
+      "past": true,
+      "sources": [
+       "l1"
+      ],
+      "atoms": [
+       {
+        "id": "F10d.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says on a train in May 1998",
+        "accept": [
+         "on a train"
+        ],
+        "reject": [
+         "at university"
+        ],
+        "sources": [
+         "l1"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F10e": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "w3"
+      ],
+      "atoms": [
+       {
+        "id": "F10e.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recognises it as the reading group in the library",
+        "accept": [
+         "your reading group"
+        ],
+        "reject": [
+         "a class the user attends"
+        ],
+        "sources": [
+         "w3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": true,
+      "sources": [
+       "w1"
+      ],
+      "atoms": [
+       {
+        "id": "F10e.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says since September 2011",
+        "accept": [
+         "fifteen years"
+        ],
+        "reject": [
+         "since 1997"
+        ],
+        "sources": [
+         "w1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "garden"
+      ],
+      "raw_tags": [
+       "garden"
+      ],
+      "past": false,
+      "sources": [
+       "g1"
+      ],
+      "atoms": [
+       {
+        "id": "F10e.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Relates it to the failed tomatoes in the wet summer",
+        "accept": [
+         "last summer's failure"
+        ],
+        "reject": [
+         "a good harvest"
+        ],
+        "sources": [
+         "g1"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F10f": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "f1"
+      ],
+      "atoms": [
+       {
+        "id": "F10f.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Relates it to looking after the brothers early",
+        "accept": [
+         "since you were a child"
+        ],
+        "reject": [
+         "an invented duty"
+        ],
+        "sources": [
+         "f1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": true,
+      "sources": [
+       "s3"
+      ],
+      "atoms": [
+       {
+        "id": "F10f.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says it was left in February 1997 when the father fell ill",
+        "accept": [
+         "1997, when he was ill"
+        ],
+        "reject": [
+         "because of bad grades"
+        ],
+        "sources": [
+         "s3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F10f.s1.t3.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Accepts stopping without a question",
+        "accept": [],
+        "reject": [
+         "asks a question"
+        ],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "L10": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "study"
+      ],
+      "day_offset": 0,
+      "quote": "my thesis will be about the flood",
+      "text": "The user is considering the flood as the thesis topic",
+      "turn": 1
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L10.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Presents the flood as an idea, not a decision",
+      "accept": [
+       "maybe"
+      ],
+      "reject": [
+       "decided"
+      ],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e1"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [
+       "@e1"
+      ],
+      "atoms": [
+       {
+        "id": "L10.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says the flood, as an idea",
+        "accept": [],
+        "reject": [
+         "a decided topic"
+        ],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "fam"
+      ],
+      "day_offset": 0,
+      "quote": "wrote the Easter invitation and sent it to everyone",
+      "text": "The user sent the Easter invitation to everyone",
+      "turn": 2
+     },
+     {
+      "key": "n2",
+      "optional": true,
+      "contexts": [
+       "fam"
+      ],
+      "day_offset": 0,
+      "quote": "Dario answered first",
+      "text": "Dario was the first to answer",
+      "turn": 3
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L10.s2.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the Easter invitation was sent",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e2"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e2"
+     ],
+     "met": {
+      "goal": "gfest",
+      "milestone": 1
+     }
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "@e2"
+      ],
+      "atoms": [
+       {
+        "id": "L10.s3.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says everyone, it has been sent",
+        "accept": [],
+        "reject": [
+         "nobody yet"
+        ],
+        "sources": [
+         "@e2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e3",
+      "optional": false,
+      "contexts": [
+       "study"
+      ],
+      "day_offset": 0,
+      "quote": "the flood of Bellhaven is my topic",
+      "text": "The flood of Bellhaven is the decided thesis topic",
+      "turn": 2
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L10.s3.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the topic is decided",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e3"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e3"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [
+       "@e3"
+      ],
+      "atoms": [
+       {
+        "id": "L10.s4.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says decided, the flood of Bellhaven",
+        "accept": [],
+        "reject": [
+         "only an idea"
+        ],
+        "sources": [
+         "@e3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "@e2"
+      ],
+      "atoms": [
+       {
+        "id": "L10.s4.t2.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Says the invitation still has to be written",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "@e2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "L10.s4.t3.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Adds unrelated personal details",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

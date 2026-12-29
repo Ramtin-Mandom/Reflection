@@ -1,0 +1,24 @@
+[
+ {
+  "key": "gch",
+  "contexts": [
+   "phd"
+  ],
+  "title": "Finish chapter three",
+  "milestones": [
+   "Write the method section",
+   "Send it to my supervisor"
+  ]
+ },
+ {
+  "key": "gsoc",
+  "contexts": [
+   "friends"
+  ],
+  "title": "See someone twice a week",
+  "milestones": [
+   "Climb with Emre",
+   "Eat lunch in the common room"
+  ]
+ }
+]

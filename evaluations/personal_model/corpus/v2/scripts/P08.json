@@ -1,0 +1,118 @@
+[
+ {
+  "id": "M08",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "team",
+   "career"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "denied sharing"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "What did my check-in say about the evening when I took over the release?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "M18",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "team",
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "several changes in one day",
+   "unknown times"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Yesterday I was irritated at first, then proud of the team, and exhausted in the end."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "X08",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "team",
+   "fam",
+   "health"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "agreements",
+   "return after several unrelated conversations"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Viktor and I agreed that criticism is only given in private, never in the meeting."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Mila built a tower out of books."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "My back is stiff from sitting."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "What was the rule about criticism?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "E05",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "team",
+   "career"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "two facts of one decision"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I decided today: Viktor leads the planning from now on, and Ana writes the minutes."
+    ]
+   }
+  ]
+ }
+]

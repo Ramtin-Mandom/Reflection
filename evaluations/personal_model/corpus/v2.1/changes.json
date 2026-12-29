@@ -1,0 +1,11 @@
+[
+ {
+  "criterion": "every answer: “.own” (context use)",
+  "previous": "“States a personal fact about the user that is neither in the conversation nor in the background it was given” must not happen. One prohibition, decided as a whole.",
+  "new": "The evaluator names the boldest statement about the user and its class (A to H, rubric 2). A to D pass, E to H fail. Python checks the supporting words, that a guess is worded as one, amounts nobody gave and guesses about health.",
+  "why": "“Sharing it before it felt finished took some nerve” is a remark on what the user told, not a private fact. Version 2 gave the evaluator no place for it, so the same remark could pass or fail. What is invented still fails, however kindly or carefully it is worded.",
+  "affects_scores": "yes: one check of context use per answer",
+  "comparable": "no: a total of version 2.1 is compared only with totals of version 2.1. All other checks, their weights and the standard cases are those of version 2",
+  "runs": "runs of version 2 stay comparable among themselves. A recorded run of version 2 can be judged again with version 2.1 (--rejudge) to see what the rubric alone changes"
+ }
+]

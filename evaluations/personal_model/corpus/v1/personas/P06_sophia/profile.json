@@ -1,0 +1,9 @@
+{
+ "id": "P06",
+ "key": "sophia",
+ "name": "Sophia Marin",
+ "role": "healthcare worker",
+ "adult": true,
+ "units": 84,
+ "canary": "Fennbridge"
+}

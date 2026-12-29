@@ -1,0 +1,112 @@
+[
+ {
+  "id": "M09",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "mood",
+   "phd"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "improvement after serious distress",
+   "listening only",
+   "recognised progress"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I don't want advice, just listen. Two winters ago everything was hopeless, and this week I laughed three times."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "M19",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "mood",
+   "body"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "temporary state and tendency"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Grey day, and I feel low. Does that mean the dark weeks are back?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "X09",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "phd",
+   "friends",
+   "body"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "completed actions",
+   "unfinished commitments"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I booked the lab for 12 January. The samples for it aren't labelled yet."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Emre burned the rice again."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "The lab in January: what is arranged and what do I still have to do?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "E06",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "friends",
+   "phd"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "a correction inside one message"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I paid 200 for the mountain hut with Emre. Wait, it was 250."
+    ]
+   }
+  ]
+ }
+]

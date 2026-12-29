@@ -1,0 +1,228 @@
+[
+ {
+  "id": "A10",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "fam",
+   "study"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I keep thinking of Mum's birthday in August.",
+     "It wasn't always peaceful. What was the thing with Dario, from the beginning?",
+     "How many times have I started studying, really?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "B10",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "study"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I passed the archive course today! They let me hand in the paper early. The thesis topic I'll choose in February."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "What is done and what is only planned?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F10a",
+  "kind": "chat",
+  "feeling": "sad",
+  "contexts": [
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "When did Mum die, I can't even say the date without shaking.",
+     "I took forever with her room.",
+     "Please don't say it gets better."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F10b",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "What did I tell Marco about Christmas?",
+     "How was last Christmas?",
+     "So Easter, what's the first step?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F10c",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "study"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "The archive texts are endless.",
+     "I'm bad at tests.",
+     "Until when do I have for the paper?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F10d",
+  "kind": "chat",
+  "feeling": "lost",
+  "contexts": [
+   "love"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Peter found a mistake in my draft and I snapped.",
+     "He was against all this once.",
+     "Where did we meet? I want to write it on his card."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F10e",
+  "kind": "chat",
+  "feeling": "tired",
+  "contexts": [
+   "work",
+   "garden"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "The newcomers' group was full today.",
+     "How long have I been at the library?",
+     "No tomatoes next year, I think."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F10f",
+  "kind": "chat",
+  "feeling": "depressed",
+  "contexts": [
+   "fam",
+   "study"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Everyone calls me when something breaks. Always have.",
+     "Did I give up on teaching because of Dad?",
+     "That's a lot. Leave it there."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L10",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "study",
+   "fam",
+   "home"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I think my thesis will be about the flood.",
+     "I'm not sure yet, it's just an idea.",
+     "Tea."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "What was my idea for the thesis?",
+     "I wrote the Easter invitation and sent it to everyone.",
+     "Dario answered first."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Who has the invitation?",
+     "It's decided now: the flood of Bellhaven is my topic.",
+     "I'm happy with that."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Is my topic an idea or decided?",
+     "What's left for Easter?",
+     "Good night."
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,360 @@
+[
+ {
+  "key": "c1",
+  "contexts": [
+   "career"
+  ],
+  "date": "2024-06-14",
+  "facts": [
+   "I graduated with a design degree.",
+   "My final project was a hospital wayfinding system."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c2",
+  "contexts": [
+   "career"
+  ],
+  "date": "2024-07",
+  "facts": [
+   "After graduating I felt I had lost my daily structure."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c3",
+  "contexts": [
+   "career"
+  ],
+  "date": "2024-09",
+  "facts": [
+   "I applied to thirty large agencies.",
+   "None of them replied."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c4",
+  "contexts": [
+   "career"
+  ],
+  "date": "2024-11",
+  "facts": [
+   "I worked three months at a print shop.",
+   "The contract ended in January 2025."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c5",
+  "contexts": [
+   "career"
+  ],
+  "date": "2025-02",
+  "facts": [
+   "A recruiter told me my portfolio had too many student projects."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c6",
+  "contexts": [
+   "career"
+  ],
+  "date": "2025-05",
+  "facts": [
+   "I turned down an unpaid internship because I could not afford it."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c7",
+  "contexts": [
+   "career"
+  ],
+  "date": "2025-09",
+  "facts": [
+   "I redid two portfolio pieces with a tutor called Imre.",
+   "The hospital piece became much clearer."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c8",
+  "contexts": [
+   "career"
+  ],
+  "date": "2026-03",
+  "facts": [
+   "I reached a final interview at a museum.",
+   "They chose someone with more experience."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c9",
+  "contexts": [
+   "career"
+  ],
+  "date": "2026-06",
+  "facts": [
+   "I stopped applying for most of the summer."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c10",
+  "contexts": [
+   "career"
+  ],
+  "date": "2026-10-05",
+  "facts": [
+   "I began applying again, only to small studios."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c11",
+  "contexts": [
+   "career"
+  ],
+  "date": "2026-11-20",
+  "facts": [
+   "A small studio called Tern invited me to an interview."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c12",
+  "contexts": [
+   "career"
+  ],
+  "date": "2026-12-03",
+  "facts": [
+   "The Tern interview went better than expected.",
+   "They will decide in January."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c13",
+  "contexts": [
+   "career"
+  ],
+  "date": "2026-04",
+  "facts": [
+   "Preparing three stories before an interview helps me stay calm."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c14",
+  "contexts": [
+   "career"
+  ],
+  "date": "2025-11",
+  "facts": [
+   "I compared myself with classmates who already had jobs, and it stopped me writing applications."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s1",
+  "contexts": [
+   "study"
+  ],
+  "date": "2026-09-08",
+  "facts": [
+   "I started the accessibility certificate."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s2",
+  "contexts": [
+   "study"
+  ],
+  "date": "2026-10-20",
+  "facts": [
+   "I got a good mark for the colour contrast assignment."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s3",
+  "contexts": [
+   "study"
+  ],
+  "date": "2026-12-01",
+  "facts": [
+   "The final case study is due on 20 January 2027.",
+   "I have not started it."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s4",
+  "contexts": [
+   "study"
+  ],
+  "date": "2024-03",
+  "facts": [
+   "I nearly failed statistics during my degree.",
+   "A study group got me through it."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r1",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2025-04",
+  "facts": [
+   "My relationship with Lena ended.",
+   "She moved abroad for work."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r2",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2025-10",
+  "facts": [
+   "I went on two dates and then cancelled the third."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r3",
+  "contexts": [
+   "rel",
+   "career"
+  ],
+  "date": "2026-02",
+  "facts": [
+   "I avoid dating because I feel I have nothing to offer without a job."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "r4",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2026-08",
+  "facts": [
+   "I enjoyed talking with someone called Priya at a concert, but I never wrote to her."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f1",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2025-12",
+  "facts": [
+   "My mother asked at dinner when I would get a real job.",
+   "I left early."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f2",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2026-11-01",
+  "facts": [
+   "My mother said she is proud that I kept going."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "m1",
+  "contexts": [
+   "music"
+  ],
+  "date": "2026-05-16",
+  "facts": [
+   "I played my first concert with the band."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c15",
+  "contexts": [
+   "career"
+  ],
+  "date": "2025-03",
+  "facts": [
+   "I rewrote my cover letter for a transport company.",
+   "I never sent it.",
+   "The file is still called draft two."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "c16",
+  "contexts": [
+   "career"
+  ],
+  "date": "2026-09",
+  "facts": [
+   "I helped a neighbour redesign the signs in a small clinic.",
+   "I was not paid for it.",
+   "The nurses said people got lost less often."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s5",
+  "contexts": [
+   "study"
+  ],
+  "date": "2025-06",
+  "facts": [
+   "I tried an online course on motion design and stopped after two lessons."
+  ],
+  "status": "tentative"
+ },
+ {
+  "key": "r5",
+  "contexts": [
+   "rel"
+  ],
+  "date": "2024-12",
+  "facts": [
+   "Lena and I spent New Year at a cabin.",
+   "It snowed for three days."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f3",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2023-08",
+  "facts": [
+   "I taught my mother to use video calls."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "m2",
+  "contexts": [
+   "music"
+  ],
+  "date": "2026-11-26",
+  "facts": [
+   "I broke a string during rehearsal.",
+   "The drummer lent me a spare."
+  ],
+  "status": "confirmed"
+ }
+]

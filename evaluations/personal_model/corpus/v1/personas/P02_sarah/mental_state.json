@@ -1,0 +1,21 @@
+[
+ {
+  "key": "t1",
+  "day": "2026-12-12",
+  "time": "21:00",
+  "emotions": [
+   "Calm",
+   "Grateful"
+  ],
+  "words": "A quiet evening on my own."
+ },
+ {
+  "key": "t2",
+  "day": "2026-12-09",
+  "time": "",
+  "emotions": [
+   "Overwhelmed"
+  ],
+  "words": "Too many corrections."
+ }
+]

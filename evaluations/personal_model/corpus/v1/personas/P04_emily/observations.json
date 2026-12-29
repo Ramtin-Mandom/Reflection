@@ -1,0 +1,288 @@
+[
+ {
+  "key": "u1",
+  "contexts": [
+   "uni"
+  ],
+  "date": "2025-10",
+  "facts": [
+   "I started university and did not speak in any seminar for six weeks."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "u2",
+  "contexts": [
+   "uni"
+  ],
+  "date": "2025-12",
+  "facts": [
+   "I missed two lab reports.",
+   "I was ashamed to ask for more time."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "u3",
+  "contexts": [
+   "uni"
+  ],
+  "date": "2026-02",
+  "facts": [
+   "I failed the statistics exam."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "u4",
+  "contexts": [
+   "uni"
+  ],
+  "date": "2026-04",
+  "facts": [
+   "My tutor Mr Hale showed me how to split a report into parts.",
+   "That worked."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "u5",
+  "contexts": [
+   "uni"
+  ],
+  "date": "2026-07",
+  "facts": [
+   "I passed statistics on the second try."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "u6",
+  "contexts": [
+   "uni"
+  ],
+  "date": "2026-10-12",
+  "facts": [
+   "I asked a question in a lecture for the first time."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "u7",
+  "contexts": [
+   "uni"
+  ],
+  "date": "2026-11-18",
+  "facts": [
+   "My genetics report got the best mark so far."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "u8",
+  "contexts": [
+   "uni"
+  ],
+  "date": "2026-12-04",
+  "facts": [
+   "My ecology report is due on 21 December."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "u9",
+  "contexts": [
+   "uni"
+  ],
+  "date": "2026-05",
+  "facts": [
+   "I found that I work best in the library before noon."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "u10",
+  "contexts": [
+   "uni"
+  ],
+  "date": "2026-03",
+  "facts": [
+   "I thought about leaving university.",
+   "Minh drove over and stayed the weekend."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s1",
+  "contexts": [
+   "social"
+  ],
+  "date": "2025-11",
+  "facts": [
+   "I went to a party and left after ten minutes."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s2",
+  "contexts": [
+   "social"
+  ],
+  "date": "2026-06",
+  "facts": [
+   "I became friends with Noor in the summer field course.",
+   "We still have lunch on Mondays."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s3",
+  "contexts": [
+   "social"
+  ],
+  "date": "2026-10-22",
+  "facts": [
+   "I joined the botanical drawing group, but I only watched."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s4",
+  "contexts": [
+   "social"
+  ],
+  "date": "2026-11-30",
+  "facts": [
+   "Noor cancelled lunch and I thought she was angry with me.",
+   "She had only been ill."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "h1",
+  "contexts": [
+   "home"
+  ],
+  "date": "2026-08",
+  "facts": [
+   "I helped in the bakery for a month."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "h2",
+  "contexts": [
+   "home"
+  ],
+  "date": "2026-11",
+  "facts": [
+   "My mother asked me to come home every weekend.",
+   "I said every third one."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a1",
+  "contexts": [
+   "art"
+  ],
+  "date": "2026-09",
+  "facts": [
+   "I finished a sketchbook of ferns."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "m1",
+  "contexts": [
+   "money"
+  ],
+  "date": "2026-10",
+  "facts": [
+   "I saved enough for a train ticket home."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "u11",
+  "contexts": [
+   "uni"
+  ],
+  "date": "2026-09",
+  "facts": [
+   "I changed my seat in lectures from the back to the third row.",
+   "I hear better there."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "u12",
+  "contexts": [
+   "uni"
+  ],
+  "date": "2026-01",
+  "facts": [
+   "I bought a second-hand microscope.",
+   "One lens is scratched."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s5",
+  "contexts": [
+   "social"
+  ],
+  "date": "2026-04",
+  "facts": [
+   "A neighbour in the residence taught me a card game.",
+   "I have forgotten the rules."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s6",
+  "contexts": [
+   "social"
+  ],
+  "date": "2025-12",
+  "facts": [
+   "I spent the last evening of term watching a film alone."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "h3",
+  "contexts": [
+   "home"
+  ],
+  "date": "2024-08",
+  "facts": [
+   "Minh and I repainted the bakery sign.",
+   "We chose blue."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a2",
+  "contexts": [
+   "art"
+  ],
+  "date": "2025-08",
+  "facts": [
+   "I drew every plant on our balcony.",
+   "There were seven of them."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a3",
+  "contexts": [
+   "art"
+  ],
+  "date": "2026-10",
+  "facts": [
+   "I might show my drawings at the summer fair."
+  ],
+  "status": "tentative"
+ }
+]

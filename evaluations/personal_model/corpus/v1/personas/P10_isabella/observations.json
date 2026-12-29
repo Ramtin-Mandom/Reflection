@@ -1,0 +1,495 @@
+[
+ {
+  "key": "s1",
+  "contexts": [
+   "study"
+  ],
+  "date": "1994-06",
+  "facts": [
+   "I finished school with good grades."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s2",
+  "contexts": [
+   "study"
+  ],
+  "date": "1995-10",
+  "facts": [
+   "I started a teaching degree."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s3",
+  "contexts": [
+   "study"
+  ],
+  "date": "1997-02",
+  "facts": [
+   "I left the teaching degree when my father fell ill."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s4",
+  "contexts": [
+   "study"
+  ],
+  "date": "2011-05",
+  "facts": [
+   "I finished a library certificate in evening classes."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s5",
+  "contexts": [
+   "study"
+  ],
+  "date": "2025-10",
+  "facts": [
+   "I enrolled in the history degree.",
+   "I was the oldest in the room."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s6",
+  "contexts": [
+   "study"
+  ],
+  "date": "2026-02",
+  "facts": [
+   "I passed my first exam since 1996."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s7",
+  "contexts": [
+   "study"
+  ],
+  "date": "2026-07",
+  "facts": [
+   "I failed the Latin test.",
+   "I passed it in September."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s8",
+  "contexts": [
+   "study"
+  ],
+  "date": "2026-11-26",
+  "facts": [
+   "I gave a presentation about the Bellhaven flood.",
+   "Two students asked for my sources."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s9",
+  "contexts": [
+   "study"
+  ],
+  "date": "2026-12-09",
+  "facts": [
+   "The archive course ends with a paper on 29 January 2027."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s10",
+  "contexts": [
+   "study"
+  ],
+  "date": "2026-10",
+  "facts": [
+   "Reading aloud helps me remember long texts."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f1",
+  "contexts": [
+   "fam"
+  ],
+  "date": "1986",
+  "facts": [
+   "My mother went back to work and I cooked for my brothers."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f2",
+  "contexts": [
+   "fam"
+  ],
+  "date": "1989-04",
+  "facts": [
+   "Marco broke his arm while I was in charge.",
+   "I blamed myself for years."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f3",
+  "contexts": [
+   "fam"
+  ],
+  "date": "1997-03",
+  "facts": [
+   "My father had a stroke.",
+   "I came home to help."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f4",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2003-11",
+  "facts": [
+   "My father died."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f5",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2009-08",
+  "facts": [
+   "Dario and I did not speak for two years because of the house.",
+   "Marco brought us together again in 2011."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f6",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2019-05",
+  "facts": [
+   "My mother moved in with us."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f7",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2024-01-14",
+  "facts": [
+   "My mother died at home.",
+   "I was holding her hand."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f8",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2024-04",
+  "facts": [
+   "I cleared her room only after three months."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f9",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2025-12-24",
+  "facts": [
+   "We celebrated Christmas in three separate houses."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f10",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2026-08-16",
+  "facts": [
+   "All of us met for my mother's birthday, the first time since the funeral.",
+   "Dario cooked her soup."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f11",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2026-12-06",
+  "facts": [
+   "Marco asked me to organise Christmas again.",
+   "I said I would do Easter instead."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w1",
+  "contexts": [
+   "work"
+  ],
+  "date": "2011-09",
+  "facts": [
+   "I began working in the library."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w2",
+  "contexts": [
+   "work"
+  ],
+  "date": "2025-09",
+  "facts": [
+   "I cut my hours to three days."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w3",
+  "contexts": [
+   "work"
+  ],
+  "date": "2026-11",
+  "facts": [
+   "I started a reading group for newcomers."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "l1",
+  "contexts": [
+   "love"
+  ],
+  "date": "1998-05",
+  "facts": [
+   "I met Peter on a train."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "l2",
+  "contexts": [
+   "love"
+  ],
+  "date": "2002-06",
+  "facts": [
+   "Luca was born."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "l3",
+  "contexts": [
+   "love"
+  ],
+  "date": "2024-09",
+  "facts": [
+   "Peter and I argued about me going back to study.",
+   "He was afraid we would lose our evenings."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "l4",
+  "contexts": [
+   "love"
+  ],
+  "date": "2026-10",
+  "facts": [
+   "Peter reads my drafts now."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "h1",
+  "contexts": [
+   "home"
+  ],
+  "date": "2009-12",
+  "facts": [
+   "I bought my brothers out of the house."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "h2",
+  "contexts": [
+   "home"
+  ],
+  "date": "2026-09",
+  "facts": [
+   "We turned my mother's room into my study."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "g1",
+  "contexts": [
+   "garden"
+  ],
+  "date": "2026-08",
+  "facts": [
+   "The tomatoes failed because of the wet summer."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s11",
+  "contexts": [
+   "study"
+  ],
+  "date": "2026-04",
+  "facts": [
+   "I bought a second desk lamp for evening reading.",
+   "Peter calls it the lighthouse."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s12",
+  "contexts": [
+   "study"
+  ],
+  "date": "2026-05",
+  "facts": [
+   "I visited the city archive for the first time.",
+   "They gave me white gloves."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f12",
+  "contexts": [
+   "fam"
+  ],
+  "date": "1992-07",
+  "facts": [
+   "We drove to the sea with five people in a small car.",
+   "Dario was sick twice."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f13",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2016-10",
+  "facts": [
+   "Marco's twins were born.",
+   "I knitted two blankets."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "f14",
+  "contexts": [
+   "fam"
+  ],
+  "date": "2025-05",
+  "facts": [
+   "I made an album of old family photos.",
+   "Eleven pictures have no date."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w4",
+  "contexts": [
+   "work"
+  ],
+  "date": "2018-03",
+  "facts": [
+   "I ran the summer reading club.",
+   "Sixty children finished it."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "w5",
+  "contexts": [
+   "work"
+  ],
+  "date": "2024-11",
+  "facts": [
+   "The library got a new catalogue.",
+   "I trained my colleagues on it."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "l5",
+  "contexts": [
+   "love"
+  ],
+  "date": "2016-09",
+  "facts": [
+   "Luca moved abroad for his studies.",
+   "Peter kept his room as it was."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "l6",
+  "contexts": [
+   "love"
+  ],
+  "date": "2025-07",
+  "facts": [
+   "Peter and I danced at a wedding.",
+   "His knee hurt for a week."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "h3",
+  "contexts": [
+   "home"
+  ],
+  "date": "2022-05",
+  "facts": [
+   "We replaced the old windows.",
+   "The house became much quieter."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "g2",
+  "contexts": [
+   "garden"
+  ],
+  "date": "2025-09",
+  "facts": [
+   "The beans gave more than we could eat."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "g3",
+  "contexts": [
+   "garden"
+  ],
+  "date": "2026-11",
+  "facts": [
+   "I may plant a pear tree."
+  ],
+  "status": "tentative"
+ }
+]

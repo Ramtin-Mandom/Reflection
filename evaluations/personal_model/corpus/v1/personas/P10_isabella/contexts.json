@@ -1,0 +1,71 @@
+[
+ {
+  "key": "study",
+  "name": "Education",
+  "paragraphs": [
+   [
+    "I am studying history part time at Bellhaven.",
+    "I am in my third semester."
+   ],
+   [
+    "Being older than the others bothers me less now."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "fam",
+  "name": "Family",
+  "paragraphs": [
+   [
+    "I am the eldest of three.",
+    "My brothers are Marco and Dario."
+   ],
+   [
+    "I am the one people call."
+   ]
+  ],
+  "overview": "I grew up as the eldest of three and looked after my brothers early. Since my mother's death the family meets less often."
+ },
+ {
+  "key": "work",
+  "name": "Job",
+  "paragraphs": [
+   [
+    "I work three days a week in a library."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "home",
+  "name": "Home",
+  "paragraphs": [
+   [
+    "We live in the house where I grew up."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "love",
+  "name": "Marriage",
+  "paragraphs": [
+   [
+    "I have been married to Peter since 1999.",
+    "Our son Luca lives abroad."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "garden",
+  "name": "Garden",
+  "paragraphs": [
+   [
+    "I grow tomatoes and beans."
+   ]
+  ],
+  "overview": ""
+ }
+]

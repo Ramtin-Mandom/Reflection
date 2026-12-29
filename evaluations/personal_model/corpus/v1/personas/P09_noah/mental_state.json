@@ -1,0 +1,30 @@
+[
+ {
+  "key": "t1",
+  "day": "2026-12-11",
+  "time": "19:00",
+  "emotions": [
+   "Hopeful",
+   "Nervous"
+  ],
+  "words": "February is close, but I have a plan."
+ },
+ {
+  "key": "t2",
+  "day": "2026-12-07",
+  "time": "21:30",
+  "emotions": [
+   "Proud"
+  ],
+  "words": "The route went."
+ },
+ {
+  "key": "t3",
+  "day": "2026-12-13",
+  "time": "",
+  "emotions": [
+   "Lonely"
+  ],
+  "words": ""
+ }
+]

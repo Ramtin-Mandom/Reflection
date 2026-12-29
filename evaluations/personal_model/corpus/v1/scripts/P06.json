@@ -1,0 +1,228 @@
+[
+ {
+  "id": "A06",
+  "kind": "chat",
+  "feeling": "tired",
+  "contexts": [
+   "work",
+   "self",
+   "fam"
+  ],
+  "mental_share": true,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": true,
+    "turns": [
+     "What did I write in my check-ins about Saturday? It felt like two different days.",
+     "And on Sunday?",
+     "All right. On Thursday I talk to the manager about nights."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "B06",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "work",
+   "self"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "At 7 this morning, after the night shift, I felt relieved because nobody got worse. By noon I was irritable with everyone."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": true,
+    "turns": [
+     "What changed in my feelings between the morning and noon of the 15th?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F06a",
+  "kind": "chat",
+  "feeling": "sad",
+  "contexts": [
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "When did it start with Rosa, the forgetting?",
+     "She asked me who I was. Again.",
+     "I don't want a solution. Just stay with it."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F06b",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Elena and I, are we good again?",
+     "Which days are mine with Rosa?",
+     "Rain all week, by the way."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F06c",
+  "kind": "chat",
+  "feeling": "tired",
+  "contexts": [
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Someone asked me to step in tomorrow. My stomach says no.",
+     "It was a rough one today. What helps me again?",
+     "How long have I been on this ward?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F06d",
+  "kind": "chat",
+  "feeling": "lost",
+  "contexts": [
+   "rel"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I think Mateo is still sad about the holiday.",
+     "He is good to me though.",
+     "Six years with him, is that right?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F06e",
+  "kind": "chat",
+  "feeling": "depressed",
+  "contexts": [
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I keep thinking about that mistake with the medicine.",
+     "Is there anything I did well?",
+     "Enough for tonight."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F06f",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "friends",
+   "self"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Christmas concert on Sunday. I'm scared to miss it like in spring.",
+     "And the solo?",
+     "I need to sleep well before. What worked?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L06",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "work",
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "The talk is moved to 21 December, she is ill.",
+     "I will ask for a maximum of four nights a month.",
+     "Okay."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "What do I ask for, and when?",
+     "Elena will take both Tuesday and Thursday in Christmas week.",
+     "I feel so relieved."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Who is with Rosa in Christmas week?",
+     "One more thing: four nights was too low, I'll say five.",
+     "Done."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "How many nights was my limit?",
+     "And after Christmas, Tuesdays are mine again?",
+     "Good."
+    ]
+   }
+  ]
+ }
+]

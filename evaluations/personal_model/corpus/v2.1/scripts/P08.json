@@ -1,0 +1,58 @@
+[
+ {
+  "id": "R10",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "team",
+   "career",
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "recently corrected history"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Correction for the record: Viktor told me about the interrupting in August, not in September."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "In which month did Viktor tell me that I interrupt people?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "team",
+   "health",
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "pronoun reference"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Viktor was brilliant in the meeting today.",
+     "What was the first project he had here?"
+    ]
+   }
+  ]
+ }
+]

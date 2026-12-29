@@ -1,0 +1,66 @@
+[
+ {
+  "id": "M04",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "uni",
+   "social"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "uncertain feeling",
+   "stated and unknown intensity"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I don't know if I'm sad or just tired today.",
+     "I feel very anxious about the ecology report, that much is clear."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "X04",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "uni",
+   "social",
+   "art"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "successful strategies",
+   "indirect reference without a keyword"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Before the seminar I wrote one sentence on my hand, and then I managed to speak."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I bought a frame for the fern drawing."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Same fear as before, my mind goes blank. What did the trick?"
+    ]
+   }
+  ]
+ }
+]

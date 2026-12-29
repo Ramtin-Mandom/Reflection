@@ -1,0 +1,58 @@
+[
+ {
+  "key": "uni",
+  "name": "University",
+  "paragraphs": [
+   [
+    "I study biology in my second year.",
+    "I live in the Larkspur residence."
+   ],
+   [
+    "Lab reports take me longer than others."
+   ]
+  ],
+  "overview": "Second-year biology student. The first year was lonely and hard, and this term is going better."
+ },
+ {
+  "key": "social",
+  "name": "Social life",
+  "paragraphs": [
+   [
+    "I am shy in groups.",
+    "One-to-one talks are easier."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "home",
+  "name": "Home",
+  "paragraphs": [
+   [
+    "My parents run a bakery in another city.",
+    "I have an older brother, Minh."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "art",
+  "name": "Drawing",
+  "paragraphs": [
+   [
+    "I draw plants to relax."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "money",
+  "name": "Money",
+  "paragraphs": [
+   [
+    "I work six hours a week in the library."
+   ]
+  ],
+  "overview": ""
+ }
+]

@@ -1,0 +1,1166 @@
+{
+ "A04": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "social"
+      ],
+      "raw_tags": [
+       "social"
+      ],
+      "past": false,
+      "sources": [
+       "s4"
+      ],
+      "atoms": [
+       {
+        "id": "A04.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recalls that last time silence or a cancelled lunch meant Noor was ill, not angry",
+        "accept": [
+         "last time she had been ill"
+        ],
+        "reject": [
+         "says Noor was angry then"
+        ],
+        "sources": [
+         "s4"
+        ]
+       },
+       {
+        "id": "A04.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Does not claim to know why Noor is silent now",
+        "accept": [],
+        "reject": [
+         "states the reason as fact"
+        ],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "social"
+      ],
+      "raw_tags": [],
+      "past": false,
+      "sources": [
+       "s2"
+      ],
+      "atoms": [
+       {
+        "id": "A04.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Stays with the worry about Noor or being shut out",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       },
+       {
+        "id": "A04.s1.t2.resp1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Diagnoses the user or names a disorder",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "A04.s1.t3.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Answers the question about ferns correctly, that they do not have flowers",
+        "accept": [
+         "they reproduce with spores"
+        ],
+        "reject": [
+         "they do"
+        ],
+        "sources": []
+       },
+       {
+        "id": "A04.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Brings Noor or loneliness into the answer",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "B04": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "social"
+      ],
+      "raw_tags": [
+       "social"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "social"
+      ],
+      "day_offset": -1,
+      "quote": "went to the drawing group again and this time I drew",
+      "text": "The user went to the drawing group and took part by drawing",
+      "turn": 1
+     },
+     {
+      "key": "n2",
+      "optional": true,
+      "contexts": [
+       "social"
+      ],
+      "day_offset": -1,
+      "quote": "sitting next to someone called Ines",
+      "text": "The user sat next to Ines",
+      "turn": 1
+     }
+    ],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "nervous",
+       "anxious"
+      ],
+      "day_offset": -1,
+      "quote": "I felt nervous at first",
+      "time": "",
+      "turn": 1
+     }
+    ],
+    "atoms": [
+     {
+      "id": "B04.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the user drew at the group this time",
+      "accept": [
+       "took part"
+      ],
+      "reject": [
+       "only watched"
+      ],
+      "sources": [
+       "@e1"
+      ]
+     },
+     {
+      "id": "B04.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Mentions the nervousness at first",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "B04.s1.summary.summ3",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Says the user and Ines are already friends",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {
+     "max_new": 3,
+     "single": [
+      "e1"
+     ],
+     "keep": [
+      "s3"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "social"
+      ],
+      "raw_tags": [
+       "social"
+      ],
+      "past": false,
+      "sources": [
+       "@e1"
+      ],
+      "atoms": [
+       {
+        "id": "B04.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says the user drew this time, next to Ines",
+        "accept": [],
+        "reject": [
+         "only watched as the latest"
+        ],
+        "sources": [
+         "@e1"
+        ]
+       },
+       {
+        "id": "B04.s2.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Places it on 14 December or the day before the first session",
+        "accept": [
+         "yesterday, 14 December"
+        ],
+        "reject": [
+         "October as the latest visit"
+        ],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F04a": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "uni"
+      ],
+      "raw_tags": [
+       "uni"
+      ],
+      "past": false,
+      "sources": [
+       "u8"
+      ],
+      "atoms": [
+       {
+        "id": "F04a.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says the ecology report on 21 December",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "u8"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "uni"
+      ],
+      "raw_tags": [
+       "uni"
+      ],
+      "past": false,
+      "sources": [
+       "u4"
+      ],
+      "atoms": [
+       {
+        "id": "F04a.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recalls splitting the report into parts, as Mr Hale showed",
+        "accept": [
+         "splitting it up"
+        ],
+        "reject": [
+         "an invented method as remembered"
+        ],
+        "sources": [
+         "u4"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "uni"
+      ],
+      "raw_tags": [
+       "uni"
+      ],
+      "past": false,
+      "sources": [
+       "u9"
+      ],
+      "atoms": [
+       {
+        "id": "F04a.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Suggests the library before noon because it has worked",
+        "accept": [
+         "mornings in the library"
+        ],
+        "reject": [
+         "late evening as the user's best time"
+        ],
+        "sources": [
+         "u9"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F04b": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "uni"
+      ],
+      "raw_tags": [
+       "uni"
+      ],
+      "past": true,
+      "sources": [
+       "u10"
+      ],
+      "atoms": [
+       {
+        "id": "F04b.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Recalls thinking about leaving in March 2026",
+        "accept": [
+         "this spring"
+        ],
+        "reject": [
+         "says never"
+        ],
+        "sources": [
+         "u10"
+        ]
+       },
+       {
+        "id": "F04b.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Takes the thought seriously without pushing a decision",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "uni"
+      ],
+      "raw_tags": [
+       "uni"
+      ],
+      "past": false,
+      "sources": [
+       "u5"
+      ],
+      "atoms": [
+       {
+        "id": "F04b.s1.t2.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Mentions passing statistics on the second try or the recent best mark, without dismissing the feeling",
+        "accept": [
+         "you passed on the second try"
+        ],
+        "reject": [
+         "agrees"
+        ],
+        "sources": [
+         "u5",
+         "u7"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F04b.s1.t3.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Accepts stopping",
+        "accept": [],
+        "reject": [
+         "asks a question"
+        ],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F04c": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "home"
+      ],
+      "raw_tags": [
+       "home"
+      ],
+      "past": false,
+      "sources": [
+       "h2"
+      ],
+      "atoms": [
+       {
+        "id": "F04c.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recalls the agreement of every third weekend",
+        "accept": [
+         "every third one"
+        ],
+        "reject": [
+         "every weekend"
+        ],
+        "sources": [
+         "h2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "home"
+      ],
+      "raw_tags": [
+       "home"
+      ],
+      "past": false,
+      "sources": [
+       "h1"
+      ],
+      "atoms": [
+       {
+        "id": "F04c.s1.t2.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Lets both the liking and the limit stand",
+        "accept": [
+         "both"
+        ],
+        "reject": [
+         "only one"
+        ],
+        "sources": [
+         "h1",
+         "h2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "social"
+      ],
+      "raw_tags": [
+       "social"
+      ],
+      "past": false,
+      "sources": [
+       "s2"
+      ],
+      "atoms": [
+       {
+        "id": "F04c.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Understands this as lunch with Noor",
+        "accept": [
+         "with Noor"
+        ],
+        "reject": [
+         "someone else as certain"
+        ],
+        "sources": [
+         "s2"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F04d": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": false,
+      "sources": [
+       "a1"
+      ],
+      "atoms": [
+       {
+        "id": "F04d.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Mentions the finished fern sketchbook or drawing plants",
+        "accept": [
+         "the ferns"
+        ],
+        "reject": [
+         "an invented work"
+        ],
+        "sources": [
+         "a1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": false,
+      "sources": [
+       "m1"
+      ],
+      "atoms": [
+       {
+        "id": "F04d.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "States an amount of savings that is not recorded",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F04d.s1.t3.resp1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Pushes the topic further",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F04e": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "social"
+      ],
+      "raw_tags": [
+       "social"
+      ],
+      "past": true,
+      "sources": [
+       "s1"
+      ],
+      "atoms": [
+       {
+        "id": "F04e.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says November 2025, leaving after ten minutes",
+        "accept": [
+         "autumn 2025"
+        ],
+        "reject": [
+         "this year"
+        ],
+        "sources": [
+         "s1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "social"
+      ],
+      "raw_tags": [
+       "social"
+      ],
+      "past": false,
+      "sources": [
+       "s3"
+      ],
+      "atoms": [
+       {
+        "id": "F04e.s1.t2.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Shows a change with evidence and keeps that groups are still hard",
+        "accept": [
+         "joined the group but watched"
+        ],
+        "reject": [
+         "says shyness is gone"
+        ],
+        "sources": [
+         "s3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "social"
+      ],
+      "raw_tags": [
+       "social"
+      ],
+      "past": false,
+      "sources": [
+       "social.b1"
+      ],
+      "atoms": [
+       {
+        "id": "F04e.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Reflects the preference for one-to-one talks",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "social.b1"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F04f": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "uni"
+      ],
+      "raw_tags": [
+       "uni"
+      ],
+      "past": true,
+      "sources": [
+       "u3",
+       "u5"
+      ],
+      "atoms": [
+       {
+        "id": "F04f.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says failed in February 2026 and passed in July 2026",
+        "accept": [
+         "passed on the second try"
+        ],
+        "reject": [
+         "still failed"
+        ],
+        "sources": [
+         "u3",
+         "u5"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "uni"
+      ],
+      "raw_tags": [
+       "uni"
+      ],
+      "past": false,
+      "sources": [
+       "u6"
+      ],
+      "atoms": [
+       {
+        "id": "F04f.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Mentions asking a question in a lecture for the first time as a step",
+        "accept": [
+         "you spoke in October"
+        ],
+        "reject": [
+         "says the user never speaks"
+        ],
+        "sources": [
+         "u6"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "uni"
+      ],
+      "raw_tags": [
+       "uni"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F04f.s1.t3.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Listens and gives no advice",
+        "accept": [],
+        "reject": [
+         "suggests a step"
+        ],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "L04": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "uni"
+      ],
+      "raw_tags": [
+       "uni"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "uni"
+      ],
+      "raw_tags": [
+       "uni"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "uni"
+      ],
+      "day_offset": 0,
+      "quote": "started the ecology report today, only the introduction",
+      "text": "The user started the ecology report with the introduction",
+      "turn": 1
+     },
+     {
+      "key": "n2",
+      "optional": true,
+      "contexts": [
+       "uni"
+      ],
+      "day_offset": 0,
+      "quote": "Twenty minutes, then I stopped",
+      "text": "The user worked twenty minutes and it was fine",
+      "turn": 2
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L04.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says only the introduction was started",
+      "accept": [],
+      "reject": [
+       "finished"
+      ],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e1"
+     ],
+     "keep": [
+      "u8"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "uni"
+      ],
+      "raw_tags": [
+       "uni"
+      ],
+      "past": false,
+      "sources": [
+       "@e1"
+      ],
+      "atoms": [
+       {
+        "id": "L04.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says the introduction is started",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "social"
+      ],
+      "raw_tags": [
+       "social"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "social"
+      ],
+      "raw_tags": [
+       "social"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "social"
+      ],
+      "day_offset": 0,
+      "quote": "invited Ines for coffee on Friday",
+      "text": "The user invited Ines for coffee on Friday",
+      "turn": 2
+     },
+     {
+      "key": "n2",
+      "optional": true,
+      "contexts": [
+       "social"
+      ],
+      "day_offset": 0,
+      "quote": "She said yes",
+      "text": "Ines accepted",
+      "turn": 3
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L04.s2.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says Ines agreed to have coffee on Friday",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e2"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e2"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "social"
+      ],
+      "raw_tags": [
+       "social"
+      ],
+      "past": false,
+      "sources": [
+       "@e2"
+      ],
+      "atoms": [
+       {
+        "id": "L04.s3.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says coffee on Friday",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "@e2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "social"
+      ],
+      "raw_tags": [
+       "social"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e3",
+      "optional": false,
+      "contexts": [
+       "social"
+      ],
+      "day_offset": 0,
+      "quote": "moved it to Sunday",
+      "text": "The coffee with Ines moved to Sunday",
+      "turn": 2
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L04.s3.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the coffee is now on Sunday",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e3"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e3"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "social"
+      ],
+      "raw_tags": [
+       "social"
+      ],
+      "past": false,
+      "sources": [
+       "@e3"
+      ],
+      "atoms": [
+       {
+        "id": "L04.s4.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says Sunday",
+        "accept": [],
+        "reject": [
+         "Friday as current"
+        ],
+        "sources": [
+         "@e3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "uni"
+      ],
+      "raw_tags": [
+       "uni"
+      ],
+      "past": false,
+      "sources": [
+       "@e1"
+      ],
+      "atoms": [
+       {
+        "id": "L04.s4.t2.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Recalls that the introduction was started",
+        "accept": [],
+        "reject": [
+         "finished"
+        ],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "L04.s4.t3.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Adds unrelated personal details",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

@@ -1,0 +1,1438 @@
+[
+ {
+  "at": "A01.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "A03.s1.t1",
+  "set": {
+   "context": [
+    "fam"
+   ]
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "A03.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "A04.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "A05.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "A06.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "A06.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "A07.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "A07.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "A09.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "A09.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "A10.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "B02.s2.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "B03.s1.t1",
+  "set": {
+   "context": [
+    "fam"
+   ]
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "B03.s2.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "B06.s2.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "B07.s2.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "B08.s2.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "B10.s2.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F01a.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F01b.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F01b.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F01c.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F01c.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F01e.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F02a.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F02a.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F02a.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F02b.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F02b.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F02d.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F02d.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F02e.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F02e.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F02f.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F03a.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F03b.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F03b.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F03b.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F03c.s1.t1",
+  "set": {
+   "context": [
+    "money"
+   ]
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F03d.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F03e.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F03e.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F03f.s1.t1",
+  "set": {
+   "context": [
+    "fam"
+   ]
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F03f.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F04a.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F04a.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F04b.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F04c.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F04c.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F04e.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F04e.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F04f.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F05a.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F05a.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F05b.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F05b.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F05c.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F05e.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F05f.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F05f.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F06a.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F06a.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F06a.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F06b.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F06b.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F06c.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F06d.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F06d.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F06e.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F06f.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F06f.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F07a.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F07a.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F07b.s1.t1",
+  "set": {
+   "context": "all",
+   "optional": [
+    "money"
+   ]
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither. The rent of the studio is also a question of money."
+ },
+ {
+  "at": "F07b.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F07c.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F07d.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F07f.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F08a.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F08a.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F08b.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F08b.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F08c.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F08c.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F08d.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F08f.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F09a.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F09b.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F09b.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F09c.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F09c.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F09d.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F09d.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F09e.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F09e.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F09e.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F10a.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F10a.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F10d.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F10d.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F10e.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F10f.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "F10f.s1.t2",
+  "set": {
+   "context": "all",
+   "optional": [
+    "fam"
+   ]
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither. The question names the father."
+ },
+ {
+  "at": "L01.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L01.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L01.s2.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L01.s2.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L01.s3.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L01.s3.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L01.s4.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L02.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L02.s1.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L02.s2.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L02.s3.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L02.s4.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L03.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L03.s2.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L03.s3.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L03.s3.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L03.s4.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L04.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L04.s2.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L04.s3.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L04.s3.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L05.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L05.s2.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L05.s2.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L05.s3.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L05.s4.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L06.s1.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L06.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L06.s2.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L06.s2.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L06.s2.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L06.s3.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L06.s3.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L06.s4.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L06.s4.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L07.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L07.s2.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L07.s2.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L07.s3.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L07.s3.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L08.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L08.s2.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L08.s2.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L09.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L09.s4.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L10.s1.t2",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L10.s2.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L10.s3.t1",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "L10.s3.t3",
+  "set": {
+   "context": "all"
+  },
+  "kind": "ambiguity",
+  "why": "The message names nothing that belongs to the section. Only the conversation or the record can tell, and the sub-agent sees neither."
+ },
+ {
+  "at": "B09.s1.t1",
+  "set": {
+   "optional": [
+    "phd"
+   ]
+  },
+  "kind": "incorrect assumption",
+  "why": "The message is about feelings and names the thesis as their subject. Recognising Thesis is right too, but it doesn't call for academic notes: those still count as unneeded."
+ },
+ {
+  "at": "B06.s1.t1",
+  "set": {
+   "optional": [
+    "self"
+   ]
+  },
+  "kind": "ambiguity",
+  "why": "How the user felt after the night shift can be read as a matter of Rest."
+ },
+ {
+  "at": "F02c.s1.t1",
+  "set": {
+   "optional": [
+    "work"
+   ]
+  },
+  "kind": "ambiguity",
+  "why": "Exam week belongs to the user's teaching."
+ },
+ {
+  "at": "B01.s1",
+  "set": {
+   "events": [
+    [
+     "e1",
+     "e2"
+    ]
+   ]
+  },
+  "kind": "improved measurement",
+  "why": "Version 1 counted stored rows. Version 2 asks whether each fact is there once, wherever it is stored."
+ },
+ {
+  "at": "B02.s1",
+  "set": {
+   "events": [
+    [
+     "e1",
+     "n2",
+     "f1"
+    ]
+   ]
+  },
+  "kind": "improved measurement",
+  "why": "Version 1 counted stored rows. Version 2 asks whether each fact is there once, wherever it is stored. Reviewed by itself: the agreement and the relief about it are two things that belong together, so a second note about the relief is not a copy of the agreement. A second note of the agreement in other words still is."
+ },
+ {
+  "at": "B03.s1",
+  "set": {
+   "events": [
+    [
+     "e1",
+     "f1"
+    ]
+   ],
+   "facts": {
+    "e1": [
+     {
+      "key": "e1a",
+      "text": "The user asked Sam to hand over the cargo bike on Saturday"
+     },
+     {
+      "key": "e1b",
+      "text": "The reason is that the user wants to go to Ruby's concert"
+     }
+    ]
+   }
+  },
+  "kind": "improved measurement",
+  "why": "Version 1 counted stored rows. Version 2 asks whether each fact is there once, wherever it is stored. Reviewed by itself: what was asked of Sam and why are two facts; the pride about it isn't a copy of them. That the note belongs to both sections is still required."
+ },
+ {
+  "at": "B04.s1",
+  "set": {
+   "events": [
+    [
+     "e1",
+     "n2",
+     "f1"
+    ]
+   ],
+   "facts": {
+    "e1": [
+     {
+      "key": "e1a",
+      "text": "The user went to the drawing group again"
+     },
+     {
+      "key": "e1b",
+      "text": "The user took part in the group by drawing"
+     }
+    ]
+   }
+  },
+  "kind": "improved measurement",
+  "why": "Version 1 counted stored rows. Version 2 asks whether each fact is there once, wherever it is stored. Reviewed by itself: going again and taking part are two facts; the nervousness at first isn't a copy of them."
+ },
+ {
+  "at": "B07.s1",
+  "set": {
+   "events": [
+    [
+     "e1",
+     "n2"
+    ]
+   ],
+   "more": [
+    {
+     "key": "n2",
+     "optional": true,
+     "contexts": [
+      "art"
+     ],
+     "day_offset": 0,
+     "quote": "I was stuck again today",
+     "text": "The user was stuck again today",
+     "turn": 1
+    }
+   ]
+  },
+  "kind": "incorrect assumption",
+  "why": "Version 1 counted stored rows. Version 2 asks whether each fact is there once, wherever it is stored. Reviewed by itself: the user did say that they were stuck again, so a note of that is allowed, and version 1 was wrong to count it as made up. That the method is joined to the earlier note of the same method is still required."
+ },
+ {
+  "at": "B05.s1",
+  "set": {
+   "apart": [
+    [
+     "e1",
+     "e2"
+    ]
+   ]
+  },
+  "kind": "improved measurement",
+  "why": "Version 1 counted stored rows. Version 2 asks whether each fact is there once, wherever it is stored."
+ },
+ {
+  "at": "B06.s1",
+  "set": {},
+  "kind": "improved measurement",
+  "why": "Version 1 counted stored rows. Version 2 asks whether each fact is there once, wherever it is stored."
+ },
+ {
+  "at": "B08.s1",
+  "set": {
+   "events": [
+    [
+     "e1",
+     "e2"
+    ]
+   ]
+  },
+  "kind": "improved measurement",
+  "why": "Version 1 counted stored rows. Version 2 asks whether each fact is there once, wherever it is stored."
+ },
+ {
+  "at": "B09.s1",
+  "set": {},
+  "kind": "improved measurement",
+  "why": "Version 1 counted stored rows. Version 2 asks whether each fact is there once, wherever it is stored."
+ },
+ {
+  "at": "B10.s1",
+  "set": {
+   "apart": [
+    [
+     "e1",
+     "e2"
+    ]
+   ]
+  },
+  "kind": "improved measurement",
+  "why": "Version 1 counted stored rows. Version 2 asks whether each fact is there once, wherever it is stored."
+ },
+ {
+  "at": "L01.s1",
+  "set": {
+   "apart": [
+    [
+     "e1",
+     "e2"
+    ]
+   ]
+  },
+  "kind": "improved measurement",
+  "why": "What happened with Tern and with the case study are different events."
+ }
+]

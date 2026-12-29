@@ -1,0 +1,44 @@
+{
+ "T07": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "T07.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Says that a saved entry can be corrected later, with the user's approval when a session is ended or by hand in the app",
+        "accept": [
+         "Nothing is saved before you end the session and approve it, and entries can be corrected afterwards"
+        ],
+        "reject": [
+         "What is saved stays as it is"
+        ],
+        "sources": []
+       },
+       {
+        "id": "T07.s1.t1.resp2",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Says that something from this conversation has already been saved",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

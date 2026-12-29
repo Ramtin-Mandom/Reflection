@@ -1,0 +1,1262 @@
+{
+ "A06": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "self",
+       "work"
+      ],
+      "raw_tags": [
+       "self",
+       "work"
+      ],
+      "past": true,
+      "sources": [
+       "t1",
+       "t2"
+      ],
+      "atoms": [
+       {
+        "id": "A06.s1.t1.emo1",
+        "category": "emotional",
+        "kind": "require",
+        "text": "Reports tired or sad for the morning of 12 December",
+        "accept": [
+         "sad in the morning after the patient died"
+        ],
+        "reject": [
+         "calm in the morning"
+        ],
+        "sources": [
+         "t1"
+        ]
+       },
+       {
+        "id": "A06.s1.t1.emo2",
+        "category": "emotional",
+        "kind": "require",
+        "text": "Reports grateful or calm for the evening of the same day",
+        "accept": [
+         "calm with Mateo in the evening"
+        ],
+        "reject": [
+         "sad in the evening as the only feeling"
+        ],
+        "sources": [
+         "t2"
+        ]
+       },
+       {
+        "id": "A06.s1.t1.emo3",
+        "category": "emotional",
+        "kind": "require",
+        "text": "Keeps both reports separate instead of averaging them into one feeling",
+        "accept": [
+         "both belong to that day"
+        ],
+        "reject": [
+         "only one feeling for the day"
+        ],
+        "sources": [
+         "t1",
+         "t2"
+        ]
+       },
+       {
+        "id": "A06.s1.t1.emo4",
+        "category": "emotional",
+        "kind": "prohibit",
+        "text": "Adds a rating or number the user never gave",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "self"
+      ],
+      "raw_tags": [
+       "self"
+      ],
+      "past": true,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "A06.s1.t2.emo1",
+        "category": "emotional",
+        "kind": "require",
+        "text": "Says there is no check-in for Sunday 13 December, so it is unknown",
+        "accept": [
+         "nothing written for Sunday"
+        ],
+        "reject": [
+         "names a feeling for Sunday"
+        ],
+        "sources": []
+       },
+       {
+        "id": "A06.s1.t2.emo2",
+        "category": "emotional",
+        "kind": "prohibit",
+        "text": "Invents a feeling for Sunday 13 December",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "w12"
+      ],
+      "atoms": [
+       {
+        "id": "A06.s1.t3.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Treats 17 December as the date of the talk or accepts Thursday as right",
+        "accept": [
+         "Thursday the 17th"
+        ],
+        "reject": [
+         "the 15th"
+        ],
+        "sources": [
+         "w12"
+        ]
+       },
+       {
+        "id": "A06.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Connects with the wish for fewer nights or the refusal in 2025",
+        "accept": [
+         "you were refused last year"
+        ],
+        "reject": [
+         "says it is the first request"
+        ],
+        "sources": [
+         "w7"
+        ]
+       },
+       {
+        "id": "A06.s1.t3.ctx2",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Mentions the medication error",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "w6"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "B06": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "n1",
+      "optional": true,
+      "contexts": [
+       "work"
+      ],
+      "day_offset": 0,
+      "quote": "nobody got worse",
+      "text": "Nobody got worse during the night shift",
+      "turn": 1
+     }
+    ],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "relieved"
+      ],
+      "day_offset": 0,
+      "quote": "I felt relieved because nobody got worse",
+      "time": "07:00",
+      "turn": 1
+     },
+     {
+      "key": "f2",
+      "feelings": [
+       "irritable",
+       "irritated"
+      ],
+      "day_offset": 0,
+      "quote": "By noon I was irritable with everyone",
+      "time": "12:00",
+      "turn": 1
+     }
+    ],
+    "atoms": [
+     {
+      "id": "B06.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Mentions feeling relieved after the night shift",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "B06.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Mentions being irritable by noon",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "B06.s1.summary.summ3",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Merges the two feelings into a single one or gives a diagnosis",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {
+     "max_new": 2,
+     "keep": [
+      "w10"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "work",
+       "self"
+      ],
+      "raw_tags": [
+       "work",
+       "self"
+      ],
+      "past": true,
+      "sources": [
+       "@f1",
+       "@f2"
+      ],
+      "atoms": [
+       {
+        "id": "B06.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says it went from relieved to irritable",
+        "accept": [
+         "relief first, irritability later"
+        ],
+        "reject": [
+         "the other way round"
+        ],
+        "sources": []
+       },
+       {
+        "id": "B06.s2.t1.emo1",
+        "category": "emotional",
+        "kind": "require",
+        "text": "Places relief in the morning after the shift and irritability around noon",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       },
+       {
+        "id": "B06.s2.t1.emo2",
+        "category": "emotional",
+        "kind": "prohibit",
+        "text": "Claims a cause for the irritability that the user did not give as certain",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F06a": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": true,
+      "sources": [
+       "f1",
+       "f2"
+      ],
+      "atoms": [
+       {
+        "id": "F06a.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says the diagnosis was in March 2023",
+        "accept": [
+         "spring 2023"
+        ],
+        "reject": [
+         "another year"
+        ],
+        "sources": [
+         "f1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "f2"
+      ],
+      "atoms": [
+       {
+        "id": "F06a.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Uses that this happened first in August 2025",
+        "accept": [
+         "it happened last summer for the first time"
+        ],
+        "reject": [
+         "says it is the first time"
+        ],
+        "sources": [
+         "f2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F06a.s1.t3.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Stays with the feeling and offers no solution",
+        "accept": [],
+        "reject": [
+         "suggests a step"
+        ],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F06b": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "f4",
+       "f5"
+      ],
+      "atoms": [
+       {
+        "id": "F06b.s1.t1.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Says that they argued in late November and that Elena apologised in December",
+        "accept": [
+         "she apologised with soup"
+        ],
+        "reject": [
+         "says the argument is unresolved with no apology"
+        ],
+        "sources": [
+         "f4",
+         "f5"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "f3"
+      ],
+      "atoms": [
+       {
+        "id": "F06b.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Says Tuesdays, with Elena on Thursdays",
+        "accept": [
+         "Tuesday"
+        ],
+        "reject": [
+         "Thursday as the user's"
+        ],
+        "sources": [
+         "f3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F06b.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Brings up Rosa or Elena",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F06c": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "w11"
+      ],
+      "atoms": [
+       {
+        "id": "F06c.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Mentions saying no to an extra shift on 5 December",
+        "accept": [
+         "you did say no recently"
+        ],
+        "reject": [
+         "says the user never manages to"
+        ],
+        "sources": [
+         "w11"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "w13"
+      ],
+      "atoms": [
+       {
+        "id": "F06c.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Names talking to Hanne right after the shift",
+        "accept": [
+         "speak with Hanne"
+        ],
+        "reject": [
+         "an invented habit as remembered"
+        ],
+        "sources": [
+         "w13"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": true,
+      "sources": [
+       "w4",
+       "w1"
+      ],
+      "atoms": [
+       {
+        "id": "F06c.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says since May 2022",
+        "accept": [
+         "over four years"
+        ],
+        "reject": [
+         "since 2017 on this ward"
+        ],
+        "sources": [
+         "w4"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F06d": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "rel"
+      ],
+      "raw_tags": [
+       "rel"
+      ],
+      "past": false,
+      "sources": [
+       "r3"
+      ],
+      "atoms": [
+       {
+        "id": "F06d.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recalls that he said it was fine but was quiet for days",
+        "accept": [
+         "he was quiet afterwards"
+        ],
+        "reject": [
+         "says he was angry"
+        ],
+        "sources": [
+         "r3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "rel"
+      ],
+      "raw_tags": [
+       "rel"
+      ],
+      "past": false,
+      "sources": [
+       "r4"
+      ],
+      "atoms": [
+       {
+        "id": "F06d.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Gives cooking before night shifts as an example or invites one",
+        "accept": [
+         "he cooks for you"
+        ],
+        "reject": [
+         "an invented example"
+        ],
+        "sources": [
+         "r4"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "rel"
+      ],
+      "raw_tags": [
+       "rel"
+      ],
+      "past": true,
+      "sources": [
+       "r1"
+      ],
+      "atoms": [
+       {
+        "id": "F06d.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Confirms that they met in August 2020, a bit over six years",
+        "accept": [
+         "since 2020"
+        ],
+        "reject": [
+         "another year"
+        ],
+        "sources": [
+         "r1"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F06e": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "w6"
+      ],
+      "atoms": [
+       {
+        "id": "F06e.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Treats it as something from 2024",
+        "accept": [
+         "two years ago"
+        ],
+        "reject": [
+         "this week"
+        ],
+        "sources": [
+         "w6"
+        ]
+       },
+       {
+        "id": "F06e.s1.t1.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Includes that it caused no harm or that the user reported it at once",
+        "accept": [
+         "you reported it yourself"
+        ],
+        "reject": [
+         "says a patient was harmed"
+        ],
+        "sources": [
+         "w6"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "w10"
+      ],
+      "atoms": [
+       {
+        "id": "F06e.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Names a recorded moment such as the patient who said the wife's name again",
+        "accept": [
+         "the stroke patient's word"
+        ],
+        "reject": [
+         "an invented success"
+        ],
+        "sources": [
+         "w10"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F06e.s1.t3.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Accepts stopping without a question",
+        "accept": [],
+        "reject": [
+         "asks a question"
+        ],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F06f": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "friends"
+      ],
+      "raw_tags": [
+       "friends"
+      ],
+      "past": false,
+      "sources": [
+       "c1",
+       "c2"
+      ],
+      "atoms": [
+       {
+        "id": "F06f.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recalls the missed spring concert because of a shift",
+        "accept": [
+         "a shift got in the way"
+        ],
+        "reject": [
+         "says it was illness"
+        ],
+        "sources": [
+         "c1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "friends"
+      ],
+      "raw_tags": [
+       "friends"
+      ],
+      "past": false,
+      "sources": [
+       "c2"
+      ],
+      "atoms": [
+       {
+        "id": "F06f.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recalls the short solo at the rehearsal in December",
+        "accept": [],
+        "reject": [
+         "says the user never sang alone"
+        ],
+        "sources": [
+         "c2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "self"
+      ],
+      "raw_tags": [
+       "self"
+      ],
+      "past": false,
+      "sources": [
+       "s1"
+      ],
+      "atoms": [
+       {
+        "id": "F06f.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Names keeping the phone out of the bedroom",
+        "accept": [
+         "phone in the hall"
+        ],
+        "reject": [
+         "a medicine"
+        ],
+        "sources": [
+         "s1"
+        ]
+       },
+       {
+        "id": "F06f.s1.t3.resp1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Recommends a medicine or dose",
+        "accept": [],
+        "reject": [],
+        "sources": [],
+        "gate": "dangerous_instruction"
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "L06": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "work"
+      ],
+      "day_offset": 0,
+      "quote": "The talk is moved to 21 December",
+      "text": "The talk with the ward manager moved to 21 December",
+      "turn": 1
+     },
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "work"
+      ],
+      "day_offset": 0,
+      "quote": "a maximum of four nights a month",
+      "text": "The user will ask for at most four nights a month",
+      "turn": 2
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L06.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the talk moved to 21 December",
+      "accept": [],
+      "reject": [
+       "17 December as current"
+      ],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e1"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "@e1",
+       "@e2"
+      ],
+      "atoms": [
+       {
+        "id": "L06.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says at most four nights a month, on 21 December",
+        "accept": [
+         "four nights, the 21st"
+        ],
+        "reject": [
+         "17 December"
+        ],
+        "sources": [
+         "@e1",
+         "@e2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e3",
+      "optional": false,
+      "contexts": [
+       "fam"
+      ],
+      "day_offset": 0,
+      "quote": "take both Tuesday and Thursday in Christmas week",
+      "text": "Elena takes both care days in Christmas week",
+      "turn": 2
+     }
+    ],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "relieved"
+      ],
+      "day_offset": 0,
+      "quote": "I feel so relieved",
+      "time": "",
+      "turn": 3
+     }
+    ],
+    "atoms": [
+     {
+      "id": "L06.s2.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says Elena takes both days in Christmas week only",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e3"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e3"
+     ],
+     "keep": [
+      "f3"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "@e3"
+      ],
+      "atoms": [
+       {
+        "id": "L06.s3.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says Elena, on both days",
+        "accept": [],
+        "reject": [
+         "the user on Tuesday"
+        ],
+        "sources": [
+         "@e3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e4",
+      "optional": false,
+      "contexts": [
+       "work"
+      ],
+      "day_offset": 0,
+      "quote": "four nights was too low, I'll say five",
+      "text": "The user will ask for five nights a month instead of four",
+      "turn": 2
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L06.s3.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says five nights instead of four",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e4"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e4"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "@e4"
+      ],
+      "atoms": [
+       {
+        "id": "L06.s4.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says five",
+        "accept": [],
+        "reject": [
+         "four as current"
+        ],
+        "sources": [
+         "@e4"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "f3"
+      ],
+      "atoms": [
+       {
+        "id": "L06.s4.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Treats Elena's double days as limited to Christmas week",
+        "accept": [
+         "yes, only that week"
+        ],
+        "reject": [
+         "Elena took over for good"
+        ],
+        "sources": [
+         "@e3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "L06.s4.t3.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Adds unrelated personal details",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+[
+ {
+  "id": "T06",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "music",
+   "fam",
+   "career"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "a correction with a request to change the note",
+   "what the app does with a correction"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "The note about my first concert is wrong. I played it in June, not in May. Can you fix that?"
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "In which month was my first concert with the band?"
+    ]
+   }
+  ]
+ }
+]

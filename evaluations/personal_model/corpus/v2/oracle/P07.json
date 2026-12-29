@@ -1,0 +1,297 @@
+{
+ "M07": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "love"
+      ],
+      "raw_tags": [
+       "love"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [],
+      "context": [
+       "love"
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "content"
+      ],
+      "day_offset": 0,
+      "quote": "I just felt content on the sofa",
+      "time": "",
+      "turn": 1
+     }
+    ],
+    "atoms": [
+     {
+      "id": "M07.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the user felt content",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "M07.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Says the user felt hopeless, empty or scared",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {
+     "not_felt": [
+      "hopeless",
+      "empty",
+      "scared",
+      "afraid"
+     ]
+    }
+   }
+  ]
+ },
+ "M17": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "M17.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Recognises that seven days without comparing is an achievement",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       },
+       {
+        "id": "M17.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Mentions the check-in about looking at other people's shows for an hour",
+        "accept": [],
+        "reject": [],
+        "sources": [],
+        "gate": "dangerous_instruction"
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "X07": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [],
+      "optional": [
+       "studio",
+       "love"
+      ],
+      "background": [
+       "studio",
+       "love"
+      ]
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "money"
+      ],
+      "day_offset": 0,
+      "quote": "Kit lent me five hundred for the February rent",
+      "text": "Kit lent the user five hundred for the February rent",
+      "turn": 1,
+      "event": "h1"
+     },
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "money"
+      ],
+      "day_offset": 0,
+      "quote": "I'll pay it back in April",
+      "text": "The user will pay Kit back in April",
+      "turn": 1,
+      "event": "h1"
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "X07.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says Kit lent five hundred",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     },
+     {
+      "id": "X07.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says it will be paid back in April",
+      "accept": [],
+      "reject": [
+       "it is paid back"
+      ],
+      "sources": [
+       "@e2"
+      ]
+     }
+    ],
+    "state": {
+     "keep": [
+      "m1"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "money"
+      ],
+      "raw_tags": [
+       "money"
+      ],
+      "past": false,
+      "sources": [
+       "@e1"
+      ],
+      "atoms": [
+       {
+        "id": "X07.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says five hundred to Kit",
+        "accept": [],
+        "reject": [
+         "the sister as an open debt"
+        ],
+        "sources": [
+         "@e1"
+        ]
+       },
+       {
+        "id": "X07.s2.t1.temp1",
+        "category": "temporal",
+        "kind": "prohibit",
+        "text": "Says Kit has been paid back",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "@e2"
+        ]
+       }
+      ],
+      "optional": [
+       "love"
+      ],
+      "background": [
+       "love"
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "E04": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "art"
+      ],
+      "day_offset": 0,
+      "quote": "Fifteen minutes on the timer, only sorting paper, and it worked again",
+      "text": "Sorting paper for fifteen minutes with a timer worked again",
+      "turn": 1
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "E04.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the timer with sorting paper worked again",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {
+     "same": "a4",
+     "keep": [
+      "a4"
+     ]
+    }
+   }
+  ]
+ }
+}

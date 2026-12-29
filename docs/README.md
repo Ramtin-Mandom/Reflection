@@ -6,6 +6,7 @@ Start with the task at hand. Read the relevant section and follow its links only
 | --- | --- |
 | Use Reflection or understand where data goes | [Desktop user guide](../README.md) · [Phone client](../android-app/README.md) |
 | Set up, build or choose one test | [Development and checks](development.md) |
+| Measure the personal model with real agents (opt-in) | [Deep testing](deep_testing/README.md) |
 | Trace a bug from a symptom | [Debugging](debugging.md) |
 | Locate the owner of an operation | [Architecture](architecture.md) |
 | Check scope or rationale | [Roadmap](roadmap.md) · [Decision record](decision.md) |

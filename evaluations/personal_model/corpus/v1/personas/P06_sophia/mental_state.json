@@ -1,0 +1,40 @@
+[
+ {
+  "key": "t1",
+  "day": "2026-12-12",
+  "time": "08:15",
+  "emotions": [
+   "Tired",
+   "Sad"
+  ],
+  "words": "A patient died at the end of the night."
+ },
+ {
+  "key": "t2",
+  "day": "2026-12-12",
+  "time": "20:30",
+  "emotions": [
+   "Grateful",
+   "Calm"
+  ],
+  "words": "Mateo and I ate soup and said little."
+ },
+ {
+  "key": "t3",
+  "day": "2026-12-14",
+  "time": "14:00",
+  "emotions": [
+   "Tense"
+  ],
+  "words": "Short staffed again."
+ },
+ {
+  "key": "t4",
+  "day": "2026-12-09",
+  "time": "",
+  "emotions": [
+   "Hopeful"
+  ],
+  "words": ""
+ }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "key": "phd",
+  "name": "Thesis",
+  "paragraphs": [
+   [
+    "I am writing a doctoral thesis on river sediments.",
+    "I am in my fourth year at Ashgrove."
+   ],
+   [
+    "Writing is harder for me than fieldwork."
+   ]
+  ],
+  "overview": "I started my doctorate in 2023. The second year was very hard. This autumn I can write again."
+ },
+ {
+  "key": "mood",
+  "name": "Mood",
+  "paragraphs": [
+   [
+    "I know dark periods from earlier.",
+    "I want to be listened to before I get ideas."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "friends",
+  "name": "Friends",
+  "paragraphs": [
+   [
+    "My closest friend is Emre."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "fam",
+  "name": "Family",
+  "paragraphs": [
+   [
+    "My father is a farmer.",
+    "My parents do not really know what I do."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "body",
+  "name": "Body",
+  "paragraphs": [
+   [
+    "I climb on Mondays."
+   ]
+  ],
+  "overview": ""
+ }
+]

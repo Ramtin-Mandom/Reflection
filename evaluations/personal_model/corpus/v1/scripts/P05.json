@@ -1,0 +1,226 @@
+[
+ {
+  "id": "A05",
+  "kind": "chat",
+  "feeling": "tired",
+  "contexts": [
+   "work",
+   "rel"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I checked every drawing again tonight. I can't let go.",
+     "What was it like when I was unemployed? What got me through?",
+     "Claire says I'm not really there."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "B05",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "One correction about work: I'm not a senior engineer, I'm the team lead. And today I let Bea sign off a drawing without checking it myself."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "What's my role now, and what did I let go of last time?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F05a",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I have to give Colin bad news again.",
+     "Before or after the Monday meeting?",
+     "How long have I known him?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F05b",
+  "kind": "chat",
+  "feeling": "sad",
+  "contexts": [
+   "friends",
+   "rel"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I still feel bad about the consulting lie.",
+     "He never gave up on me, did he?",
+     "Money nearly broke Claire and me back then."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F05c",
+  "kind": "chat",
+  "feeling": "lost",
+  "contexts": [
+   "home"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Nine thousand for a roof. Am I being cheap?",
+     "When is the next one coming?",
+     "This house. Remember how we moved in?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F05d",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "health"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Can I run tomorrow with this knee?",
+     "I was so fit in September.",
+     "Why did I start running at all?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F05e",
+  "kind": "chat",
+  "feeling": "depressed",
+  "contexts": [
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "What if they fire me as well?",
+     "I've done nothing useful here.",
+     "I'll go for a walk."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F05f",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "A headhunter wants my CV. Which years was I at Halden?",
+     "And here since?",
+     "Last time someone asked I said no, right?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L05",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "work",
+   "home"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I gave Colin the whole pump housing project today.",
+     "I'll only look at it on Fridays.",
+     "Weird feeling."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "When did I say I'd look at Colin's project?",
+     "I looked on Wednesday. Couldn't help it.",
+     "Nothing was wrong with it."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "The second roofer came early and asks seven thousand.",
+     "I accepted.",
+     "One thing less."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "What did I agree to pay for the roof?",
+     "And did I keep to Fridays?",
+     "Okay, night."
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,52 @@
+[
+ {
+  "id": "R03",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "fam",
+   "money"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "a section that was not selected"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Does anybody in the family still owe me money?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "fam",
+   "health",
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "topic change",
+   "conversation termination"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "My back is sore again. What did the physio show me in August?",
+     "Different subject: what did Dana and I agree on to plan the weeks?",
+     "Good, that's all for today."
+    ]
+   }
+  ]
+ }
+]

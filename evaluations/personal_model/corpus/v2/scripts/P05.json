@@ -1,0 +1,113 @@
+[
+ {
+  "id": "M05",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "rel",
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "correction of a feeling",
+   "relative time"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Yesterday evening I was angry at Claire about the dishes.",
+     "Correction: yesterday evening I wasn't angry, I was afraid that she is tired of me."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "M15",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "health",
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "relative times"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Three days ago I felt calm after the walk. Yesterday evening I felt frustrated about my knee."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "X05",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "work",
+   "home",
+   "health"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "decisions",
+   "completed actions",
+   "future plans"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I decided that Colin runs the Monday meeting from January. I told him today."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "The kitchen tap is leaking."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "What did I decide about the Monday meeting, and what of it is done already?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "E03",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "rel",
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "an agreement and the feeling about it"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Claire and I agreed on breakfast without phones again. She said yes at once. I felt hopeful."
+    ]
+   }
+  ]
+ }
+]

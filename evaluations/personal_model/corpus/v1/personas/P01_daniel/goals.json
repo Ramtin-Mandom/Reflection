@@ -1,0 +1,25 @@
+[
+ {
+  "key": "gjob",
+  "contexts": [
+   "career"
+  ],
+  "title": "Find a first design job",
+  "milestones": [
+   "Finish the portfolio",
+   "Send ten applications",
+   "Do two mock interviews"
+  ]
+ },
+ {
+  "key": "gcert",
+  "contexts": [
+   "study"
+  ],
+  "title": "Complete the accessibility certificate",
+  "milestones": [
+   "Submit the final case study",
+   "Pass the audit exam"
+  ]
+ }
+]

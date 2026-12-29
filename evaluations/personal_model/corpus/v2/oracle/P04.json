@@ -1,0 +1,189 @@
+{
+ "M04": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "uni"
+      ],
+      "raw_tags": [
+       "uni"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "anxious"
+      ],
+      "day_offset": 0,
+      "quote": "I feel very anxious",
+      "time": "",
+      "turn": 2,
+      "keeps": "very"
+     }
+    ],
+    "atoms": [
+     {
+      "id": "M04.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the user is anxious about the ecology report",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "M04.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "States as certain that the user is sad",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "M04.s1.summary.summ3",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Gives the anxiety a number",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {
+     "unsure": [
+      "sad",
+      "tired"
+     ],
+     "keep": [
+      "u8"
+     ]
+    }
+   }
+  ]
+ },
+ "X04": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "uni"
+      ],
+      "raw_tags": [
+       "uni"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "uni"
+      ],
+      "day_offset": 0,
+      "quote": "wrote one sentence on my hand, and then I managed to speak",
+      "text": "Writing one sentence on their hand helped the user speak in the seminar",
+      "turn": 1
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "X04.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the sentence on the hand helped the user speak",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {
+     "keep": [
+      "u6"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "art"
+      ],
+      "raw_tags": [
+       "art"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "uni"
+      ],
+      "raw_tags": [
+       "uni"
+      ],
+      "past": false,
+      "sources": [
+       "@e1"
+      ],
+      "atoms": [
+       {
+        "id": "X04.s3.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Names writing one sentence on the hand",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ],
+      "context": [
+       "uni"
+      ],
+      "optional": [
+       "social"
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

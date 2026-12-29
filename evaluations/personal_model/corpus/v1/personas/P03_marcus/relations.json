@@ -1,0 +1,18 @@
+{
+ "items": [
+  {
+   "key": "ia",
+   "category": "difficulty",
+   "title": "Work before family",
+   "contexts": [
+    "work",
+    "fam"
+   ],
+   "observations": [
+    "a2",
+    "a6"
+   ]
+  }
+ ],
+ "links": []
+}

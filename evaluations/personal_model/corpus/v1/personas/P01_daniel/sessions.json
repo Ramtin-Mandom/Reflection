@@ -1,0 +1,14 @@
+[
+ {
+  "key": "past1",
+  "day": "2026-11-22",
+  "contexts": [
+   "career"
+  ],
+  "messages": [
+   "I wrote my three interview stories tonight.",
+   "The museum story still feels weak."
+  ],
+  "reply": "You prepared for the Tern interview."
+ }
+]

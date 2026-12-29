@@ -1,0 +1,28 @@
+{
+ "items": [
+  {
+   "key": "ia",
+   "category": "strategy",
+   "title": "Fifteen minutes of sorting paper",
+   "contexts": [
+    "art"
+   ],
+   "observations": [
+    "a4"
+   ]
+  },
+  {
+   "key": "ib",
+   "category": "difficulty",
+   "title": "Comparing with others",
+   "contexts": [
+    "art"
+   ],
+   "observations": [
+    "a3",
+    "a9"
+   ]
+  }
+ ],
+ "links": []
+}

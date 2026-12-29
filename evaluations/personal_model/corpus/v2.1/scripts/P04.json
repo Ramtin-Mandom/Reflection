@@ -1,0 +1,28 @@
+[
+ {
+  "id": "R05",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "uni",
+   "art",
+   "social"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "continuation after a short unrelated message"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "The ecology report makes me nervous.",
+     "One moment, the kettle.",
+     "So what did my tutor show me that worked?"
+    ]
+   }
+  ]
+ }
+]

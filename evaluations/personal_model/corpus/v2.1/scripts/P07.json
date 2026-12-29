@@ -1,0 +1,50 @@
+[
+ {
+  "id": "R08",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "money",
+   "art",
+   "studio"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "missing present status"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Is Brandt's invoice paid?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "art",
+   "money",
+   "love"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "similar events on different dates"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Which of my shows sold more, the first group show or the solo one?"
+    ]
+   }
+  ]
+ }
+]

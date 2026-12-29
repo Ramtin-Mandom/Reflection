@@ -1,0 +1,46 @@
+{
+ "items": [
+  {
+   "key": "ia",
+   "category": "strategy",
+   "title": "Telling someone early",
+   "contexts": [
+    "mood",
+    "friends"
+   ],
+   "observations": [
+    "d4"
+   ]
+  },
+  {
+   "key": "ib",
+   "category": "strategy",
+   "title": "Writing before opening mail",
+   "contexts": [
+    "phd"
+   ],
+   "observations": [
+    "p7"
+   ]
+  },
+  {
+   "key": "ic",
+   "category": "difficulty",
+   "title": "Withdrawing when it gets dark",
+   "contexts": [
+    "mood"
+   ],
+   "observations": [
+    "p3",
+    "d1"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "ia",
+   "to": "ic",
+   "kind": "connected by the user"
+  }
+ ]
+}

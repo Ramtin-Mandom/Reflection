@@ -1,0 +1,24 @@
+[
+ {
+  "key": "gdel",
+  "contexts": [
+   "team"
+  ],
+  "title": "Let the team run the planning",
+  "milestones": [
+   "Hand over the planning meeting",
+   "Stay silent for the first ten minutes"
+  ]
+ },
+ {
+  "key": "gfam",
+  "contexts": [
+   "fam"
+  ],
+  "title": "Home by six on three days",
+  "milestones": [
+   "Block the calendar",
+   "Tell the team"
+  ]
+ }
+]

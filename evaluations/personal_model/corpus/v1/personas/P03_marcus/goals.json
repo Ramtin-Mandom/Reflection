@@ -1,0 +1,25 @@
+[
+ {
+  "key": "gsat",
+  "contexts": [
+   "fam",
+   "work"
+  ],
+  "title": "Keep two Saturdays a month free",
+  "milestones": [
+   "Ask Lina to run one Saturday",
+   "Block the dates in the workshop plan"
+  ]
+ },
+ {
+  "key": "gbooks",
+  "contexts": [
+   "money"
+  ],
+  "title": "Finish the accounts by February",
+  "milestones": [
+   "Sort the receipts",
+   "Send them to the accountant"
+  ]
+ }
+]

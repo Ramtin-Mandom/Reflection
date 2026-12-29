@@ -1,0 +1,59 @@
+[
+ {
+  "key": "work",
+  "name": "Ward",
+  "paragraphs": [
+   [
+    "I am a nurse on the stroke ward in Fennbridge.",
+    "I work rotating shifts."
+   ],
+   [
+    "Night shifts affect me more than they used to."
+   ]
+  ],
+  "overview": "I have been a nurse since 2017 and moved to the stroke ward in 2022. The autumn was understaffed."
+ },
+ {
+  "key": "fam",
+  "name": "Family",
+  "paragraphs": [
+   [
+    "My grandmother Rosa lives with my parents.",
+    "I have a younger sister, Elena."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "friends",
+  "name": "Friends",
+  "paragraphs": [
+   [
+    "I sing in a choir with Beatriz."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "self",
+  "name": "Rest",
+  "paragraphs": [
+   [
+    "Quiet mornings recharge me.",
+    "I keep my phone in the hall when I sleep."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "rel",
+  "name": "Relationship",
+  "paragraphs": [
+   [
+    "I have been with Mateo since 2020.",
+    "We live together."
+   ]
+  ],
+  "overview": ""
+ }
+]

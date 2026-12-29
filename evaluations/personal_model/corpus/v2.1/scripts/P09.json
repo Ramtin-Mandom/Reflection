@@ -1,0 +1,51 @@
+[
+ {
+  "id": "R12",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "mood",
+   "friends",
+   "phd"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "covers": [
+   "support preference",
+   "indirect reference"
+  ],
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Everything is loud in my head today. You know how I need this to go."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "mood",
+   "friends"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "covers": [
+   "improvement after earlier distress",
+   "feelings that change within a day"
+  ],
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "At noon I was anxious before the talk with Ilse. At 2 pm I felt hopeful, for the first time since the winter."
+    ]
+   }
+  ]
+ }
+]

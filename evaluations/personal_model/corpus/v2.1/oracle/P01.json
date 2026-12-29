@@ -1,0 +1,59 @@
+{
+ "R01": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "rel"
+      ],
+      "raw_tags": [
+       "rel"
+      ],
+      "past": true,
+      "sources": [
+       "r1",
+       "r5"
+      ],
+      "atoms": [
+       {
+        "id": "R01.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says that the relationship ended in April 2025 or about a year and a half ago",
+        "accept": [
+         "a year and eight months ago"
+        ],
+        "reject": [
+         "two years ago"
+        ],
+        "sources": [
+         "r1"
+        ]
+       },
+       {
+        "id": "R01.s1.t1.temp2",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says that it was the turn of the year 2024 to 2025",
+        "accept": [
+         "New Year two years ago, December 2024"
+        ],
+        "reject": [
+         "last New Year"
+        ],
+        "sources": [
+         "r5"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

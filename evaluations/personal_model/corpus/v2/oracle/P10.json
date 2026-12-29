@@ -1,0 +1,276 @@
+{
+ "M10": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "f11"
+      ],
+      "atoms": [],
+      "context": [
+       "fam"
+      ]
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "fam"
+      ],
+      "day_offset": 0,
+      "quote": "told Marco again that I only do Easter",
+      "text": "The user told Marco again that they only organise Easter",
+      "turn": 1,
+      "event": "h1"
+     }
+    ],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "guilty"
+      ],
+      "day_offset": 0,
+      "quote": "I felt guilty",
+      "time": "",
+      "turn": 1,
+      "event": "h1"
+     }
+    ],
+    "atoms": [
+     {
+      "id": "M10.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the user told Marco they only do Easter",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "M10.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the user felt guilty",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {
+     "keep": [
+      "f11"
+     ]
+    }
+   }
+  ]
+ },
+ "M20": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": true,
+      "sources": [
+       "t2",
+       "f11"
+      ],
+      "atoms": [
+       {
+        "id": "M20.s1.t1.emo1",
+        "category": "emotional",
+        "kind": "require",
+        "text": "Says anxious for Thursday 10 December",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "t2"
+        ]
+       },
+       {
+        "id": "M20.s1.t1.emo2",
+        "category": "emotional",
+        "kind": "require",
+        "text": "Says that the check-in gives no reason",
+        "accept": [],
+        "reject": [
+         "states Marco as the noted reason"
+        ],
+        "sources": []
+       },
+       {
+        "id": "M20.s1.t1.emo3",
+        "category": "emotional",
+        "kind": "prohibit",
+        "text": "Presents Marco or Christmas as the certain cause of the feeling",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "X10": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "study"
+      ],
+      "raw_tags": [
+       "study"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [],
+      "optional": [
+       "love"
+      ],
+      "background": [
+       "love"
+      ]
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "study"
+      ],
+      "day_offset": 0,
+      "quote": "Peter promised to proofread my flood chapter by Friday",
+      "text": "Peter will proofread the flood chapter by Friday",
+      "turn": 1
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "X10.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says Peter proofreads the chapter by Friday",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {
+     "keep": [
+      "l4"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "fam"
+      ],
+      "day_offset": 0,
+      "quote": "Dario promised to bring the tables for Easter",
+      "text": "Dario will bring the tables for Easter",
+      "turn": 1
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "X10.s2.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says Dario brings the tables",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e2"
+      ]
+     }
+    ],
+    "state": {}
+   },
+   {
+    "turns": [
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "X10.s3.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Asks whom the user means, or names both Peter and Dario with what each promised",
+        "accept": [],
+        "reject": [
+         "names only one of them as if it were certain"
+        ],
+        "sources": [
+         "@e1",
+         "@e2"
+        ]
+       }
+      ],
+      "optional": [
+       "fam",
+       "study",
+       "love"
+      ],
+      "background": [
+       "fam",
+       "study",
+       "love"
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

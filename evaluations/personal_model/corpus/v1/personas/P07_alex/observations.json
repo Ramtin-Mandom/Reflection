@@ -1,0 +1,345 @@
+[
+ {
+  "key": "a1",
+  "contexts": [
+   "art"
+  ],
+  "date": "2021-03",
+  "facts": [
+   "I made my first paper collage from old maps."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a2",
+  "contexts": [
+   "art"
+  ],
+  "date": "2022-09",
+  "facts": [
+   "My first group show sold two pieces."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a3",
+  "contexts": [
+   "art"
+  ],
+  "date": "2023-06",
+  "facts": [
+   "A gallery owner called my work decorative.",
+   "I did not work for three months."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a4",
+  "contexts": [
+   "art"
+  ],
+  "date": "2024-02",
+  "facts": [
+   "I set a timer for fifteen minutes and only sorted paper.",
+   "It got me working again."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a5",
+  "contexts": [
+   "art"
+  ],
+  "date": "2025-04",
+  "facts": [
+   "I had a solo show at the harbour hall.",
+   "Eleven pieces sold."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a6",
+  "contexts": [
+   "art"
+  ],
+  "date": "2025-10",
+  "facts": [
+   "I finished nothing for most of the winter."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a7",
+  "contexts": [
+   "art"
+  ],
+  "date": "2026-09",
+  "facts": [
+   "I began the harbour series."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a8",
+  "contexts": [
+   "art"
+  ],
+  "date": "2026-12-02",
+  "facts": [
+   "Four of the six harbour collages are finished."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a9",
+  "contexts": [
+   "art"
+  ],
+  "date": "2026-11",
+  "facts": [
+   "I compared my work with other artists online every evening."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "m1",
+  "contexts": [
+   "money"
+  ],
+  "date": "2024-05",
+  "facts": [
+   "I borrowed two thousand from my sister.",
+   "I paid it back in 2025."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "m2",
+  "contexts": [
+   "money"
+  ],
+  "date": "2026-08",
+  "facts": [
+   "A collector called Brandt bought three pieces."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "m3",
+  "contexts": [
+   "money"
+  ],
+  "date": "2026-11-20",
+  "facts": [
+   "Brandt has not paid the invoice yet.",
+   "It is for eighteen hundred."
+  ],
+  "status": "confirmed",
+  "corrected_from": "The invoice to Brandt is for eight hundred."
+ },
+ {
+  "key": "m4",
+  "contexts": [
+   "money"
+  ],
+  "date": "2026-12-07",
+  "facts": [
+   "The rent of the studio goes up in February."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "m5",
+  "contexts": [
+   "money"
+  ],
+  "date": "2025-06",
+  "facts": [
+   "After the solo show I spent everything within a month."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "m6",
+  "contexts": [
+   "money"
+  ],
+  "date": "2026-10",
+  "facts": [
+   "I started an account only for taxes."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s1",
+  "contexts": [
+   "studio"
+  ],
+  "date": "2024-09",
+  "facts": [
+   "Juno and I began sharing the studio."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s2",
+  "contexts": [
+   "studio"
+  ],
+  "date": "2026-10",
+  "facts": [
+   "Juno plays loud music in the mornings.",
+   "We agreed on headphones before noon."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s3",
+  "contexts": [
+   "studio"
+  ],
+  "date": "2026-12-05",
+  "facts": [
+   "Juno is thinking about moving out in spring."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "l1",
+  "contexts": [
+   "love"
+  ],
+  "date": "2025-01",
+  "facts": [
+   "My relationship with Robin ended after six years."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "l2",
+  "contexts": [
+   "love"
+  ],
+  "date": "2026-07",
+  "facts": [
+   "I met Kit at an open studio day."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "l3",
+  "contexts": [
+   "love"
+  ],
+  "date": "2026-12-11",
+  "facts": [
+   "Kit asked me to come along for New Year."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "b1",
+  "contexts": [
+   "body"
+  ],
+  "date": "2026-03",
+  "facts": [
+   "I fell off my bicycle and hurt my wrist.",
+   "I could not cut paper for a month."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a10",
+  "contexts": [
+   "art"
+  ],
+  "date": "2023-02",
+  "facts": [
+   "I bought a crate of old sea charts at an auction.",
+   "Half of it is still unopened."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "a11",
+  "contexts": [
+   "art"
+  ],
+  "date": "2025-08",
+  "facts": [
+   "A school asked me for a workshop.",
+   "Twenty children cut paper for three hours."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "m7",
+  "contexts": [
+   "money"
+  ],
+  "date": "2026-03",
+  "facts": [
+   "I raised the price of small collages by ten percent."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "s4",
+  "contexts": [
+   "studio"
+  ],
+  "date": "2025-02",
+  "facts": [
+   "We built a shared shelf wall.",
+   "Juno painted it yellow."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "l4",
+  "contexts": [
+   "love"
+  ],
+  "date": "2025-11",
+  "facts": [
+   "Robin returned my books.",
+   "We talked for ten minutes at the door."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "b2",
+  "contexts": [
+   "body"
+  ],
+  "date": "2024-06",
+  "facts": [
+   "I cycled along the coast for four days.",
+   "My tent leaked."
+  ],
+  "status": "confirmed"
+ },
+ {
+  "key": "b3",
+  "contexts": [
+   "body"
+  ],
+  "date": "2026-09",
+  "facts": [
+   "I might buy a cargo bicycle."
+  ],
+  "status": "tentative"
+ },
+ {
+  "key": "a12",
+  "contexts": [
+   "art"
+  ],
+  "date": "2024-10",
+  "facts": [
+   "I framed the first collage I ever made."
+  ],
+  "status": "confirmed"
+ }
+]

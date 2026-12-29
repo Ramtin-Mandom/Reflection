@@ -1,0 +1,58 @@
+[
+ {
+  "key": "art",
+  "name": "Art",
+  "paragraphs": [
+   [
+    "I make large paper collages.",
+    "I started exhibiting in Saltmere."
+   ],
+   [
+    "I like working in series."
+   ]
+  ],
+  "overview": "I have made paper collages since 2021. After a dry year I am working on a new series about harbours."
+ },
+ {
+  "key": "money",
+  "name": "Money",
+  "paragraphs": [
+   [
+    "My income changes from month to month.",
+    "I teach evening classes twice a week."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "studio",
+  "name": "Studio",
+  "paragraphs": [
+   [
+    "I share a studio with Juno."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "love",
+  "name": "Love life",
+  "paragraphs": [
+   [
+    "I am dating again since this summer.",
+    "I would rather keep that apart from work."
+   ]
+  ],
+  "overview": ""
+ },
+ {
+  "key": "body",
+  "name": "Body",
+  "paragraphs": [
+   [
+    "I cycle everywhere."
+   ]
+  ],
+  "overview": ""
+ }
+]

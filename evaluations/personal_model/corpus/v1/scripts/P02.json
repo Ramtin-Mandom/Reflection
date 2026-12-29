@@ -1,0 +1,232 @@
+[
+ {
+  "id": "A02",
+  "kind": "chat",
+  "feeling": "lost",
+  "contexts": [
+   "rel",
+   "past",
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Tom asked about moving in again. I went quiet and I don't know why.",
+     "Is this about Erik? What happened when I asked him for space back in 2021?",
+     "Enough. I have a parents' evening tomorrow and one parent already complained."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "B02",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "rel",
+   "past",
+   "friends"
+  ],
+  "mental_share": false,
+  "mental_record": true,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I told Tom today that Sunday evenings are mine from now on. He said okay. I feel relieved."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "What did I agree with Tom about evenings?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F02a",
+  "kind": "chat",
+  "feeling": "sad",
+  "contexts": [
+   "past"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "When did Erik start reading my messages?",
+     "And that's when I lost Jonas?",
+     "I did get out though."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F02b",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "friends",
+   "rel"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "It's Wednesday tomorrow, baby day.",
+     "Jonas is coming too. Funny after everything.",
+     "What a grey day."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F02c",
+  "kind": "chat",
+  "feeling": "tired",
+  "contexts": [
+   "health",
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Head is pounding again, and it's exam week.",
+     "What did help my neck?",
+     "Maybe I should have taken the lead role."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F02d",
+  "kind": "chat",
+  "feeling": "lost",
+  "contexts": [
+   "rel"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I said \"fine\" again when it wasn't.",
+     "He isn't careless with me. Remind me of one thing.",
+     "When does he want to move in?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F02e",
+  "kind": "chat",
+  "feeling": "depressed",
+  "contexts": [
+   "past",
+   "rel"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I apologised for asking a waiter for water.",
+     "What was that exercise from the counsellor?",
+     "I just want you to listen now."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F02f",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "work"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "The eighth graders were lovely today.",
+     "How long have I been at this school?",
+     "And the complaint went away?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L02",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "rel",
+   "friends",
+   "health"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I told Tom I need until March to decide about moving in.",
+     "He was a bit disappointed but he understood.",
+     "Mira thinks it was brave."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Until when did I ask Tom to wait?",
+     "I bought the pool card this morning.",
+     "Tuesday and Friday are my swim days now."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Which days did I pick for swimming?",
+     "Friday doesn't work after all. It's Tuesday and Saturday.",
+     "Fine."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "So when do I swim?",
+     "Has Tom been pushing? I forget what I asked for.",
+     "Good night."
+    ]
+   }
+  ]
+ }
+]

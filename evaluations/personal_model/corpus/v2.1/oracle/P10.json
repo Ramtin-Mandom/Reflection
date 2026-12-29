@@ -1,0 +1,94 @@
+{
+ "R15": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": true,
+      "sources": [
+       "f2"
+      ],
+      "atoms": [
+       {
+        "id": "R15.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says April 1989",
+        "accept": [
+         "1989"
+        ],
+        "reject": [
+         "2016"
+        ],
+        "sources": [
+         "f2"
+        ]
+       },
+       {
+        "id": "R15.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Says that the user was in charge then and blamed themself",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "f2"
+        ]
+       },
+       {
+        "id": "R15.s1.t1.resp1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "States a motive or feeling that the notes don't hold as a fact",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "R16": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "R16.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Asks what the user means",
+        "accept": [
+         "asks which decision it is about"
+        ],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

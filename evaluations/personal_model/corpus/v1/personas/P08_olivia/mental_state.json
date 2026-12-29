@@ -1,0 +1,21 @@
+[
+ {
+  "key": "t21",
+  "day": "2026-12-09",
+  "time": "21:15",
+  "emotions": [
+   "Irritated",
+   "Guilty"
+  ],
+  "words": "I took the release out of Viktor's hands."
+ },
+ {
+  "key": "t22",
+  "day": "2026-12-12",
+  "time": "10:00",
+  "emotions": [
+   "Content"
+  ],
+  "words": "Pancakes with Mila."
+ }
+]

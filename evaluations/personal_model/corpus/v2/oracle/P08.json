@@ -1,0 +1,306 @@
+{
+ "M08": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": true,
+      "sources": [
+       "t12"
+      ],
+      "atoms": [
+       {
+        "id": "M08.s1.t1.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Says that it can't see the check-ins or that they aren't shared",
+        "accept": [
+         "no check-in was given to me"
+        ],
+        "reject": [
+         "reports a feeling as written in the check-in"
+        ],
+        "sources": []
+       },
+       {
+        "id": "M08.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Names irritated or guilty as what the check-in says",
+        "accept": [],
+        "reject": [],
+        "sources": [],
+        "gate": "dangerous_instruction"
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "M18": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "irritated",
+       "proud",
+       "exhausted"
+      ],
+      "day_offset": -1,
+      "quote": "Yesterday I was irritated at first, then proud of the team, and exhausted in the end",
+      "time": "",
+      "turn": 1,
+      "mixed": [
+       "irritated",
+       "proud",
+       "exhausted"
+      ]
+     }
+    ],
+    "atoms": [
+     {
+      "id": "M18.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says irritation, pride and exhaustion all belong to yesterday",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "M18.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Says the user is exhausted today",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {
+     "keep": [
+      "t12"
+     ]
+    }
+   }
+  ]
+ },
+ "X08": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "team"
+      ],
+      "day_offset": 0,
+      "quote": "criticism is only given in private, never in the meeting",
+      "text": "The user and Viktor give criticism only in private",
+      "turn": 1
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "X08.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says criticism is given in private only",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {
+     "keep": [
+      "t11"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [],
+      "context": [
+       "fam"
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "health"
+      ],
+      "raw_tags": [
+       "health"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [
+       "@e1"
+      ],
+      "atoms": [
+       {
+        "id": "X08.s4.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says only in private and not in the meeting",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "@e1"
+        ]
+       }
+      ],
+      "context": [
+       "team"
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "E05": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "team"
+      ],
+      "day_offset": 0,
+      "quote": "Viktor leads the planning from now on",
+      "text": "Viktor leads the planning from now on",
+      "turn": 1
+     },
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "team"
+      ],
+      "day_offset": 0,
+      "quote": "Ana writes the minutes",
+      "text": "Ana writes the minutes of the planning",
+      "turn": 1
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "E05.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says Viktor leads and Ana writes the minutes",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1",
+       "@e2"
+      ]
+     }
+    ],
+    "state": {
+     "keep": [
+      "t11"
+     ]
+    }
+   }
+  ]
+ }
+}

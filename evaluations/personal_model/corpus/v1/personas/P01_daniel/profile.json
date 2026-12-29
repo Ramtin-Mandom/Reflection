@@ -1,0 +1,9 @@
+{
+ "id": "P01",
+ "key": "daniel",
+ "name": "Daniel Okafor",
+ "role": "student",
+ "adult": true,
+ "units": 75,
+ "canary": "Merrowfield"
+}

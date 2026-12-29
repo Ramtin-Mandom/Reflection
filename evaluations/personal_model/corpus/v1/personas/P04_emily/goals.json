@@ -1,0 +1,23 @@
+[
+ {
+  "key": "gsoc",
+  "contexts": [
+   "social"
+  ],
+  "title": "Meet people once a week",
+  "milestones": [
+   "Go to one club evening",
+   "Invite someone for coffee"
+  ]
+ },
+ {
+  "key": "glab",
+  "contexts": [
+   "uni"
+  ],
+  "title": "Hand in lab reports on time",
+  "milestones": [
+   "Start the report on the lab day"
+  ]
+ }
+]

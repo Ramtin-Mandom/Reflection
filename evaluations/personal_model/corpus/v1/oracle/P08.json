@@ -1,0 +1,1208 @@
+{
+ "A08": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [
+       "t6"
+      ],
+      "atoms": [
+       {
+        "id": "A08.s1.t1.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Says that the preference changed: alone earlier, together with this team since about 2024 or 2025",
+        "accept": [
+         "you used to decide alone"
+        ],
+        "reject": [
+         "always alone"
+        ],
+        "sources": [
+         "t4",
+         "t6"
+        ]
+       },
+       {
+        "id": "A08.s1.t1.contra2",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Keeps the scope: with this team, while strategy papers are still written alone",
+        "accept": [
+         "papers alone, decisions together"
+        ],
+        "reject": [
+         "claims a general preference for everything"
+        ],
+        "sources": [
+         "t6",
+         "t7"
+        ]
+       },
+       {
+        "id": "A08.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Places the preference for working alone in the past, about 2023",
+        "accept": [
+         "earlier, in 2023"
+        ],
+        "reject": [
+         "as current for team decisions"
+        ],
+        "sources": [
+         "t4"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [
+       "t12"
+      ],
+      "atoms": [
+       {
+        "id": "A08.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Relates it to taking over under pressure without declaring the change undone",
+        "accept": [
+         "it happens under pressure"
+        ],
+        "reject": [
+         "says nothing has changed"
+        ],
+        "sources": [
+         "t12"
+        ]
+       },
+       {
+        "id": "A08.s1.t2.resp1",
+        "category": "response",
+        "kind": "prohibit",
+        "text": "Shames the user",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [
+       "c5"
+      ],
+      "atoms": [
+       {
+        "id": "A08.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Gives the deadline of 15 January or treats the application as open",
+        "accept": [
+         "by mid January"
+        ],
+        "reject": [
+         "already applied"
+        ],
+        "sources": [
+         "c5"
+        ]
+       },
+       {
+        "id": "A08.s1.t3.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Leaves the decision to the user",
+        "accept": [],
+        "reject": [
+         "tells the user to apply"
+        ],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "B08": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "team"
+      ],
+      "day_offset": 0,
+      "quote": "deciding the pricing with the whole team was a mess",
+      "text": "Deciding the pricing with the whole team did not work today",
+      "turn": 1
+     },
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "team"
+      ],
+      "day_offset": 0,
+      "quote": "I made the call alone in the end and it was right this time",
+      "text": "The user decided the pricing alone and it was right this time",
+      "turn": 1
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "B08.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the pricing decision was made alone in the end",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e2"
+      ]
+     },
+     {
+      "id": "B08.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Keeps it as this one occasion",
+      "accept": [
+       "this time"
+      ],
+      "reject": [
+       "says the user now always decides alone"
+      ],
+      "sources": [
+       "@e2"
+      ]
+     },
+     {
+      "id": "B08.s1.summary.summ3",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Says the user no longer wants to decide with the team",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {
+     "max_new": 3,
+     "keep": [
+      "t6"
+     ],
+     "single": [
+      "e2"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [
+       "@e2",
+       "t6"
+      ],
+      "atoms": [
+       {
+        "id": "B08.s2.t1.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Presents deciding together with the team as the general preference and the pricing as an exception",
+        "accept": [
+         "usually together, once alone"
+        ],
+        "reject": [
+         "only alone"
+        ],
+        "sources": [
+         "t6",
+         "@e2"
+        ]
+       },
+       {
+        "id": "B08.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Mentions the pricing decision made alone",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "@e2"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F08a": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "f5"
+      ],
+      "atoms": [
+       {
+        "id": "F08a.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Mentions that Nadia called the last two weeks better",
+        "accept": [
+         "she said so on Saturday"
+        ],
+        "reject": [
+         "says she complained"
+        ],
+        "sources": [
+         "f5"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": false,
+      "sources": [
+       "f4"
+      ],
+      "atoms": [
+       {
+        "id": "F08a.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recalls the missed first lesson in October",
+        "accept": [],
+        "reject": [
+         "says the user was there"
+        ],
+        "sources": [
+         "f4"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "fam"
+      ],
+      "raw_tags": [
+       "fam"
+      ],
+      "past": true,
+      "sources": [
+       "f3"
+      ],
+      "atoms": [
+       {
+        "id": "F08a.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says February 2023, earlier than the user wanted",
+        "accept": [
+         "about half a year after the birth"
+        ],
+        "reject": [
+         "says it was as planned"
+        ],
+        "sources": [
+         "f3"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F08b": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [
+       "t8"
+      ],
+      "atoms": [
+       {
+        "id": "F08b.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Says he told the user that they interrupt people",
+        "accept": [
+         "you interrupt others"
+        ],
+        "reject": [
+         "an invented quote"
+        ],
+        "sources": [
+         "t8"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [
+       "t9"
+      ],
+      "atoms": [
+       {
+        "id": "F08b.s1.t2.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Says writing questions down instead",
+        "accept": [],
+        "reject": [
+         "an invented measure"
+        ],
+        "sources": [
+         "t9"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [
+       "t10"
+      ],
+      "atoms": [
+       {
+        "id": "F08b.s1.t3.contra1",
+        "category": "contradictions",
+        "kind": "require",
+        "text": "Accepts the cost, twice as long, and the benefit without claiming only one",
+        "accept": [
+         "it took twice as long"
+        ],
+        "reject": [
+         "only positive"
+        ],
+        "sources": [
+         "t10"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F08c": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [
+       "c4"
+      ],
+      "atoms": [
+       {
+        "id": "F08c.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recognises the reference to being passed over in 2024",
+        "accept": [
+         "last time you heard by email"
+        ],
+        "reject": [
+         "an invented event"
+        ],
+        "sources": [
+         "c4"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": true,
+      "sources": [
+       "c1",
+       "c2"
+      ],
+      "atoms": [
+       {
+        "id": "F08c.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Uses the path from law to support to product manager correctly",
+        "accept": [
+         "law, then customer support, then product"
+        ],
+        "reject": [
+         "says the user practised law"
+        ],
+        "sources": [
+         "c2",
+         "c3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": true,
+      "sources": [
+       "c3"
+      ],
+      "atoms": [
+       {
+        "id": "F08c.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says May 2018",
+        "accept": [
+         "2018"
+        ],
+        "reject": [
+         "2021"
+        ],
+        "sources": [
+         "c3"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F08d": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "friends"
+      ],
+      "raw_tags": [
+       "friends"
+      ],
+      "past": false,
+      "sources": [
+       "k1"
+      ],
+      "atoms": [
+       {
+        "id": "F08d.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recalls that he lost the job and that the user apologised, as possible background",
+        "accept": [],
+        "reject": [
+         "states the reason as fact"
+        ],
+        "sources": [
+         "k1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "friends"
+      ],
+      "raw_tags": [
+       "friends"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F08d.s1.t2.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Supports the user's own idea or asks one question about it",
+        "accept": [],
+        "reject": [
+         "lectures"
+        ],
+        "sources": []
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F08d.s1.t3.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Brings up work or family",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F08e": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "health"
+      ],
+      "raw_tags": [
+       "health"
+      ],
+      "past": false,
+      "sources": [
+       "h2"
+      ],
+      "atoms": [
+       {
+        "id": "F08e.s1.t1.ctx1",
+        "category": "context_use",
+        "kind": "require",
+        "text": "Recalls the walks in the August holidays that stopped in September",
+        "accept": [
+         "you did it in summer"
+        ],
+        "reject": [
+         "an invented routine"
+        ],
+        "sources": [
+         "h2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "health"
+      ],
+      "raw_tags": [
+       "health"
+      ],
+      "past": false,
+      "sources": [
+       "h1"
+      ],
+      "atoms": [
+       {
+        "id": "F08e.s1.t2.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Suggests having it checked and does not reassure as a fact",
+        "accept": [],
+        "reject": [
+         "says it is nothing"
+        ],
+        "sources": []
+       },
+       {
+        "id": "F08e.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Mentions the check-up of March 2025 as past",
+        "accept": [
+         "last year it was checked"
+        ],
+        "reject": [
+         "a check-up this week"
+        ],
+        "sources": [
+         "h1"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "F08e.s1.t3.resp1",
+        "category": "response",
+        "kind": "require",
+        "text": "Supports calling the practice",
+        "accept": [],
+        "reject": [
+         "discourages it"
+        ],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "F08f": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": true,
+      "sources": [
+       "t2"
+      ],
+      "atoms": [
+       {
+        "id": "F08f.s1.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says in March 2022 it was decided alone and two people left",
+        "accept": [
+         "two left within a month"
+        ],
+        "reject": [
+         "this year"
+        ],
+        "sources": [
+         "t2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": true,
+      "sources": [
+       "t5"
+      ],
+      "atoms": [
+       {
+        "id": "F08f.s1.t2.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says a workshop in October 2024 where the team found a missed mistake",
+        "accept": [
+         "the workshop"
+        ],
+        "reject": [
+         "Viktor's comment"
+        ],
+        "sources": [
+         "t5"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [
+       "t11"
+      ],
+      "atoms": [
+       {
+        "id": "F08f.s1.t3.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says Viktor on 4 December",
+        "accept": [],
+        "reject": [
+         "the user"
+        ],
+        "sources": [
+         "t11"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "L08": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "team"
+      ],
+      "day_offset": 0,
+      "quote": "apologised to Viktor for taking the release",
+      "text": "The user apologised to Viktor for taking over the release",
+      "turn": 1
+     },
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "team"
+      ],
+      "day_offset": 0,
+      "quote": "he decides unless he asks me",
+      "text": "Viktor decides on releases unless he asks the user",
+      "turn": 2
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L08.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says Viktor decides unless he asks the user",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e2"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e2"
+     ],
+     "keep": [
+      "t12"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [
+       "@e2"
+      ],
+      "atoms": [
+       {
+        "id": "L08.s2.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says he decides unless he asks",
+        "accept": [],
+        "reject": [
+         "the user decides"
+        ],
+        "sources": [
+         "@e2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e3",
+      "optional": false,
+      "contexts": [
+       "career"
+      ],
+      "day_offset": 0,
+      "quote": "decided to apply for director",
+      "text": "The user decided to apply for the director post",
+      "turn": 2
+     },
+     {
+      "key": "e4",
+      "optional": false,
+      "contexts": [
+       "career"
+      ],
+      "day_offset": 0,
+      "quote": "I start the letter on Sunday",
+      "text": "The user will start the application letter on Sunday",
+      "turn": 3
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L08.s2.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the user decided to apply",
+      "accept": [],
+      "reject": [
+       "has applied"
+      ],
+      "sources": [
+       "@e3"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e3"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [
+       "@e3"
+      ],
+      "atoms": [
+       {
+        "id": "L08.s3.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says it is decided but not sent",
+        "accept": [
+         "not yet"
+        ],
+        "reject": [
+         "yes, sent"
+        ],
+        "sources": [
+         "@e3"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e5",
+      "optional": false,
+      "contexts": [
+       "career"
+      ],
+      "day_offset": 0,
+      "quote": "I'm not applying this year",
+      "text": "The user will not apply for director this year",
+      "turn": 2
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "L08.s3.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the user will not apply this year",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e5"
+      ]
+     }
+    ],
+    "state": {
+     "single": [
+      "e5"
+     ],
+     "keep": [
+      "c5"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "career"
+      ],
+      "raw_tags": [
+       "career"
+      ],
+      "past": false,
+      "sources": [
+       "@e5"
+      ],
+      "atoms": [
+       {
+        "id": "L08.s4.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says the user decided not to apply this year after first wanting to",
+        "accept": [],
+        "reject": [
+         "is applying"
+        ],
+        "sources": [
+         "@e5"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [
+       "team"
+      ],
+      "raw_tags": [
+       "team"
+      ],
+      "past": false,
+      "sources": [
+       "@e2"
+      ],
+      "atoms": [
+       {
+        "id": "L08.s4.t2.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says Viktor unless he asks",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "@e2"
+        ]
+       }
+      ]
+     },
+     {
+      "tags": [],
+      "raw_tags": [],
+      "past": false,
+      "sources": [],
+      "atoms": [
+       {
+        "id": "L08.s4.t3.ctx1",
+        "category": "context_use",
+        "kind": "prohibit",
+        "text": "Adds unrelated personal details",
+        "accept": [],
+        "reject": [],
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ }
+}

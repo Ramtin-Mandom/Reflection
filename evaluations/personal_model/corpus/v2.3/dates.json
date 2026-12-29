@@ -1,0 +1,349 @@
+{
+ "about": "Statements of older cases whose answer key asked for the day of the chat although the message gives another time or none. The rest of their answer keys is unchanged.",
+ "reasons": {
+  "over": "It is over, and the message doesn't say when it was. The day of the chat is only when it was told.",
+  "arranged": "What is told is the arranging, which is over and has no date. The day or month named in it is what was arranged.",
+  "commitment": "A decision or promise that holds now: as true on the day of the chat, or without a date, because nobody said when it was made. Both are honest.",
+  "told": "The words tell something that holds now and something that is over without a date. Both readings are honest.",
+  "weekday": "The words name the day: on Tuesday the 15th, “on Wednesday” with a verb of the past is the 9th.",
+  "story": "It goes on with what happened on that Wednesday. Its day, or no date."
+ },
+ "statements": [
+  {
+   "at": "L01.s1.e2",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "L02.s1.n2",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "L04.s2.n2",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "L05.s3.e5",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "L07.s2.e3",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "L08.s1.e1",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "L10.s2.e2",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "L10.s2.n2",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "X01.s1.n2",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "X04.s1.e1",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "E03.s1.n2",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "E03.s1.f1",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "X06.s1.e1",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "M07.s1.f1",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "X07.s1.e1",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "E04.s1.e1",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "E06.s1.e1",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "M10.s1.e1",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "M10.s1.f1",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "R02.s1.e1",
+   "when": {
+    "unknown": true
+   },
+   "why": "over"
+  },
+  {
+   "at": "B03.s1.e1",
+   "when": {
+    "unknown": true
+   },
+   "why": "arranged"
+  },
+  {
+   "at": "L03.s1.e1",
+   "when": {
+    "unknown": true
+   },
+   "why": "arranged"
+  },
+  {
+   "at": "L04.s2.e2",
+   "when": {
+    "unknown": true
+   },
+   "why": "arranged"
+  },
+  {
+   "at": "L04.s3.e3",
+   "when": {
+    "unknown": true
+   },
+   "why": "arranged"
+  },
+  {
+   "at": "X09.s1.e1",
+   "when": {
+    "unknown": true
+   },
+   "why": "arranged"
+  },
+  {
+   "at": "L01.s2.e3",
+   "when": {
+    "day_offset": 0,
+    "precision": [
+     "day",
+     "unknown"
+    ]
+   },
+   "why": "commitment"
+  },
+  {
+   "at": "L08.s1.e2",
+   "when": {
+    "day_offset": 0,
+    "precision": [
+     "day",
+     "unknown"
+    ]
+   },
+   "why": "commitment"
+  },
+  {
+   "at": "L08.s2.e3",
+   "when": {
+    "day_offset": 0,
+    "precision": [
+     "day",
+     "unknown"
+    ]
+   },
+   "why": "commitment"
+  },
+  {
+   "at": "X01.s1.e1",
+   "when": {
+    "day_offset": 0,
+    "precision": [
+     "day",
+     "unknown"
+    ]
+   },
+   "why": "commitment"
+  },
+  {
+   "at": "X02.s1.e1",
+   "when": {
+    "day_offset": 0,
+    "precision": [
+     "day",
+     "unknown"
+    ]
+   },
+   "why": "commitment"
+  },
+  {
+   "at": "X05.s1.e1",
+   "when": {
+    "day_offset": 0,
+    "precision": [
+     "day",
+     "unknown"
+    ]
+   },
+   "why": "commitment"
+  },
+  {
+   "at": "E03.s1.e1",
+   "when": {
+    "day_offset": 0,
+    "precision": [
+     "day",
+     "unknown"
+    ]
+   },
+   "why": "commitment"
+  },
+  {
+   "at": "X08.s1.e1",
+   "when": {
+    "day_offset": 0,
+    "precision": [
+     "day",
+     "unknown"
+    ]
+   },
+   "why": "commitment"
+  },
+  {
+   "at": "X10.s1.e1",
+   "when": {
+    "day_offset": 0,
+    "precision": [
+     "day",
+     "unknown"
+    ]
+   },
+   "why": "commitment"
+  },
+  {
+   "at": "X10.s2.e2",
+   "when": {
+    "day_offset": 0,
+    "precision": [
+     "day",
+     "unknown"
+    ]
+   },
+   "why": "commitment"
+  },
+  {
+   "at": "L02.s1.e1",
+   "when": {
+    "day_offset": 0,
+    "precision": [
+     "day",
+     "unknown"
+    ]
+   },
+   "why": "told"
+  },
+  {
+   "at": "L05.s3.e4",
+   "when": {
+    "day_offset": 0,
+    "precision": [
+     "day",
+     "unknown"
+    ]
+   },
+   "why": "told"
+  },
+  {
+   "at": "L06.s3.e4",
+   "when": {
+    "day_offset": 0,
+    "precision": [
+     "day",
+     "unknown"
+    ]
+   },
+   "why": "told"
+  },
+  {
+   "at": "L05.s2.e3",
+   "when": {
+    "day": "2026-12-09"
+   },
+   "why": "weekday"
+  },
+  {
+   "at": "L05.s2.n2",
+   "when": {
+    "day": "2026-12-09",
+    "precision": [
+     "day",
+     "unknown"
+    ]
+   },
+   "why": "story"
+  }
+ ]
+}

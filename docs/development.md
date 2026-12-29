@@ -39,11 +39,13 @@ Integration tests share the fake agents in `tests/fakes.py`. Each entry below is
 | Reply handling and offline help | `reply_text`, `safety` | `controller_integration` for failed or stopped replies |
 | Request routing, card parsing | `router`, `proposals` | `requests_integration` for dispatch |
 | Remote consent, continuation and tools | `remote_request`, `providers` | `remote_integration` for preview, retry or resume |
+| Choosing sections and notes, local search, earlier chats, date and time | `retrieval`, `evidence`, `memory_index`, `rare_words` for telling words, `continuity`, `clock` | `grounding` for what the requests say, `agents_integration` for sends and consent |
 | Agent roles, permission for the sub-agent, recall | `recall` | `agents_integration` for sends and consent, `agents_window` for Settings and review dialogs |
-| Context history and Mental State | `personal_repo`, `mental_repo` | `agents_window` for the pages |
+| Context history and Mental State | `personal_repo`, `mental_repo`, `stated_time` for times in the user's words, `happened` for when something happened, `undated_feelings` for feelings without a date | `agents_window` for the pages |
+| The [deep testing benchmark](deep_testing/README.md) itself, with stand-in agents | `evaluation_scoring` | `evaluation_harness` for the driver, contracts and judge, `evaluation_runner` for limits, recovery and reports, `evaluation_v2` for the cases, checks and causes of version 2, `evaluation_integrity` for what became of a statement and its notes, `evaluation_v21`, `evaluation_v22` and `evaluation_v23` for versions 2.1 to 2.3 |
 | Topic chat | `yapping` | `yapping_integration` for style, remote or close |
 | Sessions, contexts, goals, migrations | `sessions_repo`, `contexts_repo`, `goals_repo`, `db_migration` | `controller_integration` for affected stored behavior |
-| End session, undo and manual fallback | `session_extract` for checks, `session_commit` for storage, `summary_page` | `session_flow` for review, retry, stop, second round, session-only and privacy |
+| End session, undo and manual fallback | `references` for labels and names, `session_extract` for checks, `events` for grouping and copies, `corrections` for what the user corrects or takes back, `session_commit` for storage, `summary_page` | `session_flow` for review, retry, stop, second round, session-only and privacy |
 | Export, deletion, restore | `export_data`, `export_format` | `controller_integration` for scoped delete, backup or restore |
 | Slack and microphone | `slack_dot` or `dictation` | `dot_flow` for Slack delivery. Audio fakes are in `dictation` |
 | Phone account, API and shared actions | `phone_auth` for credentials | `phone_server_integration` for the affected HTTP operation |
@@ -60,6 +62,10 @@ Integration tests share the fake agents in `tests/fakes.py`. Each entry below is
 | Walk through the personal model with a fictional profile and scripted agents | `.venv\Scripts\python tools\demo_personal_model.py` |
 | Compare agent schedules with scripted durations. `--live` uses real providers and your subscription | `.venv\Scripts\python tools\benchmark_agents.py` |
 | Measure request routing with synthetic messages | `.venv\Scripts\python tools\eval_requests.py` |
+| Compare context selection before and after a change, with all benchmark cases and stand-in agents (seconds, nothing sent) | `.venv\Scripts\python tools\measure_personal_model.py --out result.json --compare earlier.json` |
+| Measure the local search and whole requests with 100 to 10,000 made-up entries (about a minute, nothing sent). `--old` for the choice of notes before version 2.1 | `.venv\Scripts\python tools\measure_memory_load.py` |
+| Give the recorded answers of one benchmark run to five states of the app, or follow three statements from the chat to the next one (nothing sent) | `.venv\Scripts\python -m evaluations.personal_model.compare` or `.venv\Scripts\python -m evaluations.personal_model.lifecycle` |
+| Give the original recorded answers of benchmark report 8 to the present app (nothing sent) | `.venv\Scripts\python -m evaluations.personal_model.replay_report8` |
 | Regenerate bundled artwork after editing [masters](../logos/README.md) | `.venv\Scripts\python tools\prepare_assets.py` |
 | Requested Windows executable | `.venv\Scripts\pyinstaller --noconfirm Reflection.spec` → `dist\Reflection.exe` |
 | Explicit local worker experiment | Follow [Claude instructions](../CLAUDE.md). The wrapper is `bash tools/delegate.sh LABEL --task-file worker_tasks/x.md --tests tests/test_x.py --out app/x.py` |

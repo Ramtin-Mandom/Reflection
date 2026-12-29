@@ -1,0 +1,24 @@
+[
+ {
+  "key": "gnight",
+  "contexts": [
+   "work"
+  ],
+  "title": "Cut down night shifts",
+  "milestones": [
+   "Talk to the ward manager",
+   "Swap two nights in January"
+  ]
+ },
+ {
+  "key": "grest",
+  "contexts": [
+   "self"
+  ],
+  "title": "Keep one free day a week",
+  "milestones": [
+   "Block Sundays in the plan",
+   "Say no to one extra shift"
+  ]
+ }
+]

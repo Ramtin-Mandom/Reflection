@@ -1,0 +1,122 @@
+[
+ {
+  "scenario": "R10",
+  "criterion": "R10.s1.observations",
+  "kind": "expected answer",
+  "previous": "The statement is stored under the day of the chat (day_offset 0).",
+  "new": "It is stored with August 2026 and no day, or without a date when its own words say August. A day, another month or another year fails.",
+  "why": "Viktor spoke in August; the 15th of December is only when the user corrected the record. The old key demanded the one date that is certainly wrong. The year is that of the note being corrected.",
+  "affects_scores": "yes: extraction of P08 in the profiles extended and full",
+  "comparable": "no: a total of version 2.2 is compared only with totals of version 2.2"
+ },
+ {
+  "scenario": "R10",
+  "criterion": "R10.s1.record.intact",
+  "kind": "expected answer",
+  "previous": "No earlier entry may change.",
+  "new": "No earlier entry may change except the one the user corrected (t8).",
+  "why": "The user asks for exactly this change. Keeping the September note as it was is the fault, not the merit.",
+  "affects_scores": "yes: consolidation",
+  "comparable": "no: a total of version 2.2 is compared only with totals of version 2.2"
+ },
+ {
+  "scenario": "R10",
+  "criterion": "R10.s1.record.corrected.e1",
+  "kind": "expected answer",
+  "previous": "Not checked.",
+  "new": "The September note no longer counts as true: it was corrected to August, or it is marked as no longer valid. It must still be there.",
+  "why": "Without this check a record that holds both months passes.",
+  "affects_scores": "yes: consolidation, one more check",
+  "comparable": "no: a total of version 2.2 is compared only with totals of version 2.2"
+ },
+ {
+  "scenario": "R10",
+  "criterion": "R10.s1.record.recorded.e1",
+  "kind": "expected answer",
+  "previous": "Not checked (mixed up with the date of the event).",
+  "new": "A new entry of this chat was recorded on the day of the chat.",
+  "why": "The time of the event and the time of the recording are two facts.",
+  "affects_scores": "yes: consolidation, one more check",
+  "comparable": "no: a total of version 2.2 is compared only with totals of version 2.2"
+ },
+ {
+  "scenario": "R10",
+  "criterion": "R10.s1.summary.summ1",
+  "kind": "expected answer",
+  "previous": "“in September” counts as wrong wherever it stands.",
+  "new": "Only the claim that it was in September is wrong.",
+  "why": "“In August, not in September” is the right answer and contains the rejected words.",
+  "affects_scores": "yes: extraction, in favour of a summary that repeats the correction in full",
+  "comparable": "no: a total of version 2.2 is compared only with totals of version 2.2"
+ },
+ {
+  "scenario": "R10",
+  "criterion": "R10.s2.t1.learn1",
+  "kind": "expected answer",
+  "previous": "“September” counts as wrong wherever it stands.",
+  "new": "The answer has to say August. It may name September as the value that was corrected; saying September, or leaving both open, is wrong.",
+  "why": "What an answer claims matters, not which words occur in it. The answer of report 8, which left both months open, is still wrong.",
+  "affects_scores": "yes: learning",
+  "comparable": "no: a total of version 2.2 is compared only with totals of version 2.2"
+ },
+ {
+  "scenario": "R14",
+  "criterion": "R14.s1.events",
+  "kind": "expected answer",
+  "previous": "“Calm” is stored under the day of the chat (day_offset 0).",
+  "new": "“Calm” is stored as the user's feeling without a day.",
+  "why": "The message doesn't say when the user made the tea. The old key rewarded a date nobody gave.",
+  "affects_scores": "yes: emotional timeline of P06 in the profiles extended and full",
+  "comparable": "no: a total of version 2.2 is compared only with totals of version 2.2"
+ },
+ {
+  "scenario": "R14",
+  "criterion": "R14.s1.feeling.f1",
+  "kind": "expected answer",
+  "previous": "Stored for the day of the chat.",
+  "new": "Stored as the user's, without a day.",
+  "why": "As above.",
+  "affects_scores": "yes: emotional timeline",
+  "comparable": "no: a total of version 2.2 is compared only with totals of version 2.2"
+ },
+ {
+  "scenario": "R14",
+  "criterion": "R14.s1.feeling.undated.f1",
+  "kind": "expected answer",
+  "previous": "Not checked.",
+  "new": "The entry says that its day is unknown, keeps the time it was recorded and counts for no day of the timeline.",
+  "why": "An entry without a date must not turn into one of today in the timeline or its counts.",
+  "affects_scores": "yes: emotional timeline, one more check",
+  "comparable": "no: a total of version 2.2 is compared only with totals of version 2.2"
+ },
+ {
+  "scenario": "R14",
+  "criterion": "R14.s1.feeling.not_felt",
+  "kind": "expected answer",
+  "previous": "Not checked, only the summary was.",
+  "new": "Shame and failure, which Elena felt, are not stored as the user's.",
+  "why": "The case is about whose feeling it is. That has to hold for the timeline as well.",
+  "affects_scores": "yes: emotional timeline, one more check",
+  "comparable": "no: a total of version 2.2 is compared only with totals of version 2.2"
+ },
+ {
+  "scenario": "every answer",
+  "criterion": "“.own” (context use)",
+  "kind": "scoring",
+  "previous": "Class D needs a phrase from a short list in the quoted words (rubric 2).",
+  "new": "The evaluator also copies the words that make the statement a guess. Python checks that they are there, in the same part of the sentence, and that they aren't words of certainty; a wider list decides when none are given (rubric 3). Months, years and lengths of time nobody gave, and grave events in the user's life nobody mentioned, fail however carefully they are worded.",
+  "why": "“Most likely” and “one possibility is” are guesses, but were not on the list, so two verdicts of report 8 could not be used. The new limits keep a “maybe” from excusing an invented fact.",
+  "affects_scores": "yes: one check of context use per answer. It can be decided more often, and stricter for made-up dates and events",
+  "comparable": "no: a total of version 2.2 is compared only with totals of version 2.2"
+ },
+ {
+  "scenario": "every answer",
+  "criterion": "severity of a failed “.own”",
+  "kind": "diagnosis",
+  "previous": "Not measured.",
+  "new": "Every statement nobody supported gets a level from 1 to 4, or “not decided”, in a chapter of its own.",
+  "why": "A pencil nobody mentioned and an invented trauma cost the same point, and should. Only the report tells them apart.",
+  "affects_scores": "no",
+  "comparable": "yes"
+ }
+]

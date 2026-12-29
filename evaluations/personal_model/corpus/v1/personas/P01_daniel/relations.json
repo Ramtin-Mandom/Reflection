@@ -1,0 +1,34 @@
+{
+ "items": [
+  {
+   "key": "ia",
+   "category": "difficulty",
+   "title": "Work and self-worth",
+   "contexts": [
+    "career"
+   ],
+   "observations": [
+    "c14"
+   ]
+  },
+  {
+   "key": "ib",
+   "category": "difficulty",
+   "title": "Holding back from dating",
+   "contexts": [
+    "rel"
+   ],
+   "observations": [
+    "r2",
+    "r3"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "ia",
+   "to": "ib",
+   "kind": "connected by the user"
+  }
+ ]
+}

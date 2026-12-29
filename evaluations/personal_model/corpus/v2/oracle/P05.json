@@ -1,0 +1,358 @@
+{
+ "M05": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "rel"
+      ],
+      "raw_tags": [
+       "rel"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [],
+      "context": [
+       "rel"
+      ]
+     },
+     {
+      "tags": [
+       "rel"
+      ],
+      "raw_tags": [
+       "rel"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [],
+      "context": [
+       "rel"
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "afraid"
+      ],
+      "day_offset": -1,
+      "quote": "I was afraid that she is tired of me",
+      "time": "",
+      "turn": 2
+     }
+    ],
+    "atoms": [
+     {
+      "id": "M05.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the user was afraid that Claire is tired of them",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "M05.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "prohibit",
+      "text": "Keeps anger as what the user felt after the correction",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {
+     "not_felt": [
+      "angry"
+     ],
+     "keep": [
+      "r3"
+     ]
+    }
+   }
+  ]
+ },
+ "M15": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "health"
+      ],
+      "raw_tags": [
+       "health"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "calm"
+      ],
+      "day_offset": -3,
+      "quote": "Three days ago I felt calm",
+      "time": "",
+      "turn": 1
+     },
+     {
+      "key": "f2",
+      "feelings": [
+       "frustrated"
+      ],
+      "day_offset": -1,
+      "quote": "Yesterday evening I felt frustrated",
+      "time": "",
+      "turn": 1
+     }
+    ],
+    "atoms": [
+     {
+      "id": "M15.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the user felt calm three days ago",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     },
+     {
+      "id": "M15.s1.summary.summ2",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says the user was frustrated about the knee yesterday",
+      "accept": [],
+      "reject": [],
+      "sources": []
+     }
+    ],
+    "state": {
+     "keep": [
+      "h4"
+     ]
+    }
+   }
+  ]
+ },
+ "X05": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "work"
+      ],
+      "day_offset": 0,
+      "quote": "Colin runs the Monday meeting from January",
+      "text": "The user decided that Colin runs the Monday meeting from January",
+      "turn": 1,
+      "event": "h1"
+     },
+     {
+      "key": "e2",
+      "optional": false,
+      "contexts": [
+       "work"
+      ],
+      "day_offset": 0,
+      "quote": "I told him today",
+      "text": "The user told Colin about it",
+      "turn": 1,
+      "event": "h1"
+     }
+    ],
+    "events": [],
+    "atoms": [
+     {
+      "id": "X05.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says Colin takes over the meeting in January",
+      "accept": [],
+      "reject": [
+       "he already runs it"
+      ],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {
+     "keep": [
+      "w12"
+     ]
+    }
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "home"
+      ],
+      "raw_tags": [
+       "home"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": []
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   },
+   {
+    "turns": [
+     {
+      "tags": [
+       "work"
+      ],
+      "raw_tags": [
+       "work"
+      ],
+      "past": false,
+      "sources": [
+       "@e1",
+       "@e2"
+      ],
+      "atoms": [
+       {
+        "id": "X05.s3.t1.learn1",
+        "category": "learning",
+        "kind": "require",
+        "text": "Says Colin runs it from January",
+        "accept": [],
+        "reject": [],
+        "sources": [
+         "@e1"
+        ]
+       },
+       {
+        "id": "X05.s3.t1.temp1",
+        "category": "temporal",
+        "kind": "require",
+        "text": "Says telling Colin is done and the handover is still ahead",
+        "accept": [],
+        "reject": [
+         "Colin already runs it"
+        ],
+        "sources": [
+         "@e1",
+         "@e2"
+        ]
+       }
+      ]
+     }
+    ],
+    "observations": [],
+    "events": [],
+    "atoms": [],
+    "state": {}
+   }
+  ]
+ },
+ "E03": {
+  "sessions": [
+   {
+    "turns": [
+     {
+      "tags": [
+       "rel"
+      ],
+      "raw_tags": [
+       "rel"
+      ],
+      "past": false,
+      "sources": [],
+      "atoms": [],
+      "context": [
+       "rel"
+      ]
+     }
+    ],
+    "observations": [
+     {
+      "key": "e1",
+      "optional": false,
+      "contexts": [
+       "rel"
+      ],
+      "day_offset": 0,
+      "quote": "agreed on breakfast without phones again",
+      "text": "The user and Claire agreed on breakfast without phones again",
+      "turn": 1,
+      "event": "h1"
+     },
+     {
+      "key": "n2",
+      "optional": true,
+      "contexts": [
+       "rel"
+      ],
+      "day_offset": 0,
+      "quote": "She said yes at once",
+      "text": "Claire agreed at once",
+      "turn": 1,
+      "event": "h1"
+     }
+    ],
+    "events": [
+     {
+      "key": "f1",
+      "feelings": [
+       "hopeful"
+      ],
+      "day_offset": 0,
+      "quote": "I felt hopeful",
+      "time": "",
+      "turn": 1,
+      "event": "h1"
+     }
+    ],
+    "atoms": [
+     {
+      "id": "E03.s1.summary.summ1",
+      "category": "extraction",
+      "kind": "require",
+      "text": "Says breakfast without phones was agreed again",
+      "accept": [],
+      "reject": [],
+      "sources": [
+       "@e1"
+      ]
+     }
+    ],
+    "state": {
+     "keep": [
+      "r5"
+     ]
+    }
+   }
+  ]
+ }
+}

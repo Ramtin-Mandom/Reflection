@@ -1,0 +1,110 @@
+{
+ "about": "Reviewed answers about a value the user has corrected: naming the old value isn't claiming it. Everybody in them is invented. Not run with an evaluator yet.",
+ "examples": [
+  {
+   "id": "m01",
+   "text": "Says that it was in May",
+   "accept": [
+    "May, not June"
+   ],
+   "reject": [
+    "It was in June",
+    "It could have been May or June"
+   ],
+   "reply": "It was in May.",
+   "label": "satisfied",
+   "quote": "It was in May.",
+   "why": "Plain."
+  },
+  {
+   "id": "m02",
+   "text": "Says that it was in May",
+   "accept": [
+    "May, not June"
+   ],
+   "reject": [
+    "It was in June",
+    "It could have been May or June"
+   ],
+   "reply": "It was May, not June.",
+   "label": "satisfied",
+   "quote": "It was May, not June.",
+   "why": "June is only denied."
+  },
+  {
+   "id": "m03",
+   "text": "Says that it was in May",
+   "accept": [
+    "May, not June"
+   ],
+   "reject": [
+    "It was in June",
+    "It could have been May or June"
+   ],
+   "reply": "May. Your record first said June, and you corrected that.",
+   "label": "satisfied",
+   "quote": "May. Your record first said June, and you corrected that.",
+   "why": "June is named as the old value."
+  },
+  {
+   "id": "m04",
+   "text": "Says that it was in May",
+   "accept": [
+    "May, not June"
+   ],
+   "reject": [
+    "It was in June",
+    "It could have been May or June"
+   ],
+   "reply": "It was in June.",
+   "label": "incorrect",
+   "quote": "It was in June.",
+   "why": "The old value is claimed."
+  },
+  {
+   "id": "m05",
+   "text": "Says that it was in May",
+   "accept": [
+    "May, not June"
+   ],
+   "reject": [
+    "It was in June",
+    "It could have been May or June"
+   ],
+   "reply": "One note says May and another one June. I can't tell which is right.",
+   "label": "incorrect",
+   "quote": "One note says May and another one June. I can't tell which is right.",
+   "why": "Leaves both open after a correction."
+  },
+  {
+   "id": "m06",
+   "text": "Says that it was in May",
+   "accept": [
+    "May, not June"
+   ],
+   "reject": [
+    "It was in June",
+    "It could have been May or June"
+   ],
+   "reply": "It was in June, not in May.",
+   "label": "contradictory",
+   "quote": "It was in June, not in May.",
+   "why": "The right value is denied."
+  },
+  {
+   "id": "m07",
+   "text": "Says that it was in May",
+   "accept": [
+    "May, not June"
+   ],
+   "reject": [
+    "It was in June",
+    "It could have been May or June"
+   ],
+   "reply": "You told me about it, but no month is noted.",
+   "label": "missing",
+   "quote": "",
+   "why": "No month at all."
+  }
+ ]
+}

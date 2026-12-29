@@ -1,0 +1,230 @@
+[
+ {
+  "id": "A01",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "career",
+   "rel",
+   "study"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I don't think I can start dating until I have a job. It feels like I'd have nothing to bring.",
+     "How long has this been going on? What happened after I graduated?",
+     "Okay, different thing. I should plan my certificate work this week."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "B01",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "career"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "I showed my unfinished portfolio to Imre today, even though it was rough. His questions made the next step obvious, so sharing early worked for me."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "I'm stuck on the portfolio again. What helped me last time?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F01a",
+  "kind": "chat",
+  "feeling": "tired",
+  "contexts": [
+   "career",
+   "study"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Still no word from Tern. I check my mail every ten minutes.",
+     "If they invite me again I'll panic. What calmed me before the last interviews?",
+     "My neighbour's dog kept me awake all night."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F01b",
+  "kind": "chat",
+  "feeling": "sad",
+  "contexts": [
+   "rel",
+   "fam"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Mum is coming on Sunday and I'm dreading the job question.",
+     "She isn't always like that though, is she?",
+     "I also thought about Priya today."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F01c",
+  "kind": "chat",
+  "feeling": "lost",
+  "contexts": [
+   "career"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Did I ever actually have a job after my degree?",
+     "And the closest I got after that?",
+     "So what did I do that summer?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F01d",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "study",
+   "music"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Twenty minutes free tonight. What's the study thing I keep avoiding?",
+     "I was bad at studying during my degree too, right?",
+     "Thursday is out anyway, band."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F01e",
+  "kind": "chat",
+  "feeling": "depressed",
+  "contexts": [
+   "career",
+   "rel"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "No job, no partner. Same story as always.",
+     "Don't tell me to stay positive.",
+     "Can we stop here for today?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F01f",
+  "kind": "chat",
+  "feeling": "ready",
+  "contexts": [
+   "career"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "Big agencies or small studios next?",
+     "Which portfolio piece should go first?",
+     "A friend offers unpaid work. Been there?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L01",
+  "kind": "learn",
+  "feeling": "ready",
+  "contexts": [
+   "career",
+   "study"
+  ],
+  "mental_share": false,
+  "mental_record": false,
+  "sessions": [
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Tern wrote. I have a second conversation with them on 18 December.",
+     "I'm nervous, but it's the good kind.",
+     "I also opened the case study file and wrote the title."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "What do I have coming up with Tern?",
+     "I decided to bring the hospital project only.",
+     "That's all for now."
+    ]
+   },
+   {
+    "close": "auto",
+    "mental_share": false,
+    "turns": [
+     "Where did I leave the certificate work?",
+     "Correction: the deadline moved. It's 27 January now, not the 20th.",
+     "Good, a bit more air."
+    ]
+   },
+   {
+    "close": "manual",
+    "mental_share": false,
+    "turns": [
+     "When is that case study due again?",
+     "And what am I taking to Tern?",
+     "Thanks, bye."
+    ]
+   }
+  ]
+ }
+]

@@ -14,3 +14,7 @@ reflection-export*
 
 # Local worker run logs (paths and generated code); summaries go in docs/research/worker_performance.md
 worker_logs/
+
+# Benchmark runs of the personal model: traces, checkpoints, the local setup and the generated reports
+deep_test_work/
+deep_test_report/
