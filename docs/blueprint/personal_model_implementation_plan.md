@@ -1,6 +1,6 @@
 # Personal Model implementation plan
 
-**Status** — Proposed design for review. No runtime behavior has changed. This plan builds on the [product vision](future.md) and supersedes its Ollama-based design for this milestone. The [current architecture](architecture.md) and [decision record](decision.md) describe what ships today.
+**Status** — Proposed design for review. No runtime behavior has changed. This plan builds on the [product vision](../future.md) and supersedes its Ollama-based design for this milestone. The [current architecture](../architecture.md) and [decision record](../decision.md) describe what ships today.
 
 ## 1. What I recommend
 
@@ -38,7 +38,7 @@ Place exactly two configuration rows in Settings. The chat screen keeps its conv
 | Main agent | Claude Code · Opus | High | Continuing conversation, synthesis and nuanced responses |
 | Sub-agent | Claude Code · Sonnet | Medium | Tagging, routing, extraction, summary and bounded memory maintenance |
 
-Both rows offer **Claude Code** and **OpenAI via Codex** independently. Allow the same model twice or a cross-provider pairing. Offer Opus, Sonnet, Sol and Astra where the installed client and account actually support them. The [current registry](../app/providers.py) includes Opus, Sonnet and Sol. Astra is a requested candidate, with no verified adapter ID here. Never guess a model ID or imply an entitlement.
+Both rows offer **Claude Code** and **OpenAI via Codex** independently. Allow the same model twice or a cross-provider pairing. Offer Opus, Sonnet, Sol and Astra where the installed client and account actually support them. The [current registry](../../app/providers.py) includes Opus, Sonnet and Sol. Astra is a requested candidate, with no verified adapter ID here. Never guess a model ID or imply an entitlement.
 
 - Separate model identity from effort in the registry. Populate each intensity menu from supported levels, display the provider's actual names, validate the selected model **and** effort, and disable unsupported combinations with a reason. Include a synthetic connection check. Do not silently downgrade or substitute a provider.
 - Persist two profiles containing provider, model ID and effort. Capture the settings used for each operation. Keep the main conversation bound to its original destination. A different main destination starts with a new session. Apply changed effort on the next supported turn after review. Helper changes affect new jobs only.
@@ -64,7 +64,7 @@ A deterministic controller is sufficient for this first workflow. Consider LangG
 
 ### Consent before the first byte
 
-Today [remote preparation](../app/remote_chat.py) routes locally before preview and [End session](../app/session_commit.py) analyzes locally. Moving either operation to a helper introduces a new disclosure.
+Today [remote preparation](../../app/remote_chat.py) routes locally before preview and [End session](../../app/session_commit.py) analyzes locally. Moving either operation to a helper introduces a new disclosure.
 
 1. Before remote tagging, show the actual message, tag labels, purpose, destination and retention information. Offer scoped permission for subsequent messages in this session. If declined, allow manual section selection or a reply without personal memory. Never send the text to a tagger to decide whether consent is needed.
 2. Review the main payload separately using the existing editable preview. Limit retrieval to sections the user has permitted. A match never grants permission. Require fresh review for a new destination, source, expanded history or changed sensitive content. Bind consent to role, purpose, destination, scope and source revisions. Mental State sharing is a separate choice.
@@ -74,7 +74,7 @@ Today [remote preparation](../app/remote_chat.py) routes locally before preview 
 
 ## 4. What lives in the database
 
-Keep the PC as the source of truth. Extend [SQLite](../app/db.py) with a versioned migration and a pre-upgrade backup. Reuse existing sessions, turns, contexts, goals and commits. In the first version **a section is an existing context and its stable ID is its tag**. Career, Study, Relationships and Life are examples. Avoid creating duplicate context systems. Mental State has its own permission and tables.
+Keep the PC as the source of truth. Extend [SQLite](../../app/db.py) with a versioned migration and a pre-upgrade backup. Reuse existing sessions, turns, contexts, goals and commits. In the first version **a section is an existing context and its stable ID is its tag**. Career, Study, Relationships and Life are examples. Avoid creating duplicate context systems. Mental State has its own permission and tables.
 
 | Proposed record | What it holds |
 |---|---|
@@ -189,7 +189,7 @@ Allow a restricted field for an explicitly reported safety concern, its time fra
 | A current message suggests suicide or self-harm | Surface offline support immediately, pause routine coaching and ask directly and calmly about current safety when unclear. Distinguish current danger from a past or quoted experience. |
 | The user indicates immediate danger or says they may act soon | Prioritize contacting local emergency services and someone nearby who can stay with them. Offer the user's own safety plan and help moving away from danger. Keep support available even if a model fails or is declined. |
 
-**Stronger support means a faster path to human help.** Run [existing safety checks](../app/safety.py) synchronously on message submission and check-ins before tagging, consent dialogs, queueing or inference. Keep Help reachable at all times. The main response may surface a missed concern but must never suppress immediate support. Suspend unrelated tool calls and reminders in that interaction. Do not send messages to contacts, disclose the journal, trigger Slack, lock the app or make decisions for the user. Any follow-up is opt-in and discreet.
+**Stronger support means a faster path to human help.** Run [existing safety checks](../../app/safety.py) synchronously on message submission and check-ins before tagging, consent dialogs, queueing or inference. Keep Help reachable at all times. The main response may surface a missed concern but must never suppress immediate support. Suspend unrelated tool calls and reminders in that interaction. Do not send messages to contacts, disclose the journal, trigger Slack, lock the app or make decisions for the user. Any follow-up is opt-in and discreet.
 
 These are product safeguards for supportive reflection. Get qualified clinical review of wording, escalation flows and realistic ambiguous cases before public release. The design draws on [NIMH guidance on asking directly, listening, safety, connection and follow-up](https://www.nimh.nih.gov/health/publications/5-action-steps-for-helping-someone-in-emotional-pain) and [NICE NG225 section 1.6 on avoiding predictive risk scales](https://www.nice.org.uk/guidance/ng225/chapter/Recommendations#risk-assessment-tools-and-scales). Neither source validates this app as a clinical assessment tool.
 
@@ -210,14 +210,14 @@ Removing a resident model can free local resources. Remote client startup, netwo
 
 - **Ordinary formal turn:** one optional tagging call followed by one main call. Manual topic selection can skip tagging. Use deterministic checks first for possible goal or Dot actions. If needed, an independent routing helper can run alongside tagging under the same approved scope. A tag can never authorize a send. Require exact review for external actions, including negated and quoted-command regression tests.
 - **End session:** summary and observation extraction can overlap. Run Mental State work only when enabled and needed. Consolidate only ambiguous matches. Batch section refreshes. Each task has a fixed purpose, bounded input, output schema, deadline and cancellation. No recursive delegation.
-- **Worker design:** [jobs.py](../app/jobs.py) currently serializes work. Measure the serial baseline first. If calls dominate the wait, allow at most two independent provider calls in flight across the app initially. Prioritize the interactive reply, enforce provider limits and keep the main thread sequential. Never share a provider conversation between workers. Use immutable inputs and post results to the controller. Keep one progress indicator and Stop. Cancel outstanding children on shutdown.
+- **Worker design:** [jobs.py](../../app/jobs.py) currently serializes work. Measure the serial baseline first. If calls dominate the wait, allow at most two independent provider calls in flight across the app initially. Prioritize the interactive reply, enforce provider limits and keep the main thread sequential. Never share a provider conversation between workers. Use immutable inputs and post results to the controller. Keep one progress indicator and Stop. Cancel outstanding children on shutdown.
 - **Benchmark:** compare the current flow, remote main alone, serial helpers and bounded concurrent helpers using synthetic short and long histories. Record median and 95th percentile time to first visible reply, total completion, End session duration, cancellation, call counts, input size, failures and quality. Use deterministic fakes for correctness and explicitly authorized synthetic provider trials for real timings. Keep overhead only where it improves measured quality or speed.
 
 ## 9. Implementation order and acceptance
 
 | Slice | Work | Done when |
 |---|---|---|
-| PM-1. Roles and consent | Extend [providers](../app/providers.py), [remote requests](../app/remote_request.py), [controller](../app/controller.py) and Settings. Separate role profiles from conversation state. | Two independent profiles work with fake clients. Changing either destination requires review. Decline sends zero bytes to that role. |
+| PM-1. Roles and consent | Extend [providers](../../app/providers.py), [remote requests](../../app/remote_request.py), [controller](../../app/controller.py) and Settings. Separate role profiles from conversation state. | Two independent profiles work with fake clients. Changing either destination requires review. Decline sends zero bytes to that role. |
 | PM-2. Local data and Mental State | Migrate SQLite. Add repository methods, section views, evidence, manual check-ins, timeline, correction and offline help. | Two opposite feelings on one day survive restart. Missing days stay blank. Help works with networking disabled. |
 | PM-3. Remote-only conversation | Replace local chat, routing and Yapping inference. Add validated tag output, staged recall and reviewed main requests. | The cross-topic example selects Career and Relationships only. A deeper follow-up adds new evidence. A topic switch stops expansion. |
 | PM-4. Session processing | Implement independent summary, extraction, mental-state and consolidation tasks plus local validation, reversible commits and manual fallback. | Continue adds only later turns. Duplicate completion, cancellation, partial failure and stale edits cannot corrupt the model. |
@@ -227,9 +227,9 @@ Removing a resident model can free local resources. Remote client startup, netwo
 ### Cutover details
 
 - Replace Ollama-specific error and cancellation imports in shared jobs, router and provider code with provider-neutral types before retiring the client. Remove startup checks, retry fallbacks, packaging hooks, setup instructions and obsolete preferences. Do not uninstall user software or delete model files. Keep old transcripts readable.
-- Update the [phone bridge](../app/phone_api.py) without repurposing the legacy local-model setting as remote consent. Keep legacy fields readable, expose unavailability honestly and reject unsupported local inference requests with a clear explanation. Preserve existing reviewed single-provider paths where representable. Where the installed phone cannot represent two approvals, skip optional helpers or require desktop review. Never bypass approval to achieve parity. Track this in the [feature ledger](feature_parity.md) during implementation.
+- Update the [phone bridge](../../app/phone_api.py) without repurposing the legacy local-model setting as remote consent. Keep legacy fields readable, expose unavailability honestly and reject unsupported local inference requests with a clear explanation. Preserve existing reviewed single-provider paths where representable. Where the installed phone cannot represent two approvals, skip optional helpers or require desktop review. Never bypass approval to achieve parity. Track this in the [feature ledger](../feature_parity.md) during implementation.
 - Keep existing formal and Yapping sessions distinct. If a provider thread cannot resume, offer manual writing or a separately approved new session. Do not create a replacement silently.
-- Update the [user guide](../README.md), [architecture](architecture.md), [design decisions](decision.md), [UI specification](UI%20design.md) and [roadmap](roadmap.md) when behavior actually changes.
+- Update the [user guide](../../README.md), [architecture](../architecture.md), [design decisions](../decision.md), [UI specification](../UI%20design.md) and [roadmap](../roadmap.md) when behavior actually changes.
 
 ### Required focused checks
 

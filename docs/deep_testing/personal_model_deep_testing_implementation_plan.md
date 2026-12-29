@@ -12,7 +12,7 @@ Priorities in order are correctness and integrity, exposing weaknesses, reproduc
 
 | Finding or ambiguity | Decision |
 |---|---|
-| The implementation has moved beyond the original design. | Target actual controller calls, current database migrations and captured provider requests. Pin a source snapshot per run. Original [feature plan](../personal_model_implementation_plan.md) supplies intended behavior. Record discrepancies instead of copying current bugs into the answer key. |
+| The implementation has moved beyond the original design. | Target actual controller calls, current database migrations and captured provider requests. Pin a source snapshot per run. Original [feature plan](../blueprint/personal_model_implementation_plan.md) supplies intended behavior. Record discrepancies instead of copying current bugs into the answer key. |
 | A good reply can mask bad retrieval. A correct database row can mask a bad extraction. | Score raw predictions, application decisions, delivered evidence, answers and committed state separately. Show the earliest failing stage. |
 | A single holistic judge compresses scores toward the middle. | Freeze atomic outcomes before execution. The judge classifies semantic evidence only. Python owns every score and recommendation. No model-generated overall analysis. |
 | The inspected [provider registry](../../app/providers.py) lists Sol 6.2. It does not verify Sol 6.3. | Require a verified evaluator binding for **Sol 6.3, medium reasoning**. Never substitute 6.2. Keep evaluator configuration independent of models being tested. |
