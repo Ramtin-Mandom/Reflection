@@ -10,6 +10,7 @@ Start with the task at hand. Read the relevant section and follow its links only
 | Trace a bug from a symptom | [Debugging](debugging.md) |
 | Locate the owner of an operation | [Architecture](architecture.md) |
 | Check scope or rationale | [Roadmap](roadmap.md) · [Decision record](decision.md) |
+| Plan changes to memory and retrieval | [Personal Model](blueprint/personal_model_implementation_plan.md) · [Context remake](blueprint/context_remake_plan.md) |
 | Design a screen or examine a stutter | [UI specification](UI%20design.md) · [Frontend method](frontend_method.md) · [Artwork](../logos/README.md) |
 | Record a change that affects Android | [Feature ledger](feature_parity.md) |
 | Align Android with a desktop milestone | [Synchronization and contract map](mobile_app_synchornization.md) |
