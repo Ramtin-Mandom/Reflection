@@ -7,7 +7,8 @@ A section is an existing context, and its stable ID is its tag. A section's hist
 - observations, each stored once and linked to one or more sections.
 
 A correction (it was recorded wrongly) and a change over time (it was true and has changed) are different: the
-first replaces the text and keeps the old one as a revision, the second also adds a new dated observation.
+first replaces the text and keeps the old one as a revision, the second adds a new dated observation, and the old one
+says which note took its place (`superseded_by`). What the user takes back becomes "disputed": kept, never used.
 Functions here commit their own transaction, except the `insert_*` and `remove_*` ones, which run inside the End
 session commit (app/session_commit.py). Nothing calls a model.
 """
@@ -17,7 +18,7 @@ import re
 from dataclasses import dataclass
 from datetime import date
 
-from app import db
+from app import clock, db
 from app.timefmt import MONTHS
 
 CATEGORIES = (("fact", "Fact about me"), ("value", "Value"), ("belief", "Belief"), ("strength", "Strength"),
@@ -51,6 +52,23 @@ class Entry:
     origin: str = "user_entry"
     source: str = "observation"
     session_id: str | None = None
+    event: str = ""             # the happening it belongs to with other notes (`app/events.py`)
+    updated: bool = False       # a later note of the same theme says how it is now
+    recorded: str = ""          # the day it was written down
+    again: str = ""             # the last day the user said the same, when that was later
+    theme: str = ""             # the theme it belongs to, and what kind of theme that is ("strategy", "difficulty")
+    kind: str = ""
+    over: str = ""              # it was true and has changed since: the date of the note that took its place ...
+    successor: str = ""         # ... and that note's ID
+    corrected: int = 0          # the version in which it was last corrected
+    told: str = ""              # the day of the conversation it comes from, for one an End session wrote
+    over_told: bool = False     # nobody said since when it is over: `over` is the day the user told it
+
+    @property
+    def order(self):
+        """Its place among the others: its date, or for one without a date the day the user told it. Only for sorting and for
+        "recent"; it is never shown or sent as the date of what happened."""
+        return self.date or self.told
 
     @property
     def ref(self):
@@ -161,6 +179,12 @@ def add_evidence(conn, record_type, record_id, session_id=None, turn_id=None, st
     return eid
 
 
+def has_evidence(conn, observation_id, turn_id, start, end):
+    """Is this very passage already a source of the observation?"""
+    return conn.execute("SELECT 1 FROM personal_evidence WHERE record_type = 'observation' AND record_id = ? AND turn_id = ? "
+                        "AND start_pos IS ? AND end_pos IS ?", (observation_id, turn_id, start, end)).fetchone() is not None
+
+
 # ---------------------------------------------------------------- observations
 
 def add_observation(conn, context_ids, text, event_date="", origin="user_entry", status="confirmed",
@@ -231,7 +255,51 @@ def add_change(conn, observation_id, text, event_date=""):
     old = observation(conn, observation_id)
     if old is None:
         raise Conflict("This entry no longer exists")
-    return add_observation(conn, old["context_ids"], text, event_date, stance="clarify", item_id=old["item_id"])
+    with conn:
+        oid = insert_observation(conn, old["context_ids"], text, event_date, stance="clarify", item_id=old["item_id"])
+        supersede(conn, observation_id, oid)
+    return oid
+
+
+def supersede(conn, observation_id, successor_id):
+    """Inside the caller's transaction: `successor_id` tells how it is now. The old note stays true for its time, and its text and
+    version stay. When the successor is deleted (Undo does that too), the old one simply holds again."""
+    conn.execute("UPDATE personal_observations SET superseded_by = ? WHERE id = ? AND id != ?",
+                 (successor_id, observation_id, successor_id))
+    _mark_stale(conn, _contexts_of(conn, "observation_contexts", "observation_id", observation_id))
+
+
+def amend(conn, record_type, record_id, changes, reason, expected_version, commit_id):
+    """Inside the End session commit: what the user corrected or took back in the conversation. The earlier values stay as a
+    revision with the commit's ID. Returns the version."""
+    version = _change(conn, record_type, record_id, changes, reason, expected_version, commit_id)
+    table, column = ("observation_contexts", "observation_id") if record_type == "observation" else ("personal_contexts", "item_id")
+    _mark_stale(conn, _contexts_of(conn, table, column, record_id))
+    if record_type == "observation" and (item := _row(conn, record_type, record_id)["item_id"]):
+        _touch_item(conn, item)
+    return version
+
+
+def undo_amend(conn, record_type, record_id, version, commit_id):
+    """For Undo, inside its transaction: puts back what `amend` changed. True: done, False: kept because the record changed
+    again since or its earlier wording was deleted, None: the record is gone. The version still goes up, so a conversation that
+    has the withdrawn wording gets the restored one."""
+    row = conn.execute(f"SELECT version FROM {_TABLES[record_type]} WHERE id = ?", (record_id,)).fetchone()
+    if row is None:
+        return None
+    done = conn.execute("SELECT id, old_json FROM personal_revisions WHERE record_id = ? AND version = ? AND commit_id = ?",
+                        (record_id, version, commit_id)).fetchone()
+    if row["version"] != version or done is None:
+        return False
+    old = json.loads(done["old_json"])
+    conn.execute(f"UPDATE {_TABLES[record_type]} SET {', '.join(f'{k} = ?' for k in old)}, version = version + 1, updated_utc = ? "
+                 "WHERE id = ?", (*old.values(), db.utc_now(), record_id))
+    conn.execute("DELETE FROM personal_revisions WHERE id = ?", (done["id"],))
+    if record_type == "observation":
+        _mark_stale(conn, _contexts_of(conn, "observation_contexts", "observation_id", record_id))
+        if item := _row(conn, record_type, record_id)["item_id"]:
+            _touch_item(conn, item)
+    return True
 
 
 def set_observation_status(conn, observation_id, status):
@@ -295,6 +363,11 @@ def list_items(conn, context_id=None, include_archived=False):
     return [{**dict(r), "context_ids": _contexts_of(conn, "personal_contexts", "item_id", r["id"])}
             for r in conn.execute(f"SELECT * FROM personal_items WHERE {' AND '.join(where)} "
                                   "ORDER BY category, title COLLATE NOCASE", params)]
+
+
+def item(conn, item_id):
+    row = conn.execute("SELECT * FROM personal_items WHERE id = ?", (item_id,)).fetchone()
+    return dict(row) if row else None
 
 
 def update_item(conn, item_id, reason="correction", expected_version=None, **changes):
@@ -387,16 +460,51 @@ def body_entries(context):
     return out
 
 
+def _day(utc):
+    return clock.local(utc).date().isoformat() if utc else ""
+
+
+def _later(when, told):
+    """The day of the last telling when it came at least a month after the note's date, otherwise ""."""
+    return told if told and len(when or "") == 10 and (date.fromisoformat(told) - date.fromisoformat(when)).days >= 30 else ""
+
+
+def source_key(o):
+    """The key a note from an End session is stored with. It carries the event the note belongs to: "e1/T1:...", so one
+    event is what one commit marked alike, and there is nothing else to keep in step."""
+    return f"{o['event']}/{o['key']}" if o.get("event") else o["key"]
+
+
+def event_of(commit_id, key):
+    """The event of a stored note, "" when it stands alone."""
+    return f"{commit_id}/{key.split('/', 1)[0]}" if commit_id and "/" in (key or "") else ""
+
+
 def history(conn, context):
-    """Everything kept for a section, oldest first; entries with an unknown date come before the dated ones."""
+    """Everything kept for a section, oldest first. Entries with an unknown date come before the dated ones, except those from
+    a conversation: they stand where they were told (`Entry.order`)."""
     rows = conn.execute(
         "SELECT o.*, (SELECT session_id FROM personal_evidence e WHERE e.record_id = o.id AND e.session_id IS NOT NULL "
-        "LIMIT 1) AS session_id FROM personal_observations o JOIN observation_contexts c ON c.observation_id = o.id "
-        "WHERE c.context_id = ? ORDER BY o.recorded_utc, o.rowid", (context["id"],))
+        "LIMIT 1) AS session_id, (SELECT MAX(t.created_utc) FROM personal_evidence e JOIN turns t ON t.id = e.turn_id WHERE "
+        "e.record_id = o.id) AS told_utc, CASE WHEN o.version > 1 THEN (SELECT MAX(version) FROM personal_revisions r WHERE "
+        "r.record_id = o.id AND r.reason = 'correction') END AS corrected, i.category AS kind, n.id AS successor, "
+        "COALESCE(n.event_date, n.recorded_utc) AS over, n.event_date IS NULL AS over_told FROM personal_observations o JOIN observation_contexts c ON c.observation_id = o.id "
+        "LEFT JOIN personal_items i ON i.id = o.item_id AND i.status IN ('confirmed', 'tentative') "
+        "LEFT JOIN personal_observations n ON n.id = o.superseded_by AND n.status IN ('confirmed', 'tentative') "
+        "WHERE c.context_id = ? ORDER BY o.recorded_utc, o.rowid", (context["id"],)).fetchall()
+    newest = {}                                             # theme -> the date of its latest update
+    for r in rows:
+        if r["item_id"] and r["stance"] == "clarify" and r["status"] == "confirmed" and r["event_date"]:
+            newest[r["item_id"]] = max(newest.get(r["item_id"], ""), r["event_date"])
     found = body_entries(context) + [
         Entry(r["id"], r["version"], r["text"], r["event_date"] or "", r["status"], r["stance"], r["origin"],
-              session_id=r["session_id"]) for r in rows]
-    return sorted(found, key=lambda e: e.date)
+              session_id=r["session_id"], event=event_of(r["commit_id"], r["source_key"]),
+              updated=bool(r["event_date"]) and r["event_date"] < newest.get(r["item_id"], ""), recorded=_day(r["recorded_utc"]),
+              again=_later(r["event_date"], _day(r["told_utc"])), theme=r["item_id"] if r["kind"] else "", kind=r["kind"] or "",
+              successor=r["successor"] or "", over=(r["over"] if len(r["over"]) <= 10 else _day(r["over"])) if r["successor"] else "",
+              corrected=r["corrected"] or 0, told=_day(r["recorded_utc"]) if r["commit_id"] else "",
+              over_told=bool(r["successor"] and r["over_told"])) for r in rows]
+    return sorted(found, key=lambda e: e.order)
 
 
 def overview(conn, context):
@@ -446,9 +554,10 @@ def observations_in(conn, context_ids):
     ids = list(context_ids)
     if not ids:
         return []
-    rows = conn.execute("SELECT DISTINCT o.* FROM personal_observations o JOIN observation_contexts c ON "
-                        f"c.observation_id = o.id WHERE c.context_id IN ({','.join('?' * len(ids))}) "
-                        "ORDER BY COALESCE(o.event_date, '') DESC, o.recorded_utc DESC", ids).fetchall()
+    rows = conn.execute("SELECT DISTINCT o.*, i.category FROM personal_observations o JOIN observation_contexts c ON "
+                        f"c.observation_id = o.id LEFT JOIN personal_items i ON i.id = o.item_id WHERE c.context_id IN ({','.join('?' * len(ids))}) "
+                        "ORDER BY COALESCE(o.event_date, CASE WHEN o.commit_id IS NOT NULL THEN substr(o.recorded_utc, 1, 10) END, '') DESC, "
+                        "o.recorded_utc DESC", ids).fetchall()
     return [{**dict(r), "context_ids": _contexts_of(conn, "observation_contexts", "observation_id", r["id"])}
             for r in rows]
 
@@ -465,7 +574,7 @@ def remove_unchanged(conn, record_type, record_id, assigned=()):
     row = conn.execute(f"SELECT version FROM {_TABLES[record_type]} WHERE id = ?", (record_id,)).fetchone()
     if row is None:
         return None
-    if row["version"] != 1:
+    if row["version"] != 1 and revisions(conn, record_id):      # without any, all that happened to it was undone
         return False
     if record_type == "observation":
         _delete_observation(conn, record_id)
@@ -522,6 +631,9 @@ def forget_session(conn, session_id, keep_derived, note):
             else:
                 _mark_stale(conn, _contexts_of(conn, "personal_contexts", "item_id", d["id"]))
                 _erase(conn, "item", d["id"])
+        # What stays because another chat tells it too must not keep, as an earlier version, what only this chat said.
+        conn.execute("DELETE FROM personal_revisions WHERE commit_id IS NOT NULL AND record_id IN "
+                     "(SELECT record_id FROM personal_evidence WHERE session_id = ?)", (session_id,))
     conn.execute("UPDATE personal_evidence SET session_id = NULL, turn_id = NULL, start_pos = NULL, end_pos = NULL, "
                  "note = ? WHERE session_id = ?", (note, session_id))
 
@@ -529,7 +641,7 @@ def forget_session(conn, session_id, keep_derived, note):
 def collect(conn):
     """For the ordinary export. Mental State is never part of it."""
     observations = [{**{k: r[k] for k in ("id", "text", "event_date", "precision", "stance", "origin", "status",
-                                          "recorded_utc")},
+                                          "recorded_utc", "superseded_by")}, "event": event_of(r["commit_id"], r["source_key"]),
                      "context_ids": _contexts_of(conn, "observation_contexts", "observation_id", r["id"])}
                     for r in conn.execute("SELECT * FROM personal_observations ORDER BY event_date, recorded_utc")]
     items = [{k: i[k] for k in ("id", "category", "title", "text", "origin", "status", "context_ids")}

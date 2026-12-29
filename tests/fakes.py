@@ -11,6 +11,11 @@ SCHEMAS = {"summary": ex.SUMMARY_SCHEMA, "observations": ex.OBSERVE_SCHEMA, "fee
            "compare": ex.COMPARE_SCHEMA, "overviews": ex.OVERVIEW_SCHEMA}
 
 
+def is_for(schema, base):
+    """Whether an answer format is `base`, whatever labels the request added to it."""
+    return schema is not None and schema["required"] == base["required"]
+
+
 def settle(ctl, timeout=5):
     end = time.time() + timeout
     while time.time() < end:
@@ -72,20 +77,20 @@ class Helper(FakeProvider):
     def answer(self, prompt, schema):
         if self.error:
             return self.error
-        if schema is recall.TAG_SCHEMA:
+        if is_for(schema, recall.TAG_SCHEMA):
             names = {v: k for k, v in json.loads(prompt)["allowed_tags"].items()}
             return {"tags": [names.get(t, t) for t in self.tags]}
         if schema is router.ROUTE_SCHEMA:
             return self.quotes
         for purpose, s in SCHEMAS.items():
-            if schema is s:
+            if is_for(schema, s):
                 found = self.found.get(purpose, EMPTY[purpose])
                 return found(json.loads(prompt)) if callable(found) else found
         return {"ok": True}
 
     def asked(self, purpose):
         """The decoded requests this purpose received, oldest first."""
-        return [json.loads(c["prompt"]) for c in self.calls if c["schema"] is SCHEMAS[purpose]]
+        return [json.loads(c["prompt"]) for c in self.calls if is_for(c["schema"], SCHEMAS[purpose])]
 
 
 def summary(text="You talked about the exam.", goals=(), **log):

@@ -14,11 +14,11 @@ simply prepared again. Closing a Yapping session does none of this.
 """
 import json
 from dataclasses import dataclass, field
-from datetime import date
 
-from app import contexts_repo, goals_repo, personal_repo, session_commit
+from app import clock, contexts_repo, corrections, events, goals_repo, personal_repo, session_commit
 from app import session_extract as ex
 from app import sessions_repo as srepo
+from app import validation
 from app.agents import HelperJob
 
 TIMEOUT = 300
@@ -40,7 +40,7 @@ class Processing:
     compare: bool = True
     allowed: set = field(default_factory=set)
     results: dict = field(default_factory=dict)
-    failed: dict = field(default_factory=dict)     # purpose -> error code
+    failed: dict = field(default_factory=dict)     # purpose -> error code; "rejected": nothing of the answer passed the checks
     token: object = None
 
 
@@ -92,9 +92,13 @@ class SessionMixin:
                 turns.append({**t, "feeling": feeling})
         return turns, before
 
-    def start_draft(self, sid, revision):
+    def start_draft(self, sid, revision, sections=None):
         """Prepares End session for review. Emits session_review, or review_failed with the code no_agent when no
-        sub-agent can be used here. A session with nothing new is committed at once."""
+        sub-agent can be used here. A session with nothing new is committed at once.
+
+        Only the sections selected in the session take part, with the goals linked to them. When none is selected, none
+        is: the summary is still offered, without any section or goal. `sections`: the IDs the user chose for this
+        ending instead (`choose_sections`)."""
         self._drop_processing(sid)
         turns, before = self._new_turns(sid)
         draft = session_commit.Draft()
@@ -102,10 +106,11 @@ class SessionMixin:
             self._draft_ready(sid, revision, draft)
             return
         s = self.session(sid)
-        chosen = contexts_repo.get_many(self.store, json.loads(s.get("context_ids") or "[]"))
-        contexts = chosen or contexts_repo.list_contexts(self.store)
+        contexts = contexts_repo.get_many(self.store, json.loads(s.get("context_ids") or "[]")
+                                          if sections is None else list(sections))
         goals = self.goal_details(goals_repo.goals_for_contexts(self.store, [c["id"] for c in contexts]), notes=0)
-        frozen = ex.freeze(turns, contexts, goals)
+        chosen = {c["id"] for c in contexts}
+        frozen = ex.freeze(turns, contexts, goals, [c["name"] for c in contexts_repo.list_contexts(self.store) if c["id"] not in chosen])
         feelings = {t["id"]: t["feeling"] for t in turns}
         for t in frozen.turns:
             t["feeling"] = feelings[t["id"]]
@@ -120,12 +125,22 @@ class SessionMixin:
                                                              "message": reason}))
             return
         p.destination = self._helper_destination()
-        p.jobs = [HelperJob("summary", ex.SUMMARY_SYSTEM, ex.summary_request(frozen), ex.SUMMARY_SCHEMA, {})]
+        p.jobs = [HelperJob("summary", ex.SUMMARY_SYSTEM, ex.summary_request(frozen), ex.summary_schema(frozen), {})]
         if contexts:
-            p.jobs.append(HelperJob("observations", ex.OBSERVE_SYSTEM, ex.observe_request(frozen), ex.OBSERVE_SCHEMA, {}))
+            p.jobs.append(HelperJob("observations", ex.OBSERVE_SYSTEM, ex.observe_request(frozen), ex.observe_schema(frozen), {}))
         if self.pref("mental_helper") == "1" and ex.feeling_turns(frozen):
-            p.jobs.append(HelperJob("feelings", ex.FEELINGS_SYSTEM, ex.feelings_request(frozen), ex.FEELINGS_SCHEMA, {}))
+            p.jobs.append(HelperJob("feelings", ex.FEELINGS_SYSTEM, ex.feelings_request(frozen), ex.feelings_schema(frozen), {}))
         self.listener(self._event("session_review", sid, {"revision": revision}))
+
+    def choose_sections(self, sid, context_ids):
+        """The user picks the sections End session may add to, on the review of a session that has none selected.
+        Prepares the review again; nothing is sent, and the session's own selection stays as it is."""
+        p = self.processing_for(sid)
+        if p is None or p.state != "review":
+            raise ValueError("Nothing is waiting for review.")
+        if self.session(sid)["revision"] != p.revision:
+            raise ValueError("The session changed. Prepare the review again.")
+        self.start_draft(sid, p.revision, list(dict.fromkeys(context_ids)))
 
     # ------------------------------------------------------------------ 2. the first round
     def approve_processing(self, sid, purposes, compare=True):
@@ -166,7 +181,12 @@ class SessionMixin:
         p.state, p.failed = "running", {}
 
         def done(results, failed):
-            p.results.update(results)
+            for purpose, found in results.items():
+                checks = p.draft.checks[purpose] = found["checks"] if purpose == "summary" else found[1]
+                if purpose != "summary" and checks.nothing_left:    # an answer of which nothing is usable is no success
+                    failed[purpose] = "rejected"
+                else:
+                    p.results[purpose] = found
             p.failed = failed
             if not failed:
                 self._second_round(p)
@@ -219,14 +239,13 @@ class SessionMixin:
             session_commit.add_reported_milestones(d, texts, p.frozen.goals)
         for purpose, target in (("observations", "observations"), ("feelings", "feelings")):
             if purpose in p.results:
-                found, dropped = p.results[purpose]
-                getattr(d, target).extend(found)
-                d.left_out += dropped
+                getattr(d, target).extend(p.results[purpose][0])
 
     def _second_round(self, p):
         self._collect(p)
         d = p.draft
         existing = personal_repo.observations_in(self.store, {c for o in d.observations for c in o["context_ids"]})
+        self._drop_corrected(d, p.frozen)
         self._drop_repeats(d, existing)
         if p.compare and d.observations:
             self._prepare_compare(p, existing)
@@ -237,16 +256,37 @@ class SessionMixin:
         p.state = "review_more"
         self.listener(self._event("session_review", p.sid, {"revision": p.revision}))
 
+    @staticmethod
+    def _drop_corrected(d, frozen):
+        """What the user told and then corrected in the same conversation: only the right version is kept."""
+        order = {t["id"]: t["seq"] for t in frozen.turns}
+        place = lambda x, side: (order.get(x["turn_id"], 0), x[side])  # noqa: E731
+        for o in [o for o in d.observations if o.get("mend") and o["mend"].wrong]:
+            before = [{**x, "id": x["key"], "event_date": x["date"]} for x in d.observations
+                      if x is not o and not x.get("mend") and place(x, "end") <= place(o, "start")]
+            ranked = corrections.rank(o, before)
+            wrong = corrections.meant(ranked) if ranked else []
+            if len(wrong) == 1:
+                d.observations = [x for x in d.observations if x["key"] != wrong[0]]
+                checks = d.checks.setdefault("observations", validation.Outcome(1, 1))
+                checks.accepted -= 1
+                checks.reject(validation.CORRECTED_LATER)
+
     def _drop_repeats(self, d, existing):
         """Exact repeats, found without a model: another source for the same entry, or nothing at all when the user had
-        disagreed with it, archived it or corrected that very wording."""
+        disagreed with it, archived it or corrected that very wording. The user's own explicit correction isn't held back by
+        that: they may change their mind about what was right."""
         kept = []
         for o in d.observations:
             text, refused = ex.normal(o["text"]), False
             for e in existing:
                 if not set(e["context_ids"]) & set(o["context_ids"]):
                     continue
-                same = ex.normal(e["text"]) == text
+                same = ex.normal(e["text"]) == text or events.repeats(o, e)
+                if o.get("mend"):                           # the same words about another day are the correction itself
+                    if same and e["status"] in ("confirmed", "tentative") and (o["date"] or "") == (e["event_date"] or "") and "with" not in o:
+                        o.update(action="same", **{"with": {"id": e["id"], "version": e["version"]}})
+                    continue
                 if same and e["status"] in ("disputed", "archived") or e["version"] > 1 and any(
                         ex.normal(w) == text for w in personal_repo.corrected_wordings(self.store, e["id"])):
                     refused = True
@@ -254,15 +294,20 @@ class SessionMixin:
                 if same and "with" not in o:
                     o.update(action="same", **{"with": {"id": e["id"], "version": e["version"]}})
             if refused:
-                d.left_out += 1
+                checks = d.checks.setdefault("observations", validation.Outcome(1, 1))
+                checks.accepted -= 1
+                checks.reject(validation.REFUSED_BEFORE)
             else:
                 kept.append(o)
         d.observations = kept
 
     def _prepare_compare(self, p, existing):
         new, old = [], {}
-        for o in p.draft.observations:
-            found = [] if "with" in o else ex.candidates(o, existing)
+        for o in sorted(p.draft.observations, key=lambda o: not o.get("mend")):     # a correction needs its note most
+            if o.get("mend"):
+                ranked = corrections.rank(o, existing)
+                o["fixes"] = corrections.meant(ranked) if ranked else []
+            found = [] if "with" in o or o.get("feeling") and o.get("event") else ex.candidates(o, existing)
             fits = [e for e, _ in found if e["id"] in old or len(old) < ex.CANDIDATES_ALL]
             if fits:
                 new.append(o)
@@ -270,25 +315,26 @@ class SessionMixin:
         if new:
             names = {c["id"]: c["name"] for c in contexts_repo.list_contexts(self.store)}
             text, p.labels["compare"] = ex.compare_request(new, list(old.values()), names)
-            p.more.append(HelperJob("compare", ex.COMPARE_SYSTEM, text, ex.COMPARE_SCHEMA, {}))
+            p.more.append(HelperJob("compare", ex.COMPARE_SYSTEM, text, ex.compare_schema(p.labels["compare"]), {}))
 
     def _prepare_overviews(self, p):
         """Sections with something new, unless the user wrote their overview: that one stays theirs."""
+        mended = {o["fixes"][0] for o in p.draft.observations if len(o.get("fixes") or ()) == 1 and (o["mend"].explicit or o["mend"].wrong)}
         sections = []
         for cid in dict.fromkeys(c for o in p.draft.observations if "with" not in o for c in o["context_ids"]):
             context = self.context(cid)
             view = personal_repo.overview(self.store, context) if context else None
             if context is None or view and view["origin"] == "user_entry":
                 continue
-            notes = [{"id": o["key"], "text": o["text"], "date": o["date"], "status": o["status"]}
+            notes = [{"id": o["key"], "text": o["text"], "date": o["date"], "status": o["status"], "told": clock.today().isoformat()}
                      for o in p.draft.observations if cid in o["context_ids"] and "with" not in o]
-            notes += [{"id": e.id, "text": e.text, "date": e.date, "status": e.status}
+            notes += [{"id": e.id, "text": e.text, "date": e.date, "status": e.status, "told": e.told}
                       for e in reversed(personal_repo.history(self.store, context))
-                      if e.status in ("confirmed", "tentative")]
+                      if e.status in ("confirmed", "tentative") and e.id not in mended]     # an overview doesn't rest on what was corrected
             sections.append({"context": context, "previous": view["overview"] if view else "", "notes": notes})
         if sections:
             text, p.labels["overviews"] = ex.overview_request(sections)
-            p.more.append(HelperJob("overviews", ex.OVERVIEW_SYSTEM, text, ex.OVERVIEW_SCHEMA, {}))
+            p.more.append(HelperJob("overviews", ex.OVERVIEW_SYSTEM, text, ex.overview_schema(p.labels["overviews"]), {}))
 
     def approve_more(self, sid, purposes):
         """Runs the second round. An empty choice saves without it: every new entry then stands on its own."""
@@ -307,12 +353,12 @@ class SessionMixin:
         def read(job, data):
             if job.purpose == "overviews":
                 return ex.parse_overviews(data, p.labels["overviews"])
-            ex.apply_decisions(data, p.labels["compare"])
-            return True
+            return True, ex.apply_decisions(data, p.labels["compare"])
 
         def then(results, failed):
             p.draft.jobs.update({**{k: "done" for k in results}, **{k: "failed" for k in failed}})
-            p.draft.overviews = results.get("overviews", [])
+            p.draft.overviews = results["overviews"][0] if "overviews" in results else []
+            p.draft.checks.update({k: found[1] for k, found in results.items()})
             self._finish(p)
 
         self._start(p, jobs, read, then)
@@ -341,12 +387,13 @@ class SessionMixin:
         try:
             self._commit(sid, revision, draft)
         except Exception as e:  # noqa: BLE001 - shown on the summary page; the session stays ended
-            self.listener(self._event("review_failed", sid, {"revision": revision, "code": "failed", "message": str(e)}))
+            self.listener(self._event("review_failed", sid, {"revision": revision, "code": "failed", "message": str(e),
+                                                             "reason": getattr(e, "code", validation.PERSISTENCE)}))
             return
         self.listener(self._event("review_ready", sid, {"revision": revision, "committed": True}))
 
     def _commit(self, sid, revision, draft):
-        out = session_commit.apply(self.store, self.conn_for(sid), sid, revision, draft, date.today().isoformat())
+        out = session_commit.apply(self.store, self.conn_for(sid), sid, revision, draft, clock.today().isoformat())
         self.pending_commits.pop(sid, None)
         self._drop_processing(sid)
         return out
@@ -372,6 +419,7 @@ class SessionMixin:
         draft = p.draft if p else session_commit.Draft()
         if p and p.state == "partial":
             self._collect(p)
+            self._drop_corrected(draft, p.frozen)
             self._drop_repeats(draft, personal_repo.observations_in(
                 self.store, {c for o in draft.observations for c in o["context_ids"]}))
         elif p and not p.more and p.state != "unsaved":     # nothing complete yet

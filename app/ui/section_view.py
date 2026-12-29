@@ -5,7 +5,7 @@ import tkinter as tk
 from datetime import date, timedelta
 from tkinter import messagebox, simpledialog, ttk
 
-from app import personal_repo
+from app import clock, personal_repo
 from app.ui.widgets import WrapLabel, clear
 
 RECENT_DAYS, RECENT_COUNT = 30, 3
@@ -73,8 +73,8 @@ class SectionView:
                                        "used instead of it.", style="Panel.Muted.TLabel").pack(side="left", fill="x",
                                                                                                 expand=True)
         clear(self.recent)
-        since = (date.today() - timedelta(days=RECENT_DAYS)).isoformat()
-        recent = [e for e in entries if len(e.date) == 10 and e.date >= since
+        since = (clock.today() - timedelta(days=RECENT_DAYS)).isoformat()
+        recent = [e for e in entries if len(e.order) == 10 and e.order >= since
                   and e.status not in ("archived", "disputed")][-RECENT_COUNT:]
         ttk.Label(self.recent, text=f"Recent changes (last {RECENT_DAYS} days)", style="Panel.Muted.TLabel").pack(
             anchor="w")
@@ -147,6 +147,10 @@ class SectionView:
         head = t.frame(row, "panel")
         head.pack(fill="x")
         notes = [personal_repo.date_label(e.date)] + [x for x in (STATUS.get(e.status), STANCE.get(e.stance)) if x]
+        if e.over:
+            notes.append(f"no longer so{', as told on' if e.over_told else ' since'} {personal_repo.date_label(e.over)}")
+        if e.corrected:
+            notes.append("corrected")
         if e.origin == "model_inference":
             notes.append("suggested by an agent")
         if e.source == "context":
@@ -206,7 +210,7 @@ class SectionView:
     def _changed(self, e):
         def save(text, day, _contexts):
             self.ctl.add_observation_change(e.id, text, day)
-        entry_dialog(self.app, "It has changed since", save, day=date.today().isoformat(), about=(
+        entry_dialog(self.app, "It has changed since", save, day=clock.today().isoformat(), about=(
             f"The earlier entry stays true for its time: “{e.text[:200]}”. Write what is true now and since when."))
         self.refresh_entries()
 

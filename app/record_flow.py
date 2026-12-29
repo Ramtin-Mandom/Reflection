@@ -93,6 +93,10 @@ class RecordMixin:
     def mental_timeline(self, start, end):
         return mental_repo.timeline(self.store, start, end)
 
+    def undated_check_ins(self):
+        """Feelings from conversations that didn't say when. They are on no day of the timeline."""
+        return mental_repo.undated(self.store)
+
     def export_mental_state(self, path):
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(mental_repo.export_json(self.store, db.utc_now()))

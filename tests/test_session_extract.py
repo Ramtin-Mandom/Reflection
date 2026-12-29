@@ -1,6 +1,7 @@
 """What the sub-agent is asked at End session and what of its answers may be kept (app/session_extract.py). Pure
 functions and synthetic text only."""
 import json
+from datetime import datetime
 
 import pytest
 
@@ -24,14 +25,14 @@ def observed(text, quote=None, f=None, **kw):
     item = {"source": "T1", "quote": quote or text, "text": text, "title": "", "category": "life_event",
             "sections": ["C1"], "time": "now", "date": "", "origin": "reported", **kw}
     found, dropped = ex.parse_observations({"observations": [item]}, f or frozen(text))
-    return found[0] if found else dropped
+    return found[0] if found else dropped.rejected
 
 
 def felt(text, quote=None, **kw):
     item = {"source": "T1", "quote": quote or text, "feelings": ["sad"], "about": "me", "time": "now", "date": "",
             "certain": True, **kw}
     found, dropped = ex.parse_feelings({"reports": [item]}, frozen(text))
-    return found[0] if found else dropped
+    return found[0] if found else dropped.rejected
 
 
 # ---------------------------------------------------------------- the requests
@@ -43,7 +44,8 @@ def test_requests_hold_only_what_their_job_needs():
     assert [m["speaker"] for m in summary["conversation"]] == ["user", "assistant", "user"]
     assert summary["goals"][0]["milestones"][0] == {"id": "M1", "title": "Book the exam", "status": "open"}
     assert observe["sections"] == {"C1": "Career", "C2": "Relationships"} and "goals" not in observe
-    assert feelings == {"messages": [{"id": "T3", "date": "2026-05-20", "text": "I feel calm."}]}
+    assert [(m["id"], m["date"], m["text"]) for m in feelings["messages"]] == [("T3", "2026-05-20", "I feel calm.")]
+    assert set(feelings) == {"now", "messages"} and "speaker" not in feelings["messages"][0]
 
 
 def test_a_long_session_keeps_the_newest_messages_and_says_how_many_are_missing():
@@ -72,9 +74,8 @@ def test_an_unusable_summary_raises(data):
 # ---------------------------------------------------------------- observations
 
 def test_an_observation_needs_the_users_exact_words():
-    o = observed("I had a second interview at the lab.")
-    assert (o["origin"], o["status"], o["date"], o["context_ids"]) == ("user_statement", "confirmed", "2026-05-20",
-                                                                       ["c-work"])
+    o = observed("I had a second interview at the lab.")                         # when it was, nobody said
+    assert (o["origin"], o["status"], o["date"], o["context_ids"]) == ("user_statement", "confirmed", "", ["c-work"])
     assert o["turn_id"] == "t1" and (o["start"], o["end"]) == (0, 36)
     assert observed("I had an interview.", "I had two interviews.", frozen("I had an interview.")) == 1
     assert observed("I had an interview.", source="T9") == 1
@@ -138,10 +139,14 @@ def test_the_users_own_present_feeling_is_confirmed():
     ("She said I look sad.", None, {}),
     ("I don't feel sad anymore.", None, {}),
     ('The song goes "I am so sad" and I like it.', "I am so sad", {}),
-    ("I felt sad once.", None, {"time": "past", "date": "2020"}),                # nothing says when
 ])
-def test_other_peoples_denied_quoted_and_undated_feelings_are_left_out(text, quote, kw):
+def test_other_peoples_denied_and_quoted_feelings_are_left_out(text, quote, kw):
     assert felt(text, quote, **kw) == 1
+
+
+def test_a_feeling_without_a_day_is_kept_without_one():
+    e = felt("I felt sad once.", time="past", date="2020")                       # nothing says that it was in 2020
+    assert e["status"] == "confirmed" and e["fields"]["day"] == "unknown" and e["fields"]["time_text"] == "once"
 
 
 def test_a_past_period_keeps_its_own_dates():
@@ -195,7 +200,7 @@ def test_decisions_are_bounded():
     def decide(n, action, target="E1", o=None):
         text, labels = ex.compare_request([n], [o or old("a", "Interviews make me nervous.")], {"c-work": "Career"})
         assert json.loads(text)["earlier"][0]["sections"] == ["Career"]
-        ex.apply_decisions({"decisions": [{"note": "N1", "action": action, "with": target}]}, labels)
+        ex.apply_decisions({"decisions": [{"new_id": "N1", "action": action, "earlier_id": target}]}, labels)
         return n
     n = decide(new("This interview went fine."), "contradict")
     assert n["stance"] == "contradict" and n["with"] == {"id": "a", "version": 1}
@@ -211,7 +216,7 @@ def test_overviews_must_cite_their_notes_and_stay_short():
     assert json.loads(text)["sections"][0]["notes"][0]["id"] == "N1"
 
     def parse(t, sources):
-        return ex.parse_overviews({"overviews": [{"section": "S1", "text": t, "sources": sources}]}, labels)
+        return ex.parse_overviews({"overviews": [{"section": "S1", "text": t, "sources": sources}]}, labels)[0]
     assert parse("I start a new job.", ["N1"]) == [{"context_id": "c-work", "text": "I start a new job.",
                                                    "sources": ["k"]}]
     assert parse("I start a new job.", []) == parse("I start.", ["N7"]) == parse("word " * 300, ["N1"]) == []
@@ -219,7 +224,7 @@ def test_overviews_must_cite_their_notes_and_stay_short():
 
 @pytest.mark.parametrize("text, date", [
     ("Years ago I worked at a bank.", ""), ("A few months ago I left.", ""),        # no date follows from these
-    ("Two years ago I worked at a bank.", "2024"), ("3 years ago I left.", "2024"),
+    ("Two years ago I worked at a bank.", "2024"), ("3 years ago I left.", "2023"),       # the words count, not the 2024 of the answer
 ])
 def test_a_vague_past_gets_no_date(text, date):
     assert observed(text, time="past", date="2024")["date"] == date
@@ -232,3 +237,48 @@ def test_a_vague_past_gets_no_date(text, date):
 def test_only_a_plain_denial_silences_a_safety_note(text, kept):
     found = felt(text, feelings=[])
     assert (found != 1) is kept and (not kept or found["status"] == "tentative" and found["fields"]["safety_text"])
+
+
+# ---------------------------------------------------------------- when a feeling was felt
+
+def felt_all(text, *reports):
+    at = datetime(2026, 5, 20, 20).astimezone().isoformat()                  # eight in the evening wherever this runs
+    f = ex.freeze([{**turn(1, text), "created_utc": at}], CONTEXTS, GOALS)
+    items = [{"source": "T1", "quote": q, "feelings": list(names), "about": "me", "time": "now", "date": "", "certain": True, **kw}
+             for q, names, kw in reports]
+    return ex.parse_feelings({"reports": items}, f)
+
+
+def test_a_stated_time_replaces_the_time_of_the_message():
+    text = "At 8 am I felt sad. By noon I was irritable, and right now I feel calm."
+    found, dropped = felt_all(text, ("I felt sad", ["sad"], {}), ("I was irritable", ["irritable"], {}), ("right now I feel calm", ["calm"], {}))
+    assert [(e["fields"].get("time"), e["fields"].get("time_text", "")) for e in found] == [
+        ("08:00", ""), ("12:00", "By noon"), ("20:00", "")] and dropped.rejected == 0
+    assert all(e["status"] == "confirmed" and not {"energy", "hope", "distress"} & set(e["fields"]) for e in found)
+
+
+def test_one_report_with_two_times_becomes_two_entries():
+    text = "I felt hopeless this morning but optimistic by noon."
+    found, dropped = felt_all(text, (text, ["hopeless", "optimistic"], {}))
+    assert [(e["fields"]["emotions"], e["fields"].get("time")) for e in found] == [(["Hopeless"], None), (["Optimistic"], "12:00")]
+    assert dropped.rejected == 0 and {e["fields"]["words"] for e in found} == {text}
+    assert len(felt_all("I felt sad and lonely.", ("I felt sad and lonely", ["sad", "lonely"], {}))[0]) == 1
+
+
+def test_the_users_words_win_over_the_models_reading():
+    text = "Yesterday evening I felt lonely."
+    for kw in ({}, {"time": "past", "date": "2026-05-12"}, {"time": "past", "date": ""}):
+        fields = felt_all(text, (text, ["lonely"], kw))[0][0]["fields"]
+        assert (fields["day"], fields.get("time")) == ("2026-05-19", None)
+
+
+def test_an_earlier_feeling_without_a_time_gets_none():
+    assert "time" not in felt("I felt sad when she called.")["fields"]
+    assert felt("I feel sad about it.")["fields"]["time"]
+    found, _ = felt_all("At 3 I felt sad.", ("I felt sad", ["sad"], {}))
+    assert found[0]["status"] == "tentative" and found[0]["fields"]["time_text"] == "At 3" and "time" not in found[0]["fields"]
+
+
+@pytest.mark.parametrize("text", ["By noon I was irritable.", "I got nervous.", "It was a miserable day."])
+def test_messages_with_such_words_are_offered(text):
+    assert ex.feeling_turns(frozen(text))

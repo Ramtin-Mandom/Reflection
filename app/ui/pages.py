@@ -3,7 +3,7 @@ import tkinter as tk
 from datetime import date
 from tkinter import filedialog, messagebox, ttk
 
-from app import APP_VERSION, approaches
+from app import APP_VERSION, approaches, clock
 from app.ui.agents_section import AgentsSection
 from app.ui.widgets import ScrollPage, WrapLabel, clear
 
@@ -404,7 +404,7 @@ class SettingsPage:
 
     def _backup(self):
         path = filedialog.asksaveasfilename(parent=self.frame, defaultextension=".db",
-                                            initialfile=f"reflection-backup-{date.today().isoformat()}.db",
+                                            initialfile=f"reflection-backup-{clock.today().isoformat()}.db",
                                             filetypes=[("Backup", "*.db")])
         if path:
             self.ctl.backup(path)

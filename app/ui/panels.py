@@ -3,6 +3,7 @@ import tkinter as tk
 from datetime import date
 from tkinter import simpledialog, ttk
 
+from app import clock
 from app.timefmt import entry_line
 from app.ui.widgets import WrapLabel, clear
 
@@ -181,7 +182,7 @@ class ProgressPanel:
                 e = entries[0]
                 note = ("Setback: " if e["kind"] == "setback" else "") + e["note"]
                 self._section("Latest note", entry_line(date.fromisoformat(e["entry_date"]), note,
-                                                        date.today()))
+                                                        clock.today()))
 
     def _section(self, title, text, icon=None):
         t = self.theme

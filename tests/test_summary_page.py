@@ -153,6 +153,30 @@ def test_a_failed_part_can_be_retried_or_left_out(app):
     assert "Try again" in text and app.ctl.processing_for(page.sid).state == "partial"
 
 
+def test_the_page_says_what_was_lost_and_why(app):
+    start(app)
+    found = app.helper.found["observations"]
+
+    def partly(request):
+        rows = found(request)["observations"]
+        return {"observations": [*rows, {**rows[0], "text": "Another", "sections": ["Kitchen"]}, {**rows[0], "quote": "Never said"}]}
+    app.helper.found["observations"] = partly
+    finish(app)
+    text = " ".join(shown(app))
+    assert "Saved 1 observation." in text and "1 observation could not be linked to a section and was not saved." in text
+    assert "1 observation was excluded because its source could not be verified." in text and "Kitchen" not in text
+
+
+def test_an_answer_that_was_rejected_as_a_whole_is_shown_as_a_failure(app):
+    start(app)
+    found = app.helper.found["observations"]
+    app.helper.found["observations"] = lambda r: {"observations": [{**o, "sections": ["Kitchen"]} for o in found(r)["observations"]]}
+    page = finish(app)
+    text = " ".join(shown(app))
+    assert app.ctl.processing_for(page.sid).state == "partial" and "none of them passed the checks" in text
+    assert "could not be linked to a section" in text and {"Try again", "Save without it", "Write summary myself"} <= set(shown(app))
+
+
 def test_without_a_sub_agent_the_page_offers_the_other_ways(app):
     start(app)
     app.ctl.set_profile("sub", "")
@@ -162,3 +186,14 @@ def test_without_a_sub_agent_the_page_offers_the_other_ways(app):
     page = app.pages["summary"]
     page._write_myself()
     assert "Save summary" in texts(page.body) and app.helper.calls == []
+
+
+def test_without_a_selected_context_the_review_offers_a_choice(app):
+    study = start(app)
+    app.ctl.unselect_context(study)
+    app.ctl.end_session()
+    settle(app.ctl)
+    text = shown(app)
+    assert any("No context is selected" in t for t in text) and "Use these contexts" in text and app.helper.calls == []
+    app.ctl.choose_sections(app.ctl.current.id, [study])
+    assert "Use these contexts" not in shown(app)

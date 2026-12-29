@@ -26,9 +26,8 @@ already in progress).
 """
 import json
 
-from datetime import date
 
-from app import approaches, contexts_repo, goals_repo, proposals, providers, safety, session_commit, yapping
+from app import approaches, clock, contexts_repo, goals_repo, proposals, providers, safety, session_commit, yapping
 from app import sessions_repo as srepo
 from app.domain import Depth, Feeling
 
@@ -512,7 +511,7 @@ class PhoneApi:
         if kind not in proposals.NOTE_KINDS:
             raise ValueError("A note is a note, progress or a setback.")
         pid = self.ctl.record_progress(goal_id, kind, self._text(text, "The note", required=True),
-                                       date.today().isoformat())
+                                       clock.today().isoformat())
         return {"note_id": pid}
 
     def complete_goal(self, goal_id):

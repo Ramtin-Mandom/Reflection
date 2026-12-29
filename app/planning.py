@@ -3,9 +3,8 @@
 Mixed into `Controller`, which owns the databases. Contexts, goals and milestones live in the on-disk
 database. Which contexts a session uses is stored on the session row (in memory for session-only chats).
 """
-from datetime import date
 
-from app import contexts_repo, goals_repo, memory_repo, personal_repo, proposals
+from app import clock, contexts_repo, goals_repo, memory_repo, personal_repo, proposals
 from app import sessions_repo as srepo
 
 NOTES_IN_CONTEXT = 3
@@ -121,7 +120,7 @@ class PlanningMixin:
         return goals_repo.list_progress(self.store, goal_id, limit)
 
     def record_progress(self, goal_id, kind, note, entry_date=None):
-        return goals_repo.add_progress(self.store, goal_id, kind, note, entry_date or date.today().isoformat())
+        return goals_repo.add_progress(self.store, goal_id, kind, note, entry_date or clock.today().isoformat())
 
     def delete_progress(self, progress_id):
         with self.store:
@@ -163,7 +162,7 @@ class PlanningMixin:
         if row["kind"] == "goal_new" and not payload.get("context_ids"):
             raise ValueError("Choose at least one context for this goal.")
         origin = "user_entry" if adjusted else "model_inference"
-        record = proposals.apply_now(self.store, row["kind"], payload, proposal_id, origin, date.today().isoformat())
+        record = proposals.apply_now(self.store, row["kind"], payload, proposal_id, origin, clock.today().isoformat())
         if row["kind"] == "goal_note":
             s = srepo.get_session(conn, sid)
             with self.store:

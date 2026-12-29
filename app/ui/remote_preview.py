@@ -5,7 +5,7 @@ computer, and `review` for the main agent's request."""
 import tkinter as tk
 from tkinter import ttk
 
-from app import agents, providers, remote_request, safety
+from app import agents, clock, providers, remote_request, safety
 from app.ui.help_card import HelpPanel
 from app.ui.widgets import ScrollPage, WrapLabel
 
@@ -190,7 +190,8 @@ def review(app, prepared):
         f.pack(fill="x", pady=(t.s(8), 0), **pad)
         head = t.frame(f)
         head.pack(fill="x")
-        title = {"settings": "Session settings (from the app)", "app": "Your request, as the app passes it on"}.get(
+        title = {"settings": "Session settings (from the app)", "app": "Your request, as the app passes it on",
+                 "now": "Date and time (from the app)"}.get(
             s.key, s.title[0].upper() + s.title[1:])
         ttk.Label(head, text=title, style="Heading.TLabel").pack(side="left")
         if s.removable:
@@ -204,7 +205,7 @@ def review(app, prepared):
     ttk.Label(body, text="App instructions sent with every request", style="Heading.TLabel").pack(
         anchor="w", pady=(t.s(14), 0), **pad)
     header = remote_request.header_for(app.ctl.current.mode if app.ctl.current.mode == "yapping" else "reflection",
-                                       app.ctl.current.settings)
+                                       app.ctl.current.settings, clock.reference())
     text_box(t, body, header, 8, editable=False).pack(fill="x", pady=(t.s(2), t.s(16)), **pad)
 
     def approve():

@@ -277,6 +277,8 @@ def test_end_session_from_the_phone_waits_for_the_review_on_the_pc(world):
     status, body, _ = phone.call("POST", f"/api/sessions/{sid}/end", {})          # "Try again" on the phone
     assert status == 409 and "on the PC" in body["error"]
     assert ctl.helper.calls == []                                                 # nothing was sent from the phone
+    assert "Study" not in "".join(j.text for j in ctl.processing_for(sid).jobs)   # no section was selected in this session
+    phone.on_ui(lambda: ctl.choose_sections(sid, [study]))
     on_pc(phone, ctl, sid, summary=summary("You talked about the practice sheet."),
           observations=observe(seen("I opened the practice sheet today.", "Study")))
     view = phone.wait_for(sid, lambda v: v["session"]["state"] == "reviewed")

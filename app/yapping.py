@@ -88,9 +88,11 @@ SOURCES_RULE = """- Search the web when the question needs current facts or sour
 CLOSE_RULE = "- End with at most one question."
 
 
-def instructions(settings, web=False):
-    """The yapping prompt: how to answer, then the style and the depth. `web`: the model can search."""
-    rules = [GUIDE] + ([SOURCES_RULE] if web else []) + [CLOSE_RULE]
+def instructions(settings, web=False, today=None):
+    """The yapping prompt: how to answer, then the style and the depth. `web`: the model can search. `today`: the user's
+    date (`clock.reference`), so that "this year" and "recently" mean the right thing."""
+    day = [f"- Today is {today['weekday']}, {today['current_date']}."] if today else []
+    rules = [GUIDE] + ([SOURCES_RULE] if web else []) + day + [CLOSE_RULE]
     return "\n".join(rules) + f"\n\n{resolve(settings.style).instruction}\n{DEPTH_GUIDE[settings.depth]}"
 
 
