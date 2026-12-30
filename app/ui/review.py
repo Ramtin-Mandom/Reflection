@@ -14,7 +14,7 @@ from app import agents, mental_repo, personal_repo, providers, reorganize, safet
 from app.ui.help_card import HelpPanel
 from app.ui.pages import page_header
 from app.ui.remote_preview import box_height, note_panel, show_destination, show_helper_log, text_box
-from app.ui.widgets import ScrollPage, WrapLabel, clear
+from app.ui.widgets import ScrollPage, WrapLabel, clear, flow_buttons
 
 REASONS = {"unavailable": "its app isn't available, so nothing was sent", "unknown": "no answer arrived in time",
            "malformed": "its answer couldn't be read", "tool_use": "it tried to use a tool, which isn't allowed",
@@ -89,8 +89,9 @@ class ReviewPage:
         t = self.theme
         row = t.frame(self.body)
         row.pack(fill="x", pady=(t.s(top), 0), **self._pad())
-        for i, (label, command, style) in enumerate(buttons):
-            ttk.Button(row, text=label, style=style, command=command).pack(side="left", padx=(t.s(8) if i else 0, 0))
+        widgets = [ttk.Button(row, text=label, style=style, command=command, width=0)
+                   for label, command, style in buttons]
+        flow_buttons(row, widgets, t.s(8))
         return row
 
     def _ways_out(self):

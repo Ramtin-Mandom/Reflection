@@ -75,8 +75,8 @@ At 60 Hz the interval between frames is about 16.7 ms, at 90 Hz 11.1 ms, at 120 
 
 These are investigation leads from source review, not a requirement to refactor them together.
 
-- [ConversationPage](../app/ui/conversation.py) clears the Tk Text widget and embedded controls in `render_transcript`, including after individual card actions. Existing turn marks provide anchors to investigate for incremental changes. [SessionsPanel](../app/ui/panels.py) recreates tree rows and scrolls to the current session. [Goals](../app/ui/planning_pages.py) clears the page body before repopulating it.
-- [AppWindow](../app/ui/app_window.py) can hold the center page at its prior size during edge dragging and checks release every 50 ms. The resulting snap is a tradeoff. The title-bar movement issue has not been reproduced here.
+- [ConversationPage](../app/ui/conversation.py) patches message, delivery and card ranges in one Tk Text surface. [SessionsPanel](../app/ui/panels.py) updates rows by session ID and preserves its scroll anchor. [Goals](../app/ui/planning_pages.py) still rebuilds the page body when refreshed.
+- [AppWindow](../app/ui/app_window.py) ignores position-only Configure events. On Windows it reads native width-resize messages for Compact changes and commits the layout on release.
 - [Android Talk](../android-app/src/screens/talk.tsx) renders turns in a ScrollView and requests an animated scroll to the end on content size changes. Check whether the reader is following the conversation. For long chats, compare a virtualized list with stable keys and test keyboard, card heights and history position.
 - [Earlier Job Tracker measurements](research/EM_improvement.md) implicated image tiling and nested full-size frames. Reported job selection fell from 1.5–2.7 s to about 25 ms. Those figures belong to another app. Reflection already uses some of the mitigations.
 

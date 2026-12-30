@@ -7,7 +7,8 @@ from tkinter import ttk
 
 from app import agents, clock, providers, remote_request, safety
 from app.ui.help_card import HelpPanel
-from app.ui.widgets import ScrollPage, WrapLabel
+from app.ui.widgets import ScrollPage, WrapLabel, flow_buttons
+from app.ui.window_modes import place_client, work_area
 
 WARNING = ("This is sent as you wrote it, names and details included. Read it before sending, and edit or remove "
            "anything you don't want to share. What you send becomes part of "
@@ -27,18 +28,21 @@ def _dialog(app, title):
     t.paint(win, bg="background")
     w = min(t.s(760), app.root.winfo_width() - t.s(40))
     h = min(t.s(680), app.root.winfo_height() - t.s(40))
-    win.geometry(f"{max(w, 420)}x{max(h, 360)}+{app.root.winfo_rootx() + t.s(20)}+{app.root.winfo_rooty() + t.s(20)}")
+    place_client(win, max(w, t.s(408)), max(h, t.s(400)), work_area(app.root), scale=t.px)
     win.bind("<Escape>", lambda e: win.destroy())
     return win
 
 
 def _run(app, win, focus, parent=None):
     """Shows the dialog until it closes. A dialog opened from another one gives the grab back."""
+    opener = app.root.focus_get()
     win.grab_set()
     focus.focus_set()
     app.root.wait_window(win)
     if parent is not None and parent.winfo_exists():
         parent.grab_set()
+    if opener is not None and opener.winfo_exists() and opener.winfo_ismapped():
+        opener.focus_set()
 
 
 def text_box(t, parent, value, height, editable=True):
@@ -71,17 +75,17 @@ def _page(app, win, title, show_help):
     page.outer.pack(fill="both", expand=True)
     slot = t.frame(page.body)
     slot.pack(fill="x")
-    ttk.Label(page.body, text=title, style="Title.TLabel").pack(anchor="w", pady=(t.s(14), 0), padx=t.s(20))
+    WrapLabel(page.body, text=title, style="Title.TLabel").pack(fill="x", pady=(t.s(14), 0), padx=t.s(20))
     panel = HelpPanel(slot, app)
 
     def help_on():
         panel.frame.pack(fill="x", padx=t.s(20), pady=(t.s(14), 0))
         page.to_top()
 
-    ttk.Button(buttons, text="Help", style="Link.TButton", command=help_on).pack(side="right", padx=(t.s(8), 0))
+    help_btn = ttk.Button(buttons, text="Help", style="Link.TButton", command=help_on, width=0)
     if show_help:
         help_on()
-    return page.body, buttons
+    return page.body, buttons, help_btn
 
 
 def show_destination(t, body, destination):
@@ -100,7 +104,7 @@ def review_helper(app, helper):
     t = app.theme
     win = _dialog(app, "Let the sub-agent read this?")
     result = {"value": None}
-    body, buttons = _page(app, win, "Let the sub-agent read this?", safety.danger_cue(helper.text))
+    body, buttons, help_btn = _page(app, win, "Let the sub-agent read this?", safety.danger_cue(helper.text))
     show_destination(t, body, helper.destination)
     note_panel(t, body, HELPER_WARNING)
     for job in helper.jobs:
@@ -124,22 +128,23 @@ def review_helper(app, helper):
         "separately.")).pack(fill="x", padx=t.s(20), pady=(t.s(12), 0))
     other = t.frame(body)
     other.pack(fill="x", padx=t.s(20), pady=(t.s(8), t.s(16)))
-    ttk.Label(other, text="Or continue without the sub-agent:", style="Muted.TLabel").pack(side="left")
+    WrapLabel(body, text="Or continue without the sub-agent", style="Muted.TLabel").pack(
+        fill="x", padx=t.s(20), before=other)
 
     def choose(value):
         result["value"] = value
         win.destroy()
 
-    ttk.Button(other, text="Use my selected contexts", style="Link.TButton",
-               command=lambda: choose("sections")).pack(side="left", padx=(t.s(8), 0))
-    ttk.Button(other, text="No background", style="Link.TButton", command=lambda: choose("none")).pack(side="left")
-    ttk.Button(buttons, text="Allow for this session", style="Accent.TButton",
-               command=lambda: choose("session")).pack(side="right")
-    ttk.Button(buttons, text="Just this message", command=lambda: choose("once")).pack(side="right", padx=(0, t.s(8)))
-    cancel = ttk.Button(buttons, text="Cancel", command=win.destroy)
-    cancel.pack(side="right", padx=(0, t.s(8)))
-    WrapLabel(buttons, text="Nothing has been sent yet.", style="Muted.TLabel").pack(side="left", fill="x",
-                                                                                      expand=True)
+    selected = ttk.Button(other, text="Use my selected contexts", style="Link.TButton",
+                          command=lambda: choose("sections"), width=0)
+    no_context = ttk.Button(other, text="No background", style="Link.TButton",
+                            command=lambda: choose("none"), width=0)
+    flow_buttons(other, (selected, no_context), t.s(8))
+    session = ttk.Button(buttons, text="Allow for this session", style="Accent.TButton",
+                         command=lambda: choose("session"), width=0)
+    once = ttk.Button(buttons, text="Just this message", command=lambda: choose("once"), width=0)
+    cancel = ttk.Button(buttons, text="Cancel", command=win.destroy, width=0)
+    flow_buttons(buttons, (session, once, cancel, help_btn), t.s(8))
     _run(app, win, cancel)
     return result["value"]
 
@@ -175,7 +180,7 @@ def review(app, prepared):
     t, request = app.theme, prepared.request
     win = _dialog(app, "Review what will be sent")
     result = {"request": None}
-    body, buttons = _page(app, win, "Review what will be sent", safety.danger_cue(prepared.text))
+    body, buttons, help_btn = _page(app, win, "Review what will be sent", safety.danger_cue(prepared.text))
     pad = {"padx": t.s(20)}
     spec = show_destination(t, body, prepared.destination)
     note_panel(t, body, WARNING)
@@ -234,12 +239,10 @@ def review(app, prepared):
         result["request"] = req
         win.destroy()
 
-    send = ttk.Button(buttons, text=f"Send to {spec.label}", style="Accent.TButton", command=approve)
-    send.pack(side="right")
-    ttk.Button(buttons, text="Cancel", command=win.destroy).pack(side="right", padx=(0, t.s(8)))
-    WrapLabel(buttons, text="The main agent has received nothing yet." if calls else "Nothing has been sent yet.",
-              style="Muted.TLabel").pack(side="left", fill="x", expand=True)
-    _run(app, win, send)
+    send = ttk.Button(buttons, text=f"Send to {spec.label}", style="Accent.TButton", command=approve, width=0)
+    cancel = ttk.Button(buttons, text="Cancel", command=win.destroy, width=0)
+    flow_buttons(buttons, (send, cancel, help_btn), t.s(8))
+    _run(app, win, cancel)
     return result["request"]
 
 

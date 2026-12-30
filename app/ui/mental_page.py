@@ -96,9 +96,11 @@ class MentalStatePage(_Page):
         self.actions.pack(fill="x", pady=(t.s(8), 0))
         self.save_btn = ttk.Button(self.actions, text="Save check-in", style="Accent.TButton", command=self.save)
         self.save_btn.pack(side="left")
-        self.cancel_btn = ttk.Button(self.actions, text="Cancel", command=self.reset_form)
+        self.cancel_btn = ttk.Button(self.actions, text="Cancel", command=self._finish_form)
         self.form_message = WrapLabel(self.actions, style="Panel.TLabel")
         self.form_message.pack(side="right", fill="x", expand=True, padx=(t.s(12), 0))
+        self._quick_active = False
+        self._parked_forms = []
         self.reset_form()
 
     def _entry(self, row, label, width):
@@ -245,9 +247,42 @@ class MentalStatePage(_Page):
             self.form_message.configure(text=f"Not saved: {e}")
             return
         said = "Changes saved" if self.editing else "Saved on this computer"
-        self.reset_form()
+        self._finish_form()
         self.form_message.configure(text=said)
         self.show_timeline()
+
+    def _finish_form(self):
+        if self._quick_active and self._parked_forms:
+            editing, saved, expanded, was_quick = self._parked_forms.pop()
+            self.reset_form(saved)
+            self.editing = editing
+            self._quick_active = was_quick
+            self.toggle_more(expanded)
+            self.form_title.configure(text="Edit this entry" if editing else "How are you feeling?")
+            self.save_btn.configure(text="Save changes" if editing else "Save check-in")
+            if not editing and not was_quick:
+                self.cancel_btn.pack_forget()
+        else:
+            self._quick_active = False
+            self.reset_form()
+
+    def _open_quick_form(self, quick):
+        if not self._blank():
+            fields = self.fields()
+            if fields["day"] == mental_repo.UNKNOWN:
+                fields["day"] = None
+            self._parked_forms.append((self.editing, fields, bool(self.more.winfo_manager()), self._quick_active))
+        self.reset_form()
+        self._quick_active = True
+        for entry, key in ((self.day, "day"), (self.time, "time")):
+            entry.delete(0, "end")
+            entry.insert(0, quick[key])
+        for name, _ in quick["emotions"]:
+            if name in self.feelings:
+                self.feelings[name].set(True)
+        self.words.insert("1.0", quick["words"])
+        self._show_intensity()
+        self.cancel_btn.pack(side="left", padx=(self.theme.s(8), 0))
 
     # ================================================================ the timeline
     def _build_timeline(self, pad):
@@ -480,10 +515,14 @@ class MentalStatePage(_Page):
         except OSError as e:
             messagebox.showerror("Export failed", str(e), parent=self.frame)
 
-    def refresh(self):
+    def refresh(self, quick=None, open_help=False):
         """Called when the page opens. A form with something in it is kept."""
         if self._blank():
             self.reset_form()
+        if quick is not None:
+            self._open_quick_form(quick)
+        if open_help:
+            self.show_help()
         plan = self.ctl.support_plan()
         for key, box in self.plan.items():        # a restored backup may hold another plan; unsaved edits stay
             if plan[key] != self.shown_plan[key] and box.get("1.0", "end-1c").strip() == self.shown_plan[key]:

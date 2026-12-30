@@ -222,7 +222,7 @@ class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsM
             self.current.id = sid
         return self.current.id
 
-    def set_draft(self, text):
+    def set_draft(self, text, *, desktop_edit=False):
         """Autosaves the composer. The first nonblank draft creates a resumable Draft row; clearing the
         text before the first turn removes it again. Returns True if the history list changed."""
         sid = self.current.id
@@ -233,13 +233,13 @@ class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsM
             srepo.set_draft(self.conn_for(sid), sid, text)
             return True
         conn = self.conn_for(sid)
-        srepo.set_draft(conn, sid, text)
+        edited = srepo.set_draft(conn, sid, text, touch=desktop_edit)
         s = srepo.get_session(conn, sid)
         if s and s["state"] == "draft" and not text.strip():
             if srepo.discard_if_empty(conn, sid):
                 self.current.id = None
                 return True
-        return False
+        return desktop_edit and edited
 
     def set_settings(self, feeling=None, depth=None, approach=None, style=None):
         """Changes the current session's controls. They apply from the next message sent; a reply already

@@ -1,6 +1,7 @@
 """Settings, and the header shared by centre pages (planning pages are in planning_pages.py)."""
 import tkinter as tk
 from datetime import date
+from functools import partial
 from tkinter import filedialog, messagebox, ttk
 
 from app import APP_VERSION, approaches, clock
@@ -11,25 +12,71 @@ def page_header(page, title):
     t = page.theme
     head = t.frame(page.frame)
     head.pack(fill="x", padx=t.s(16), pady=(t.s(10), t.s(6)))
-    ttk.Button(head, text="← Back to conversation", style="Link.TButton",
-               command=page.app.back_to_conversation).pack(side="top", anchor="w")
-    ttk.Label(head, text=title, style="Title.TLabel").pack(side="top", anchor="w", pady=(t.s(4), 0))
+    bar = t.frame(head)
+    bar.pack(fill="x")
+    ttk.Button(bar, text="← Back", style="Link.TButton",
+               command=page.app.back_to_conversation).pack(side="left")
+    def back_to_compact():
+        page.app.back_to_compact()
+
+    back = ttk.Button(bar, text="Back to Compact", style="Link.TButton", command=back_to_compact)
+    restore = ttk.Button(bar, text="Exit full-screen", style="Link.TButton", command=page.app.toggle_fullscreen)
+    page.restore_window = restore
+    def map_header(_event):
+        if page.app.compact_origin is page.app.ctl.current:
+            back.pack(side="right")
+        else:
+            back.pack_forget()
+        if page.app.mode == "fullscreen":
+            restore.pack(side="right")
+        else:
+            restore.pack_forget()
+
+    head.bind("<Map>", map_header)
+    page.heading = ttk.Label(head, text=title, style="Title.TLabel", takefocus=True)
+    page.heading.pack(side="top", anchor="w", pady=(t.s(4), 0))
     t.frame(page.frame, "border", height=1).pack(fill="x")
     return head
 
 
 class SettingsPage:
+    CATEGORIES = ("Appearance & window", "Sessions", "Privacy & storage", "AI agents",
+                  "Dictation", "Elder & voice", "Connections", "Help & shortcuts")
+
     def __init__(self, parent, app):
         self.app, self.ctl, self.theme = app, app.ctl, app.theme
         t = self.theme
         self.frame = t.frame(parent)
         page_header(self, "Settings")
-        self.scroll = ScrollPage(self.frame, t, max_width=t.s(760))
-        self.scroll.outer.pack(fill="both", expand=True)
+        self.category = tk.StringVar(value="AI agents")
+        self.selector = ttk.Menubutton(self.frame, textvariable=self.category, style="Menubutton.TMenubutton")
+        menu = t.menu(self.selector)
+        self.selector.configure(menu=menu)
+        content = t.frame(self.frame)
+        content.pack(fill="both", expand=True)
+        self.categories = t.frame(content, "panel")
+        for category in self.CATEGORIES:
+            menu.add_radiobutton(label=category, value=category, variable=self.category, command=self.refresh)
+            ttk.Radiobutton(self.categories, text=category, value=category, variable=self.category,
+                            style="Panel.TRadiobutton", command=self.refresh).pack(
+                fill="x", padx=t.s(12), pady=t.s(4), anchor="w")
+        self.scroll = ScrollPage(content, t, max_width=t.s(760))
+        self.scroll.outer.pack(side="left", fill="both", expand=True)
+        self.frame.bind("<Configure>", self._layout_categories)
         self.body = self.scroll.body
         self.dot_message = ""          # the last Send to Dot setup problem, shown under the form
         self.phone_message = ""        # the last Phone access problem, shown under its form
         self.agents = None             # the AI agents section, once shown
+
+    def _layout_categories(self, event):
+        wide = event.width >= self.theme.s(690) and self.theme.text_scale <= 130
+        if wide and not self.categories.winfo_manager():
+            self.selector.pack_forget()
+            self.categories.pack(side="left", fill="y", before=self.scroll.outer)
+        elif not wide and not self.selector.winfo_manager():
+            self.categories.pack_forget()
+            self.selector.pack(anchor="w", padx=self.theme.s(24), pady=(self.theme.s(12), 0),
+                               before=self.categories.master)
 
     def _section(self, title, icon=None):
         t = self.theme
@@ -43,10 +90,31 @@ class SettingsPage:
         box.pack(fill="x", padx=t.s(24))
         return box
 
-    def refresh(self):
-        t, ctl = self.theme, self.ctl
+    def refresh(self, category=None):
+        if category in self.CATEGORIES:
+            self.category.set(category)
         clear(self.body)
+        self.agents = None
+        chosen = self.category.get()
+        if chosen == "Appearance & window":
+            self._appearance_section()
+        elif chosen == "Sessions":
+            self._sessions_section()
+        elif chosen == "Privacy & storage":
+            self._privacy_section()
+        elif chosen == "AI agents":
+            self.agents = AgentsSection(self._section("AI agents"), self.app)
+        elif chosen == "Dictation":
+            self._dictation_section()
+        elif chosen == "Elder & voice":
+            self._elder_section()
+        elif chosen == "Connections":
+            self._connections_section()
+        else:
+            self._help_section()
 
+    def _appearance_section(self):
+        t, ctl = self.theme, self.ctl
         box = self._section("Appearance")
         theme_var = tk.StringVar(value=ctl.pref("theme"))
         row = t.frame(box)
@@ -58,14 +126,33 @@ class SettingsPage:
         row = t.frame(box)
         row.pack(fill="x", pady=(t.s(8), 0))
         ttk.Label(row, text="Text size").pack(side="left")
-        sizes = {"90%": 90, "100%": 100, "115%": 115, "130%": 130, "150%": 150}
+        sizes = {"90%": 90, "100%": 100, "115%": 115, "130%": 130, "150%": 150, "175%": 175, "200%": 200}
         size = ttk.Combobox(row, values=list(sizes), state="readonly", width=6, font=t.fonts["label"])
         size.set(f"{ctl.pref('text_scale')}%")
         size.pack(side="left", padx=(t.s(8), 0))
         size.bind("<<ComboboxSelected>>", lambda e: self.app.set_text_scale(sizes[size.get()]))
 
-        self._sessions_section()
+        row = t.frame(box)
+        row.pack(fill="x", pady=(t.s(8), 0))
+        ttk.Label(row, text="Motion").pack(side="left")
+        motion = ttk.Combobox(row, values=("System", "Reduced", "Full"), state="readonly", width=9)
+        motion.set(ctl.pref("motion") or "System")
+        motion.pack(side="left", padx=t.s(8))
+        motion.bind("<<ComboboxSelected>>", lambda e: self.app.set_motion(motion.get()))
+        auto = tk.BooleanVar(value=self.app.automatic_compact)
+        ttk.Checkbutton(box, text="Automatic Compact on resize", variable=auto,
+                        command=lambda: self.app.set_automatic_compact(auto.get())).pack(
+            anchor="w", pady=(t.s(8), 0))
+        for panel in ("sessions", "progress"):
+            shown = tk.BooleanVar(value=not self.app.prefs_hidden[panel])
+            ttk.Checkbutton(box, text=f"Show {panel.title()}", variable=shown,
+                            command=lambda n=panel, v=shown: self.app.set_panel_visibility(n, v.get())).pack(anchor="w")
+        WrapLabel(box, text="F11 toggles Full-screen. In Window, choose Compact or Standard.").pack(
+            fill="x", pady=t.s(8))
+        ttk.Button(box, text="Open Compact", command=partial(self.app.set_mode, "compact")).pack(anchor="w")
 
+    def _privacy_section(self):
+        t, ctl = self.theme, self.ctl
         box = self._section("Privacy & storage", "privacy")
         WrapLabel(box, text="Writing, check-ins, contexts, goals and Help stay on this computer. AI replies come from "
                             "the agents you choose under AI agents: you review what each session shares first, and "
@@ -112,18 +199,70 @@ class SettingsPage:
             ttk.Button(row, text="Delete", style="Link.TButton",
                        command=lambda mid=m["id"]: self._delete_memory(mid)).pack(side="right")
 
-        self.agents = AgentsSection(self._section("AI agents"), self.app)
-
-        self._dictation_section()
+    def _connections_section(self):
         self._dot_section()
         self._phone_section()
-
         box = self._section("Schedule Maxing", "schedule-connection")
-        WrapLabel(box, text="Disconnected. Read-only scheduling context will be offered after the connection "
-                            "checks in the feasibility worksheet pass. Reflection works fully without it.",
+        WrapLabel(box, text="Disconnected", style="Muted.TLabel").pack(fill="x")
+
+    def _elder_section(self):
+        t = self.theme
+        box = self._section("Elder & voice")
+        shown = tk.BooleanVar(value=self.ctl.pref("elder_visible") != "0")
+        def visibility():
+            self.ctl.set_pref("elder_visible", "1" if shown.get() else "0")
+            self.app.conversation.update_header_buttons(*self.app.modes)
+
+        ttk.Checkbutton(box, text="Show Elder in Standard", variable=shown, command=visibility).pack(anchor="w")
+        speech = tk.BooleanVar(value=self.ctl.pref("elder_speech") == "1")
+
+        def speech_changed():
+            self.ctl.set_pref("elder_speech", "1" if speech.get() else "0")
+            if not speech.get():
+                self.app.stop_speaking()
+            self.app.conversation.render_transcript()
+
+        ttk.Checkbutton(box, text="Enable Read aloud on replies", variable=speech, command=speech_changed).pack(anchor="w")
+        muted = tk.BooleanVar(value=self.ctl.pref("elder_muted") == "1")
+        ttk.Checkbutton(box, text="Mute Elder", variable=muted, command=self.app.toggle_mute).pack(anchor="w",
+                                                                                                  pady=t.s(8))
+        ttk.Label(box, text="Output volume").pack(anchor="w")
+        volume = ttk.Combobox(box, values=[f"{i}%" for i in range(0, 101, 10)], state="readonly", width=8)
+        volume.set(f"{self.ctl.pref('elder_volume') or '80'}%")
+        volume.pack(anchor="w", pady=(0, t.s(8)))
+        volume.bind("<<ComboboxSelected>>", lambda e: self.ctl.set_pref("elder_volume", volume.get().rstrip("%")))
+        WrapLabel(box, text="Elder uses Microsoft David Desktop on this PC. Spoken phrases appear as captions.",
                   style="Muted.TLabel").pack(fill="x")
-        ttk.Label(self.body, text=f"Version {APP_VERSION}", style="Muted.TLabel").pack(anchor="w", padx=t.s(24),
-                                                                                       pady=t.s(24))
+        ttk.Button(box, text="Play voice sample", command=self.app.read_aloud).pack(anchor="w", pady=t.s(8))
+        self.voice_status = WrapLabel(box, style="Muted.TLabel")
+        self.voice_status.pack(fill="x")
+        self.voice_stop = ttk.Button(box, text="Stop speaking", command=self.app.stop_speaking)
+        ttk.Button(box, text="Open Companion view", command=self.app.show_companion).pack(anchor="w")
+
+    def show_speech_status(self, text, active):
+        if not hasattr(self, "voice_status") or not self.voice_status.winfo_exists():
+            return
+        self.voice_status.configure(text=text)
+        if active:
+            self.voice_stop.pack(anchor="w")
+        else:
+            self.voice_stop.pack_forget()
+
+    def _help_section(self):
+        t = self.theme
+        box = self._section("Help & shortcuts")
+        for line in ("F6 / Shift+F6 · Cycle visible regions", "F11 · Full-screen",
+                     "Ctrl+N · New session", "Ctrl+L · Focus writing", "Enter or Ctrl+Enter · Composer action",
+                     "Shift+Enter · New line", "Escape · Close the active sheet or drawer"):
+            WrapLabel(box, text=line).pack(fill="x", pady=t.s(3))
+
+        def help_now():
+            self.app.show_page("conversation", remember=False)
+            self.app.conversation.show_help()
+
+        ttk.Button(box, text="Open Help", command=help_now).pack(anchor="w", pady=t.s(8))
+        ttk.Button(box, text="My plan for hard moments", command=lambda: self.app.show_page("mental")).pack(anchor="w")
+        ttk.Label(box, text=f"Version {APP_VERSION}", style="Muted.TLabel").pack(anchor="w", pady=t.s(12))
 
     def _sessions_section(self):
         t, ctl = self.theme, self.ctl

@@ -6,53 +6,13 @@ This is the design specification. Use the [frontend method](frontend_method.md) 
 
 ## Window layout
 
-Use three columns in a native Tk/ttk grid. The conversation column takes all surplus width. Inside it, only the transcript expands vertically. Dimensions below are logical pixels at 100% display scale.
+[UI design plan 2](UI_design_2_plan.md) defines the desktop target and its remaining work.
 
-**Desktop · 1280 × 800.** Each column scrolls independently. The horizontal breaks mark anchored controls.
+- **Standard** opens at a centered 1200 × 760 client area, fitted to the monitor. At 1120 px, Sessions and Progress dock. From 800 through 1119 px, Progress opens as a drawer. Below 800 px both panels open as drawers and End session moves into Options. New session, Explore and Settings stay anchored around the scrollable history.
+- **Compact** opens at 408 × 720. Chats opens a full-width history sheet. More holds session choices and the route back to Standard. The writing actions include journal, check-in and progress. Compact uses the same transcript, draft and session as Standard. A complex review can resume in Standard.
+- **Full-screen** uses the Standard workspace. F11 toggles it. Escape closes the current overlay first and can then exit full-screen.
 
-```text
- Sessions · 224 px       Conversation · flexible                 Progress · 232 px
-┌──────────────────────┬───────────────────────────────────────┬───────────────────────┐
-│ + New session        │ Monday evening      Session options ▾ │ Progress        Hide  │
-│                      │ Saved on device           End session │                       │
-│ ✓ Monday evening     ├───────────────────────────────────────┤ Active goal           │
-│   Sunday morning     │ You                                   │ Practice twice a week │
-│   Friday afternoon   │ I opened the practice sheet.          │                       │
-│                      │                                       │ Recent progress       │
-│                      │ Reflection                            │ Opened one question   │
-│                      │ What made starting easier today?      │                       │
-│                      │                                       │ Goals in view         │
-│                      │                                       │ Try ten minutes       │
-│                      ├───────────────────────────────────────┤                       │
-│                      │ Context (1)              Writing only │ Goals                 │
-│                      │ Write a message…                      │ Progress              │
-├──────────────────────┤ Feeling: Tired ▾                 Send │ Session summary       │
-│ Settings             │                                  Help │                       │
-└──────────────────────┴───────────────────────────────────────┴───────────────────────┘
-```
-
-**Narrow · 600 × 720.** Sessions and Progress open as edge drawers over the current view. Both buttons remain reachable while reading or composing.
-
-```text
-┌─────────────────────────────────────────┐
-│ Sessions     Monday evening    Progress │
-│ Saved on device       Session options ▾ │
-├─────────────────────────────────────────┤
-│ You                                     │
-│ I opened the practice sheet.            │
-│                                         │
-│ Reflection                              │
-│ What made starting easier today?        │
-│                                         │
-├─────────────────────────────────────────┤
-│ Context (1)                Writing only │
-│ Write a message…                        │
-│ Feeling: Tired ▾                   Send │
-│                                    Help │
-└─────────────────────────────────────────┘
-```
-
-At 1120 px and wider, dock both sidebars. From 800 through 1119 px dock Sessions and move Progress to a drawer; below 800 px move Sessions there too. Move **End session** into Session options when Progress undocks. A user can hide either docked panel with its header toggle and reopen it from the conversation header. Auto-collapse preserves the user's docking preference when the window widens. Open one drawer at a time, cap its width at the viewport minus 32 px, and restore focus to its opener on close. Wrap header and composer controls at increased text sizes. Give the transcript and long review forms vertical scrolling before allowing controls to clip.
+Choose Compact, Standard or Full-screen under **Options → Window**. On Windows, dragging Standard to 640 px or less enters Compact on release. Dragging Compact to 760 px or more restores Standard. Appearance & window has the automatic-switch setting. The thresholds use logical pixels.
 
 ## Sessions and settings
 
@@ -60,11 +20,11 @@ Anchor **New session** above the scrolling history and **Settings** beneath it. 
 
 Use short local-time titles such as “Monday evening,” adding the date or a small ordinal for collisions. Never derive a title or preview from a message, goal, or feeling. Allow explicit rename from a row menu. Order by last content edit or turn, newest first; simply opening a row preserves its position. Mark the current row with a check, pale panel fill, semibold title and accessible selected state. Session-only rows carry the text “Session only” and live in memory until closed.
 
-Settings opens in the center with **Back to conversation**. Group controls by task:
+Settings opens in the center with **Back** and a category picker. The last selected category stays selected.
 
 | Section | Controls |
 | --- | --- |
-| Appearance | Light, Dark, Follow system; text size. |
+| Appearance & window | Light, Dark, Follow system, text size up to 200%, panel visibility, motion and automatic Compact switching. |
 | Sessions | **Default reflection approach** for new sessions: one compact selector listing the guided reflection approaches by plain label, with the selected one's psychology term and one-line description beneath. Defaults to **Talk it through**. |
 | Privacy & storage | New-session storage preference, scoped export, backup, restore and legacy memory. Show affected records before deletion. |
 | AI agents | Exactly two rows, **Main agent** and **Sub-agent**: model, intensity (only supported levels), availability or the reason it can't be used, and **Test connection** with a made-up message. An earlier choice shows **Use this model** until confirmed. Then what each provider keeps, and web search for reflection (off). No model or intensity picker appears in the chat. |
@@ -77,15 +37,15 @@ Settings opens in the center with **Back to conversation**. Group controls by ta
 
 Center transcript and composer on the same axis, capped at 720 px with 24 px side gutters (16 px narrow). Left-align both speakers. Give the user's words a pale inset panel that fits the text; place replies directly on the canvas. Use small speaker labels **You** and **Reflection**. Expose message time and sources on demand. Keep help reachable from the composer and review screen, including a bundled immediate-help card when offline.
 
-The composer starts at two lines and grows to six lines or one-third of available center height, whichever is smaller. Additional lines scroll within the field. Keep the label, current **Feeling** and action row visible. Offer **Depressed, Tired, Lost, Sad, Ready** as five text options with a check beside the current selection. Require an explicit selection before the first model request; let the user write first. Selecting a feeling returns focus to the editor and changes the next request. It never rewrites a previous turn.
+The composer starts at two lines and grows to six lines in Standard and four in Compact, or one-third of available center height, whichever is smaller. Additional lines scroll within the field. Keep the label, current **Feeling** and action row visible. Offer **Depressed, Tired, Lost, Sad, Ready** as five text options with a check beside the current selection. Require an explicit selection before the first model request; let the user write first. Selecting a feeling returns focus to the editor and changes the next request. It never rewrites a previous turn.
 
-**Session options** groups two separate labeled controls. **Depth** offers Light, Standard (default) and Deep. **Reflection approach: [current]** opens a submenu of the guided reflection approaches, each with its psychology term as a secondary label. A session starts with the default from Settings → Sessions; choosing another approach here overrides it for this session only, from the next message sent. Display their current values in the popover and in the initial session setup. Let users change either mid-session with one selection. For Tired + Deep, keep the immediate reply short and stay with one concern across turns. The visible Feeling control stays attached to the composer even when other settings are closed. In Yapping, keep Depth, replace the approach with Debate, Learn or Explore, omit the feeling selector and use **Close session**. Closing saves no summary or context changes.
+**Options** groups two separate labeled controls. **Depth** offers Light, Standard (default) and Deep. **Reflection approach: [current]** opens a submenu of the guided reflection approaches, each with its psychology term as a secondary label. A session starts with the default from Settings → Sessions; choosing another approach here overrides it for this session only, from the next message sent. Display their current values in the popover and in the initial session setup. Let users change either mid-session with one selection. For Tired + Deep, keep the immediate reply short and stay with one concern across turns. The visible Feeling control stays attached to the composer even when other settings are closed. In Yapping, keep Depth, replace the approach with Debate, Learn or Explore, omit the feeling selector and use **Close session**. Closing saves no summary or context changes.
 
-Immediately above the input, **Context (n)** opens the session's contexts (check to include, **New context…**, **Manage contexts…**) and, below them, the goals those contexts bring in. Contexts and goals are the only material replies use. Selected contexts show as tags with ✕. For a session with AI replies the menu also offers **Background for each message** (matching contexts found by the sub-agent, every selected context, or none) and, when sharing is on, **Include recent check-ins in the next message**. On the right, the reply menu shows **Writing only** or **AI replies · [model]**, explains why AI replies are unavailable, and offers **Show what was sent last**, **What the sub-agent received** and **AI agents settings**. While preparing, the status shows “Finding what this message needs…” with Stop. Before the sub-agent's first job, **Let the sub-agent read this?** shows the destination, retention, purpose and exact input, with **Allow for this session**, **Just this message**, **Use my selected contexts**, **No background** and **Cancel**. When the main agent's destination or a source is new, a second sheet shows the destination, what the provider keeps, whether the sub-agent already received the message, each section with **Remove** and editable text, and the app instructions; only **Send to [model]** transmits it. **Help** stays available in both sheets and opens by itself after a danger cue. Cancel keeps the draft and offers **Write without a reply**. Send in a writing-only session asks whether to turn on AI replies and never sends by itself. Remote messages offer **What was sent**; a message whose delivery is unknown offers Retry only. An unanswered message from an earlier local session offers **Edit message** only. Suggestions from a remote reply appear as cards under it: a new goal (**Accept**, **Adjust…**, **Dismiss**), a met milestone (**Confirm**, **Not yet**), or a goal note (**Save note**, **Edit…**, **Dismiss**). Contexts are updated when the session ends. Keep scheduling details out of the model request unless the user includes a specific coarse aggregate.
+Immediately above the input, **Context (n)** opens the session's contexts (check to include, **New context…**, **Manage contexts…**) and, below them, the goals those contexts bring in. Contexts and goals are the only material replies use. The selector shows the count. The menu includes a check beside each selected context. For a session with AI replies the menu also offers **Background for each message** (matching contexts found by the sub-agent, every selected context, or none) and, when sharing is on, **Include recent check-ins in the next message**. On the right, the reply menu shows **Writing only** or **AI replies · [model]**, explains why AI replies are unavailable, and offers **Show what was sent last**, **What the sub-agent received** and **AI agents settings**. While preparing, the status shows “Finding what this message needs…” with Stop. Before the sub-agent's first job, **Let the sub-agent read this?** shows the destination, retention, purpose and exact input, with **Allow for this session**, **Just this message**, **Use my selected contexts**, **No background** and **Cancel**. When the main agent's destination or a source is new, a second sheet shows the destination, what the provider keeps, whether the sub-agent already received the message, each section with **Remove** and editable text, and the app instructions; only **Send to [model]** transmits it. **Help** stays available in both sheets and opens by itself after a danger cue. Cancel keeps the draft and offers **Write without a reply**. Send in a writing-only session asks whether to turn on AI replies and never sends by itself. Remote messages offer **What was sent**; a message whose delivery is unknown offers Retry only. An unanswered message from an earlier local session offers **Edit message** only. Suggestions from a remote reply appear as cards under it: a new goal (**Accept**, **Adjust…**, **Dismiss**), a met milestone (**Confirm**, **Not yet**), or a goal note (**Save note**, **Edit…**, **Dismiss**). Contexts are updated when the session ends. Keep scheduling details out of the model request unless the user includes a specific coarse aggregate.
 
 ## Progress and navigation
 
-Show the contexts in this session, the goals in view and the most recent progress entry. Use the user's words and date, e.g. “Tuesday · Opened one practice question.” A setback can occupy the same row. Omit empty slots. Before the first entry, show **Choose a goal** and a single sentence explaining that approved progress will appear here. Reserve no space for charts, scores, streaks or generic encouragement.
+Show the contexts in this session, an active goal and its most recent progress entry. Use the user's words and date, e.g. “Tuesday · Opened one practice question.” A setback can occupy the same row. Omit empty slots. Before the first entry, show **Choose a goal** and a single sentence explaining that approved progress will appear here. Reserve no space for charts, scores, streaks or generic encouragement.
 
 | Quick link | Destination in the center |
 | --- | --- |
@@ -96,7 +56,7 @@ Show the contexts in this session, the goals in view and the most recent progres
 | Progress | Dated progress and setbacks for the selected goal, newest first, with **Record progress**. With no selected goal, show recent entries across goals. |
 | Session summary | The state of End session. Review: each job with its exact text, a switch and **Send and save the results**. Second review: which earlier entries would be read, or save without. Saved: the summary, new entries by context, feelings, goal notes and milestones met, with **Continue session**, **Undo what was added** and **Open contexts**. During an open session explain what ending does, with **End session** as an explicit action. Opening the link alone keeps the session open. |
 
-Each destination has **Back to conversation**. Preserve the selected session, transcript scroll anchor, composer text, caret and focus target. Close a narrow drawer after a link is chosen. A progress read error appears in its own panel with “Progress unavailable” and **Retry**; distinguish it from a successful empty result. Retain already loaded entries with their last-read time.
+Use **Explore** for Mental State, Contexts, Patterns, Goals, Progress, Achievements and Session summary. Each destination has **Back**. Preserve the selected session, transcript scroll anchor, composer text, caret and focus target. Close a narrow drawer after a link is chosen. A progress read error appears in its own panel with “Progress unavailable” and **Retry**; distinguish it from a successful empty result. Retain already loaded entries with their last-read time.
 
 **Deferred scheduler concept.** A connected scheduler may add one relevant line beneath the next step, e.g. “Tomorrow · Busy 09:00–09:30.” Its detail shows source, zone, last fetch and whether the plan is stale; hosted reads can miss unsynced desktop edits. Hide the line when disconnected. A failed read shows “Schedule unavailable” in that slot while reflection continues. In the MVP a suggested task can only be saved as a local next step. In a later release **Review scheduler change** opens a center sheet showing destination account and every proposed field, including task ID, name, category, duration and preferred date. **Create task** approves only that payload. Any placement generation gets its own range, zone, mode, fingerprint and approval. Keep the sidebar read-only.
 
@@ -157,7 +117,7 @@ Choose **New session**, select **Tired**, and leave **Saved on device** selected
 
 Choose only the state affected by the current change. These are acceptance ideas, not a suite to run after every edit. Use synthetic data and fake integrations. E2E requires an explicit request.
 
-- [ ] At 1280, 960 and 600 px, verify expected panel docking, independent scrolling, anchored Settings, reachable Help and an unobscured composer. Repeat at 200% text scale.
+- [ ] At 1200, 960 and 700 px in Standard and 408 px in Compact, verify expected panel docking, independent scrolling, anchored Settings, reachable Help and an unobscured composer. Repeat at 200% text scale.
 - [ ] Start and leave an empty session, resume a draft, and switch between two sessions. Check discreet titles, ordering, caret and scroll restoration. Restart and verify only saved drafts return.
 - [ ] Change each session setting while typing. Verify the selected feeling remains visible and the pending turn keeps its original settings.
 - [ ] Set a default approach in Settings → Sessions, start a new session, then override it in Session options while a reply is pending. Verify the pending reply keeps its approach, the next one uses the override, the default is unchanged and another session still starts with the default.
@@ -167,3 +127,13 @@ Choose only the state affected by the current change. These are acceptance ideas
 - [ ] With a fake remote provider, check that previously approved sources can reuse consent, changed sources or destinations trigger review, and End session sends nothing before its review. Yapping skips routing and summary commits.
 - [ ] Compare empty progress with failed progress. Keep earlier messages visible while updating a card. Test dragging a window edge separately from moving the window.
 - [ ] End a session that touched two contexts and a goal; verify each context gains one dated entry, the goal a note, and Undo restores them. Continue the session, end again, and verify only the new turns are summarised.
+
+## Design previews
+
+Run the fictional workflow views separately from the desktop app. They use in-memory examples and local buttons, including invitation acceptance, nested visits and scoped return. They can run without a user data directory or provider.
+
+```powershell
+.venv\Scripts\python -m app --design-previews
+```
+
+Elder's portrait opens Companion view in Standard. **Settings → Elder & voice** controls portrait visibility, optional Read aloud, sample playback, mute and output volume. Read aloud uses the local Microsoft David Desktop preset and displays phrase captions. Speech starts only after a playback action.

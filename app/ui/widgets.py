@@ -1,19 +1,6 @@
-"""Small shared widgets: a scrolling page body, wrapped labels and a mouse-button probe."""
-import sys
+"""Small shared widgets for scrollable content and responsive controls."""
 import tkinter as tk
 from tkinter import ttk
-
-
-def mouse_button_held():
-    """True while the left mouse button is physically down (Windows only; False elsewhere).
-    Used to postpone page layout until a window-edge drag is released (EM_improvement.md #5)."""
-    if sys.platform != "win32":
-        return False
-    try:
-        import ctypes
-        return bool(ctypes.windll.user32.GetAsyncKeyState(0x01) & 0x8000)
-    except (OSError, AttributeError):
-        return False
 
 
 class ScrollPage:
@@ -34,9 +21,11 @@ class ScrollPage:
         self.body.bind("<Configure>", self._on_body)
         self.canvas.bind("<Configure>", self._on_canvas)
         self._bar_shown = False
-        for w in (self.canvas, self.body):
-            w.bind("<Enter>", lambda e: self._bind_wheel(True))
-            w.bind("<Leave>", lambda e: self._bind_wheel(False))
+        self.outer.scroll_page = self
+        top = parent.winfo_toplevel()
+        if not getattr(top, "_routes_scroll_wheel", False):
+            top.bind("<MouseWheel>", self._route_wheel, add="+")
+            top._routes_scroll_wheel = True
 
     def _on_scroll(self, first, last):
         self.bar.set(first, last)
@@ -60,18 +49,45 @@ class ScrollPage:
         self.canvas.coords(self._win, x, 0)
         self.canvas.itemconfigure(self._win, width=width)
 
-    def _bind_wheel(self, on):
-        if on:
-            self.canvas.bind_all("<MouseWheel>", self._wheel)
-        else:
-            self.canvas.unbind_all("<MouseWheel>")
-
-    def _wheel(self, event):
-        if self._bar_shown:
-            self.canvas.yview_scroll(int(-event.delta / 120), "units")
+    @staticmethod
+    def _route_wheel(event):
+        widget = event.widget.winfo_containing(event.x_root, event.y_root)
+        while widget is not None:
+            page = getattr(widget, "scroll_page", None)
+            if page is not None and page._bar_shown:
+                page.canvas.yview_scroll(int(-event.delta / 120), "units")
+                return "break"
+            widget = widget.master
+        return None
 
     def to_top(self):
         self.canvas.yview_moveto(0)
+
+
+def flow_buttons(parent, widgets, gap):
+    """Keep actions in order and wrap to additional rows as needed."""
+    last = None
+
+    def reflow(event=None):
+        nonlocal last
+        width = event.width if event is not None else parent.winfo_width()
+        if width <= 1:
+            width = sum(w.winfo_reqwidth() + gap for w in widgets)
+        sizes = tuple(w.winfo_reqwidth() for w in widgets)
+        height = max(w.winfo_reqheight() for w in widgets)
+        if last == (width, sizes, height):
+            return
+        last = width, sizes, height
+        row = used = 0
+        for widget, needed in zip(widgets, sizes):
+            if used and used + needed > width:
+                row, used = row + 1, 0
+            widget.place(x=used, y=row * (height + gap))
+            used += needed + gap
+        parent.configure(height=(row + 1) * (height + gap) - gap)
+
+    parent.bind("<Configure>", reflow)
+    reflow()
 
 
 class WrapLabel(ttk.Label):

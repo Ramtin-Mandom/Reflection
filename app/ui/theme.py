@@ -10,9 +10,10 @@ Performance rules carried over from the Employ Me tracker work (EM_improvement.m
 import tkinter as tk
 import tkinter.font as tkfont
 from tkinter import ttk
+from weakref import WeakKeyDictionary
 
 from app.paths import asset
-from app.ui.palette import palette, resolve_theme, system_is_light
+from app.ui.palette import high_contrast_palette, palette, resolve_theme, system_is_light
 
 FONT_FAMILIES = ("Source Sans 3", "Segoe UI")
 
@@ -22,15 +23,15 @@ class Theme:
         self.root = root
         self.preference = preference
         self.mode = resolve_theme(preference, system_is_light())
-        self.c = palette(self.mode)
+        self.c = high_contrast_palette() or palette(self.mode)
         self.px = max(1.0, root.winfo_fpixels("1i") / 96.0)   # display scaling factor
         self.text_scale = text_scale
         available = set(tkfont.families(root))
         self.family = next((f for f in FONT_FAMILIES if f in available), "TkDefaultFont")
         self.fonts = {}
         self._images = {}
-        self._tk_widgets = []     # (widget, {option: role}) for classic tk widgets
-        self._image_users = []    # (widget, option, image name)
+        self._tk_widgets = WeakKeyDictionary()
+        self._image_users = WeakKeyDictionary()
         self._listeners = []
         self.style = ttk.Style(root)
         self.style.theme_use("clam")
@@ -69,14 +70,13 @@ class Theme:
 
     def use_image(self, widget, name, option="image"):
         widget.configure(**{option: self.image(name)})
-        self._image_users = [u for u in self._image_users if not (u[0] is widget and u[1] == option)]
-        self._image_users.append((widget, option, name))
+        self._image_users.setdefault(widget, {})[option] = name
 
     # ------------------------------------------------------------------ classic widgets
     def paint(self, widget, **roles):
         """Colours a classic tk widget from palette roles and keeps it in sync on theme changes,
         e.g. paint(frame, bg="panel") or paint(text, bg="background", fg="text")."""
-        self._tk_widgets.append((widget, roles))
+        self._tk_widgets.setdefault(widget, {}).update(roles)
         self._apply_one(widget, roles)
         return widget
 
@@ -102,21 +102,15 @@ class Theme:
         if text_scale is not None:
             self.text_scale = text_scale
         self.mode = resolve_theme(self.preference, system_is_light())
-        self.c = palette(self.mode)
+        self.c = high_contrast_palette() or palette(self.mode)
         self._make_fonts()
         self._configure_styles()
-        alive = []
-        for widget, roles in self._tk_widgets:
+        for widget, roles in list(self._tk_widgets.items()):
             if widget.winfo_exists():
                 self._apply_one(widget, roles)
-                alive.append((widget, roles))
-        self._tk_widgets = alive
-        users = []
-        for widget, option, name in self._image_users:
+        for widget, images in list(self._image_users.items()):
             if widget.winfo_exists():
-                widget.configure(**{option: self.image(name)})
-                users.append((widget, option, name))
-        self._image_users = users
+                widget.configure(**{option: self.image(name) for option, name in images.items()})
         for cb in self._listeners:
             cb()
 
@@ -179,7 +173,7 @@ class Theme:
         # Session list and other lists: flat rows; selection by fill colour, no image elements.
         st.configure("Treeview", background=c["panel"], fieldbackground=c["panel"], foreground=c["text"],
                      bordercolor=c["panel"], lightcolor=c["panel"], darkcolor=c["panel"], borderwidth=0,
-                     rowheight=self.s(34), font=f["label"])
+                     rowheight=max(self.s(34), f["label"].metrics("linespace") + self.s(12)), font=f["label"])
         st.map("Treeview", background=[("selected", c["background"])], foreground=[("selected", c["text"])])
         st.configure("Plain.Treeview", background=c["background"], fieldbackground=c["background"],
                      bordercolor=c["border"], borderwidth=1)

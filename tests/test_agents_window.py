@@ -136,7 +136,12 @@ def test_writing_only_asks_before_anything_is_sent(world):
     send(app, "Just a note.")
     assert "nothing was sent" in shown[0]
     assert main.calls == [] and app.ctl.turns() == [] and app.ctl.current.route == "local"
-    answer_dialogs(app, "Turn on AI replies", "Send to Claude Opus 5.5")
+    answer_dialogs(app, "Turn on AI replies")
+    app.conversation.send_or_stop()
+    pump(app)
+    assert app.ctl.current.route == "remote" and main.calls == []
+    assert app.conversation.input.get("1.0", "end-1c") == "Just a note."
+    answer_dialogs(app, "Send to Claude Opus 5.5")
     app.conversation.send_or_stop()
     pump(app)
     assert len(main.calls) == 1

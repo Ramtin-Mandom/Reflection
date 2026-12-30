@@ -15,7 +15,7 @@ Use a stable ID. Change only the row for a user-visible difference, a changed sh
 
 | ID | PC behavior | Android today and compatibility notes | Status | Target |
 | --- | --- | --- | --- | --- |
-| S01 | Saved sessions, rename and resume | Sessions and Talk use the PC session. Preserve IDs, options and draft handling. | Shared | — |
+| S01 | Saved sessions, rename and resume | Sessions and Talk use the PC session. Desktop draft edits update its history timestamp. Opening a row preserves its order. Phone IDs, options and draft requests keep their existing shape. | Shared | Compact and Full-screen are desktop layouts. |
 | S02 | Formal chat, feeling, depth, approaches and contexts. AI replies come only from the main agent; Writing only otherwise. | Talk can send and stop on the Remote route. The app still offers **Local model** and starts with it: the PC refuses that with an explanation, saves nothing and never sends it on. Remove the choice at the next port. | Gap | — |
 | S03 | Yapping with styles and no commit on Close. Replies only from the main agent, at its chosen intensity. | Works on the Remote route. A local one is refused as in S02. Preserve formal defaults for omitted options. | Gap | — |
 | S04 | Journal without a reply | Reads journal turns. Cannot create them. | Gap | — |

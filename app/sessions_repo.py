@@ -54,12 +54,16 @@ def rename_session(conn, session_id, title):
             (stripped, session_id)
         )
 
-def set_draft(conn, session_id, text):
+def set_draft(conn, session_id, text, *, touch=False):
     with conn:
-        conn.execute(
-            "UPDATE sessions SET draft_text = ? WHERE id = ?",
-            (text, session_id)
-        )
+        if touch:
+            cursor = conn.execute(
+                "UPDATE sessions SET draft_text = ?, updated_utc = ? WHERE id = ? AND draft_text <> ?",
+                (text, db.utc_now(), session_id, text),
+            )
+        else:
+            cursor = conn.execute("UPDATE sessions SET draft_text = ? WHERE id = ?", (text, session_id))
+    return bool(cursor.rowcount)
 
 def update_settings(conn, session_id, feeling, depth, approach):
     with conn:

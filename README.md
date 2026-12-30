@@ -2,6 +2,8 @@
 
 Reflection is a local-first Windows app for conversations, reusable contexts and goals. The optional Android client uses the PC's saved data. Desktop development leads each milestone and Android catches up once the feature is approved.
 
+The desktop opens in Standard. Use **Options → Window** for Compact or **F11** for Full-screen. Drag Standard to 640 px or less to enter Compact on release. Drag Compact to 760 px or more to return. Explore holds the workspaces. The writing actions beside the editor include writing without a reply, a check-in and a progress note. See the [desktop workspace guide](docs/UI%20design.md).
+
 [Run the app](#running-the-app) · [Privacy and providers](#where-the-words-go) · [Android](#phone-access) · [Development workflow](#development-workflow) · [Roadmap](docs/roadmap.md)
 
 ## One session
@@ -62,7 +64,7 @@ When a context has grown large, **End session** may offer to look at how it is o
 
 ## Mental State
 
-**Mental State**, in the links at the bottom right, is a private timeline of how you feel. A check-in takes a few seconds: pick one or more feelings and, if you like, add a strength, your words, energy, hope, distress, what helped or a safety concern. Opposite feelings on one day are both kept. Days without an entry stay blank. You can backdate, edit and delete entries and view a day, week, month or any range up to a year. There are no scores, streaks or diagnoses.
+**Explore → Mental State** is a private timeline of how you feel. A check-in takes a few seconds: pick one or more feelings and, if you like, add a strength, your words, energy, hope, distress, what helped or a safety concern. Opposite feelings on one day are both kept. Days without an entry stay blank. You can backdate, edit and delete entries and view a day, week, month or any range up to a year. There are no scores, streaks or diagnoses.
 
 Check-ins work offline and no agent sees them. Two switches under **From your sessions** are off until you turn them on: adding the feeling you chose for a session, and letting the sub-agent look for feelings you stated outright when a session ends. A feeling gets the time you gave (“by noon”, “this morning”), not the time you wrote about it. If you gave no time, it is kept **Without a date** below the timeline, where you can add one. Whatever it isn't sure about, and every safety concern, waits for you to confirm or delete it. If you turn on sharing there, up to three entries from the last seven days are offered when you ask about your mental state or tick them in the **Context** menu, and you review them every time. Safety concerns are never included. Ordinary exports leave the timeline out. **Export Mental State…** writes it to a separate file. Backups include it. Under **My plan for hard moments** you can write what helps and whom to reach, which then shows with Help. Nobody monitors entries, and the app can't reliably detect an emergency.
 
@@ -167,7 +169,7 @@ If the answer leaves out the message for Dot, your own words that asked for it a
 1. Go to https://api.slack.com/apps → **Create New App** → **From scratch**, name it (for example “Reflection sender”) and pick your workspace.
 2. **OAuth & Permissions** → **User Token Scopes** (not Bot Token Scopes) → add `chat:write`, `im:write` and `users:read`.
 3. **Install to Workspace** (your workspace may need an admin to approve it) and copy the **User OAuth Token**, which starts with `xoxp-`.
-4. In Reflection: Settings → **Send to Dot** → paste the token. The name `Dot` is filled in: replace it with Dot's name as Slack shows it, or paste Dot's member ID instead (Dot's profile → ⋯ → **Copy member ID**). Choose **Check and save**.
+4. In Reflection, open Settings → Connections → **Send to Dot** and paste the token. Replace the suggested name with Dot's Slack name or paste Dot's member ID from the profile menu. Choose **Check and save**.
 5. The section then shows what was verified: Dot's member ID, your DM's ID (it starts with D), the workspace and the account you'll send as. Sends go to that saved DM ID, so they don't depend on the display name. The token is stored in Windows Credential Manager (as `Reflection:slack-user-token`), never in the app's database, exports or Git; **Remove** deletes it.
 
 **Check it yourself:** in a chat, send “Send this to Dot: Hello Dot”. The answer appears, and under it a **Message for Dot** card shows the text that was sent and **Sent to Dot**. Choose **Open in Slack** (or open your DM with Dot in Slack Desktop) and confirm that one message from you is there, and nowhere else.
@@ -183,7 +185,7 @@ Use Reflection from the phone app (`android-app/`) while everything stays on thi
 
 **End session** on the phone ends the session, and you finish it on the PC: the review of what the sub-agent reads is shown only there. The phone keeps nothing: the login and everything it fetched are kept in memory only, and are gone when the app closes.
 
-**Setup on the PC:** Settings → **Phone access** → enter a username and a password (at least 8 characters, typed twice) → **Create account** → **Start phone server**. The section shows the address to type into the phone, for example `http://192.168.1.20:8765`. Windows may ask whether to allow Reflection on private networks the first time; allow it. **Stop phone server** logs every phone out, and so does closing the app.
+On the PC, open Settings → Connections → **Phone access**. Enter a username and password of at least 8 characters twice, then choose **Create account** and **Start phone server**. The section shows the address to enter on the phone. Windows may ask the first time whether to allow Reflection on private networks. **Stop phone server** and closing the app log every phone out.
 
 **On the phone:** the app opens on the login screen. Enter that address, the username and the password, then **Log in**. **Log out** is on the Settings tab.
 
@@ -200,7 +202,7 @@ Good to know:
 
 ## Patterns
 
-**Patterns**, in the right panel, holds what keeps happening in your life: for example, that planning for long calms you and sometimes delays the start. Each one shows how often it happened out of the comparable occasions, what it gave you, what it cost you and what isn't known. You can write one down yourself from your own notes, without any agent.
+**Explore → Patterns** holds what keeps happening in your life. Each pattern shows how often it happened out of the comparable occasions, what it gave you, what it cost you and what isn't known. You can write down a pattern from your own notes without an agent.
 
 Three switches under **Settings → AI agents** are off until you turn them on:
 

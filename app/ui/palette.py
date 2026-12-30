@@ -56,6 +56,28 @@ def system_is_light() -> bool:
     except OSError:
         return True
 
+
+def high_contrast_palette():
+    if winreg is None:
+        return None
+    import ctypes
+    from ctypes import wintypes
+
+    class HighContrast(ctypes.Structure):
+        _fields_ = [("size", wintypes.UINT), ("flags", wintypes.DWORD), ("scheme", wintypes.LPWSTR)]
+
+    user = ctypes.windll.user32
+    status = HighContrast(ctypes.sizeof(HighContrast))
+    if not user.SystemParametersInfoW(0x0042, status.size, ctypes.byref(status), 0) or not status.flags & 1:
+        return None
+
+    def color(index):
+        value = user.GetSysColor(index)
+        return "#{:02X}{:02X}{:02X}".format(value & 255, value >> 8 & 255, value >> 16 & 255)
+
+    return {"background": color(5), "panel": color(5), "text": color(8), "muted": color(8),
+            "border": color(8), "accent": color(13), "focus": color(13), "paper": color(5)}
+
 def hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
     hex_color = hex_color.lstrip("#").lower()
     if len(hex_color) == 3:

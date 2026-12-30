@@ -32,7 +32,7 @@ def panel_modes(width: int, sessions_hidden: bool = False, progress_hidden: bool
     
     return (sessions_mode, progress_mode)
 
-def drawer_width(preferred: int, viewport_width: int) -> int:
+def drawer_width(preferred: int, viewport_width: int, margin: int = 32) -> int:
     """
     Calculates the effective width for a drawer panel.
     
@@ -43,10 +43,10 @@ def drawer_width(preferred: int, viewport_width: int) -> int:
     Returns:
         The calculated width, which is min(preferred, viewport_width - 32), but never below 0.
     """
-    max_allowed = viewport_width - 32
+    max_allowed = viewport_width - margin
     return max(0, min(preferred, max_allowed))
 
-def composer_lines(text_lines: int, available_height: int, line_px: int) -> int:
+def composer_lines(text_lines: int, available_height: int, line_px: int, limit: int = 6) -> int:
     """
     Calculates the number of lines to display in the composer.
     
@@ -63,7 +63,16 @@ def composer_lines(text_lines: int, available_height: int, line_px: int) -> int:
     height_constrained_max = (available_height // 3) // line_px
     
     # The effective maximum is the minimum of 6 and the height-constrained value
-    effective_max = min(6, height_constrained_max)
+    effective_max = min(limit, height_constrained_max)
     
     # Final result is max(2, min(text_lines, effective_max))
     return max(2, min(text_lines, effective_max))
+
+
+def resize_destination(mode: str, width: float, automatic: bool = True) -> str:
+    if automatic:
+        if mode == "standard" and width <= 640:
+            return "compact"
+        if mode == "compact" and width >= 760:
+            return "standard"
+    return mode

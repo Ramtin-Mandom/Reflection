@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import base64
+from contextlib import nullcontext
 from dataclasses import dataclass
 from itertools import pairwise
 from pathlib import Path
@@ -188,7 +189,7 @@ def mix(clean, mechanical, first=True, last=True, *, robotic=ROBOTIC, static=STA
     return np.round(np.clip(y,-.999,.999)*32767).astype("<i2").tobytes()
 
 
-def render(text, cancelled=lambda: False):
+def render(text, cancelled=lambda: False, process_scope=nullcontext):
     """Yield one bounded phrase at a time. Close the iterator on early exit."""
     if not text.strip() or cancelled():
         return
@@ -196,7 +197,7 @@ def render(text, cancelled=lambda: False):
         ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", _SPEAK],
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
         creationflags=subprocess.CREATE_NO_WINDOW,
-    ) as proc:
+    ) as proc, process_scope(proc):
         try:
             from itertools import chain
             phrases = pairwise(chain(_phrases(text), [None]))
