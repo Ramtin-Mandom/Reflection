@@ -46,6 +46,8 @@ Integration tests share the fake agents in `tests/fakes.py`. Each entry below is
 | Agent roles, permission for the sub-agent, recall | `recall` | `agents_integration` for sends and consent, `agents_window` for Settings and review dialogs |
 | Context history and Mental State | `personal_repo`, `mental_repo`, `stated_time` for times in the user's words, `happened` for when something happened, `undated_feelings` for feelings without a date | `agents_window` for the pages |
 | The [deep testing benchmark](deep_testing/README.md) itself, with stand-in agents | `evaluation_scoring` | `evaluation_harness` for the driver, contracts and judge, `evaluation_runner` for limits, recovery and reports, `evaluation_v2` for the cases, checks and causes of version 2, `evaluation_integrity` for what became of a statement and its notes, `evaluation_v21`, `evaluation_v22` and `evaluation_v23` for versions 2.1 to 2.3 |
+| The [Group B benchmark](deep_testing/group_b.md) itself | `group_b` | — |
+| The [Context remake benchmark](deep_testing/context_remake.md) itself, with stand-in agents | `context_remake` | `context_remake_run` for the command, reports, continuing and judging again, `context_remake_retrieval` for the retrieval profile, `context_remake_usage` for efficient mode, budgets and the replay |
 | Topic chat | `yapping` | `yapping_integration` for style, remote or close |
 | Sessions, contexts, goals, migrations | `sessions_repo`, `contexts_repo`, `goals_repo`, `db_migration` | `controller_integration` for affected stored behavior |
 | End session, undo and manual fallback | `references` for labels and names, `session_extract` for checks, `events` for grouping and copies, `corrections` for what the user corrects or takes back, `session_commit` for storage, `summary_page` | `session_flow` for review, retry, stop, second round, session-only and privacy |
@@ -66,6 +68,8 @@ Integration tests share the fake agents in `tests/fakes.py`. Each entry below is
 | Compare agent schedules with scripted durations. `--live` uses real providers and your subscription | `.venv\Scripts\python tools\benchmark_agents.py` |
 | Measure request routing with synthetic messages | `.venv\Scripts\python tools\eval_requests.py` |
 | Compare context selection before and after a change, with all benchmark cases and stand-in agents (seconds, nothing sent) | `.venv\Scripts\python tools\measure_personal_model.py --out result.json --compare earlier.json` |
+| Compare the tree, people and connections with the earlier choice of contexts, with stand-in agents (about ten seconds, nothing sent) | `.venv\Scripts\python -m evaluations.group_b` |
+| Check the local rules of the Context remake benchmark (about five seconds, nothing sent) | `.venv\Scripts\python -m evaluations.context_remake --offline` |
 | Measure the local search and whole requests with 100 to 10,000 made-up entries (about a minute, nothing sent). `--old` for the choice of notes before version 2.1 | `.venv\Scripts\python tools\measure_memory_load.py` |
 | Give the recorded answers of one benchmark run to five states of the app, or follow three statements from the chat to the next one (nothing sent) | `.venv\Scripts\python -m evaluations.personal_model.compare` or `.venv\Scripts\python -m evaluations.personal_model.lifecycle` |
 | Give the original recorded answers of benchmark report 8 to the present app (nothing sent) | `.venv\Scripts\python -m evaluations.personal_model.replay_report8` |

@@ -1,0 +1,13 @@
+{"H01a": {"title": "The roof, where the connection helps", "arm": "links", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "On Thursday I am working on the hives on the school roof again. What do I have to think of, and what helped me up there?"}]},
+ "H01b": {"title": "The orchard instead of the roof", "arm": "links", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "On Thursday I am working on the hives in the orchard again. What do I have to think of, and what did I want to change there?"}]},
+ "H01c": {"title": "The market with the accepted connection", "arm": "links", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "We are selling honey at the summer market again. What should be settled before that, going by last time?"}]},
+ "H01d": {"title": "The market after the connection was withdrawn", "arm": "links", "steps": [
+  {"do": "link", "link": "l_market", "status": "declined"},
+  {"do": "session"},
+  {"do": "say", "text": "We are selling honey at the summer market again. What should be settled before that, going by last time?"}]}}

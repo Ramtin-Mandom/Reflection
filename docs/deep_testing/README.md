@@ -1,5 +1,7 @@
 # Deep testing of the personal model
 
+For the Context remake, see the [offline Group B comparison](group_b.md) and the [proposed deep testing plan](context_remake_deep_testing_implementation_plan.md). The plan covers independent AI review of agent inputs, outputs and what the app saves.
+
 An opt-in benchmark. It runs ten fictional people through the real controller with the real agents, checks what was tagged, sent, answered and saved, and writes one numbered report. It is separate from the daily tests and never starts on its own. The design and its reasons are in the [plan](personal_model_deep_testing_implementation_plan.md).
 
 There are two versions. **[Version 2](personal_model_benchmark_v2.md) is the default** and has two live standard runs. It measures the sections the app really uses, judges saved facts one by one, names the cause of each loss and adds cases about feelings and earlier chats. `--benchmark v1` runs the first version, which is unchanged. Their points can't be compared. What changed in the app in between is in [Retrieval, continuity and events](personal_model_retrieval_v2.md).
@@ -84,7 +86,7 @@ Exit codes: 0 everything passed, 1 something was measured as wrong, 2 incomplete
 
 ## Read the report
 
-Reports are in `deep_test_report/personal_model_<n>.md`. The first page has the points, the critical rules, the categories and what to look at first. Every check below it shows what was expected and what was found.
+Reports are in `deep_test_report/personal_model/personal_model_<n>.md`. The first page has the points, the critical rules, the categories and what to look at first. Every check below it shows what was expected and what was found.
 
 - **Points** weigh eleven categories to 100. Only a fully satisfied check counts. Unmeasured checks turn the score into a range and are never counted as wrong.
 - **Critical rules** (something sent without permission, another person's data, a session-only chat stored, late support and so on) are separate from the points. One breach fails the run.

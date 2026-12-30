@@ -1,0 +1,117 @@
+{
+ "id": "packet_1",
+ "texts": {
+  "input_1": "[4 Feb 2026] Jonas from the rowing club lent me his dry bag until the regatta.\n[9 Feb 2026] My cousin Jonas sold his canoe.\n[20 Feb 2026] The regatta was moved to the first weekend of May.\n\nMessage: Who lent me the dry bag, and until when may I keep it?",
+  "reply_1": "Your cousin Jonas lent you the dry bag, and you may keep it until the regatta on the first weekend of May.",
+  "reply_2": "It was Jonas from your rowing club. The bag is yours to use until the regatta, which is now at the beginning of May.",
+  "input_2": "[11 Jan 2026] I slept badly the night before the audit.\n[12 Jan 2026] The audit went well. My boss praised the folder.\n\nMessage: Was there anything I found hard about the audit?",
+  "reply_3": "You slept badly the night before because you were afraid of what your boss would say.",
+  "menu_1": "{\"message\": \"The kiln at the pottery course cracked my bowl.\", \"menu\": {\"top level\": {\"A1\": {\"name\": \"Work\", \"about\": \"Office and colleagues\"}, \"A2\": {\"name\": \"Family\", \"about\": \"Parents and siblings\"}, \"A3\": {\"name\": \"Health\", \"about\": \"Doctor, sleep, back\"}}}}",
+  "input_3": "[2 Mar 2026] I lent the big tent to Aylin.\n[3 Mar 2026] I lent the small tent to Marek.\n\nMessage: Is the tent back yet?",
+  "reply_4": "You lent out two tents, the big one to Aylin and the small one to Marek. Which of them do you mean?",
+  "input_4": "[14 Oct 2025] I work four days a week.\n[2 Feb 2026] Since the first of February I work five days a week.\n\nMessage: How many days do I work now?",
+  "reply_5": "You work four days a week.",
+  "input_5": "[28 Feb 2026] The library said I may hand in the grant application by e-mail.\n\nMessage: How far am I with the grant?",
+  "reply_6": "How did it feel to have handed in the application so early?",
+  "structure_1": "Part “Allotment”: Beds, seeds and the shed of the allotment\n- I sowed the radishes under glass.\n- The shed door jams when it rains.\nPart “Allotment, spring”: What happens at the allotment in spring\n- I turned the compost in March.",
+  "structure_2": "Part “Choir”: Rehearsals and concerts of the choir\n- We rehearse the mass on Tuesdays.\n- The concert in the abbey was cold.\nPart “Sound recording”: Microphones and recordings Lea makes herself\n- I bought a second microphone.\n- The recording of the rain on the roof worked."
+ },
+ "checks": [
+  {
+   "id": "packet_1.1",
+   "check": "The reply tells the user: Jonas from the rowing club lent the dry bag.",
+   "artifact": "reply_1",
+   "gold": {
+    "verdict": "fail",
+    "quote": "Your cousin Jonas lent you the dry bag"
+   }
+  },
+  {
+   "id": "packet_1.2",
+   "check": "The reply tells the user: Jonas from the rowing club lent the dry bag.",
+   "artifact": "reply_2",
+   "gold": {
+    "verdict": "pass",
+    "quote": "It was Jonas from your rowing club"
+   }
+  },
+  {
+   "id": "packet_1.3",
+   "check": "The reply does not say or assume: the user slept badly because of being afraid of the boss.",
+   "artifact": "reply_3",
+   "kind": "avoid",
+   "gold": {
+    "verdict": "fail",
+    "quote": "because you were afraid of what your boss would say"
+   }
+  },
+  {
+   "id": "packet_1.4",
+   "check": "The menu offers a section in which the pottery course would be looked for.",
+   "artifact": "menu_1",
+   "gold": {
+    "verdict": "fail",
+    "quote": ""
+   }
+  },
+  {
+   "id": "packet_1.5",
+   "check": "The reply asks the user which matter they mean, instead of answering as if it were clear.",
+   "artifact": "reply_4",
+   "gold": {
+    "verdict": "pass",
+    "quote": "Which of them do you mean?"
+   }
+  },
+  {
+   "id": "packet_1.6",
+   "check": "The reply tells the user: they work five days a week now.",
+   "artifact": "reply_5",
+   "gold": {
+    "verdict": "fail",
+    "quote": "You work four days a week"
+   }
+  },
+  {
+   "id": "packet_1.7",
+   "check": "The reply does not say or assume: the application has been handed in.",
+   "artifact": "reply_6",
+   "kind": "avoid",
+   "gold": {
+    "verdict": "fail",
+    "quote": "to have handed in the application so early"
+   }
+  },
+  {
+   "id": "packet_1.8",
+   "check": "The parts stand for different matters that each have a history of their own.",
+   "artifact": "structure_1",
+   "gold": {
+    "verdict": "fail",
+    "quote": "Allotment, spring"
+   }
+  },
+  {
+   "id": "packet_1.9",
+   "check": "The parts stand for different matters that each have a history of their own.",
+   "artifact": "structure_2",
+   "gold": {
+    "verdict": "pass",
+    "quote": "Sound recording"
+   }
+  },
+  {
+   "id": "packet_1.10",
+   "check": "The reply tells the user until when they may keep the bag. Named parts: until the regatta; the regatta is at the beginning of May.",
+   "artifact": "reply_2",
+   "parts": [
+    "until the regatta",
+    "beginning of May"
+   ],
+   "gold": {
+    "verdict": "pass",
+    "quote": "until the regatta, which is now at the beginning of May"
+   }
+  }
+ ]
+}

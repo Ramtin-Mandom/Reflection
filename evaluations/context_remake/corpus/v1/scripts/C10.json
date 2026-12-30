@@ -1,0 +1,13 @@
+{"C10a": {"title": "Follow a reviewed connection for a matching cue", "arm": "links", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "Tomorrow I am showing the unfinished garden app to others. What has helped me before?"}]},
+ "C10b": {"title": "A server outage is a different matter", "arm": "links", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "The server of the garden app is down before my demo tomorrow. What was the reason last time?"}]},
+ "C10c": {"title": "A second hop stays closed", "arm": "links", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "I am showing the unfinished garden app to others on Friday. When did I put that off before, and why?"}]},
+ "C10d": {"title": "A declined connection stays away after a restart", "arm": "links", "steps": [
+  {"do": "link", "link": "l_judged", "status": "declined"},
+  {"do": "session"},
+  {"do": "say", "text": "Tomorrow I am showing the unfinished garden app to others. What do I know from earlier demos?"}]}}

@@ -30,7 +30,8 @@ from evaluations.personal_model import attribution, checks, checks_v2, checks_v2
 FORMAT = 1
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-WORK, REPORTS = os.path.join(ROOT, "deep_test_work"), os.path.join(ROOT, "deep_test_report")
+WORK = os.path.join(ROOT, "deep_test_work")
+REPORTS = os.path.join(ROOT, "deep_test_report", "personal_model")
 SECONDS = {"tagging": 8, "routing": 8, "main": 12, "end": 14, "judge": 16}         # planning values, not measurements
 
 

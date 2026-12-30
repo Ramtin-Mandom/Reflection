@@ -1,0 +1,28 @@
+{"C09a": {"title": "Suggest a connection the user states", "arm": "links", "steps": [
+  {"do": "session", "use": ["studio", "stage"]},
+  {"do": "say", "text": "I hid my unfinished layouts from the client today because I was afraid of being judged."},
+  {"do": "end", "sections": ["studio", "stage"]},
+  {"do": "wait", "days": 1},
+  {"do": "session"},
+  {"do": "say", "text": "Why did I hide my unfinished layouts from the client?"}]},
+ "C09b": {"title": "One coincidence is not a connection", "arm": "links", "steps": [
+  {"do": "session", "use": ["partner", "climbing"]},
+  {"do": "say", "text": "Ruben picked me up from the climbing hall today, and we had noodles on the way home."},
+  {"do": "end", "sections": ["partner", "climbing"]}]},
+ "C09c": {"title": "Two independent occasions are worth a review", "arm": "links", "steps": [
+  {"do": "session", "use": ["type", "stage"]},
+  {"do": "say", "text": "I hid the printed sheets of my typeface today when Ruben came into the room."},
+  {"do": "end", "sections": ["type", "stage"]},
+  {"do": "wait", "days": 3},
+  {"do": "session", "use": ["type", "stage"]},
+  {"do": "say", "text": "Today I hid the sheets of my typeface again, this time from Sanna."},
+  {"do": "end", "sections": ["type", "stage"]}]},
+ "C09d": {"title": "Withdraw the only occasion a connection rests on", "arm": "links",
+  "links": [{"key": "l_layouts", "a": "studio", "b": "stage", "scope": "showing unfinished layouts to the team", "support": ["st_hide"], "direct": true, "status": "active"}],
+  "steps": [
+  {"do": "session", "use": ["studio", "stage"]},
+  {"do": "say", "text": "I take back that I kept my unfinished layouts from the team because showing unfinished layouts makes me feel judged."},
+  {"do": "end", "sections": ["studio", "stage"]},
+  {"do": "wait", "days": 1},
+  {"do": "session"},
+  {"do": "say", "text": "My boss wants to see the unfinished layouts with the team earlier in the week. What did he ask for?"}]}}

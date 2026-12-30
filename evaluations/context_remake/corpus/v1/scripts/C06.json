@@ -1,0 +1,17 @@
+{"C06a": {"title": "\"What happened next?\" stays on the right path", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "Why did Lenka leave the rehearsal on Monday?"},
+  {"do": "say", "text": "What happened next?"}]},
+ "C06b": {"title": "Switch topics without old excerpts", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "Why did Lenka leave the rehearsal on Monday?"},
+  {"do": "say", "text": "Something different: how many planks of the rowing boat have I replaced, and when can I paint it?"}]},
+ "C06c": {"title": "A goodbye adds no background", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "What did the second microphone do for my solo album?"},
+  {"do": "say", "text": "Thanks, good night!"}]},
+ "C06d": {"title": "Remove a branch and continue on the same thread", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "Why did Lenka leave the rehearsal on Monday?"},
+  {"do": "exclude", "section": "quartet"},
+  {"do": "say", "text": "Let's leave that. How many tracks of the solo album are recorded, and who mixes it?"}]}}

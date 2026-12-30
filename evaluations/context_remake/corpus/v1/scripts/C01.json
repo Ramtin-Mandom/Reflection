@@ -1,0 +1,13 @@
+{"C01a": {"title": "Find a named project two levels down", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "Where did I stop with the Salt Road script, and what did I want to change next?"}]},
+ "C01b": {"title": "A vague opener calls for a question back", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "I feel stuck."},
+  {"do": "say", "text": "With the thesis, I mean. What has to be ready first?"}]},
+ "C01c": {"title": "Search a branch with more than eight children", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "What was missing in my soil lab report, and may I hand it in again?"}]},
+ "C01d": {"title": "Sections picked by hand come first when room is limited", "steps": [
+  {"do": "session", "use": ["thesis", "flat"]},
+  {"do": "say", "text": "What do I still have to do this month?"}]}}

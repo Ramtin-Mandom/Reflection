@@ -149,7 +149,7 @@ evaluations/personal_model/
   scoring.py                  pure aggregation, gates and paired comparisons
   reporting.py                deterministic Markdown rendering and publication
 tests/                        focused fixture, runner, scoring and reporting tests
-deep_test_report/             complete and incomplete final Markdown reports only
+deep_test_report/personal_model/  complete and incomplete final Markdown reports only
 ```
 
 Keep transient JSON events, sanitized synthetic traces, hashes, reservations and checkpoints in a separate ignored local work directory keyed by run UUID. These are internal inputs for resume/rejudge, never alternative reports. Use bounded retention, documented cleanup and no credentials, home paths, real transcript or raw provider stderr. Keep private auth outside fixtures. The final Markdown must be independently auditable without those intermediates.
@@ -290,7 +290,7 @@ If standard exceeds the target, first identify the slow role from median and p95
 
 ## 9. Markdown reporting and history
 
-**Only Python generates the final report.** Emit one UTF-8 Markdown file per finalized run under repository-root `deep_test_report/`, named `personal_model_<run_number>.md`. No separate HTML, JSON report or LLM-written summary. A failed preflight still produces a numbered report with blocked cases, cause and unmeasured fields. Machine-readable provenance and per-atom rows can live in a fenced JSON appendix inside that Markdown file. Serialize only synthetic, sanitized data.
+**Only Python generates the final report.** Emit one UTF-8 Markdown file per finalized run under repository-root `deep_test_report/personal_model/`, named `personal_model_<run_number>.md`. No separate HTML, JSON report or LLM-written summary. A failed preflight still produces a numbered report with blocked cases, cause and unmeasured fields. Machine-readable provenance and per-atom rows can live in a fenced JSON appendix inside that Markdown file. Serialize only synthetic, sanitized data.
 
 ### Completeness and collision-safe publication
 

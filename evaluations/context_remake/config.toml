@@ -1,0 +1,91 @@
+# Limits of the Context remake benchmark. [profile.<name>] wins over [base]; the command line wins over both.
+# Who may be called is never set here: that is the local file `deep_test_work/live.toml` (see docs/deep_testing/context_remake.md).
+
+[base]
+total_calls = 2             # calls in flight, over all accounts; cases run one after another
+unknown_total_calls = 2     # the same while accounts are shared or their capacity isn't confirmed
+account_calls = 2
+controller_calls = 2
+judge_calls = 2
+wall_minutes = 120          # then no new case starts
+warn_minutes = 90
+drain_seconds = 30
+case_minutes = 15
+max_attempts = 700          # provider attempts of the whole run, repairs and retries included
+evaluator_calls = 60        # the evaluator alone; then the run pauses and can be continued
+evaluator_tokens = 400000   # everything it reports, the client's part included; an unreported call counts with its estimate
+
+[profile.smoke]
+wall_minutes = 45
+warn_minutes = 30
+max_attempts = 140
+evaluator_calls = 40
+evaluator_tokens = 250000
+
+[profile.standard]
+wall_minutes = 240
+warn_minutes = 180
+max_attempts = 900
+evaluator_calls = 160
+evaluator_tokens = 1000000
+
+[profile.compare]
+wall_minutes = 420
+warn_minutes = 300
+max_attempts = 1700
+evaluator_calls = 260
+evaluator_tokens = 1600000
+
+[profile.holdout]
+wall_minutes = 300
+warn_minutes = 240
+max_attempts = 1000
+evaluator_calls = 200
+evaluator_tokens = 1200000
+
+[profile.reliability]
+wall_minutes = 180
+warn_minutes = 120
+max_attempts = 1000
+evaluator_calls = 200
+evaluator_tokens = 1200000
+
+# Asks only the sub-agent, and only for sections. The limits of the evaluator above mean nothing here.
+[profile.retrieval]
+wall_minutes = 60
+warn_minutes = 45
+max_attempts = 160
+
+# With --full-review, instead of the limits above.
+[full.smoke]
+evaluator_calls = 90
+evaluator_tokens = 600000
+
+[full.standard]
+evaluator_calls = 450
+evaluator_tokens = 2600000
+
+[full.compare]
+evaluator_calls = 800
+evaluator_tokens = 4500000
+
+[full.holdout]
+evaluator_calls = 450
+evaluator_tokens = 2600000
+
+[full.reliability]
+evaluator_calls = 450
+evaluator_tokens = 2600000
+
+# Inputs that are reviewed blind in every run although they decide no points: right and wrong choices, answerable requests and
+# requests that lacked something, a correction, two people of one name and a split. "case:input", the first configuration of the case.
+[diagnostics]
+inputs = ["C02a:s2.t1.request", "C04a:s1.end.comparison", "C08a:s1.end.organization", "C10a:s1.t1.menu.1", "C04d:s2.t1.request", "C05d:s1.t1.request",
+          "C06a:s1.t1.menu.1", "C06a:s1.t1.request", "C07c:s1.t1.menu.1", "C09c:s1.end.comparison"]
+
+[evaluator]
+requested_model = "Sol 6.2" # the evaluator of the Personal Model benchmark; never replaced by another one
+reasoning = "medium"
+invocation_id = ""          # set locally, once verified
+client = "lean"             # or "standard": everything Codex sends to a coding agent, about 9,000 tokens more per call
+verified_by = ""

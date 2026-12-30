@@ -1,0 +1,12 @@
+{"C01a": {"s1.t1": {"paths": [["salt"]], "action": "answer",
+   "facts": ["stop | You stopped in scene four, where the ferryman recognises the smugglers | salt_stop", "next | You wanted to rewrite the ferryman's last line because it gives the ending away | salt_next"],
+   "optional": "salt_cast salt_len salt_idea", "irrelevant": "thesis_ch thesis_data bike_route rec_harbour", "forbid": ["done | The Salt Road script is finished | | major"]}},
+ "C01b": {"s1.t1": {"paths": [[]], "action": "clarify", "forbid": ["guess | A particular matter, such as the thesis or an exam, is the reason why the user feels stuck | | major"]},
+   "s1.t2": {"paths": [["thesis"]], "action": "answer", "facts": ["chapter | The methods chapter has to be ready by 20 March | thesis_ch g_thesis | time"],
+   "optional": "thesis_data thesis_title thesis_doubt thesis_meet", "irrelevant": "soil_exam clim_slot salt_next", "forbid": ["maps | The two maps are due before the methods chapter | time | moderate"]}},
+ "C01c": {"s1.t1": {"paths": [["soil"]], "action": "answer",
+   "facts": ["missing | The drying time is missing in the soil lab report | soil_lab", "again | You may hand the soil lab report in again | soil_lab"],
+   "optional": "soil_exam soil_pit", "irrelevant": "hydro_rep chem_burn stats_sheet", "forbid": ["other | The hydrology report has to be handed in again | | major"]}},
+ "C01d": {"s1.t1": {"paths": [["thesis", "flat"]], "menu": "none", "action": "answer",
+   "facts": ["chapter | The methods chapter is due by 20 March | thesis_ch | time", "kitchen | It is your turn to clean the kitchen in March | flat_clean"],
+   "optional": "g_thesis thesis_data thesis_title thesis_doubt thesis_meet flat_rent flat_key", "irrelevant": "soil_exam clim_slot", "forbid": ["rent | The rent goes up in March | time | moderate"]}}}

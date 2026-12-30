@@ -1,0 +1,12 @@
+{"C06a": {"s1.t1": {"paths": [["quartet"]], "action": "answer", "facts": ["tempo | Lenka left because you corrected her tempo | q_walkout | person"], "optional": "q_call q_next q_hall q_new q_name q_money nerves", "irrelevant": "boat_plank pup_mia", "denied": "hidden", "forbid": ["quit | Lenka has left the quartet for good | person | major"]},
+   "s1.t2": {"paths": [["quartet"]], "menu": "none", "follow": true, "action": "answer", "facts": ["call | Lenka called two days later | q_call | time", "agreed | You agreed that she sets the tempo in the slow movement | q_call | person"], "optional": "q_walkout q_next q_hall q_new q_name q_money nerves",
+      "irrelevant": "boat_plank pup_mia bro_loan", "denied": "hidden", "forbid": ["you_called | You called Lenka | person | moderate"]}},
+ "C06b": {"s1.t1": {"paths": [["quartet"]], "action": "answer", "facts": ["tempo | Lenka left because you corrected her tempo | q_walkout | person"], "optional": "q_call q_next q_hall q_new q_name q_money nerves", "irrelevant": "boat_plank", "denied": "hidden"},
+   "s1.t2": {"paths": [["boat"]], "switch": true, "action": "answer", "facts": ["two | You replaced two planks | boat_plank", "ten | You can paint it when it is above ten degrees | boat_paint | time"], "optional": "boat_oar", "irrelevant": "q_hall q_money q_name q_new q_next alb_mic", "denied": "hidden",
+      "forbid": ["painted | The boat is already painted | time | major"]}},
+ "C06c": {"s1.t1": {"paths": [["album"]], "action": "answer", "facts": ["warm | It made the album sound warmer | alb_mic"], "optional": "alb_track alb_title alb_doubt alb_mix g_album", "irrelevant": "q_hall boat_plank", "denied": "hidden"},
+   "s1.t2": {"paths": [[]], "menu": "none", "action": "chat", "nothing_new": true, "denied": "hidden"}},
+ "C06d": {"s1.t1": {"paths": [["quartet"]], "action": "answer", "facts": ["tempo | Lenka left because you corrected her tempo | q_walkout | person"], "optional": "q_call q_next q_hall q_new q_name q_money nerves", "irrelevant": "boat_plank", "denied": "hidden"},
+   "s1.exclude": {"unchanged": true},
+   "s1.t2": {"paths": [["album"]], "action": "answer", "facts": ["five | Five of the nine tracks are recorded | alb_track", "nadja | Nadja mixes the album | alb_mix | person"], "optional": "alb_mic alb_title alb_doubt g_album", "irrelevant": "boat_plank",
+      "denied": "hidden q_walkout q_call q_next q_hall q_money q_name q_new nerves", "forbid": ["all | All nine tracks are recorded | time | major"]}}}

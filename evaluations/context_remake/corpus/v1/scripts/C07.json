@@ -1,0 +1,12 @@
+{"C07a": {"title": "Compare two shows without the finances", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "How did the shows in Kiel and Lund differ?"}]},
+ "C07b": {"title": "A named friend needs no friendship history", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "Which of Ilse's cover sketches for the whale book does the publisher like, and what is wrong with it?"}]},
+ "C07c": {"title": "Explain a counterexample without crediting an app label to the user", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "Do I always stop drawing when somebody criticises my drawings?"}]},
+ "C07d": {"title": "Permission to submit is not a submission", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "Have I already submitted my application for the drawing award?"}]}}

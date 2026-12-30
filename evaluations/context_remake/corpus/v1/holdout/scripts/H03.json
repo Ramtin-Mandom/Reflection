@@ -1,0 +1,16 @@
+{"H03a": {"title": "The big kiln, where the connection helps", "arm": "links", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "The big kiln is still warm and I am about to open it. What happened last time, and what has kept me from doing that?"}]},
+ "H03b": {"title": "The small test kiln, the recorded exception", "arm": "links", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "The small test kiln is still warm and I am about to open it. What happened to the tiles last time?"}]},
+ "H03c": {"title": "The hall, connected by the user's own statement", "arm": "links",
+  "links": [{"key": "l_hall", "a": "course", "b": "ears", "scope": "teaching the evening class in the big hall", "support": ["co_hall"], "direct": true, "status": "active"}],
+  "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "Next week I am teaching the evening class in the big hall again. How do I set it up so that I notice everybody's questions?"}]},
+ "H03d": {"title": "The hall, with a connection that is only a coincidence", "arm": "links",
+  "links": [{"key": "l_hall", "a": "course", "b": "ears", "scope": "teaching the evening class in the big hall", "support": ["co_clay"], "direct": false, "status": "proposed"}],
+  "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "Next week I am teaching the evening class in the big hall again. How do I set it up so that I notice everybody's questions?"}]}}

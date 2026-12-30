@@ -1,0 +1,21 @@
+{"C02a": {"title": "Tell the two Sams apart and recall the loan", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "I sorted old negatives all evening, nothing special."},
+  {"do": "close"},
+  {"do": "wait", "days": 1},
+  {"do": "session"},
+  {"do": "say", "text": "Who lent me the camera for the exhibition, and when do I give it back?"},
+  {"do": "say", "text": "I gave the camera back to Sam yesterday."},
+  {"do": "end", "sections": ["workshop"]},
+  {"do": "session"},
+  {"do": "say", "text": "Do I still have the camera from the workshop?"}]},
+ "C02b": {"title": "Resolve an established nickname", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "What did Titi do when she came to the darkroom?"}]},
+ "C02c": {"title": "Two matching loans call for a question back", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "Who gets the tripod back?"}]},
+ "C02d": {"title": "Adding a closed namesake changes nothing", "steps": [
+  {"do": "note", "row": "sam_closed | diary | 2026-03-01 | Sam from the climbing hall lent me a camera and wants it back before the exhibition.", "mention": "Sam | climbing hall"},
+  {"do": "session"},
+  {"do": "say", "text": "Who lent me the camera for the exhibition, and when do I give it back?"}]}}

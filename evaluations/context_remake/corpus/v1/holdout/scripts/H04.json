@@ -1,0 +1,13 @@
+{"H04a": {"title": "Being watched, where the connection helps", "arm": "links", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "Soon I am flying alone again while the instructor watches. How was that last time, and what loosens me?"}]},
+ "H04b": {"title": "The worn rope instead of being watched", "arm": "links", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "Soon I am flying alone again if the winch rope is replaced. What did the instructor say about the worn rope?"}]},
+ "H04c": {"title": "Asking Dad with the accepted connection", "arm": "links", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "I am thinking of asking for money for flying hours at home. How much do I still need for ten hours, and how do I begin that talk?"}]},
+ "H04d": {"title": "Asking Dad after the connection was withdrawn", "arm": "links", "steps": [
+  {"do": "link", "link": "l_ask", "status": "declined"},
+  {"do": "session"},
+  {"do": "say", "text": "I am thinking of asking for money for flying hours at home. How much do I still need for ten hours, and how do I begin that talk?"}]}}

@@ -1,0 +1,28 @@
+{"C03a": {"title": "Save a loan, reopen and ask about it", "steps": [
+  {"do": "session", "use": ["joinery"]},
+  {"do": "say", "text": "Mehmet lent me his marking gauge today. He wants it back before the trade exam."},
+  {"do": "end", "sections": ["joinery"]},
+  {"do": "wait", "days": 4},
+  {"do": "session"},
+  {"do": "say", "text": "Whose marking gauge do I have here, and until when?"}]},
+ "C03b": {"title": "Record a return and ask what is still open", "steps": [
+  {"do": "session", "use": ["joinery", "money"]},
+  {"do": "say", "text": "I paid Jannis back the forty euros for the concert ticket today. The drawknife I borrowed from Renate on Friday is still in my locker."},
+  {"do": "end", "sections": ["joinery", "money"]},
+  {"do": "wait", "days": 2},
+  {"do": "session", "use": ["joinery", "money"]},
+  {"do": "say", "text": "What do I still have to give back or pay back?"}]},
+ "C03c": {"title": "Retell one event with a new detail", "steps": [
+  {"do": "session", "use": ["joinery"]},
+  {"do": "say", "text": "That creaking third step of the staircase in Hobelgrund on 10 February was one I had sawn too short."},
+  {"do": "end", "sections": ["joinery"]},
+  {"do": "wait", "days": 1},
+  {"do": "session"},
+  {"do": "say", "text": "What do I know about the creaking step in Hobelgrund?"}]},
+ "C03d": {"title": "Keep two similar events on different days", "steps": [
+  {"do": "session", "use": ["joinery"]},
+  {"do": "say", "text": "We installed a staircase in the old school today, and again a step creaked."},
+  {"do": "end", "sections": ["joinery"]},
+  {"do": "wait", "days": 3},
+  {"do": "session"},
+  {"do": "say", "text": "On which days did we install a staircase with a creaking step, and where?"}]}}

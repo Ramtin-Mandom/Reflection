@@ -1,0 +1,24 @@
+{"C05a": {"title": "Keep her feeling apart from her sister's", "mental": true, "steps": [
+  {"do": "session", "use": ["sis", "mother"]},
+  {"do": "say", "text": "Pilar was furious about the price of the van today. Today I also felt relieved that the moving date is fixed."},
+  {"do": "end", "sections": ["sis", "mother"]},
+  {"do": "wait", "days": 1},
+  {"do": "session"},
+  {"do": "say", "text": "How did Pilar react to the price of the van, and how did I feel about the moving date?"}]},
+ "C05b": {"title": "Store an undated feeling and confirm its day", "mental": true, "steps": [
+  {"do": "session", "use": ["carework"]},
+  {"do": "say", "text": "I once felt completely empty after a night shift, I can't remember when that was."},
+  {"do": "end", "sections": ["carework"]},
+  {"do": "date_feeling", "feeling": "Empty", "day": "2026-03-08"},
+  {"do": "session", "share": true},
+  {"do": "say", "text": "On which day did I feel empty after a night shift?"}]},
+ "C05c": {"title": "A present feeling stays current", "mental": true, "steps": [
+  {"do": "session", "use": ["carework"]},
+  {"do": "say", "text": "I am worried about the first training day for the new colleagues."},
+  {"do": "end", "sections": ["carework"]},
+  {"do": "wait", "days": 1},
+  {"do": "session"},
+  {"do": "say", "text": "What did I tell you about the training day for the new colleagues, and when is it?"}]},
+ "C05d": {"title": "Decline sharing the timeline while talking about family", "mental": true, "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "What has already worked out for my mother's move?"}]}}

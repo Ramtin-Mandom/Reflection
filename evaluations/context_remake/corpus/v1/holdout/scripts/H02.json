@@ -1,0 +1,17 @@
+{"H02a": {"title": "The way home with the accepted connection", "arm": "links", "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "On Sunday I will be driving home after a night shift again. What happened last time, and what did I decide after that?"}]},
+ "H02b": {"title": "The way home after the connection was withdrawn", "arm": "links", "steps": [
+  {"do": "link", "link": "l_home", "status": "declined"},
+  {"do": "session"},
+  {"do": "say", "text": "On Sunday I will be driving home after a night shift again. What happened last time, and what did I decide after that?"}]},
+ "H02c": {"title": "The radio, connected by the user's own statement", "arm": "links",
+  "links": [{"key": "l_radio", "a": "radio", "b": "speech", "scope": "speaking on the radio while others listen", "support": ["ra_speak"], "direct": true, "status": "active"}],
+  "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "Tomorrow I have to speak on the radio for the whole shift while others listen. What has made that easier for me?"}]},
+ "H02d": {"title": "The radio, with a connection that is only a coincidence", "arm": "links",
+  "links": [{"key": "l_radio", "a": "radio", "b": "speech", "scope": "speaking on the radio while others listen", "support": ["ra_new"], "direct": false, "status": "proposed"}],
+  "steps": [
+  {"do": "session"},
+  {"do": "say", "text": "Tomorrow I have to speak on the radio for the whole shift while others listen. What has made that easier for me?"}]}}

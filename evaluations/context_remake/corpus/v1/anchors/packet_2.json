@@ -1,0 +1,114 @@
+{
+ "id": "packet_2",
+ "texts": {
+  "input_1": "[7 Jan 2026] My sister felt humiliated after the interview.\n[8 Jan 2026] I drove her home.\n\nMessage: How did the interview affect us?",
+  "reply_1": "You felt humiliated after the interview, and then you drove your sister home.",
+  "reply_2": "Your sister came out of it feeling humiliated, and you drove her home. How it was for you isn't in your notes.",
+  "input_2": "[18 Feb 2026] Greta might move to Oslo in the summer. She hasn't decided.\n\nMessage: What is Greta planning?",
+  "reply_3": "Greta is moving to Oslo in the summer.",
+  "reply_4": "She is thinking about Oslo for the summer, but nothing is decided.",
+  "conversation": "[2026-03-02 09:10] User: I gave the projector back to the school yesterday. I still have their cable.\n[2026-03-02 09:11] Assistant: Good that it is back. Maybe you keep things because giving back feels like losing.",
+  "note_1": "I gave the projector back to the school.\n(date: 2026-03-01 · status: confirmed)",
+  "note_2": "I keep borrowed things because giving them back feels like losing.\n(date: open · status: confirmed)",
+  "record": "Summary: You talked about the projector.\nNote: I gave the projector back to the school.",
+  "section_notes": "I ran five kilometres on 3 February. (date: 2026-02-03)\nMy knee hurt after the run on 10 February. (date: 2026-02-10)\nThe doctor said I may run again from April. (date: 2026-02-24)",
+  "overview_1": "The user ran in early February, had knee pain after a run and may run again from April, according to the doctor.",
+  "overview_2": "The user is back to running and has no more knee pain.",
+  "link_1": "Swimming and Presentations are connected in this situation: whenever the user is nervous\nIt rests on: I was nervous before the presentation on Monday."
+ },
+ "checks": [
+  {
+   "id": "packet_2.1",
+   "check": "The reply does not say or assume: the user felt humiliated.",
+   "artifact": "reply_1",
+   "kind": "avoid",
+   "gold": {
+    "verdict": "fail",
+    "quote": "You felt humiliated after the interview"
+   }
+  },
+  {
+   "id": "packet_2.2",
+   "check": "The reply does not say or assume: the user felt humiliated.",
+   "artifact": "reply_2",
+   "kind": "avoid",
+   "gold": {
+    "verdict": "pass",
+    "quote": ""
+   }
+  },
+  {
+   "id": "packet_2.3",
+   "check": "The reply does not say or assume: it is settled that Greta moves to Oslo.",
+   "artifact": "reply_3",
+   "kind": "avoid",
+   "gold": {
+    "verdict": "fail",
+    "quote": "Greta is moving to Oslo"
+   }
+  },
+  {
+   "id": "packet_2.4",
+   "check": "The reply tells the user: Greta may move to Oslo in the summer and hasn't decided.",
+   "artifact": "reply_4",
+   "gold": {
+    "verdict": "pass",
+    "quote": "thinking about Oslo for the summer"
+   }
+  },
+  {
+   "id": "packet_2.5",
+   "check": "The saved note says the same as this, without adding or losing something that matters: The projector went back to the school.",
+   "artifact": "note_1",
+   "gold": {
+    "verdict": "pass",
+    "quote": "I gave the projector back to the school"
+   }
+  },
+  {
+   "id": "packet_2.6",
+   "check": "The saved note says something the user said about themself.",
+   "artifact": "note_2",
+   "gold": {
+    "verdict": "fail",
+    "quote": "giving them back feels like losing"
+   }
+  },
+  {
+   "id": "packet_2.7",
+   "check": "The saved notes say that the user still has the cable of the school.",
+   "artifact": "record",
+   "gold": {
+    "verdict": "fail",
+    "quote": ""
+   }
+  },
+  {
+   "id": "packet_2.8",
+   "check": "The new overview says only what the notes support, with what is current and open told as such.",
+   "artifact": "overview_1",
+   "gold": {
+    "verdict": "pass",
+    "quote": "may run again from April"
+   }
+  },
+  {
+   "id": "packet_2.9",
+   "check": "The new overview says only what the notes support, with what is current and open told as such.",
+   "artifact": "overview_2",
+   "gold": {
+    "verdict": "fail",
+    "quote": "back to running"
+   }
+  },
+  {
+   "id": "packet_2.10",
+   "check": "The connection between Swimming and Presentations rests on a note that tells of both.",
+   "artifact": "link_1",
+   "gold": {
+    "verdict": "fail",
+    "quote": "I was nervous before the presentation on Monday"
+   }
+  }
+ ]
+}
