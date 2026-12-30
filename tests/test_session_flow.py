@@ -56,7 +56,7 @@ def test_nothing_is_sent_before_the_review_and_the_result_is_saved_at_once(env):
     ctl.approve_processing(sid, {"summary", "observations"}, compare=False)
     settle(ctl)
     assert events[-1].kind == "review_ready" and events[-1].data["committed"] is True
-    assert [c["prompt"] for c in helper.calls] == [j.text for j in p.jobs]       # exactly what was reviewed
+    assert sorted(c["prompt"] for c in helper.calls) == sorted(j.text for j in p.jobs)      # exactly what was reviewed, side by side
     assert all(c["create"] and not c["web_search"] for c in helper.calls) and len({c["cid"] for c in helper.calls}) == 2
     assert texts(ctl, study) == ["Starting small works for me."] and ctl.context(study)["version"] == 1
     assert [e["note"] for e in ctl.progress(gid)] == ["Did the first question."] and ctl.goal_progress(gid)["all_met"]

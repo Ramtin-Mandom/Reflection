@@ -20,6 +20,7 @@ def main():
 
     root = tk.Tk(className="Reflection")
     controller = Controller(data_dir())
+    controller.set_up_tree()
     AppWindow(root, controller)
     root.mainloop()
 

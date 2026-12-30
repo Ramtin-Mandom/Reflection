@@ -46,6 +46,7 @@ class Record:
     capitals: frozenset           # every capitalised word, lower case: a known name may also start a sentence
     points: frozenset             # turning points (recall.py)
     notes: tuple = ()             # a theme: the notes grouped under it
+    place: int = 0                # its place in the order of recording, which settles a tie; an ID is random
 
 
 CUT = 6                           # letters `recall._stem` leaves
@@ -129,12 +130,12 @@ WEAK = frozenset(map(recall._stem, (
 _DEFINITE = re.compile(r"\b(?:the|that|those|these|which) ((?:[^\W\d_]+[ -]){0,2}[^\W\d_]+)", re.I)
 
 
-def _record(rid, ref, kind, contexts, text, date="", status="confirmed", origin="user_entry", notes=()):
+def _record(rid, ref, kind, contexts, text, date="", status="confirmed", origin="user_entry", notes=(), place=0):
     words, said = recall._terms(text), recall._names(text)
     return Record(rid, ref, kind, frozenset(contexts), date, status, origin, frozenset(words),
                   tuple(sorted(w for forms in whole_words(text).values() for w in forms if len(w) >= CUT)), _pairs(text),
                   frozenset(n.lower() for n, inside in said.items() if inside) - _NOT_NAMES, frozenset(map(str.lower, said)),
-                  frozenset(recall._points(words)), tuple(notes))
+                  frozenset(recall._points(words)), tuple(notes), place)
 
 
 class MemoryIndex:
@@ -180,13 +181,13 @@ class MemoryIndex:
         cur = self.conn.cursor()
         cur.row_factory = None                    # plain tuples: most messages change no note, and comparing these is quick
         rows = cur.execute(
-            "SELECT o.id, o.version, o.status, o.event_date, o.origin, c.context_id FROM personal_observations o "
-            "JOIN observation_contexts c ON c.observation_id = o.id WHERE o.status IN ('confirmed', 'tentative')").fetchall()
+            "SELECT o.id, o.version, o.status, o.event_date, o.origin, o.rowid, c.context_id FROM personal_observations o "
+            "JOIN observation_contexts c ON c.observation_id = o.id WHERE o.status IN ('confirmed', 'tentative') ORDER BY o.rowid").fetchall()
         if rows != self._rows:
             found = {}
             for r in rows:
-                found.setdefault(("note", r[0]), (r[1], r[2], r[3] or "", r[4], []))[4].append(r[5])
-            self._rows, self._stamps = rows, {k: (*v[:4], tuple(sorted(v[4]))) for k, v in found.items()}
+                found.setdefault(("note", r[0]), (r[1], r[2], r[3] or "", r[4], r[5], []))[5].append(r[6])
+            self._rows, self._stamps = rows, {k: (*v[:5], tuple(sorted(v[5]))) for k, v in found.items()}
         return self._stamps
 
     def _note_texts(self, ids):
@@ -198,8 +199,8 @@ class MemoryIndex:
         return out
 
     def _load_note(self, oid, stamp, texts):
-        version, status, day, origin, contexts = stamp
-        return [(_record(oid, f"entry:{oid}@{version}", "observation", contexts, texts[oid], day, status, origin), texts[oid])]
+        version, status, day, origin, place, contexts = stamp
+        return [(_record(oid, f"entry:{oid}@{version}", "observation", contexts, texts[oid], day, status, origin, place=place), texts[oid])]
 
     def _sections(self):
         return {("section", r[0]): tuple(r[1:]) for r in self.conn.execute(
@@ -208,7 +209,7 @@ class MemoryIndex:
 
     def _load_section(self, cid, stamp, texts):
         context = dict(self.conn.execute("SELECT * FROM contexts WHERE id = ?", (cid,)).fetchone())
-        out = [(_record(e.id, e.ref, "paragraph", (cid,), e.text, e.date), e.text) for e in personal_repo.body_entries(context)]
+        out = [(_record(e.id, e.ref, "paragraph", (cid,), e.text, e.date, place=n), e.text) for n, e in enumerate(personal_repo.body_entries(context))]
         view = personal_repo.overview(self.conn, context)
         if view and not view["stale"]:
             rid = f"overview-{cid}"
@@ -240,7 +241,7 @@ class MemoryIndex:
             found.setdefault(r[0], (r[1], r[2], r[3], []))[3].append(r[4])
         notes = {}
         for r in self.conn.execute("SELECT item_id, id FROM personal_observations WHERE item_id IS NOT NULL AND status IN "
-                                   "('confirmed', 'tentative') ORDER BY id"):
+                                   "('confirmed', 'tentative') ORDER BY rowid"):
             notes.setdefault(r[0], []).append(r[1])
         return {("theme", k): (*v[:3], tuple(sorted(v[3])), tuple(notes[k])) for k, v in found.items() if k in notes}
 
@@ -248,12 +249,18 @@ class MemoryIndex:
         return [(_record(f"theme:{iid}", "", "theme", stamp[3], stamp[1], status=stamp[2], origin="model_inference",
                          notes=stamp[4]), stamp[1])]
 
+    def filled(self, context_ids, blocked=NOTHING, skip=NOTHING):
+        """Those of the sections in which a usable record is filed. The other arguments are those of `search`."""
+        self.refresh()
+        return {c for r in self.records.values() if r.kind != "theme" and r.contexts.isdisjoint(blocked) and r.id not in skip for c in r.contexts} & set(context_ids)
+
     # ------------------------------------------------------------------ searching
-    def search(self, message, context_ids):
-        """What the message shares with the allowed sections (`Found`). Nothing outside them is looked at."""
+    def search(self, message, context_ids, blocked=NOTHING, skip=NOTHING):
+        """What the message shares with the allowed sections (`Found`). Nothing outside them is looked at. `blocked`: sections whose
+        records stay out even if an allowed one has them too. `skip`: record IDs to leave out (`app/eligible.py`)."""
         self.refresh()
         allowed = set(context_ids)
-        rows = [r for r in self.records.values() if r.contexts & allowed]
+        rows = [r for r in self.records.values() if r.contexts & allowed and r.contexts.isdisjoint(blocked) and r.id not in skip]
         words, pairs, whole = recall._terms(message), _pairs(message), whole_words(message)
         points = recall._points(words)
         said = {w.lower() for w in re.findall(r"[^\W\d_]{2,}", message) if w[0].isupper() or w.lower() not in recall._COMMON}

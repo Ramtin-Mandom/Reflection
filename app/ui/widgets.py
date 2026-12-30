@@ -28,7 +28,8 @@ class ScrollPage:
         self.bar = ttk.Scrollbar(self.outer, orient="vertical", command=self.canvas.yview)
         self.canvas.configure(yscrollcommand=self._on_scroll)
         self.body = theme.frame(self.canvas, role)
-        self._win = self.canvas.create_window(0, 0, window=self.body, anchor="nw")
+        # A definite width from the start: with its natural width, labels that wrap to it would change it again and again.
+        self._win = self.canvas.create_window(0, 0, window=self.body, anchor="nw", width=max_width or theme.s(480))
         self.canvas.pack(side="left", fill="both", expand=True)
         self.body.bind("<Configure>", self._on_body)
         self.canvas.bind("<Configure>", self._on_canvas)

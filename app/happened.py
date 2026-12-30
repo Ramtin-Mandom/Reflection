@@ -9,6 +9,8 @@ and perhaps a date. That is a suggestion: `read` looks at the clause the quote s
 - Words date the clause they stand in. A date in another sentence counts only where the story plainly goes on ("I saw Ben
   yesterday. He was tired.") and the sub-agent read it that way too.
 - A month stays a month, a year a year, and "last summer" is no day. Where the words leave the year open, there is no date.
+- A noun joined on by "of" or "for" doesn't cut a clause off from its time: "I passed the test for the licence on 16 February", if the
+  sub-agent read it so too, and "furious about the price today" in any case.
 - The end of something ("until the holidays"), its subject ("about the talk on Friday") or something still ahead ("asked him to
   come on Friday") isn't when it happened.
 
@@ -158,7 +160,7 @@ class _Message:
             return self.day, STATED
         arranged = _ARRANGES.search(part)
         found = []
-        for x in stated_time._expressions(self.t, a, b):
+        for x in stated_time._expressions(self.t, a, b, suggested, self.today):
             kinds = {m.lastgroup for m in x[2]}
             past_only = any(m.lastgroup in ("ago", "hours") or m.lastgroup == "dayname" and "tonight" not in m[0] for m in x[2])
             if _TOWARDS.search(self.t[a:x[0]]) or _EACH.search(self.t[a:x[0]]) or arranged and arranged.start() + a < x[0] and not past_only or kinds == {"now"} or "weekend" in kinds:

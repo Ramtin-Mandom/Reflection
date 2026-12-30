@@ -328,7 +328,9 @@ def test_a_note_edited_meanwhile_is_not_overwritten(env):
     record = ctl.last_commit(sid)["record"]
     assert ctl.observation(oid)["text"] == "Viktor told me kindly that I interrupt people."
     assert record["corrected"] == [] and record["checks"]["commit"]["unresolved_references"] == {"stale_reference": 1}
-    assert len(active(ctl, team)) == 2
+    assert len(active(ctl, team)) == 1                      # the correction is no fact of its own: it waits, unused, for the user
+    [held] = record["held"]
+    assert ctl.observation(held)["unfiled"] == 1 and ctl.observation(held)["context_ids"] == []
 
 
 def test_a_corrected_note_can_be_corrected_again_even_back(env):
@@ -384,7 +386,7 @@ def test_overview_theme_export_and_deletion_follow(env):
     helper.found = {"observations": observe(viktor()), "compare": decide("correct"), "overviews": overviews}
     first = ctl.current.id
     end_session(ctl, more=("compare", "overviews"))
-    assert [n["date"] for n in asked[0]["sections"][0]["notes"]] == ["2026-08"]         # not the withdrawn version
+    assert [n["happened"] for n in asked[0]["sections"][0]["notes"]] == ["2026-08"]         # not the withdrawn version
     assert not ctl.section_overview(team)["stale"]
     exported = json.dumps(personal_repo.collect(ctl.store))
     assert "Viktor told me in August that I interrupt people." in exported

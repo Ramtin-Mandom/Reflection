@@ -256,11 +256,21 @@ class ConversationPage:
         m.add_command(label="Background for each message", state="disabled")
         self._match_var = tk.StringVar(value=self.ctl.helper_mode())
         reason = self.ctl.role_block_reason("sub")
-        for value, label in (("auto", "Matching contexts, found by the sub-agent"),
-                             ("sections", "Every selected context"), ("none", "None")):
-            m.add_radiobutton(label=label, value=value, variable=self._match_var,
-                              state="disabled" if value == "auto" and reason else "normal",
+        ready = self.ctl.tree_ready()
+        for value, label in (("directory", "Automatic: found among all your contexts"),
+                             ("auto", "Matching ones among the selected"), ("sections", "Every selected context"), ("none", "None")):
+            off = value in ("auto", "directory") and reason or value == "directory" and not ready
+            m.add_radiobutton(label=label, value=value, variable=self._match_var, state="disabled" if off else "normal",
                               command=lambda v=value: self._set_matching(v))
+        if self.ctl.automatic():
+            if self.ctl.current.settings.depth.value == "deep":
+                broad = tk.BooleanVar(value=self.ctl.broad_recall())
+                self._menu_vars.append(broad)
+                m.add_checkbutton(label="Look further back and in more contexts (you still review it)", variable=broad,
+                                  command=lambda: self._set_broad(broad.get()))
+            tree = self.ctl.tree()
+            for cid in [i for i in self.ctl.excluded_here() if i in tree]:
+                m.add_command(label=f"Use “{tree[cid].name}” again in this session", command=lambda i=cid: self._use_again(i))
         if self.ctl.pref("mental_share") == "1":
             var = tk.BooleanVar(value=self.ctl.current.share_mental)
             self._menu_vars.append(var)
@@ -273,9 +283,24 @@ class ConversationPage:
         except ValueError as e:
             self.app.announce(str(e))
             return
-        self.app.announce({"auto": "The sub-agent finds matching contexts. You review what it reads first.",
+        self.refresh_context_count()
+        self.app.announce({"directory": "The app finds fitting contexts. The sub-agent sees names and descriptions, which you review first.",
+                           "auto": "The sub-agent finds matching contexts. You review what it reads first.",
                            "sections": "Every selected context can be used in this session.",
                            "none": "Messages go without background in this session."}[mode])
+
+    def _set_broad(self, on):
+        try:
+            self.ctl.set_broad_recall(on)
+        except ValueError as e:
+            self.app.announce(str(e))
+            return
+        self.app.announce("Up to four contexts and longer excerpts can be used for a message now. It takes longer, and more is sent."
+                          if on else "Background is short again: two contexts at most.")
+
+    def _use_again(self, cid):
+        self.ctl.exclude_here(cid, False)
+        self.app.announce("This context can be found again in this session.")
 
     def _toggle_context(self, cid, on):
         (self.ctl.select_context if on else self.ctl.unselect_context)(cid)
@@ -445,7 +470,8 @@ class ConversationPage:
 
     def refresh_context_count(self):
         n = len(self.ctl.selected_contexts())
-        self.ctx_btn.configure(text=f"Context ({n})")
+        auto = self.ctl.current.route == "remote" and self.ctl.automatic()
+        self.ctx_btn.configure(text=f"Context (auto{f' + {n}' if n else ''})" if auto else f"Context ({n})")
         self._render_tags()
         self.route_btn.configure(text=self._route_label())
 
@@ -1163,7 +1189,11 @@ class ConversationPage:
             self.ctl.decline_remote()
             self._offer_alternatives("The main agent received nothing. Your message is still in the composer.")
             return
-        self._after_send(self.ctl.approve_remote(approved))
+        result = self.ctl.approve_remote(approved)
+        if result.get("rebuilt"):                    # the new request comes for review right after this
+            self.app.announce("Nothing was sent: a context changed since this was prepared. Please review it again.")
+            return
+        self._after_send(result)
 
     def on_remote_failed(self, message):
         self.refresh_status()

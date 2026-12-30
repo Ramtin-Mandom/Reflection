@@ -117,7 +117,7 @@ def test_an_answer_format_lists_only_what_its_request_offers():
     assert enum(observe, "observations", "[]", "sections", "[]") == ["C1", "C2"] and enum(observe, "observations", "[]", "source") == ["T1"]
     assert enum(ex.summary_schema(f), "goals", "[]", "goal") == ["G1"] and enum(ex.summary_schema(f), "goals", "[]", "met", "[]") == ["M1"]
     assert not any(x in json.dumps(observe) for x in ("Diary", "Garden", "Choir"))
-    text, labels = ex.compare_request([{"context_ids": ["s1"], "text": "a", "date": ""}], [{"context_ids": ["s1"], "text": "b", "event_date": ""}], {"s1": "Garden"})
+    text, labels = ex.compare_request([{"context_ids": ["s1"], "text": "a", "date": ""}], [{"id": "e1", "context_ids": ["s1"], "text": "b", "event_date": ""}], {"s1": "Garden"})
     assert enum(ex.compare_schema(labels), "decisions", "[]", "earlier_id") == ["", "E1"]
     _, views = ex.overview_request([{"context": GARDEN, "previous": "", "notes": [{"id": "x", "text": "a", "date": "", "status": "confirmed"}]}])
     assert enum(ex.overview_schema(views), "overviews", "[]", "sources", "[]") == ["N1"]

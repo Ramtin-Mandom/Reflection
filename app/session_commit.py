@@ -18,7 +18,7 @@ Suggestions from the chat that nobody confirmed are closed by the commit and lis
 import json
 from dataclasses import dataclass, field
 
-from app import clock, contexts_repo, corrections, db, goals_repo, matching, mental_repo, personal_repo
+from app import clock, contexts_repo, corrections, db, entity_repo, goals_repo, ledger, links_repo, matching, mental_repo, personal_repo, reorganize
 from app import proposals as proposals_mod
 from app import validation
 
@@ -32,10 +32,14 @@ class Draft:
     observations: list = field(default_factory=list)   # session_extract.parse_observations, with "action"/"with"
     feelings: list = field(default_factory=list)       # session_extract.parse_feelings / chosen_feelings
     overviews: list = field(default_factory=list)      # [{"context_id", "text", "sources"}]
+    links: list = field(default_factory=list)          # session_extract.read_links: proposals about connections of contexts
+    structure: object = None                           # an accepted `reorganize.Plan`
+    looked: dict = field(default_factory=dict)         # ... or the context whose organization was looked at and stays: {"context_id", "name", "kind"}
     log: dict = field(default_factory=dict)            # topics, insights, strategies, questions
     jobs: dict = field(default_factory=dict)           # purpose -> done, skipped, failed: what the log is based on
     checks: dict = field(default_factory=dict)         # purpose -> validation.Outcome
     omitted_turns: int = 0
+    deferred: int = 0                                  # overviews that didn't fit this time; those sections show their notes
     commit_id: str = field(default_factory=db.new_id)
 
     @property
@@ -81,19 +85,25 @@ class CommitConflict(Exception):
 def apply(store, session_conn, session_id, revision, draft, today=None):
     """Writes the commit in one transaction on `store` and closes the session on `session_conn` (the same connection
     for saved chats, the in-memory one for session-only chats: that one is committed right after the disk, since two
-    databases can't share a transaction). Repeating a written commit changes nothing. Returns the stored record."""
+    databases can't share a transaction). If closing the chat fails after the disk was written, a receipt on the disk says so, and
+    a repeated call only closes it. Repeating a written commit changes nothing. Returns the stored record."""
     today = today or clock.today().isoformat()
     if session_conn.execute("SELECT 1 FROM session_commits WHERE id = ?", (draft.commit_id,)).fetchone():
         return latest(session_conn, session_id)             # this commit was already written
     session = session_conn.execute("SELECT * FROM sessions WHERE id = ?", (session_id,)).fetchone()
     if session is None or session["state"] != "ended" or session["revision"] != revision:
         raise CommitConflict("the session changed since the summary was made")
+    if (left := _receipt(store, draft.commit_id)) is not None:      # saved before, and only closing the chat in memory failed
+        with session_conn:
+            _close(session_conn, session, draft, left)
+        _settle(store, draft.commit_id)
+        return latest(session_conn, session_id)
     session_only = session["persistence"] == "session_only"
     source = {"session_id": None if session_only else session_id, "note": SESSION_ONLY_NOTE if session_only else ""}
     record = {"contexts": [], "notes": [], "milestones": [], "skipped": [], "unconfirmed": [], "observations": [],
               "items": [], "assigned": [], "relations": [], "evidence": [], "corrected": [], "replaced": [], "feelings": [], "overviews": [],
               "jobs": dict(draft.jobs), "left_out": draft.left_out, "omitted_turns": draft.omitted_turns,
-              "unresolved": [], "checks": {k: c.to_json() for k, c in draft.checks.items()}}
+              "held": [], "mentions": 0, "occasions": 0, "reopened": 0, "links": 0, "structure": {}, "deferred": draft.deferred, "unresolved": [], "checks": {k: c.to_json() for k, c in draft.checks.items()}}
     checks = validation.Outcome(len(draft.observations))
     same_db = store is session_conn
     store.execute("BEGIN IMMEDIATE")
@@ -112,11 +122,18 @@ def apply(store, session_conn, session_id, revision, draft, today=None):
             version = personal_repo.insert_generated_overview(store, context, v["text"], sources) if context else None
             if version:
                 record["overviews"].append({"context_id": context["id"], "version": version})
+        for x in draft.links:
+            _add_link(store, x, draft.commit_id, added, record)
+        _organize(store, draft, added, record)
         record["checks"]["commit"] = checks.to_json()
         _close(session_conn, session, draft, record)
+        if not same_db:
+            store.execute("INSERT INTO commit_receipts(commit_id, record_json, created_utc) VALUES(?,?,?)",
+                          (draft.commit_id, json.dumps(record), db.utc_now()))
         store.execute("COMMIT")
         if not same_db:
             session_conn.execute("COMMIT")
+            _settle(store, draft.commit_id)
     except Exception:
         for c in (store,) if same_db else (store, session_conn):
             if c.in_transaction:
@@ -125,12 +142,62 @@ def apply(store, session_conn, session_id, revision, draft, today=None):
     return latest(session_conn, session_id)
 
 
+def _add_link(store, x, commit_id, added, record):
+    """What the comparison found out about one connection. A proposal is only shown once enough notes bear it out, and only the user
+    puts a connection into use."""
+    good, bad = ([i for i in (added.get(k, k) for k in x[side]) if personal_repo.observation(store, i)] for side in ("support", "contrary"))
+    link = links_repo.get(store, x["link"]) if x["link"] else None
+    if x["link"] and link is None:
+        return
+    if x["verdict"] == "support" and link:
+        links_repo.support(store, link["id"], good, commit_id)
+        return
+    if x["verdict"] in ("challenge", "narrow") and link and bad:
+        links_repo.challenge(store, link["id"], bad, commit_id)
+    if x["verdict"] in ("propose", "narrow"):
+        before = [i for i, *_ in ledger.link_support(store, link["id"])] if link and x["verdict"] == "narrow" else []
+        made = links_repo.propose(store, x["a"], x["b"], x["scope"], good or before, bad, x["direct"], commit_id)
+        record["links"] += bool(made) and links_repo.get(store, made)["status"] == "proposed"
+
+
+def _organize(store, draft, added, record):
+    """The accepted change of the organization, or nothing of it when something it was about changed since: the rest of the session is
+    saved in any case."""
+    if draft.looked:
+        if contexts_repo.get_context(store, draft.looked["context_id"]):
+            reorganize.settle(store, draft.looked["context_id"])
+        record["structure"] = dict(draft.looked)
+    if draft.structure is None:
+        return
+    plan = draft.structure
+    record["structure"] = {"kind": plan.kind, "context_id": plan.branch.context_id, "name": plan.branch.name}
+    store.execute("SAVEPOINT organization")
+    try:
+        done = reorganize.apply(store, plan, draft.commit_id, added)
+        record["structure"].update(moved=len({m[0] for m in done["moved"]}), created=done["created"])
+    except (personal_repo.Conflict, contexts_repo.ContextConflict):
+        store.execute("ROLLBACK TO organization")
+        record["structure"]["kind"] = "changed"
+    store.execute("RELEASE organization")
+
+
+def _receipt(store, commit_id):
+    row = store.execute("SELECT record_json FROM commit_receipts WHERE commit_id = ?", (commit_id,)).fetchone()
+    return json.loads(row[0]) if row else None
+
+
+def _settle(store, commit_id):
+    """The chat in memory is closed too: its receipt has done its work."""
+    with store:
+        store.execute("DELETE FROM commit_receipts WHERE commit_id = ?", (commit_id,))
+
+
 def _add_observation(store, o, commit_id, source, record, added, checks):
     """Stores one new observation, or only its source when it repeats an entry word for word. `added` maps its key to
     the entry's ID, for overviews that cite it. A context that was renamed since is still the same one; one that was deleted
     takes no entry, and an entry that thereby misses a context it was meant for is counted (`checks`)."""
     contexts = [c for c in o["context_ids"] if contexts_repo.get_context(store, c)]
-    if not contexts:
+    if not contexts and o["context_ids"]:
         record["skipped"].append("an entry whose context was deleted")
         checks.reject(validation.STALE)
         return
@@ -146,8 +213,10 @@ def _add_observation(store, o, commit_id, source, record, added, checks):
         old = {**old, "version": o["with"]["version"], "status": "confirmed"}       # this commit itself changed it a moment ago
     if old and (old["version"] != o["with"]["version"] or old["status"] in ("disputed", "archived")):
         old = None                                          # changed since it was compared: the new entry stands alone
-        if o["action"] in ("correct", "retract"):
+        if o["action"] in ("correct", "retract"):           # ... unless it only says what was wrong: that waits for the user, unused
             checks.unresolved.update({validation.STALE: 1})
+            o, contexts = {**o, "status": "tentative", "who": []}, []
+            record["held"].append(o["key"])
     if old and o["action"] in ("correct", "retract"):
         if not mended:
             _mend(store, old, o, commit_id, record)
@@ -173,15 +242,24 @@ def _add_observation(store, o, commit_id, source, record, added, checks):
                 record["relations"].append(relation)
     oid = personal_repo.insert_observation(
         store, contexts, o["text"], o["date"], o["origin"], o["status"], o["stance"], item, commit_id, personal_repo.source_key(o),
-        source["session_id"], turn, note=source["note"], **where)
+        source["session_id"], turn, note=source["note"], topic=o.get("topic", ""), **where)
     for other, start, end in o.get("also", ()) if turn else ():      # the same fact, told at another place too
         personal_repo.add_evidence(store, "observation", oid, source["session_id"], other, start=start, end=end)
     if old and o["action"] == "supersede":
         personal_repo.supersede(store, old["id"], oid)      # undone with the new entry itself
         record["replaced"].append(old["id"])
     added[o["key"]] = oid
+    for w in o.get("who", ()):
+        kept = entity_repo.insert_mention(store, oid, w["name"], w["kind"], w["role"], w["period"], w.get("suggested"), commit_id)
+        record["mentions"] += bool(kept) and w["name"] != entity_repo.SELF
+    if o.get("mixed_up"):
+        record["reopened"] += entity_repo.confuse(store, o["text"], commit_id)
+    if o.get("joins") and contexts and entity_repo.event_of(store, o["joins"]) not in (None, entity_repo.event_of(store, oid)):
+        record["occasions"] += bool(entity_repo.join_event(store, oid, o["joins"], "tentative", commit_id))
     if oid not in record["observations"]:
         record["observations"].append(oid)
+        if o["key"] in record["held"]:
+            record["held"][record["held"].index(o["key"])] = oid
         if o.get("unresolved") or gone:                     # it is not in every section it was meant for
             record["unresolved"].append({"id": oid, "references": o.get("unresolved", 0) + gone})
 
@@ -278,6 +356,8 @@ def details(store, session_conn, commit):
     rec, sections = commit["record"], {}
     for oid in rec.get("observations", []):
         o = personal_repo.observation(store, oid)
+        if o and not o["context_ids"]:
+            sections.setdefault("", {"id": "", "name": "Not filed yet", "entries": []})["entries"].append(o)
         for cid in o["context_ids"] if o else ():
             context = contexts_repo.get_context(store, cid)
             sections.setdefault(cid, {"id": cid, "name": context["name"], "entries": []})["entries"].append(o)
@@ -310,6 +390,8 @@ def undo(store, session_conn, session_id):
     out = {"restored": [], "kept": [], "notes": 0, "milestones": 0, "entries": 0, "feelings": 0}
     store.execute("BEGIN IMMEDIATE")
     try:
+        moved_back = reorganize.undo(store, c["id"])        # first, so that every note is where the rest expects it
+        out["kept"] += moved_back
         for v in rec.get("overviews", []):
             store.execute("DELETE FROM section_views WHERE context_id = ? AND version = ? AND origin != 'user_entry'",
                           (v["context_id"], v["version"]))
@@ -323,7 +405,7 @@ def undo(store, session_conn, session_id):
                 continue
             gone = personal_repo.remove_unchanged(store, "observation", oid)
             out["entries"] += bool(gone)
-            names = [contexts_repo.get_context(store, i)["name"] for i in o["context_ids"]]
+            names = [contexts_repo.get_context(store, i)["name"] for i in o["context_ids"]] or ["Not filed yet"]
             out["restored" if gone else "kept"] += names
         for fix in reversed(rec.get("corrected", [])):
             done = personal_repo.undo_amend(store, fix["type"], fix["id"], fix["version"], c["id"])
@@ -333,6 +415,7 @@ def undo(store, session_conn, session_id):
                 out["restored" if done else "kept"] += names
         for iid in rec.get("items", []):
             personal_repo.remove_unchanged(store, "item", iid, rec.get("assigned", []))
+        ledger.undo(store, c["id"])                         # what it had said about people, occasions and periods of notes that stay
         for eid in rec.get("feelings", []):
             gone = mental_repo.remove_unchanged(store, eid)
             out["feelings"] += bool(gone)

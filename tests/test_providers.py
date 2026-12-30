@@ -107,7 +107,7 @@ def test_claude_without_structured_output_is_malformed(out):
 def test_timeout_after_start_leaves_status_unknown():
     with pytest.raises(pv.ProviderError) as e:
         send(claude(FakeRunner(pv.RunTimeout())))
-    assert e.value.code == "unknown"
+    assert e.value.code == "unknown" and e.value.timed_out
 
 
 def codex_events(tid="th-1", text=None, extra=()):

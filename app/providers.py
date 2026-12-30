@@ -172,11 +172,12 @@ class RemoteResult:
 
 class ProviderError(Exception):
     """`code`: unavailable, continuation (cannot resume), exists (ID already used), unknown (it may have been
-    received), model_mismatch, malformed, tool_use, failed. `meta`: what the client still reported about the call."""
+    received), model_mismatch, malformed, tool_use, failed. `meta`: what the client still reported about the call. `timed_out`: it was
+    stopped because its time was over. The code says whether it may have been received, which is another matter."""
 
-    def __init__(self, code, message="", meta=None):
+    def __init__(self, code, message="", meta=None, timed_out=False):
         super().__init__(message or code)
-        self.code, self.meta = code, meta
+        self.code, self.meta, self.timed_out = code, meta, timed_out
 
 
 class RunTimeout(Exception):
@@ -320,7 +321,7 @@ class ClaudeAdapter:
         try:
             code, out, err = self.runner.run(args, prompt, cwd, token, timeout)
         except RunTimeout:
-            raise ProviderError("unknown", "Claude did not answer in time; it may have received the message")
+            raise ProviderError("unknown", "Claude did not answer in time; it may have received the message", timed_out=True)
         except OSError as e:
             raise ProviderError("unavailable", f"Claude Code could not be started: {e}") from e
         text = f"{out}\n{err}"
@@ -422,8 +423,8 @@ class CodexAdapter:
             code, out, err = self.runner.run(args, stdin, cwd, token, timeout, on_line=on_line)
         except RunTimeout:
             if state["thread"] or not create:
-                raise ProviderError("unknown", "Codex did not answer in time; it may have received the message")
-            raise ProviderError("failed", "Codex did not start the conversation in time")
+                raise ProviderError("unknown", "Codex did not answer in time; it may have received the message", timed_out=True)
+            raise ProviderError("failed", "Codex did not start the conversation in time", timed_out=True)
         except OSError as e:
             raise ProviderError("unavailable", f"Codex could not be started: {e}") from e
         events = []

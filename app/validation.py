@@ -26,6 +26,7 @@ NOT_A_REPORT = "not_a_report"                             # a feeling of someone
 LIMIT = "observation_limit_exceeded"
 UNKNOWN_DAY = "unknown_day"                               # a feeling whose day the message doesn't give: kept without one
 UNUSABLE_TEXT = "unusable_text"                           # an overview that is too long or gives medical advice
+UNSUPPORTED_DATE = "unsupported_date"                     # an overview that names a day none of its notes has
 STALE = "stale_reference"
 COMMIT_CONFLICT = "commit_conflict"
 PERSISTENCE = "persistence_failure"
@@ -36,7 +37,7 @@ SECTIONS = (NO_SECTION, UNKNOWN_SECTION, AMBIGUOUS_SECTION, UNAUTHORIZED_SECTION
 SOURCES = (MISSING_EVIDENCE, INVALID_SOURCE, QUOTE_NOT_FOUND)
 FORMAT = (INVALID_STRUCTURE, MISSING_FIELD, INVALID_CATEGORY)
 EXPECTED = (UNSUPPORTED_SPEAKER, DUPLICATE, SENSITIVE, REFUSED_BEFORE, NOT_A_REPORT, CORRECTED_LATER)
-CODES = (*FORMAT, *SOURCES, *SECTIONS, *EXPECTED, PARTIAL_SECTIONS, UNKNOWN_REFERENCE, UNKNOWN_DAY, LIMIT, UNUSABLE_TEXT, UNCLEAR_CORRECTION, STALE, COMMIT_CONFLICT,
+CODES = (*FORMAT, *SOURCES, *SECTIONS, *EXPECTED, PARTIAL_SECTIONS, UNKNOWN_REFERENCE, UNKNOWN_DAY, LIMIT, UNUSABLE_TEXT, UNSUPPORTED_DATE, UNCLEAR_CORRECTION, STALE, COMMIT_CONFLICT,
          PERSISTENCE)
 
 

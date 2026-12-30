@@ -5,7 +5,7 @@ import tkinter as tk
 from datetime import date, timedelta
 from tkinter import messagebox, simpledialog, ttk
 
-from app import clock, personal_repo
+from app import clock, entity_repo, events, personal_repo
 from app.ui.widgets import WrapLabel, clear
 
 RECENT_DAYS, RECENT_COUNT = 30, 3
@@ -16,6 +16,7 @@ STANCE = {"contradict": "speaks against an earlier entry", "clarify": "update to
 class SectionView:
     def __init__(self, parent, app, context, tab="summary", on_tab=None):
         self.app, self.ctl, self.theme, self.context, self.on_tab = app, app.ctl, app.theme, context, on_tab
+        self.person, self.period = None, ""     # what the full history is narrowed to
         t = self.theme
         tabs = t.frame(parent, "panel")
         tabs.pack(fill="x", pady=(t.s(8), t.s(4)))
@@ -98,8 +99,63 @@ class SectionView:
                 anchor="w", pady=(t.s(8), 0))
         for item in items:
             self._item(item)
+        self._filters()
+        self.entries = t.frame(self.history, "panel")
+        self.entries.pack(fill="x")
+        self._show_entries(entries)
+
+    def _filters(self):
+        """Narrows the history to a person or a period. Only what is shown changes."""
+        t = self.theme
+        row = t.frame(self.history, "panel")
+        row.pack(fill="x", pady=(t.s(8), 0))
+        people = {None: "Everybody"}
+        for k in self.ctl.people():
+            p = k["person"]
+            people[p.id] = f"{p.name} ({p.known_as})" if p.known_as else p.name
+        if self.person not in people:
+            self.person = None
+        if len(people) > 1:
+            button = ttk.Menubutton(row, text=people[self.person], style="Menubutton.TMenubutton")
+            menu = t.menu(button)
+            button.configure(menu=menu)
+            for i, name in people.items():
+                menu.add_command(label=name, command=lambda i=i, name=name: (button.configure(text=name), self._filter(person=i)))
+            button.pack(side="left", padx=(0, t.s(12)))
+        ttk.Label(row, text="Period", style="Panel.Muted.TLabel").pack(side="left")
+        when = ttk.Entry(row, width=10, font=t.fonts["label"])
+        when.insert(0, self.period)
+        when.pack(side="left", padx=(t.s(8), t.s(8)))
+        when.bind("<Return>", lambda e: self._filter(period=when.get()))
+        ttk.Button(row, text="Show", command=lambda: self._filter(period=when.get())).pack(side="left")
+        ttk.Label(row, text="2026 or 2026-05; empty for all", style="Panel.Muted.TLabel").pack(side="left", padx=(t.s(8), 0))
+
+    def _filter(self, **changes):
+        try:
+            personal_repo.clean_date(changes.get("period", ""))
+        except ValueError as e:
+            self.app.announce(str(e))
+            return
+        self.person, self.period = changes.get("person", self.person), changes.get("period", self.period).strip()
+        self._show_entries(self.ctl.section_history(self.context["id"]))
+
+    def _show_entries(self, entries):
+        clear(self.entries)
+        self.entries.configure(height=1)
+        if self.person:
+            notes = self.ctl.notes_of_person(self.person)
+            entries = [e for e in entries if e.id in notes]
+        undated = [e for e in entries if not e.date]
+        if self.period:
+            entries = [e for e in entries if e.date and events.one_day(e.date, self.period)]
         for e in entries:
             self._entry(e)
+        if not entries:
+            ttk.Label(self.entries, text="No entry fits.", style="Panel.TLabel").pack(anchor="w", pady=(self.theme.s(8), 0))
+        if self.period and undated:
+            ttk.Label(self.entries, text="Without a date, so they may belong here", style="Panel.Muted.TLabel").pack(anchor="w", pady=(self.theme.s(12), 0))
+            for e in undated:
+                self._entry(e)
 
     def _item(self, item):
         t = self.theme
@@ -142,7 +198,7 @@ class SectionView:
 
     def _entry(self, e):
         t = self.theme
-        row = t.frame(self.history, "panel")
+        row = t.frame(self.entries, "panel")
         row.pack(fill="x", pady=(t.s(8), 0))
         head = t.frame(row, "panel")
         head.pack(fill="x")
@@ -170,8 +226,7 @@ class SectionView:
                 menu.add_command(label="Disagree", command=lambda: self._status(e, "disputed"))
             if e.status != "archived":
                 menu.add_command(label="Archive", command=lambda: self._status(e, "archived"))
-            if e.version > 1:
-                menu.add_command(label="Earlier versions…", command=lambda: self._versions(e))
+            menu.add_command(label="What changed…", command=lambda: story_dialog(self.app, e.id))
             if e.session_id:
                 menu.add_command(label="Open the conversation", command=lambda: self.app.open_session(e.session_id))
             menu.add_separator()
@@ -204,7 +259,7 @@ class SectionView:
         def save(text, day, contexts):
             self.ctl.correct_observation(e.id, text, day, contexts, o["version"])
         entry_dialog(self.app, "Correct this entry", save, o["text"], o["event_date"] or "", o["context_ids"],
-                     "Use this when the entry was wrong. The earlier wording stays under Earlier versions.")
+                     "Use this when the entry was wrong. The earlier wording stays under What changed.")
         self.refresh_entries()
 
     def _changed(self, e):
@@ -214,18 +269,58 @@ class SectionView:
             f"The earlier entry stays true for its time: “{e.text[:200]}”. Write what is true now and since when."))
         self.refresh_entries()
 
-    def _versions(self, e):
-        lines = [f"{r['created_utc'][:10]} · {r['old'].get('text', '')}" for r in self.ctl.record_revisions(e.id)
-                 if r["old"].get("text")]
-        messagebox.showinfo("Earlier versions", "\n\n".join(lines) or "Only its status, date or contexts changed.",
-                            parent=self.history)
-
     def _delete(self, e):
         if messagebox.askyesno("Delete entry", f"Delete “{e.text[:200]}” and its earlier versions, in every context it "
                                "belongs to? This can't be undone. Archive keeps it without using it.",
                                parent=self.history):
             self.ctl.delete_observation(e.id)
             self.refresh_entries()
+
+
+KINDS = {"correction": "This was wrong, and was corrected", "change": "This changed later", "status": "Only how it counts changed", "told": "Written down"}
+
+
+def story_lines(ctl, observation_id):
+    """[(heading, text)] of what happened to an entry, newest first, and what belongs to it. "It happened" and "changed on" stay apart."""
+    def say(x):
+        return f"{personal_repo.date_label(x['event_date'] or '')} · {x['text']}" + (f"  ({STATUS[x['status']]})" if x["status"] in STATUS else "")
+    out = []
+    for r in ctl.what_changed(observation_id):
+        day = personal_repo.date_label(clock.local(r["recorded"]).date().isoformat())
+        by = " in an End session" if r["commit"] else " by the app" if r["actor"] == "app" else " by you" if r["kind"] != "told" else ""
+        text = say(r["after"]) if r["before"] is None else f"Before: {say(r['before'])}\nAfter: {say(r['after'])}"
+        out.append((f"{KINDS.get(r['kind'], 'Changed')} on {day}{by}", text))
+    story = ctl.note_story(observation_id)
+    if story["people"]:
+        out.append(("Who is in it", "\n".join(m["name"] + (f", {m['role']}" if m["role"] else "") + ("" if m["status"] == "confirmed" else "  (not settled)")
+                                             for m in story["people"])))
+    if story["periods"]:
+        out.append(("How long something held", "\n".join(f"{p['subject']}, {entity_repo.period_label(p)}" + (
+            "" if p["status"] == "confirmed" else "  (no longer used: its source changed)") for p in story["periods"])))
+    if story["occasion"]:
+        out.append(("The same occasion", "\n".join(say(o) for o in story["occasion"])))
+    return out
+
+
+def story_dialog(app, observation_id):
+    """What changed in an entry, only on this computer: earlier wordings are never sent to an agent."""
+    t = app.theme
+    win = tk.Toplevel(app.root)
+    win.title("What changed")
+    win.transient(app.root)
+    t.paint(win, bg="background")
+    body = t.frame(win)
+    body.pack(fill="both", expand=True, padx=t.s(20), pady=t.s(16))
+    ttk.Label(body, text="What changed", style="Title.TLabel").pack(anchor="w")
+    for heading, text in story_lines(app.ctl, observation_id):
+        ttk.Label(body, text=heading, style="Muted.TLabel").pack(anchor="w", pady=(t.s(10), 0))
+        ttk.Label(body, text=text, wraplength=t.s(520), justify="left").pack(anchor="w")
+    ttk.Label(body, text="Earlier wordings are shown only here. No agent gets them.", style="Muted.TLabel").pack(anchor="w", pady=(t.s(12), 0))
+    ttk.Button(body, text="Close", command=win.destroy).pack(anchor="w", pady=(t.s(10), 0))
+    win.bind("<Escape>", lambda e: win.destroy())
+    win.update_idletasks()
+    win.geometry(f"+{app.root.winfo_rootx() + t.s(60)}+{app.root.winfo_rooty() + t.s(60)}")
+    win.focus_set()
 
 
 def entry_dialog(app, title, save, text="", day="", chosen=None, about=""):

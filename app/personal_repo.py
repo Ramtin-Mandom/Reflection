@@ -18,7 +18,7 @@ import re
 from dataclasses import dataclass
 from datetime import date
 
-from app import clock, db
+from app import clock, db, ledger
 from app.timefmt import MONTHS
 
 CATEGORIES = (("fact", "Fact about me"), ("value", "Value"), ("belief", "Belief"), ("strength", "Strength"),
@@ -141,6 +141,9 @@ def _change(conn, record_type, record_id, changes, reason, expected_version=None
                  "commit_id, created_utc) VALUES(?,?,?,?,?,?,?,?,?)",
                  (db.new_id(), record_type, record_id, version, json.dumps({k: old[k] for k in changes}),
                   json.dumps(changes), reason, commit_id, now))
+    if record_type == "observation":
+        only_status = changes.keys() == {"status"}         # the same words and day: what rests on them only asks whether they still count
+        ledger.source_changed(conn, record_id, commit_id, old["version"] if only_status else None)
     return version
 
 
@@ -152,6 +155,8 @@ def revisions(conn, record_id):
 
 def _erase(conn, record_type, record_id):
     """Removes a record with everything that repeats its content: revisions and evidence notes."""
+    if record_type == "observation":
+        ledger.source_gone(conn, record_id)
     conn.execute("DELETE FROM personal_revisions WHERE record_id = ?", (record_id,))
     conn.execute("DELETE FROM personal_evidence WHERE record_id = ?", (record_id,))
     conn.execute(f"DELETE FROM {_TABLES[record_type]} WHERE id = ?", (record_id,))
@@ -191,6 +196,8 @@ def add_observation(conn, context_ids, text, event_date="", origin="user_entry",
                     stance="support", item_id=None, commit_id=None, source_key=None, session_id=None, turn_id=None,
                     evidence_note=""):
     """Stores one dated event or statement, linked to every section it belongs to."""
+    if not context_ids:
+        raise ValueError("Choose at least one section")
     with conn:
         return insert_observation(conn, context_ids, text, event_date, origin, status, stance, item_id, commit_id,
                                   source_key, session_id, turn_id, note=evidence_note)
@@ -198,9 +205,9 @@ def add_observation(conn, context_ids, text, event_date="", origin="user_entry",
 
 def insert_observation(conn, context_ids, text, event_date="", origin="user_entry", status="confirmed",
                        stance="support", item_id=None, commit_id=None, source_key=None, session_id=None, turn_id=None,
-                       start=None, end=None, note=""):
+                       start=None, end=None, note="", topic=""):
     """Inside the caller's transaction. With a `commit_id`, the same `source_key` is stored once: a repeated call
-    returns the existing ID."""
+    returns the existing ID. Without any context the note is "unfiled": kept, shown for filing, and used nowhere."""
     text = _clean(text)
     when, precision = clean_date(event_date)
     _check(origin, ORIGINS, "origin")
@@ -213,9 +220,11 @@ def insert_observation(conn, context_ids, text, event_date="", origin="user_entr
             return found["id"]
     oid, now = db.new_id(), db.utc_now()
     conn.execute("INSERT INTO personal_observations(id, item_id, commit_id, source_key, text, event_date, "
-                 "precision, stance, origin, status, recorded_utc, updated_utc) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
-                 (oid, item_id, commit_id, source_key or "", text, when, precision, stance, origin, status, now, now))
-    _link(conn, "observation_contexts", "observation_id", oid, context_ids)
+                 "precision, stance, origin, status, recorded_utc, updated_utc, unfiled, topic) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                 (oid, item_id, commit_id, source_key or "", text, when, precision, stance, origin, status, now, now,
+                  int(not context_ids), topic))
+    if context_ids:
+        _link(conn, "observation_contexts", "observation_id", oid, context_ids)
     if session_id or turn_id or note:
         add_evidence(conn, "observation", oid, session_id, turn_id, start, end, note)
     if item_id:
@@ -228,6 +237,12 @@ def observation(conn, observation_id):
     if row is None:
         return None
     return {**dict(row), "context_ids": _contexts_of(conn, "observation_contexts", "observation_id", observation_id)}
+
+
+def unfiled(conn):
+    """Notes that belong to no section yet, oldest first."""
+    return [dict(r) for r in conn.execute("SELECT * FROM personal_observations WHERE unfiled = 1 AND status IN ('confirmed', 'tentative') "
+                                          "ORDER BY recorded_utc, rowid")]
 
 
 def _contexts_of(conn, table, column, record_id):
@@ -247,6 +262,8 @@ def correct_observation(conn, observation_id, text=None, event_date=None, contex
         _mark_stale(conn, _contexts_of(conn, "observation_contexts", "observation_id", observation_id))
         if context_ids is not None:
             _link(conn, "observation_contexts", "observation_id", observation_id, context_ids)
+            conn.execute("UPDATE personal_observations SET unfiled = 0 WHERE id = ?", (observation_id,))
+            ledger.source_changed(conn, observation_id)
     return version
 
 
@@ -266,6 +283,7 @@ def supersede(conn, observation_id, successor_id):
     version stay. When the successor is deleted (Undo does that too), the old one simply holds again."""
     conn.execute("UPDATE personal_observations SET superseded_by = ? WHERE id = ? AND id != ?",
                  (successor_id, observation_id, successor_id))
+    ledger.source_changed(conn, observation_id)
     _mark_stale(conn, _contexts_of(conn, "observation_contexts", "observation_id", observation_id))
 
 
@@ -296,6 +314,7 @@ def undo_amend(conn, record_type, record_id, version, commit_id):
                  "WHERE id = ?", (*old.values(), db.utc_now(), record_id))
     conn.execute("DELETE FROM personal_revisions WHERE id = ?", (done["id"],))
     if record_type == "observation":
+        ledger.source_changed(conn, record_id, same_as=version if old.keys() == {"status"} else version - 1)
         _mark_stale(conn, _contexts_of(conn, "observation_contexts", "observation_id", record_id))
         if item := _row(conn, record_type, record_id)["item_id"]:
             _touch_item(conn, item)
@@ -312,7 +331,10 @@ def set_observation_status(conn, observation_id, status):
 
 def _delete_observation(conn, observation_id):
     _mark_stale(conn, _contexts_of(conn, "observation_contexts", "observation_id", observation_id))
+    replaced = [r[0] for r in conn.execute("SELECT id FROM personal_observations WHERE superseded_by = ?", (observation_id,))]
     _erase(conn, "observation", observation_id)
+    for i in replaced:                                  # they hold again
+        ledger.source_changed(conn, i)
 
 
 def delete_observation(conn, observation_id):
@@ -488,7 +510,7 @@ def history(conn, context):
         "LIMIT 1) AS session_id, (SELECT MAX(t.created_utc) FROM personal_evidence e JOIN turns t ON t.id = e.turn_id WHERE "
         "e.record_id = o.id) AS told_utc, CASE WHEN o.version > 1 THEN (SELECT MAX(version) FROM personal_revisions r WHERE "
         "r.record_id = o.id AND r.reason = 'correction') END AS corrected, i.category AS kind, n.id AS successor, "
-        "COALESCE(n.event_date, n.recorded_utc) AS over, n.event_date IS NULL AS over_told FROM personal_observations o JOIN observation_contexts c ON c.observation_id = o.id "
+        "(SELECT event_id FROM event_members m WHERE m.observation_id = o.id AND m.status = 'confirmed') AS event_id, COALESCE(n.event_date, n.recorded_utc) AS over, n.event_date IS NULL AS over_told FROM personal_observations o JOIN observation_contexts c ON c.observation_id = o.id "
         "LEFT JOIN personal_items i ON i.id = o.item_id AND i.status IN ('confirmed', 'tentative') "
         "LEFT JOIN personal_observations n ON n.id = o.superseded_by AND n.status IN ('confirmed', 'tentative') "
         "WHERE c.context_id = ? ORDER BY o.recorded_utc, o.rowid", (context["id"],)).fetchall()
@@ -498,7 +520,7 @@ def history(conn, context):
             newest[r["item_id"]] = max(newest.get(r["item_id"], ""), r["event_date"])
     found = body_entries(context) + [
         Entry(r["id"], r["version"], r["text"], r["event_date"] or "", r["status"], r["stance"], r["origin"],
-              session_id=r["session_id"], event=event_of(r["commit_id"], r["source_key"]),
+              session_id=r["session_id"], event=r["event_id"] or event_of(r["commit_id"], r["source_key"]),
               updated=bool(r["event_date"]) and r["event_date"] < newest.get(r["item_id"], ""), recorded=_day(r["recorded_utc"]),
               again=_later(r["event_date"], _day(r["told_utc"])), theme=r["item_id"] if r["kind"] else "", kind=r["kind"] or "",
               successor=r["successor"] or "", over=(r["over"] if len(r["over"]) <= 10 else _day(r["over"])) if r["successor"] else "",
@@ -602,7 +624,8 @@ def delete_unlinked(conn):
     with conn:
         for kind, table, column in (("observation", "observation_contexts", "observation_id"),
                                     ("item", "personal_contexts", "item_id")):
-            rows = conn.execute(f"SELECT id FROM {_TABLES[kind]} WHERE id NOT IN (SELECT {column} FROM {table})")
+            unfiled = " AND unfiled = 0" if kind == "observation" else ""       # saved without a section on purpose
+            rows = conn.execute(f"SELECT id FROM {_TABLES[kind]} WHERE id NOT IN (SELECT {column} FROM {table}){unfiled}")
             for r in rows.fetchall():
                 _erase(conn, kind, r["id"])
 

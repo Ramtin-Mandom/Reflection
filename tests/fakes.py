@@ -2,7 +2,7 @@
 import json
 import time
 
-from app import providers, recall, router
+from app import providers, recall, router, selector
 from app import session_extract as ex
 from app.cancel import Cancelled
 
@@ -12,8 +12,8 @@ SCHEMAS = {"summary": ex.SUMMARY_SCHEMA, "observations": ex.OBSERVE_SCHEMA, "fee
 
 
 def is_for(schema, base):
-    """Whether an answer format is `base`, whatever labels the request added to it."""
-    return schema is not None and schema["required"] == base["required"]
+    """Whether an answer format is `base`, whatever labels and further questions the request added to it."""
+    return schema is not None and set(base["required"]) <= set(schema["required"])
 
 
 def settle(ctl, timeout=5):
@@ -70,6 +70,8 @@ class Helper(FakeProvider):
     def __init__(self):
         super().__init__()
         self.tags = []
+        self.picks = []             # section names to choose from a menu of the tree, best first; "N:Name" only as a connection
+        self.something_new = False  # what it says about a message in a running conversation, once
         self.quotes = {"dot": "", "goals": ""}
         self.error = None
         self.found = {}
@@ -80,6 +82,8 @@ class Helper(FakeProvider):
         if is_for(schema, recall.TAG_SCHEMA):
             names = {v: k for k, v in json.loads(prompt)["allowed_tags"].items()}
             return {"tags": [names.get(t, t) for t in self.tags]}
+        if is_for(schema, selector.SCHEMA):
+            return self.choose(json.loads(prompt)["menu"])
         if schema is router.ROUTE_SCHEMA:
             return self.quotes
         for purpose, s in SCHEMAS.items():
@@ -87,6 +91,18 @@ class Helper(FakeProvider):
                 found = self.found.get(purpose, EMPTY[purpose])
                 return found(json.loads(prompt)) if callable(found) else found
         return {"ok": True}
+
+    def choose(self, menu):
+        cards = {label: card for group in menu.values() for label, card in group.items()}
+        chosen = [label for name in self.picks for label, card in cards.items() if name in (card["name"], f"{label[0]}:{card['name']}")]
+        chosen = [c for c in chosen if c[0] != "P"] or chosen             # a subsection rather than the section it is in
+        new, self.something_new = self.something_new and "the conversation is here" in menu, False
+        return {"primary": chosen[:1], "secondary": chosen[1:], "inspect_children": [c for c in chosen if "has" in cards[c]],
+                "evidence": "recent", "something_new": new}
+
+    def menus(self):
+        """The decoded section menus it received, oldest first."""
+        return [json.loads(c["prompt"]) for c in self.calls if is_for(c["schema"], selector.SCHEMA)]
 
     def asked(self, purpose):
         """The decoded requests this purpose received, oldest first."""

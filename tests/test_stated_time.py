@@ -83,3 +83,8 @@ def test_a_time_without_a_day_uses_the_checked_day_of_the_model():
 def test_entries_are_sorted_by_the_part_of_the_day_they_name():
     order = [("", ""), ("", "this morning"), ("09:00", ""), ("12:00", "by noon"), ("", "yesterday evening"), ("", "tonight")]
     assert sorted(reversed(order), key=lambda x: stated_time.sort_time(*x)) == order
+
+
+def test_today_behind_a_noun_dates_a_feeling_and_another_day_does_not():
+    assert read("I was furious about the price of the van today.", "furious") == (DAY, None, None, "", True)
+    assert read("I was furious about the talk on Friday.", "furious") is None and read("I was sad about the meeting at 3 pm.", "sad") is None

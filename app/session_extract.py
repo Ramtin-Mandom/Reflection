@@ -21,18 +21,22 @@ import hashlib
 import json
 import re
 from dataclasses import dataclass, field
+from datetime import timedelta
 
-from app import clock, corrections, events, happened, mental_repo, personal_repo, recall, references, router, safety, stated_time
+from app import clock, corrections, entity_repo, events, happened, ledger, links_repo, mental_repo, personal_repo, recall, references, router, safety, stated_time
 from app import validation as v
-from app.timefmt import WEEKDAYS
+from app.memory_index import WEAK
+from app.timefmt import MONTHS, WEEKDAYS
 
-VERSION = "session-5"
+VERSION = "session-7"
 MAX_CHARS = 48000          # of conversation per request; the newest messages that fit are used
 MAX_OBSERVATIONS = 30
 TEXT_CHARS, TITLE_CHARS, WORDS_CHARS = 400, 80, 600
 SUMMARY_CHARS, NOTE_CHARS, POINT_CHARS, MAX_POINTS = 6000, 600, 240, 8
 CANDIDATES_EACH, CANDIDATES_FIX, CANDIDATES_ALL = 3, 5, 12
 OVERVIEW_NOTES_TOKENS = 1500
+JOB_TOKENS, MAX_OVERVIEWS = 4000, 4                             # of earlier material in one second-round job; changed sections with a new overview
+MAX_WHO, MAX_PEOPLE, PERSON_NOTES, TOPIC_CHARS = 4, 6, 2, 40
 ACTIONS = ("create", "support", "contradict", "refine", "relate", "ignore", "correct", "supersede", "retract")
 
 
@@ -108,6 +112,16 @@ on. Return only new observations about the user's life, each from ONE message wr
   the message's date; otherwise "". Something told in the past tense without a time has no date: never put the message's own
   date there. Until when something lasts isn't when it happened.
 - "origin": "reported" when the user said it, "interpretation" when it is your reading.
+- "status": "happened" for something that took place or holds, "planned" for an intention, a wish or something still due,
+  "unclear" otherwise. Keep "might", "want to" and "not" in "text": a plan or a deadline never shows that it was done.
+- "who": people, organizations and projects this observation is about, at most four, else []. "name" as the user wrote it, "me" for
+  the user. "kind": person, organization or project. "role": their part in the user's words ("chemistry teacher", "lent the projector",
+  "felt ashamed"), or "". When the user says from when or until when somebody had that role for them: "from" and "until" as dates like
+  "date", and "words" with the exact words that say so; otherwise all three "". Never guess who a pronoun or a shared name means.
+- "topic": two or three words for a narrower subject that this belongs to and that may come up again, otherwise "".
+- "connects": true only when the user says themself that two of its sections have to do with each other, otherwise false.
+- "unfiled": true, with "sections" [], for something worth keeping that fits none of the listed sections. Never use a section as a
+  place for leftovers.
 Never turn an assistant message into an experience. Keep a passing feeling separate from a lasting trait: a feeling
 today is not an observation about who they are. Say each fact once: never return a second observation that only
 repeats another in other words. Leave out other people's words, quotations, stories, thoughts of
@@ -116,7 +130,7 @@ When the user corrects something they told before ("it was May, not April"), ret
 fact, and quote the whole correction with the words that say what was wrong. "date" is when it happened, never when it was
 corrected. When a later message of this conversation corrects an earlier one, return only the right version. When the user
 takes something back without a right version, say what they take back ("I take back that ..."). Return an empty list if nothing
-qualifies."""
+qualifies. "section_notes" may say what a section is for and where it stands: "Career → Teaching" is a part of "Career"."""
 
 
 def observe_schema(frozen=None):
@@ -126,7 +140,9 @@ def observe_schema(frozen=None):
         category={"type": "string", "enum": [c for c, _ in personal_repo.CATEGORIES]},
         sections=_list(references.allowed(_labels(frozen, "context") if frozen else ())),
         time={"type": "string", "enum": ["now", "past", "unclear"]}, date=_S,
-        origin={"type": "string", "enum": ["reported", "interpretation"]}))))
+        origin={"type": "string", "enum": ["reported", "interpretation"]}, status={"type": "string", "enum": ["happened", "planned", "unclear"]},
+        who=_list(_obj(name=_S, kind={"type": "string", "enum": ["person", "organization", "project"]}, role=_S, words=_S, **{"from": _S}, until=_S)),
+        topic=_S, connects={"type": "boolean"}, unfiled={"type": "boolean"}))))
 
 
 OBSERVE_SCHEMA = observe_schema()
@@ -167,23 +183,53 @@ it concerns (E1, E2, ...), or "" for "create". New notes are never compared with
 - "relate": they are about different things that the user connects.
 - "ignore": it says exactly the same about the same occasion.
 Except for the last three before "relate", both notes stay valid: never prefer the newer one, and keep counterexamples. "said"
-holds the user's words when they correct something. If it could mean several earlier notes, choose "create"."""
+holds the user's words when they correct something. If it could mean several earlier notes, choose "create".
+"occasion": the ID of the earlier note that tells of the very same occasion as the new one, although the new one says something else
+about it, otherwise "". The same people, words or day are not enough. What followed from it later, such as giving back what was
+borrowed, is an occasion of its own.
+"mentions", when present, are names in new notes, and "people" those the user already told apart, with notes about them. For every
+mention return one entry in "people": "mention" is its ID (W1, W2, ...), "is" the ID of the person (P1, ...), "new" for somebody else,
+or "unsure", and "because" the ID of the earlier note that shows it, else "". Two people can share a name: the name alone is "unsure"."""
+
+
+LINK_RULES = """
+"links", when present, are pairs of sections that may have to do with each other, with the notes that could show it; "connection" is what is
+already known. For every pair return one entry in "links": "pair" is its ID (L1, ...) and "verdict"
+- "propose": the user's own words show that one matters for the other in a certain situation. "when": that situation, concrete and in at most
+  15 words ("showing unfinished work to others"), with its time if it had one. "support": the IDs of the notes that show it.
+- "support": a new note is another occasion of the known connection. "narrow": it holds only in a smaller situation, given in "when".
+- "challenge": a new note takes it back or speaks against it, in "contrary".
+- "skip": they merely came up together. That is the usual answer.
+"contrary" lists notes about a time when it was otherwise. Never name a cause the user didn't name."""
 
 
 def compare_schema(labels=()):
-    """`labels`: those of `compare_request`."""
+    """`labels`: those of `compare_request`. What it asks for beyond the decisions depends on what the request holds."""
+    by = lambda kind: [k for k in labels if k[0] == kind]  # noqa: E731
+    more = {"people": _list(_obj(mention=references.allowed(by("W")), **{"is": references.allowed(by("P"), "new", "unsure")},
+                                 because=references.allowed(by("E"), "")))} if by("W") else {}
+    if by("L"):
+        notes = _list(references.allowed([*by("N"), *by("E")]))
+        more["links"] = _list(_obj(pair=references.allowed(by("L")), verdict={"type": "string", "enum": list(links_repo.VERDICTS)}, when=_S,
+                                   support=notes, contrary=notes))
     return copy.deepcopy(_obj(decisions=_list(_obj(
-        new_id=references.allowed([k for k in labels if k[0] == "N"]), action={"type": "string", "enum": list(ACTIONS)},
-        earlier_id=references.allowed([k for k in labels if k[0] == "E"], "")))))
+        new_id=references.allowed(by("N")), action={"type": "string", "enum": list(ACTIONS)},
+        earlier_id=references.allowed(by("E"), ""), occasion=references.allowed(by("E"), ""))), **more))
 
 
 COMPARE_SCHEMA = compare_schema()
 
 OVERVIEW_SYSTEM = DATA_RULE + """You write the short overview of sections in a private journal. Each section has dated
-notes and perhaps its "previous" overview; "now" is the current day. For each section return "text": at most 70 words in the first person, on
-the current situation and what is still open, using only the notes; prefer newer notes, keep exceptions, say when
-something is not confirmed, never give a note with the date "unknown" a date ("written_down" only says when it was told), and never assume the person mentioned last is a current partner. "sources" lists the IDs
-of the notes you used. No diagnosis, no judgement, no lasting trait from a single note."""
+notes and perhaps its "previous" overview; "now" is the current day. For each section return "text": at most 70 words in the first person that
+retell what the notes say, the newest and weightiest first, using only the notes and keeping exceptions. "sources" lists the IDs of the notes you used.
+- Keep who said, did or felt something, every "not", "only" and "maybe", and what was a plan, a question or a request as just that.
+- "happened" is the day a note tells of, with words like "yesterday" in it already counted in. Name days or months, never "today" or
+"yesterday". A note with "happened": "unknown" gets no date and no place in the order; "written_down" only says when it was told.
+- A note holds for its day. Say that something still goes on, is open, owed, next, finished or taken back only if a note says so. What no note
+tells, leave out; don't list it as open.
+- Don't say that one thing caused, led to or followed from another, or what I concluded, felt or intend, unless a note does.
+- "confirmed": false means it isn't certain: say so. Take nothing from "previous" that the notes don't say.
+- Never assume the person mentioned last is a current partner. No diagnosis, no judgement, no lasting trait from a single note."""
 
 
 def overview_schema(labels=None):
@@ -244,7 +290,7 @@ def freeze(turns, contexts, goals, others=()):
     f = Frozen(rows[::-1], len(turns) - len(rows), {}, list(contexts), list(goals), clock.reference(), frozenset(map(references.plain, others)))
     names = [c["name"] for c in contexts]
     for label, c in zip(references.labels("C", len(contexts), names), contexts):
-        f.labels[label] = {"type": "context", "id": c["id"], "name": c["name"]}
+        f.labels[label] = {"type": "context", "id": c["id"], "name": c["name"], "about": c.get("about", "")}
     marks = iter(references.labels("M", sum(len(g.get("milestones", [])) for g in goals), names))
     for label, g in zip(references.labels("G", len(goals), names), goals):
         f.labels[label] = {"type": "goal", "id": g["goal"]["id"], "name": g["goal"]["text"]}
@@ -279,8 +325,10 @@ def summary_request(frozen):
 
 
 def observe_request(frozen):
-    return _dump({"now": frozen.now, "messages": _messages(frozen),
-                  "sections": {k: v["name"] for k, v in _by_type(frozen, "context").items()}})
+    sections = _by_type(frozen, "context")
+    about = {k: v["about"] for k, v in sections.items() if v.get("about")}
+    return _dump({"now": frozen.now, "messages": _messages(frozen), "sections": {k: v["name"] for k, v in sections.items()},
+                  **({"section_notes": about} if about else {})})
 
 
 def feeling_turns(frozen):
@@ -429,7 +477,7 @@ def parse_observations(data, frozen):
             why = v.MISSING_FIELD if not text else v.INVALID_CATEGORY if item.get("category") not in categories else ""
         if found and text and (safety.danger_cue(found[0]["text"][found[1]:found[2]]) or safety.danger_cue(text)):
             why = v.SENSITIVE                                       # belongs to the user and Mental State only
-        if not why and not sections:
+        if not why and not sections and (wrong or item.get("unfiled") is not True):
             why = wrong[0] if wrong else v.NO_SECTION
         if why:
             checks.reject(why)
@@ -447,6 +495,8 @@ def parse_observations(data, frozen):
         checks.normalized_references += changed
         told = _told(item, turn, start, end, text)
         own = item.get("origin") == "reported" and overlap(text, turn["text"]) >= 0.6
+        if item.get("status") == "planned" and not recall.intends(text) and not _DUE.search(text):
+            own = False                                             # its text tells an intention as if it had been done
         category = item["category"]
         if category in _LASTING and _PASSING.search(quote):
             category = "life_event"                                 # said about today, not about who they are
@@ -456,8 +506,45 @@ def parse_observations(data, frozen):
                     "status": "confirmed" if own else "tentative", "stance": "support", "turn_id": turn["id"],
                     "start": start, "end": end, "mend": corrections.read(turn["text"], start, end),
                     "changed": corrections.changed(turn["text"], start, end), "label": _line(item.get("event"), 20),
-                    "feeling": events.only_a_feeling(quote), **({"unresolved": len(wrong)} if wrong else {})})
+                    "feeling": events.only_a_feeling(quote), "who": _who(item.get("who"), text, turn["text"]),
+                    "mixed_up": bool(_MIXED_UP.search(quote)), "topic": _line(item.get("topic"), TOPIC_CHARS), "connects": item.get("connects") is True and own and len(sections) > 1,
+                    **({"unresolved": len(wrong)} if wrong else {})})
     return events.arrange(out, {t["id"]: t["text"] for t in frozen.turns}), checks
+
+
+_MIXED_UP = re.compile(r"\b(mix(ed|ing)?|mixed) (them|up|the|these|those|two|both)\b|\bconfus(ed|ing) (the|two|both|these|my)\b|\bwrong (person|one)\b", re.I)
+_DUE = re.compile(r"\b(due|deadline|until|by (monday|tuesday|wednesday|thursday|friday|saturday|sunday)|not yet|still have to|supposed to|want|wish|hope)\b", re.I)
+_RELATIVE = re.compile(r"\b(yesterday|today|last|this|since|ago|next|now|earlier|until now)\b", re.I)
+
+
+def _bound(value, words):
+    """A date a relationship began or ended, if the user's own words carry it, else ""."""
+    try:
+        day = personal_repo.clean_date(value if isinstance(value, str) else "")[0] or ""
+    except ValueError:
+        return ""
+    if not day:
+        return ""
+    month = len(day) == 4 or MONTHS[int(day[5:7]) - 1].lower() in words.lower() or day[:7] in words
+    return day if _RELATIVE.search(words) or month and (len(day) > 4 or day in words) else ""
+
+
+def _who(found, text, message):
+    """[{"name", "kind", "role", "period"}] of those the note itself names. Somebody it doesn't name isn't in it."""
+    out = []
+    for x in found if isinstance(found, list) else ():
+        name = _line(x.get("name"), 60) if isinstance(x, dict) else ""
+        mine = entity_repo.is_self(name)
+        if not name or not (ledger.said_in(entity_repo.SELF, text) if mine else ledger.said_in(name, text) and ledger.said_in(name, message)):
+            continue
+        role, words, period = _line(x.get("role"), 60), _line(x.get("words"), 120), None
+        if role and not mine and words and find_quote(words, message):
+            period = {"kind": role, "from": _bound(x.get("from"), words), "until": _bound(x.get("until"), words), "words": words}
+            period = period if period["from"] or period["until"] else None
+        kind = x.get("kind") if x.get("kind") in entity_repo.TYPES else "person"
+        if all((o["name"].lower(), o["role"]) != (name.lower(), role) for o in out) and len(out) < MAX_WHO:
+            out.append({"name": entity_repo.SELF if mine else name, "kind": kind, "role": role, "period": period})
+    return out
 
 
 def _own_danger(quote):
@@ -576,16 +663,34 @@ def candidates(new, existing):
     return mended + [(o, share) for share, o in found if o["id"] not in first][:max(0, CANDIDATES_EACH - len(mended))]
 
 
-def compare_request(new, existing, names):
-    """(text, {label: record}). `existing`: the earlier notes, each once."""
+def compare_request(new, existing, names, people=(), links=()):
+    """(text, {label: record}). `existing`: the earlier notes, each once. `people`: [(`entity_repo.Person`, [IDs of notes that tell them
+    from others])]: only those a new note may mean, and only with notes that are in `existing`. `links`: `OrganizeMixin._possible_links`."""
     labels = {f"N{i}": n for i, n in enumerate(new, start=1)} | {f"E{i}": e for i, e in enumerate(existing, start=1)}
+    ids = {e["id"]: k for k, e in labels.items() if k[0] == "E"}
+    mentions = [(k, w) for k, n in labels.items() if k[0] == "N" for w in n.get("who", ()) if w["name"] != entity_repo.SELF] if people else []
+    mentions = [(k, w) for k, w in mentions if any(entity_repo.may_be(w, p) for p, _ in people)][:MAX_PEOPLE]
+    rows = {"mentions": [], "people": []}
+    for i, (k, w) in enumerate(mentions, start=1):
+        labels[f"W{i}"] = w
+        rows["mentions"].append({"id": f"W{i}", "note": k, "name": w["name"], "role": w["role"]})
+    for i, (p, notes) in enumerate(people if mentions else (), start=1):
+        labels[f"P{i}"] = p
+        rows["people"].append({"id": f"P{i}", "names": sorted(p.names), "roles": [r for r, oid in p.roles.items() if oid in notes],
+                               "notes": [ids[n] for n in notes if n in ids]})
+
+    pairs = []
+    for i, x in enumerate(links, start=1):
+        labels[f"L{i}"] = x
+        pairs.append({"id": f"L{i}", "between": [names[x["a"]], names[x["b"]]], "connection": x["link"]["scope"] if x["link"] else "",
+                      "notes": [k for k, n in labels.items() if k[0] == "N" and any(n is m for m in x["new"])] + [ids[e] for e in x["earlier"] if e in ids]})
 
     def row(k, x):
         return {"id": k, "sections": [names[c] for c in x["context_ids"] if c in names],
                 "date": x.get("date") or x.get("event_date") or "unknown", "text": x["text"],
                 **({"said": x["mend"].said[:TEXT_CHARS]} if x.get("mend") else {})}
     return _dump({"now": {"current_date": clock.today().isoformat()}, "new": [row(k, v) for k, v in labels.items() if k[0] == "N"],
-                  "earlier": [row(k, v) for k, v in labels.items() if k[0] == "E"]}), labels
+                  "earlier": [row(k, v) for k, v in labels.items() if k[0] == "E"], **(rows if mentions else {}), **({"links": pairs} if pairs else {})}), labels
 
 
 def apply_decisions(data, labels):
@@ -600,6 +705,9 @@ def apply_decisions(data, labels):
             checks.reject(v.UNKNOWN_REFERENCE)
             continue
         checks.accepted += 1
+        same = labels.get(references.as_label(d.get("occasion"))) if references.as_label(d.get("occasion"))[:1] == "E" else None
+        if same and "joins" not in new and events.one_day(new["date"], same["event_date"]):
+            new["joins"] = same["id"]                               # a proposal: it counts when the user confirms it
         if "action" in new or old is None or action == "create":
             continue
         if action in ("correct", "retract", "supersede") or new.get("mend") and action != "relate":
@@ -609,6 +717,12 @@ def apply_decisions(data, labels):
             continue                                                # not the same occasion: keep both
         new.update(action=action, **{"with": {"id": old["id"], "version": old["version"]}})
         new["stance"] = {"contradict": "contradict", "refine": "clarify", "supersede": "clarify"}.get(action, "support")
+    for d in data.get("people") if isinstance(data.get("people"), list) else ():
+        who = labels.get(references.as_label(d.get("mention"))) if isinstance(d, dict) else None
+        person, proof = (labels.get(references.as_label(d.get(k))) for k in ("is", "because")) if who else (None, None)
+        # Only with a note about this very person, and only as a suggestion.
+        if isinstance(who, dict) and "name" in who and isinstance(person, entity_repo.Person) and proof and proof.get("id") in person.notes:
+            who["suggested"] = person.id
     # One note corrects it: the user's own statement before a reading of it. What else was read from the same words and concerns
     # the same earlier note is told by the corrected one already.
     linked = [n for k, n in labels.items() if k[0] == "N" and n.get("action") in ACTIONS and n.get("with")]
@@ -623,6 +737,41 @@ def apply_decisions(data, labels):
             if n is not fix and same and n["action"] != "relate":
                 n.update(action="ignore", stance="support")
     return checks
+
+
+def read_links(data, labels):
+    """[{"a", "b", "link", "verdict", "scope", "support", "contrary", "direct"}] for `session_commit`. Only notes of the pair the request
+    offered count, only what the user reported, and a situation has to be told in words that the notes use too."""
+    out, done = [], set()
+    for d in data.get("links") if isinstance(data.get("links"), list) else ():
+        pair = references.as_label(d.get("pair")) if isinstance(d, dict) else ""
+        x = labels.get(pair) if pair[:1] == "L" else None
+        if x is None or id(x) in done or d.get("verdict") not in links_repo.VERDICTS or d["verdict"] == "skip":
+            continue
+        done.add(id(x))
+        offered = [n["key"] for n in x["new"]] + list(x["earlier"])
+        by_key = {n.get("key") or n["id"]: n for k, n in labels.items() if k[0] in "NE"}
+
+        def notes(key):
+            found = [labels.get(references.as_label(i)) for i in d.get(key) or [] if isinstance(i, str)]
+            keys = [n.get("key") or n.get("id") for n in found if isinstance(n, dict)]
+            return [k for k in dict.fromkeys(keys) if k in offered and by_key[k]["origin"] != "model_inference"]
+        good, bad = notes("support"), notes("contrary")
+        good = [k for k in good if k not in bad]
+        verdict, scope = d["verdict"], links_repo.clean_scope(d.get("when") if isinstance(d.get("when"), str) else "")
+        fresh = {n["key"] for n in x["new"]}
+        if verdict in ("support", "narrow", "challenge") and not x["link"] or verdict == "support" and not fresh & set(good) \
+                or verdict == "challenge" and not fresh & set(bad):
+            continue
+        if verdict in ("propose", "narrow"):
+            words = recall._terms(scope) - WEAK
+            told = set().union(*(recall._terms(by_key[k]["text"]) for k in [*good, *(x["earlier"] if verdict == "narrow" else ())])) if good or verdict == "narrow" else set()
+            if len(words) < 2 or not words & told or safety.danger_cue(scope) or verdict == "propose" and not fresh & set(good):
+                continue
+        direct = any(n.get("connects") and n["key"] in good and {x["a"], x["b"]} <= set(n["context_ids"]) for n in x["new"])
+        out.append({"a": x["a"], "b": x["b"], "link": x["link"]["id"] if x["link"] else "", "verdict": verdict, "scope": scope,
+                    "support": good, "contrary": bad, "direct": direct})
+    return out
 
 
 def _settled(action, new, old, checks):
@@ -653,35 +802,62 @@ def overview_request(sections):
     """(text, labels). `sections`: [{"context", "previous", "notes": [{"id", "text", "date", "status"}]}], notes newest
     first. Only as many notes as fit are included."""
     labels, rows, n = {}, [], 0
+    room = min(OVERVIEW_NOTES_TOKENS, JOB_TOKENS // max(1, len(sections)))
     for i, s in enumerate(sections, start=1):
-        notes, used, mine = [], 0, {}
+        notes, used, mine, told = [], 0, {}, []
         for x in s["notes"]:
             used += recall.tokens(x["text"]) + 12
-            if used > OVERVIEW_NOTES_TOKENS:
+            if used > room:
                 break
             n += 1
             mine[f"N{n}"] = x["id"]
-            notes.append({"id": f"N{n}", "date": x["date"] or "unknown", **({"written_down": x["told"]} if not x["date"] and x.get("told") else {}), "confirmed": x["status"] == "confirmed",
+            told += [x["text"], x["date"] or "", x.get("told") or ""]
+            notes.append({"id": f"N{n}", "happened": x["date"] or "unknown", **({"written_down": x["told"]} if not x["date"] and x.get("told") else {}), "confirmed": x["status"] == "confirmed",
                           "text": x["text"]})
-        labels[f"S{i}"] = {"context_id": s["context"]["id"], "notes": mine}
+        labels[f"S{i}"] = {"context_id": s["context"]["id"], "notes": mine, "days": _days(" ".join(told))}
         rows.append({"id": f"S{i}", "name": s["context"]["name"], "previous": s["previous"], "notes": notes,
                      "left_out": len(s["notes"]) - len(notes)})
     return _dump({"now": {"current_date": clock.today().isoformat()}, "sections": rows}), labels
 
 
+_DAY = re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?(?: of)? ({stated_time.MONTH})\b|\b({stated_time.MONTH}) (\d{{1,2}})(?:st|nd|rd|th)?\b(?!:)|\b\d{{4}}-(\d\d)-(\d\d)\b", re.I)
+_NEAR = re.compile(r"(?:\b(on|of|by|until|till|since|from|for|before|after) )?\b(today|yesterday)\b(?!')", re.I)
+
+
+_ORDINALS = ("first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth "
+             "nineteenth twentieth twenty-first twenty-second twenty-third twenty-fourth twenty-fifth twenty-sixth twenty-seventh twenty-eighth twenty-ninth thirtieth "
+             "thirty-first").split()
+_SPELLED = re.compile(rf"\b({'|'.join(sorted(_ORDINALS, key=len, reverse=True))})(?= (?:of )?{stated_time.MONTH}\b)", re.I)
+
+
+def _days(text):
+    """{(month, day)} of the days a text names."""
+    text = _SPELLED.sub(lambda m: str(_ORDINALS.index(m[1].lower()) + 1), text)
+    return {(int(m[5]), int(m[6])) if m[5] else (stated_time.MONTHS.index((m[2] or m[3]).lower()[:3]) + 1, int(m[1] or m[4])) for m in _DAY.finditer(text)}
+
+
+def _dated(text):
+    """An overview is read on later days: "Today I hid it" becomes "On 9 March 2026 I hid it"."""
+    def day(m):
+        d = clock.today() - timedelta(days=m[2].lower() == "yesterday")
+        word = f"{m[1] or 'on'} {d.day} {MONTHS[d.month - 1]} {d.year}"
+        return word[0].upper() + word[1:] if m[0][0].isupper() else word
+    return _NEAR.sub(day, text)
+
+
 def parse_overviews(data, labels):
     """([{"context_id", "text", "sources"}], `validation.Outcome`). An overview that is too long, names no source or an invented
     one is dropped as a whole, since nobody could tell which part of it rests on that source: the section then shows its
-    dated notes."""
+    dated notes. So is one that names a day which neither its notes nor the calendar of this session have."""
     out, done, checks = [], set(), v.Outcome()
     for x in _items(data, "overviews", checks):
         s = labels.get(references.as_label(x.get("section")))
-        text = _line(x.get("text"), 2000)
+        text = _dated(_line(x.get("text"), 2000))
         sources = [references.as_label(i) for i in x["sources"]] if isinstance(x.get("sources"), list) else []
         why = v.UNKNOWN_REFERENCE if not s else v.DUPLICATE if s["context_id"] in done else v.MISSING_FIELD if not text else \
             v.MISSING_EVIDENCE if not sources else v.INVALID_SOURCE if any(i not in s["notes"] for i in sources) else \
             v.SENSITIVE if safety.danger_cue(text) else v.UNUSABLE_TEXT if len(text.encode("utf-8")) > personal_repo.OVERVIEW_BYTES \
-            or safety.unsafe_medical_reply(text) else ""
+            or safety.unsafe_medical_reply(text) else v.UNSUPPORTED_DATE if _days(text) - s["days"] - _days(_dated("today, yesterday")) else ""
         if why:
             checks.reject(why)
             continue

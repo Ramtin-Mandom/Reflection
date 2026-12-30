@@ -14,7 +14,7 @@ authorizes nothing: every session still reviews its first send to each role.
 import json
 import os
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from app import db, providers, recall, router
 from app import sessions_repo as srepo
@@ -24,14 +24,16 @@ from app.jobs import run_all
 ROLES = ("main", "sub")
 ROLE_NAMES = {"main": "Main agent", "sub": "Sub-agent"}
 HELPER_TIMEOUT = 60
-MESSAGE_PURPOSES = ("tagging", "routing")      # for one message; the others belong to End session
+MESSAGE_PURPOSES = ("tagging", "selecting", "routing")      # for one message; the others belong to End session
 PURPOSES = {"tagging": "find which of your contexts the message is about",
+            "selecting": "find which sections the message is about, step by step",
             "routing": "check whether the message asks for a change to a goal or a message for Dot",
             "summary": "write the summary, and note what happened for your goals",
             "observations": "find what to add to the history of your contexts",
             "feelings": "find what you said about how you felt, for Mental State",
             "compare": "compare the new entries with similar earlier ones",
-            "overviews": "write short overviews for contexts that changed"}
+            "overviews": "write short overviews for contexts that changed",
+            "organize": "look at how one large context is organized"}
 CHECK_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["ok"],
                 "properties": {"ok": {"type": "boolean"}}}
 
@@ -51,6 +53,7 @@ class HelperJob:
     schema: dict
     labels: dict                  # tagging: label -> context ID
     names: dict = field(default_factory=dict)     # ... and context ID -> name
+    run: object = None            # selecting: does the job itself, given a function that asks (`app/select_flow.py`)
 
 
 @dataclass
@@ -62,6 +65,7 @@ class PreparedHelper:
     provider_id: str
     destination: dict
     scope: set
+    later: list = field(default_factory=list)     # selecting: further names and descriptions a next request may contain
 
 
 class AgentsMixin:
@@ -153,15 +157,18 @@ class AgentsMixin:
 
     def _log_calls(self, sid, jobs, destination):
         """Records what each job is about to receive. Returns {purpose: call ID}."""
-        conn, calls = self.conn_for(sid), {}
+        calls = {job.purpose: db.new_id() for job in jobs}
+        self._log_as(sid, jobs, calls, destination)
+        return calls
+
+    def _log_as(self, sid, jobs, calls, destination):
+        conn = self.conn_for(sid)
         with conn:
             for job in jobs:
-                calls[job.purpose] = db.new_id()
                 conn.execute("INSERT INTO helper_calls(id, session_id, purpose, provider, model, effort, request_text, "
                              "status, created_utc) VALUES(?,?,?,?,?,?,?,'not_sent',?)",
                              (calls[job.purpose], sid, job.purpose, destination["provider"], destination["model"],
                               destination["effort"], job.text, db.utc_now()))
-        return calls
 
     def _run_jobs(self, sid, jobs, calls, destination, read, token, interactive=True, timeout=HELPER_TIMEOUT):
         """Runs on the worker: the independent jobs side by side, each result through `read(job, data)`. Returns
@@ -171,7 +178,29 @@ class AgentsMixin:
             with c:
                 c.execute("UPDATE helper_calls SET status = ? WHERE id = ?", (status, cid))
 
+        def step_by_step(job):
+            """A job of several requests: each is logged like a call of its own, right before it is sent."""
+            waiting = [calls[job.purpose]]
+
+            def ask(text, schema, seconds):
+                cid = waiting.pop() if waiting else db.new_id()
+                if cid != calls[job.purpose]:
+                    self.jobs.post(self._log_as, sid, [replace(job, text=text)], {job.purpose: cid}, destination)
+                try:
+                    data = self._helper_send(destination["provider"], destination["effort"], job.system, text, schema, token, interactive,
+                                             max(1, seconds), started=lambda: self.jobs.post(mark, cid, "unknown"))
+                except Exception as e:
+                    if not isinstance(e, Cancelled):
+                        code = getattr(e, "code", "failed")
+                        self.jobs.post(mark, cid, "not_sent" if code == "unavailable" else code)
+                    raise
+                self.jobs.post(mark, cid, "answered")
+                return data
+            return job.run(ask)
+
         def one(job):
+            if job.run is not None:
+                return step_by_step(job)
             result = read(job, self._helper_send(
                 destination["provider"], destination["effort"], job.system, job.text, job.schema, token, interactive,
                 timeout, started=lambda: self.jobs.post(mark, calls[job.purpose], "unknown")))
@@ -200,18 +229,23 @@ class AgentsMixin:
             srepo.set_consent(self.conn_for(self.current.id), self.current.id, consent)
 
     def helper_mode(self):
-        """How this session finds relevant sections: "auto" (the sub-agent), "sections" (every selected one) or
-        "none" (no background)."""
+        """How this session finds relevant sections: "directory" (the app finds them in the tree, `app/select_flow.py`), "auto" (the
+        sub-agent matches the selected ones), "sections" (every selected one) or "none" (no background). A new session starts
+        with "directory" once the tree is set up; one from before keeps what it had."""
         mode = (self.session_consent().get("helper") or {}).get("mode")
         if mode in ("sections", "none"):
             return mode
+        if (mode == "directory" or mode is None and self.current.id is None) and self.tree_ready():
+            return "directory" if not self.role_block_reason("sub") else "sections"
         return "auto" if not self.role_block_reason("sub") else "sections"
 
     def set_helper_mode(self, mode):
-        """"auto" asks for permission again unless it was given before for the same input."""
-        if mode not in ("auto", "sections", "none"):
+        """"auto" and "directory" ask for permission again unless it was given before for the same input."""
+        if mode not in ("directory", "auto", "sections", "none"):
             raise ValueError(mode)
-        if mode == "auto":
+        if mode == "directory" and not self.tree_ready():
+            raise ValueError("Give your contexts a place under Manage contexts first.")
+        if mode in ("directory", "auto"):
             reason = self.role_block_reason("sub")
             if reason:
                 raise ValueError(reason)
@@ -259,7 +293,7 @@ class AgentsMixin:
             consent = self.session_consent()
             old = consent.get("helper") or {}
             known = set(old.get("scope", [])) if old.get("destination") == h.destination else set()
-            consent["helper"] = {"mode": "auto", "destination": h.destination, "scope": sorted(known | h.scope)}
+            consent["helper"] = {"mode": self.helper_mode(), "destination": h.destination, "scope": sorted(known | h.scope)}
             self._save_consent(consent)
         self._run_helpers(h)
 

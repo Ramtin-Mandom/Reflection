@@ -61,6 +61,13 @@ _TOKENS = re.compile("|".join((
 _AND = re.compile(r";|,?\s+(?:but|then|while|whereas|although|though|yet|and)\b|\s[-\u2013\u2014]\s")
 # What follows one of these is about something other than the time of the feeling.
 _ASIDE = re.compile(r"\b(?:about|because|after|before|when|while|until|that|which|who|of|over|for|if|as|like|than)\b[^,]*$")
+# These only join a noun to the one before it: "the price of the van today" is still about today. See `_joined`.
+_JOINT = re.compile(r"\b(about|over|of|for)\s+([^,]*)$")
+_FIRM = re.compile(r"\b(?:because|after|before|when|while|until|that|which|who|if|as|like|than)\b[^,]*$")
+_BARE = re.compile(r"(?:\s|\b(?:the|a|an|this|that|last|next|on|at|in|by|from|my|our)\b)*$")
+# "I bought a dress for the wedding on Saturday": what something is got ready for has a day of its own.
+_READIES = re.compile(r"\b(?:b[ou]y|bought|made|make|bak|cook|pack|prepar|practi[sc]|train|rehears|sav|search|look|wait|paid|pay|order|wrote|write|collect|shop|sew|knit|"
+                      r"work|study|studied|learn|dress|got|get|need|book)\w*\b")
 _PAST = re.compile(r"\b(?:felt|was|were|wasn't|got|became|had|started|began|went|turned|woke|made|grew|did|stayed|cried|wanted)\b")
 _PRESENT = re.compile(r"\b(?:feel|feels|i'm|i am|is|are|do|don't|want|makes?)\b")
 _PERFECT = re.compile(r"\b(?:i've|i have|has|have) (?:\w+ )?(?:been|felt|had)\b")
@@ -94,15 +101,35 @@ def _clauses(t, begin, end):
     return list(zip(starts, [*(m.start() for m in cuts), end]))
 
 
-def _expressions(t, a, b):
-    """The statements of time in a clause that can date it: [(start, end, [match, ...])]. Neighbouring ones are one."""
+def _joined(t, a, x, suggested, today):
+    """Whether a time behind "of", "for", "about" or "over" and a noun still dates the clause. "Today" does: whichever of the two it
+    belongs to, it is the day of the message. Any other day only when the sub-agent read it that way too (`suggested`), the clause has
+    its verb before it, and the words don't rather date the noun: "about the talk on Friday", "a cake for the party on Friday"."""
+    before = t[a:x[0]]
+    joint = _JOINT.search(before)
+    if _FIRM.search(before) or not joint or _BARE.fullmatch(joint[2]) or t[x[1]:].startswith("'s"):
+        return False                                         # also "of last Friday" and "today's"
+    if all(m[0] == "today" for m in x[2]):
+        return True
+    days = [m for m in x[2] if m.lastgroup in _DAY_KINDS and m.lastgroup != "weekend"]
+    if not suggested or today is None or not days or not all((got := _date(m, today)) and got[0].isoformat() == suggested for m in days):
+        return False
+    if not _verb(t, a, a + joint.start()):
+        return False                                         # "The meeting of the board on Friday was cancelled."
+    ago = all(m.lastgroup in ("dayname", "ago") for m in days)
+    return ago or joint[1] == "of" or joint[1] == "for" and not _READIES.search(before)
+
+
+def _expressions(t, a, b, suggested="", today=None):
+    """The statements of time in a clause that can date it: [(start, end, [match, ...])]. Neighbouring ones are one. One that a noun
+    stands before counts only when no other does (`_joined`)."""
     out = []
     for m in _TOKENS.finditer(t, a, b):
         if out and re.fullmatch(r"[\s,]*(?:(?:at|on|in|the)\s+)?", t[out[-1][1]:m.start()]):
             out[-1] = (out[-1][0], m.end(), out[-1][2] + [m])
         else:
             out.append((m.start(), m.end(), [m]))
-    return [x for x in out if not _ASIDE.search(t[a:x[0]])]
+    return [x for x in out if not _ASIDE.search(t[a:x[0]])] or [x for x in out if _joined(t, a, x, suggested, today)]
 
 
 def _verb(t, a, b, at=None):

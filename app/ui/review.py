@@ -6,10 +6,11 @@ new entries resemble earlier ones, a second request is reviewed too, because it 
 is saved at once (`app/session_commit.py`) and shown here with Undo and Continue session. A session-only chat asks
 before anything is written to this device. Closing or writing the summary oneself works at every point.
 """
+import time
 import tkinter as tk
 from tkinter import ttk
 
-from app import agents, mental_repo, personal_repo, providers, safety, validation
+from app import agents, mental_repo, personal_repo, providers, reorganize, safety, session_flow, validation
 from app.ui.help_card import HelpPanel
 from app.ui.pages import page_header
 from app.ui.remote_preview import box_height, note_panel, show_destination, show_helper_log, text_box
@@ -45,6 +46,7 @@ class ReviewPage:
         self.failed = {}          # session id -> (code, message) for the current revision
         self.writing = {}         # session id -> the summary the user is writing themself
         self.sid = None
+        self.moves = []           # for each part of a proposed split: [(note ID, BooleanVar)]
         self.choice = {}          # purpose -> BooleanVar on the review now shown
 
     # ------------------------------------------------------------------ state machine
@@ -70,7 +72,7 @@ class ReviewPage:
         if p is None or p.state in ("stopped", "blocked"):
             return self._show_failed("not_ready", "")
         return {"review": self._show_review, "review_more": self._show_review, "running": self._show_running,
-                "partial": self._show_partial, "unsaved": lambda _: self._show_failed("failed", "")}[p.state](p)
+                "partial": self._show_partial, "organize": self._show_organize, "organized": self._show_plan, "unsaved": lambda _: self._show_failed("failed", "")}[p.state](p)
 
     def _pad(self):
         return {"padx": self.theme.s(24)}
@@ -116,8 +118,8 @@ class ReviewPage:
             n = p.frozen.omitted
             self._para(f"This session is long: its first {n} message{'s are' if n != 1 else ' is'} left out, and the "
                        "saved record will say so.")
-        if first and not p.frozen.contexts:
-            self._offer_sections()
+        if first and (not p.frozen.contexts or p.proposed):
+            self._offer_sections(p)
         self.choice = {}
         for job in p.jobs if first else p.more:
             var = self.choice[job.purpose] = tk.BooleanVar(value=True)
@@ -139,20 +141,24 @@ class ReviewPage:
                           ("Skip and save", lambda: self._approve_more(()), "TButton"))
         self._ways_out()
 
-    def _offer_sections(self):
-        """No context was selected in this session: none is used unless the user picks some here."""
-        t, contexts = self.theme, self.ctl.contexts()
-        self._para("No context is selected in this session, so nothing is added to your contexts or goals. The summary "
-                   "is still written." + (" To add dated entries as well, choose where they may go:" if contexts else ""))
+    def _offer_sections(self, p):
+        """No context was selected in this session: none is used unless the user picks some here. Those the app chose during the
+        session are proposed, and can be changed before anything is sent."""
+        t, contexts, used = self.theme, self.ctl.contexts(), {c["id"] for c in p.frozen.contexts}
+        if used:
+            self._para("New entries may go into the contexts this session used. Change them here if you like; the text below then changes too:")
+        else:
+            self._para("No context is selected in this session, so nothing is added to your contexts or goals. The summary "
+                       "is still written." + (" To add dated entries as well, choose where they may go:" if contexts else ""))
         if not contexts:
             return
-        picked = {c["id"]: tk.BooleanVar(value=False) for c in contexts}
+        picked = {c["id"]: tk.BooleanVar(value=c["id"] in used) for c in contexts}
         for c in contexts:
             ttk.Checkbutton(self.body, text=c["name"], variable=picked[c["id"]]).pack(anchor="w", **self._pad())
 
         def use():
             ids = [i for i, v in picked.items() if v.get()]
-            if not ids:
+            if not ids and not used:
                 self.app.announce("Choose at least one context first.")
                 return
             self._act(lambda: self.ctl.choose_sections(self.sid, ids))
@@ -172,8 +178,97 @@ class ReviewPage:
         self._para(f"{providers.describe(providers.spec(p.destination['provider']), p.destination['effort'])} is "
                    "reading what you approved. Its answers are checked and saved as soon as they're ready. You can keep "
                    "using the app; the transcript stays readable in the conversation.", "Muted.TLabel")
+        self.early = self.theme.frame(self.body)
+        self.early.pack(fill="x", **self._pad())
+        wait = max(0.0, (session_flow.PATIENCE if p.branch is None else min(session_flow.PATIENCE, reorganize.SECONDS)) - (time.monotonic() - p.since))
+        self.body.after(int(wait * 1000) + 50, lambda: self._offer_early(p, p.token))
         self._buttons(("Stop", self._stop, "TButton"), ("Stop and write it myself", self._write_myself, "TButton"),
                       ("Return to chat", self._return_to_chat, "Link.TButton"))
+
+    def _offer_early(self, p, token):
+        """After a while: go on with the answers that are there. Asked again until there is one."""
+        if p.token is None or p.token is not token or self.ctl.processing_for(p.sid) is not p or self.sid != p.sid or not self.early.winfo_exists():
+            return
+        if not p.arrived and not p.more and p.branch is None:
+            self.body.after(1000, lambda: self._offer_early(p, token))
+            return
+        missing = [agents.PURPOSES[k] for k in sorted(p.sent - p.arrived.keys())]
+        WrapLabel(self.early, text=f"This takes longer than usual. Still waiting to {'; '.join(missing)}. You can save what is there; the rest is then "
+                                   "left out, and nothing more is sent.").pack(fill="x", pady=(self.theme.s(8), self.theme.s(4)))
+        ttk.Button(self.early, text="Save what is there", command=lambda: self._act(lambda: self.ctl.finish_early(self.sid))).pack(anchor="w")
+
+    # ------------------------------------------------------------------ the organization of one large context
+    def _show_organize(self, p):
+        b, t = p.branch, self.theme
+        self._heading(f"Look at how “{b.name}” is organized?", top=20)
+        self._para({"asked": "You asked for this.", "topic": f"“{b.topic}” came up in several sessions, so it may deserve a place of its own.",
+                    "overlap": "Two contexts inside it hold many of the same notes, so they may belong together."}.get(
+            b.why, "It has grown so large that fitting notes get harder to find.") + " Everything from this session is ready and can be saved without it.")
+        if p.branch_failed:
+            self._para(f"The sub-agent gave no answer: {REASONS.get(p.branch_failed, 'something went wrong')}. You can send the same text again, or save now.")
+        note_panel(t, self.body, "Nothing of this has been sent yet. If you agree, the sub-agent reads the text below in one new conversation and may "
+                                 "propose how to divide it. You see its proposal before anything changes, and no note is reworded or deleted.")
+        show_destination(t, self.body, p.destination)
+        hidden = sum(len(n) for n in b.notes.values()) - sum(b.shown.values())
+        if hidden:
+            self._para(f"{hidden} more notes don't fit and aren't sent. They stay where they are.", "Muted.TLabel")
+        text_box(t, self.body, b.text, box_height(b.text, 14), editable=False).pack(fill="x", pady=(t.s(8), 0), **self._pad())
+        ttk.Label(self.body, text="App instructions", style="Muted.TLabel").pack(anchor="w", pady=(t.s(4), 0), **self._pad())
+        text_box(t, self.body, reorganize.SYSTEM, 3, editable=False).pack(fill="x", **self._pad())
+        self._buttons(("Try again" if p.branch_failed else "Review organization", lambda: self._act(lambda: self.ctl.organize(self.sid)), "Accent.TButton"),
+                      ("Keep current structure and save", lambda: self._act(lambda: self.ctl.keep_structure(self.sid)), "TButton"))
+        self._ways_out()
+
+    def _show_plan(self, p):
+        plan, t = p.plan, self.theme
+        b, names = plan.branch, {c["id"]: c["name"] for c in self.ctl.contexts()}
+        effects = self.ctl.structure_effects(plan)
+        self.moves = []
+        if plan.kind == "merge":
+            self._heading(f"Put “{names[plan.close]}” into “{names[plan.keep]}”?", top=20)
+            self._para(plan.reason)
+            self._para(f"“{names[plan.keep]}” then holds the notes of both. Goals of “{names[plan.close]}” move along, and you can undo it.", "Muted.TLabel")
+            for n in b.notes[plan.close]:
+                self._para(f"• {personal_repo.date_label(n.date)} · {n.text}")
+        else:
+            self._heading(f"A proposal for “{b.name}”", top=20)
+            self._para(plan.reason)
+            for name, (before, after) in plan.sizes().items():
+                self._para(f"{name}: about {after:,} tokens" + (f" (now {before:,})" if before != after else ""), "Muted.TLabel")
+            for c in plan.children:
+                self._heading(c.name + ("" if c.context_id else " (new)"))
+                self._para(c.about, "Muted.TLabel")
+                if c.overview:
+                    self._para(f"Overview: {c.overview}", "Muted.TLabel")
+                rows = []
+                for n in c.notes:
+                    var = tk.BooleanVar(value=True)
+                    row = t.frame(self.body)
+                    row.pack(fill="x", **self._pad())
+                    ttk.Checkbutton(row, variable=var).pack(side="left", anchor="n")
+                    also = "  (stays in its other contexts too)" if n.id in effects["shared"] else ""
+                    WrapLabel(row, text=f"{personal_repo.date_label(n.date)} · {n.text}{also}").pack(side="left", fill="x", expand=True)
+                    rows.append((n.id, var))
+                self.moves.append(rows)
+            moved = {n.id for c in plan.children for n in c.notes}
+            left = [n for n in b.notes[b.context_id] if n.id not in moved]
+            self._heading(f"Stays in {b.name}")
+            self._para(f"Its own text, its goals and {len(left)} {'note' if len(left) == 1 else 'notes'}. A note you untick stays here too.", "Muted.TLabel")
+            for n in left[:12]:
+                self._para(f"• {personal_repo.date_label(n.date)} · {n.text}")
+            if len(left) > 12:
+                self._para(f"… and {len(left) - 12} more", "Muted.TLabel")
+        for x in effects["links"]:
+            self._para(f"The connection between {x['a']} and {x['b']} (“{x['scope']}”) rests on notes that move. It pauses, and is offered to you again "
+                       "for the new place if the moved notes still show it.", "Muted.TLabel")
+        self._para("Words, dates, versions and other contexts of the notes stay as they are.", "Muted.TLabel")
+        self._buttons(("Apply and save", self._accept_plan, "Accent.TButton"),
+                      ("Keep current structure and save", lambda: self._act(lambda: self.ctl.keep_structure(self.sid)), "TButton"))
+        self._ways_out()
+
+    def _accept_plan(self):
+        keep = [{i for i, v in rows if v.get()} for rows in self.moves] or None
+        self._act(lambda: self.ctl.accept_organization(self.sid, keep))
 
     def _show_partial(self, p):
         self._heading("Not everything worked", top=20)
@@ -306,7 +401,7 @@ class ReviewPage:
         if found.get("corrected"):
             self._heading("Corrected in your contexts")
             for e in found["corrected"]:
-                what = "no longer used, because you took it back" if e["how"] == "retract" else "the earlier wording stays under Earlier versions"
+                what = "no longer used, because you took it back" if e["how"] == "retract" else "the earlier wording stays under What changed"
                 self._para(f"{', '.join(e['names'])} · {self._entry_line(e['text'], e['event_date'], 'confirmed')}  ({what})")
         if found["feelings"]:
             self._heading("In Mental State")
@@ -326,7 +421,7 @@ class ReviewPage:
                                           "off." if s.get("provider_conversation") else ""), "Muted.TLabel")
         buttons = [("Continue session", self._continue, "Accent.TButton")]
         changed = any(rec.get(k) for k in ("contexts", "observations", "evidence", "corrected", "feelings", "notes", "milestones",
-                                           "overviews"))
+                                           "overviews", "links")) or (rec.get("structure") or {}).get("kind") in ("split", "merge")
         if commit and changed and not commit["undone_utc"]:
             buttons.append(("Undo what was added", self._undo, "TButton"))
         if found["sections"]:
@@ -352,6 +447,26 @@ class ReviewPage:
         if again > 0:
             out.append(count(again, "entry was", "entries were")
                        + " already there; this session was added as another source.")
+        if rec.get("held"):
+            out.append(count(len(rec["held"]), "correction waits", "corrections wait") + " for you, because the entry changed meanwhile. "
+                       "It is under Contexts, in the open questions, and is used nowhere until then.")
+        if rec.get("reopened"):
+            out.append(f"Who is meant is open again for {count(rec['reopened'], 'note', 'notes')}, because you may have mixed people up.")
+        for key, one, many in (("mentions", "name", "names"), ("occasions", "occasion told again", "occasions told again")):
+            if rec.get(key):
+                out.append(f"{count(rec[key], one, many)} to settle: see the open questions under Contexts.")
+        if rec.get("links"):
+            out.append(f"{count(rec['links'], 'possible connection', 'possible connections')} between contexts to look at: see the open questions under Contexts.")
+        if s := rec.get("structure"):
+            out.append({"split": f"“{s['name']}” was divided: {count(s.get('moved', 0), 'note', 'notes')} moved.",
+                        "merge": f"Two contexts inside “{s['name']}” were put together: {count(s.get('moved', 0), 'note', 'notes')} moved.",
+                        "changed": f"“{s['name']}” stays as it is, because something in it changed after you looked at the proposal.",
+                        "keep": f"The sub-agent suggests keeping “{s['name']}” as it is.",
+                        "refused": f"“{s['name']}” stays as it is. The proposal wasn't used: {s.get('why')}.",
+                        "declined": f"“{s['name']}” stays as it is."}[s["kind"]])
+        if rec.get("deferred"):
+            out.append(count(rec["deferred"], "context keeps its", "contexts keep their") + " earlier overview for now; its dated entries are "
+                       "used instead, and the overview can be renewed after a later session.")
         out += validation.notes(rec.get("checks", {}))
         if rec.get("left_out") and "checks" not in rec:     # a commit of an earlier version
             out.append("Left out: " + count(rec["left_out"], "suggestion", "suggestions") + " that couldn't be traced to "

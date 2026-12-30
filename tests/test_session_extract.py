@@ -5,6 +5,7 @@ from datetime import datetime
 
 import pytest
 
+from app import clock
 from app import session_extract as ex
 
 CONTEXTS = [{"id": "c-work", "name": "Career"}, {"id": "c-love", "name": "Relationships"}]
@@ -282,3 +283,32 @@ def test_an_earlier_feeling_without_a_time_gets_none():
 @pytest.mark.parametrize("text", ["By noon I was irritable.", "I got nervous.", "It was a miserable day."])
 def test_messages_with_such_words_are_offered(text):
     assert ex.feeling_turns(frozen(text))
+
+
+def overviews(text, notes, day=None):
+    """What becomes of an overview of these notes: [(text, date, the day it was told)]."""
+    rows = [{"id": f"n{i}", "text": t, "date": d, "status": "confirmed", "told": told} for i, (t, d, told) in enumerate(notes)]
+    request, labels = ex.overview_request([{"context": {"id": "c", "name": "Career"}, "previous": "", "notes": rows}])
+    out, checks = ex.parse_overviews({"overviews": [{"section": "S1", "text": text, "sources": ["N1"]}]}, labels)
+    return json.loads(request)["sections"][0]["notes"], out[0]["text"] if out else None, dict(checks.reasons)
+
+
+def test_an_overview_request_keeps_the_day_of_an_event_apart_from_the_day_it_was_told():
+    dated, open_ = overviews("x", [("I moved the shelf yesterday.", "2026-05-19", "2026-05-20"), ("I sold the desk.", "", "2026-05-20")])[0]
+    assert dated["happened"] == "2026-05-19" and "written_down" not in dated
+    assert open_["happened"] == "unknown" and open_["written_down"] == "2026-05-20" and not any("date" in n for n in (dated, open_))
+
+
+@pytest.mark.parametrize("text, kept", [
+    ("I moved the shelf on 19 May 2026.", True), ("On May 19 I moved it, and Ada leads us since 1 March.", True), ("I moved the shelf in spring.", True),
+    ("I moved the shelf on 12 May 2026.", False), ("I moved the shelf on 2026-04-19.", False),
+])
+def test_an_overview_names_no_day_its_notes_do_not_have(text, kept):
+    _, out, why = overviews(text, [("I moved the shelf.", "2026-05-19", ""), ("Since the first of March Ada leads us.", "", "")])
+    assert (out == text) is kept and (why == {}) is kept and (kept or why == {"unsupported_date": 1})
+
+
+def test_an_overview_does_not_say_today_since_it_is_read_later():
+    today = clock.today()
+    word = f"{today.day} {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][today.month - 1]} {today.year}"
+    assert overviews("Today I moved the shelf. It is full since today.", [("I moved the shelf.", today.isoformat(), "")])[1] == f"On {word} I moved the shelf. It is full since {word}."

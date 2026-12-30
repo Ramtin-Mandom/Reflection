@@ -10,12 +10,13 @@ Schema changes: raise SCHEMA_VERSION, change SCHEMA so a fresh database is creat
 version, and add a `_migrate_<n>` step to MIGRATIONS that upgrades the previous version in place.
 """
 import os
+import re
 import sqlite3
 import uuid
 
 from app import clock
 
-SCHEMA_VERSION = 8
+SCHEMA_VERSION = 9
 
 
 class SchemaTooNew(RuntimeError):
@@ -220,6 +221,8 @@ CREATE TABLE IF NOT EXISTS personal_observations(
     recorded_utc TEXT NOT NULL,
     updated_utc TEXT NOT NULL,
     superseded_by TEXT REFERENCES personal_observations(id) ON DELETE SET NULL,
+    unfiled INTEGER NOT NULL DEFAULT 0,
+    topic TEXT NOT NULL DEFAULT '',
     UNIQUE(commit_id, source_key)
 );
 CREATE INDEX IF NOT EXISTS personal_observations_item ON personal_observations(item_id);
@@ -232,7 +235,8 @@ CREATE TABLE IF NOT EXISTS observation_contexts(
 CREATE INDEX IF NOT EXISTS observation_contexts_context ON observation_contexts(context_id);
 CREATE TABLE IF NOT EXISTS personal_evidence(
     id TEXT PRIMARY KEY,
-    record_type TEXT NOT NULL CHECK(record_type IN ('item', 'observation', 'relation', 'mental')),
+    record_type TEXT NOT NULL CHECK(record_type IN ('item', 'observation', 'relation', 'mental', 'entity',
+        'mention', 'event', 'period', 'link')),
     record_id TEXT NOT NULL,
     session_id TEXT REFERENCES sessions(id) ON DELETE SET NULL,
     turn_id TEXT REFERENCES turns(id) ON DELETE SET NULL,
@@ -263,7 +267,8 @@ CREATE TABLE IF NOT EXISTS personal_revisions(
     new_json TEXT NOT NULL,
     reason TEXT NOT NULL CHECK(reason IN ('correction', 'change', 'status')),
     commit_id TEXT,
-    created_utc TEXT NOT NULL
+    created_utc TEXT NOT NULL,
+    actor TEXT NOT NULL DEFAULT 'user'
 );
 CREATE INDEX IF NOT EXISTS personal_revisions_record ON personal_revisions(record_id);
 CREATE TABLE IF NOT EXISTS session_logs(
@@ -349,6 +354,137 @@ CREATE TABLE IF NOT EXISTS mental_links(
     ref_id TEXT
 );
 CREATE INDEX IF NOT EXISTS mental_links_entry ON mental_links(entry_id);
+""" + """
+CREATE TABLE IF NOT EXISTS context_nodes(
+    context_id TEXT PRIMARY KEY REFERENCES contexts(id) ON DELETE CASCADE,
+    parent_id TEXT REFERENCES contexts(id) ON DELETE SET NULL,
+    seed_key TEXT UNIQUE,
+    description TEXT NOT NULL DEFAULT '',
+    origin TEXT NOT NULL DEFAULT 'user' CHECK(origin IN ('seed', 'user', 'agent')),
+    use TEXT NOT NULL DEFAULT 'manual' CHECK(use IN ('auto', 'manual', 'excluded')),
+    pinned INTEGER NOT NULL DEFAULT 0,
+    keep_together INTEGER NOT NULL DEFAULT 0,
+    merged_into TEXT REFERENCES contexts(id) ON DELETE CASCADE,
+    commit_id TEXT,
+    version INTEGER NOT NULL DEFAULT 1,
+    reviewed_tokens INTEGER,
+    reviewed_utc TEXT,
+    CHECK(parent_id IS NULL OR parent_id != context_id)
+);
+CREATE INDEX IF NOT EXISTS context_nodes_parent ON context_nodes(parent_id);
+CREATE TABLE IF NOT EXISTS entities(
+    id TEXT PRIMARY KEY,
+    type TEXT NOT NULL CHECK(type IN ('self', 'person', 'organization', 'project', 'object')),
+    name TEXT NOT NULL COLLATE NOCASE,
+    status TEXT NOT NULL DEFAULT 'confirmed' CHECK(status IN ('tentative', 'confirmed', 'archived')),
+    merged_into TEXT REFERENCES entities(id) ON DELETE SET NULL,
+    commit_id TEXT,
+    version INTEGER NOT NULL DEFAULT 1,
+    created_utc TEXT NOT NULL,
+    updated_utc TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS entity_names(
+    id TEXT PRIMARY KEY,
+    entity_id TEXT NOT NULL REFERENCES entities(id) ON DELETE CASCADE,
+    name TEXT NOT NULL COLLATE NOCASE,
+    kind TEXT NOT NULL CHECK(kind IN ('name', 'nickname', 'role')),
+    observation_id TEXT REFERENCES personal_observations(id) ON DELETE CASCADE,
+    observation_version INTEGER,
+    start_date TEXT,
+    end_date TEXT,
+    status TEXT NOT NULL DEFAULT 'confirmed' CHECK(status IN ('tentative', 'confirmed', 'stale')),
+    version INTEGER NOT NULL DEFAULT 1,
+    commit_id TEXT
+);
+CREATE INDEX IF NOT EXISTS entity_names_entity ON entity_names(entity_id);
+CREATE INDEX IF NOT EXISTS entity_names_source ON entity_names(observation_id);
+CREATE TABLE IF NOT EXISTS mentions(
+    id TEXT PRIMARY KEY,
+    observation_id TEXT NOT NULL REFERENCES personal_observations(id) ON DELETE CASCADE,
+    observation_version INTEGER NOT NULL,
+    name TEXT NOT NULL COLLATE NOCASE,
+    type TEXT NOT NULL DEFAULT 'person',
+    role TEXT NOT NULL DEFAULT '',
+    detail TEXT NOT NULL DEFAULT '',
+    entity_id TEXT REFERENCES entities(id) ON DELETE SET NULL,
+    suggested_id TEXT REFERENCES entities(id) ON DELETE SET NULL,
+    status TEXT NOT NULL DEFAULT 'unresolved' CHECK(status IN ('unresolved', 'suggested', 'confirmed', 'disputed')),
+    version INTEGER NOT NULL DEFAULT 1,
+    commit_id TEXT,
+    UNIQUE(observation_id, name, role)
+);
+CREATE INDEX IF NOT EXISTS mentions_entity ON mentions(entity_id);
+CREATE TABLE IF NOT EXISTS event_members(
+    observation_id TEXT PRIMARY KEY REFERENCES personal_observations(id) ON DELETE CASCADE,
+    event_id TEXT NOT NULL,
+    observation_version INTEGER NOT NULL,
+    status TEXT NOT NULL DEFAULT 'confirmed' CHECK(status IN ('tentative', 'confirmed')),
+    version INTEGER NOT NULL DEFAULT 1,
+    commit_id TEXT
+);
+CREATE INDEX IF NOT EXISTS event_members_event ON event_members(event_id);
+CREATE TABLE IF NOT EXISTS relationship_periods(
+    id TEXT PRIMARY KEY,
+    subject_id TEXT NOT NULL REFERENCES entities(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL COLLATE NOCASE,
+    object_id TEXT NOT NULL REFERENCES entities(id) ON DELETE CASCADE,
+    start_date TEXT,
+    end_date TEXT,
+    time_text TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'tentative' CHECK(status IN ('tentative', 'confirmed', 'disputed', 'stale')),
+    version INTEGER NOT NULL DEFAULT 1,
+    commit_id TEXT,
+    recorded_utc TEXT NOT NULL,
+    CHECK(subject_id != object_id)
+);
+CREATE INDEX IF NOT EXISTS relationship_periods_subject ON relationship_periods(subject_id);
+CREATE INDEX IF NOT EXISTS relationship_periods_object ON relationship_periods(object_id);
+CREATE TABLE IF NOT EXISTS period_sources(
+    period_id TEXT NOT NULL REFERENCES relationship_periods(id) ON DELETE CASCADE,
+    observation_id TEXT NOT NULL REFERENCES personal_observations(id) ON DELETE CASCADE,
+    observation_version INTEGER NOT NULL,
+    PRIMARY KEY(period_id, observation_id)
+);
+CREATE INDEX IF NOT EXISTS period_sources_observation ON period_sources(observation_id);
+CREATE TABLE IF NOT EXISTS context_links(
+    id TEXT PRIMARY KEY,
+    a_id TEXT NOT NULL REFERENCES contexts(id) ON DELETE CASCADE,
+    b_id TEXT NOT NULL REFERENCES contexts(id) ON DELETE CASCADE,
+    scope TEXT NOT NULL DEFAULT '' COLLATE NOCASE,
+    status TEXT NOT NULL CHECK(status IN ('proposed', 'active', 'suspended', 'declined', 'blocked')),
+    direct INTEGER NOT NULL DEFAULT 0,
+    version INTEGER NOT NULL DEFAULT 1,
+    commit_id TEXT,
+    created_utc TEXT NOT NULL,
+    reviewed_utc TEXT,
+    UNIQUE(a_id, b_id, scope),
+    CHECK(a_id < b_id)
+);
+CREATE INDEX IF NOT EXISTS context_links_b ON context_links(b_id);
+CREATE TABLE IF NOT EXISTS link_evidence(
+    link_id TEXT NOT NULL REFERENCES context_links(id) ON DELETE CASCADE,
+    observation_id TEXT NOT NULL REFERENCES personal_observations(id) ON DELETE CASCADE,
+    observation_version INTEGER NOT NULL,
+    role TEXT NOT NULL CHECK(role IN ('support', 'contrary')),
+    commit_id TEXT,
+    PRIMARY KEY(link_id, observation_id)
+);
+CREATE INDEX IF NOT EXISTS link_evidence_observation ON link_evidence(observation_id);
+CREATE TABLE IF NOT EXISTS structure_changes(
+    id TEXT PRIMARY KEY,
+    commit_id TEXT NOT NULL,
+    kind TEXT NOT NULL CHECK(kind IN ('split', 'merge')),
+    context_id TEXT NOT NULL,
+    record_json TEXT NOT NULL,
+    created_utc TEXT NOT NULL,
+    undone_utc TEXT
+);
+CREATE INDEX IF NOT EXISTS structure_changes_commit ON structure_changes(commit_id);
+CREATE TABLE IF NOT EXISTS commit_receipts(
+    commit_id TEXT PRIMARY KEY,
+    record_json TEXT NOT NULL,
+    created_utc TEXT NOT NULL
+);
 """
 
 
@@ -408,7 +544,7 @@ def _rebuild(conn, table, create_sql, columns):
 
 def _table_sql(name):
     start = SCHEMA.index(f"CREATE TABLE IF NOT EXISTS {name}(")
-    return SCHEMA[start:SCHEMA.index(");", start) + 2]
+    return SCHEMA[start:SCHEMA.index(";", SCHEMA.index("\n)", start)) + 1]
 
 
 def _migrate_2(conn):
@@ -482,8 +618,28 @@ def _migrate_8(conn):
         _rebuild(conn, "mental_entries", _table_sql("mental_entries"), list(columns))
 
 
+TREE_TABLES = ("context_nodes", "entities", "entity_names", "mentions", "event_members", "relationship_periods",
+               "period_sources", "context_links", "link_evidence", "structure_changes", "commit_receipts")
+
+
+def _migrate_9(conn):
+    """The tree of contexts, people and events with stable IDs, and connections between contexts. Only new tables and columns:
+    every context, note, membership, goal link and session keeps its ID and content. No context gets a place in the tree by
+    itself; the user decides that (`app/tree_repo.py`)."""
+    have = {r["name"] for r in conn.execute("PRAGMA table_info(personal_observations)")}
+    for name, kind in (("unfiled", "INTEGER NOT NULL DEFAULT 0"), ("topic", "TEXT NOT NULL DEFAULT ''")):
+        if name not in have:
+            conn.execute(f"ALTER TABLE personal_observations ADD COLUMN {name} {kind}")
+    if "actor" not in {r["name"] for r in conn.execute("PRAGMA table_info(personal_revisions)")}:
+        conn.execute("ALTER TABLE personal_revisions ADD COLUMN actor TEXT NOT NULL DEFAULT 'user'")
+    _rebuild(conn, "personal_evidence", _table_sql("personal_evidence"),
+             [r["name"] for r in conn.execute("PRAGMA table_info(personal_evidence)")])
+    for name in TREE_TABLES:
+        conn.execute(_table_sql(name))
+
+
 MIGRATIONS = {2: _migrate_2, 3: _migrate_3, 4: _migrate_4, 5: _migrate_5, 6: _migrate_6, 7: _migrate_7,
-              8: _migrate_8}
+              8: _migrate_8, 9: _migrate_9}
 
 
 def connect(path=":memory:"):

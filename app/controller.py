@@ -21,16 +21,20 @@ from app.domain import Depth, Feeling, SessionSettings
 from app.dictation_flow import DictationMixin
 from app.dot_flow import DotMixin, open_url
 from app.jobs import Jobs
+from app.organize_flow import OrganizeMixin
+from app.people_flow import PeopleMixin
 from app.planning import PlanningMixin
 from app.record_flow import RecordMixin
 from app.remote_chat import RemoteChatMixin
 from app.routing_flow import RoutingMixin
+from app.select_flow import SelectMixin
 from app.session_flow import SessionMixin
 from app.timefmt import session_title
 
 PREF_DEFAULTS = {"theme": "light", "text_scale": "100", "storage_default": "saved",
                  "sessions_hidden": "0", "progress_hidden": "0", "default_approach": approaches.DEFAULT_ID,
-                 "mental_share": "0", "mental_record": "0", "mental_helper": "0", "web_search_reflection": "0"}
+                 "mental_share": "0", "mental_record": "0", "mental_helper": "0", "web_search_reflection": "0",
+                 "context_links": "0"}
 
 
 @dataclass
@@ -55,8 +59,8 @@ class Current:
     share_mental: bool = False                    # include recent Mental State check-ins in the next message
 
 
-class Controller(PlanningMixin, RecordMixin, AgentsMixin, RemoteChatMixin, SessionMixin, RoutingMixin, DotMixin,
-                 DictationMixin):
+class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsMixin, SelectMixin, RemoteChatMixin,
+                 SessionMixin, RoutingMixin, DotMixin, DictationMixin):
     def __init__(self, data_dir, listener=None, adapters=None, slack=None, secrets=None,
                  url_opener=None, audio=None, transcriber=None):
         os.makedirs(data_dir, exist_ok=True)
@@ -200,6 +204,8 @@ class Controller(PlanningMixin, RecordMixin, AgentsMixin, RemoteChatMixin, Sessi
 
     def _ensure_row(self):
         if self.current.id is None:
+            if self.current.mode != "yapping" and self.helper_mode() == "directory":
+                self.set_helper_mode("directory")     # it keeps the choice it started with
             conn = self._conn_for_persistence(self.current.persistence)
             title = session_title(clock.now(), self._all_titles())
             sid = srepo.create_session(conn, title, self.current.persistence, self.current.mode)

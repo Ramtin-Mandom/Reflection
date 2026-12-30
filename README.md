@@ -42,7 +42,23 @@ Each Reflection session uses one provider conversation. After a send, the provid
 
 ## Contexts and their history
 
-Each context has two views. **Summary & recent** holds a short overview you write, the last few dated changes and the background text. **Full history** lists every entry in time order. You can add an entry, correct one that was wrong, record that something **has changed since** (the earlier entry stays true for its time), confirm, disagree, archive or delete. One entry can belong to several contexts. Text from before this version shows as undated background and isn't given invented dates. An entry from a chat has a date only if your words give one: “I feel calm” is today, “I felt calm” has no date. Entries added by End session say so and link to the conversation. When you correct something in a chat (“it was August, not September”), End session proposes to correct the earlier entry. It shows you which one, keeps the old wording under **Earlier versions**, and leaves both entries if it isn't clear which you mean. Similar entries from different days can be grouped into a longer-lived note, which you can rename, confirm, disagree with or delete. An overview written by the sub-agent is labelled and never replaces yours.
+Each context has two views. **Summary & recent** holds a short overview you write, the last few dated changes and the background text. **Full history** lists every entry in time order. You can add an entry, correct one that was wrong, record that something **has changed since** (the earlier entry stays true for its time), confirm, disagree, archive or delete. One entry can belong to several contexts. Text from before this version shows as undated background and isn't given invented dates. An entry from a chat has a date only if your words give one: “I feel calm” is today, “I felt calm” has no date. Entries added by End session say so and link to the conversation. When you correct something in a chat (“it was August, not September”), End session proposes to correct the earlier entry. It shows you which one, keeps the old wording under **What changed**, and leaves both entries if it isn't clear which you mean. Similar entries from different days can be grouped into a longer-lived note, which you can rename, confirm, disagree with or delete. An overview written by the sub-agent is labelled and never replaces yours.
+
+### Contexts that are found by themselves
+
+A new profile starts with ten broad contexts such as Family, Education and Career. If you already have contexts, **Set up automatic background** on the Contexts page asks where each belongs. Nothing is guessed, and what you leave as it is keeps working by hand. You can put contexts inside others and describe what belongs in them.
+
+With **Automatic: found among all your contexts** the sub-agent looks for fitting contexts for each message. It reads your message and the names and descriptions of contexts, never a note, and you review that first. You still review what the main agent gets. **Look further back and in more contexts** allows more for one topic. For each context you choose:
+
+- **Automatically**: it can be found.
+- **Only when I select it**: nobody looks there unless you pick it.
+- **Never automatically, and keep its notes out**: it is never used. A note in it stays out even when it is also in another context.
+
+**Who is who, and open questions** on a context's page asks who a name in your notes is, whether two notes tell of the same occasion, and where an unfiled entry belongs. Two people with the same name stay apart, and you can undo a decision.
+
+When a context has grown large, **End session** may offer to look at how it is organized. You read what the sub-agent would get, then its proposal, and untick notes that should stay. **Keep current structure and save** changes nothing. Undo takes a split back.
+
+**Suggest and use connections between contexts** in Settings is off until you turn it on. End session may then suggest that one context matters for another in a certain situation. It is used only after you agree, and you can limit or stop it.
 
 ## Mental State
 

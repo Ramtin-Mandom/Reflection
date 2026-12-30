@@ -128,8 +128,9 @@ def names_nothing(message):
 
 # ---------------------------------------------------------------- reading the record
 
-def load(conn, context_ids, current=None, limits=Limits()):
-    """The last sessions as `Memory`, from the saved record only. `current`: the session on screen, which the agent knows."""
+def load(conn, context_ids, current=None, limits=Limits(), skip=()):
+    """The last sessions as `Memory`, from the saved record only. `current`: the session on screen, which the agent knows. `skip`:
+    notes that must not be used (`app/eligible.py`)."""
     allowed, out, seen = set(context_ids), Memory(), []
     if not allowed:
         return out
@@ -145,7 +146,7 @@ def load(conn, context_ids, current=None, limits=Limits()):
         record = json.loads(r["record_json"])
         added = _notes(conn, "o.commit_id = ? OR o.id IN (SELECT record_id FROM personal_evidence WHERE id IN "
                              "(SELECT value FROM json_each(?)))", (r["id"], json.dumps(record.get("evidence", []))), allowed,
-                       len(seen) - (r["session_id"] in seen))
+                       len(seen) - (r["session_id"] in seen), skip)
         questions = _questions(conn, r, record, allowed)
         if not added and not questions:
             continue
@@ -157,20 +158,20 @@ def load(conn, context_ids, current=None, limits=Limits()):
     return out
 
 
-def strategies(conn, context_ids):
+def strategies(conn, context_ids, skip=()):
     """Every note about something that was tried and how it went, however old."""
-    notes = _notes(conn, "1", (), set(context_ids), OLDER)
+    notes = _notes(conn, "1", (), set(context_ids), OLDER, skip)
     return [n for n in notes if n.theme == "strategy" or _EFFECT.search(n.text)]
 
 
-def _notes(conn, where, values, allowed, session):
+def _notes(conn, where, values, allowed, session, skip=()):
     rows = conn.execute(
         "SELECT o.id, o.version, o.text, o.event_date, o.status, i.category, c.context_id FROM personal_observations o "
         "JOIN observation_contexts c ON c.observation_id = o.id LEFT JOIN personal_items i ON i.id = o.item_id AND i.status IN "
         f"('confirmed', 'tentative') WHERE ({where}) AND o.status IN ('confirmed', 'tentative') ORDER BY o.rowid", values)
     found = {}
     for r in rows:
-        if r["context_id"] in allowed:
+        if r["context_id"] in allowed and r["id"] not in skip:
             found.setdefault(r["id"], (r, []))[1].append(r["context_id"])
     return [Past(i, f"entry:{i}@{r['version']}", r["text"], r["event_date"] or "", r["status"], frozenset(cs), session,
                  r["category"] or "") for i, (r, cs) in found.items()]
@@ -181,6 +182,12 @@ def _questions(conn, row, record, allowed):
     if not row["log_id"] or not set(json.loads(row["context_ids"] or "[]")) <= allowed:
         return []
     ids = record.get("observations", [])
+    # A session whose sections the app chose names them only in its messages and in where its notes were filed.
+    about = {r[0] for r in conn.execute("SELECT context_id FROM turn_topics WHERE session_id = ? AND state = 'matched' UNION SELECT "
+                                        "context_id FROM observation_contexts WHERE observation_id IN (SELECT value FROM json_each(?))",
+                                        (row["session_id"], json.dumps(ids)))}
+    if not about <= allowed:
+        return []
     kept = conn.execute(f"SELECT COUNT(*) FROM personal_observations WHERE id IN ({','.join('?' * len(ids))}) AND version = 1 "
                         "AND status IN ('confirmed', 'tentative')", ids).fetchone()[0]
     if kept != len(ids):

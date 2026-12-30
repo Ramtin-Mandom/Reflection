@@ -310,3 +310,38 @@ def test_a_safety_concern_the_sub_agent_takes_for_a_current_one_stays_one():
     ("So I'm standing there with the keys.", "", D, "")])
 def test_a_present_feeling_that_the_sub_agent_calls_past(message, quote, date, want):
     assert read(message, quote, "past", date).date == want
+
+
+# ---------------------------------------------------------------- a time behind a noun with "of", "for", "about" or "over"
+
+@pytest.mark.parametrize("text, says, suggested, expected", [
+    ("Leyla was angry about the cost of the piano today.", "past", D, D),
+    ("Leyla was angry about the cost of the piano today.", "past", "", D),                       # the word is there, whatever the sub-agent says
+    ("I gave Omar back the twenty francs for the museum pass today.", "past", D, D),
+    ("I leaned both ladders against the back of the barn today.", "past", D, D),
+    ("I hid the first draft of my poem today when Ada walked in.", "past", D, D),
+    ("We argued over the colour of the door today.", "past", D, D),
+    ("I passed the oral exam for the boating licence on 3 December.", "past", "2026-12-03", "2026-12-03"),
+    ("I saw the last performance of the play on Friday.", "past", "2026-12-11", "2026-12-11"),
+    ("I cried about the letter yesterday.", "past", "2026-12-14", "2026-12-14"),
+    ("I finished the last page of the report two days ago.", "past", "2026-12-13", "2026-12-13"),
+    ("I left the choir because of the noise in March 2024.", "past", "2024-03", "2024-03"),      # a month stays a month
+    # The day belongs to something else, or nobody read it as the day of what is told.
+    ("I was nervous about the talk on Friday.", "past", "2026-12-11", ""),
+    ("I bought a dress for the wedding on Saturday.", "past", "2026-12-12", ""),
+    ("I baked a cake for the party on 12 December.", "past", "2026-12-12", ""),
+    ("I passed the oral exam for the boating licence on 3 December.", "past", "", ""),
+    ("I passed the oral exam for the boating licence on 3 December.", "past", "2026-12-02", ""),
+    ("The meeting of the board on Friday was cancelled.", "past", "2026-12-11", ""),
+    ("I threw away the plans for today's walk.", "past", "", ""),
+    ("I thought about yesterday.", "past", "2026-12-14", ""),
+    ("I was glad that the end of the course was near.", "past", D, ""),
+    ("I met a friend who told me of the fire on 3 December.", "past", "2026-12-03", ""),
+])
+def test_a_noun_before_the_time_neither_hides_nor_invents_a_date(text, says, suggested, expected):
+    assert happened.read(text, 0, len(text), D, "20:00", says, suggested).date == expected
+
+
+def test_a_firm_time_goes_before_one_behind_a_noun():
+    text = "I bought the ticket yesterday for the show of the class today."
+    assert happened.read(text, 0, len(text), D, "20:00", "past", D).date == "2026-12-14"

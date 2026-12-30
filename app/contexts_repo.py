@@ -49,11 +49,25 @@ def get_context(conn, context_id):
 
 
 def list_contexts(conn):
-    return [dict(r) for r in conn.execute("SELECT * FROM contexts ORDER BY name COLLATE NOCASE")]
+    """Every context by name, except those merged into another one (they only exist so that the merge can be undone)."""
+    return [dict(r) for r in conn.execute("SELECT * FROM contexts WHERE id NOT IN (SELECT context_id FROM context_nodes "
+                                          "WHERE merged_into IS NOT NULL) ORDER BY name COLLATE NOCASE")]
+
+
+def current_ids(conn, context_ids):
+    """The same choice today: one that was merged into another counts as that one."""
+    merged = dict(conn.execute("SELECT context_id, merged_into FROM context_nodes WHERE merged_into IS NOT NULL").fetchall())
+    out = []
+    for i in context_ids:
+        while i in merged:
+            i = merged[i]
+        out.append(i)
+    return list(dict.fromkeys(out))
 
 
 def get_many(conn, context_ids):
     """The contexts with these IDs, in the given order, skipping any that were deleted."""
+    context_ids = current_ids(conn, context_ids)
     found = {c["id"]: c for c in (get_context(conn, i) for i in context_ids) if c}
     return [found[i] for i in context_ids if i in found]
 
@@ -116,8 +130,10 @@ def deletion_preview(conn, context_id):
 def delete_context(conn, context_id):
     """Deletes the context and its goal links. Goals, milestones and notes stay. Sessions that had it
     selected simply stop including it. Anything already sent to a provider is not affected."""
+    from app import tree_repo                   # it builds on this module
     blocking = deletion_preview(conn, context_id)["blocking"]
     if blocking:
         raise ContextInUse("link these goals to another context first: " + ", ".join(g["text"] for g in blocking))
     with conn:
+        tree_repo._before_delete(conn, context_id)
         conn.execute("DELETE FROM contexts WHERE id = ?", (context_id,))

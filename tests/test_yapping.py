@@ -74,7 +74,7 @@ def test_schema_5_adds_mode_and_style_and_old_sessions_are_formal(tmp_path):
     c.commit()
     c.close()
     c = db.connect(path)
-    assert db.schema_version(c) == db.SCHEMA_VERSION == 8
+    assert db.schema_version(c) == db.SCHEMA_VERSION == 9
     row = c.execute("SELECT mode, yap_style FROM sessions WHERE id = 's1'").fetchone()
     assert (row["mode"], row["yap_style"]) == ("formal", "explore")
     with pytest.raises(sqlite3.IntegrityError):

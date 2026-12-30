@@ -89,6 +89,12 @@ def _same_day(a, b):
     return a == b or not a or not b
 
 
+def one_day(a, b):
+    """Whether two dates can mean the same day: "2026-05" and "2026-05-31" can, an unknown one with any."""
+    a, b = a or "", b or ""
+    return a[:len(b)] == b[:len(a)]
+
+
 def same_fact(a, b):
     """Whether two new notes ({"text", "date"}) are the same fact told twice."""
     return _same_day(a["date"], b["date"]) and (within(a["text"], b["text"]) or within(b["text"], a["text"]))

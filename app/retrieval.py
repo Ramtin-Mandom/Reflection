@@ -217,7 +217,7 @@ def local_scores(found, contexts, message, cfg):
     return scores
 
 
-def _named_notes(found, context_id, message, lead=()):
+def named_notes(found, context_id, message, lead=()):
     """The notes of a section that a message clearly points at: by a name, a phrase, a known thing, two telling words or, when it
     asks about the record, one that hardly any note has (`lead`)."""
     definite = definite_words(message)
@@ -226,7 +226,39 @@ def _named_notes(found, context_id, message, lead=()):
         return 2 * len(m.names) + 2 * len(m.pairs) + sum(1 / len(found.where[("word", w)]) for w in m.words)
     rows = [m for m in found.matches.values() if context_id in m.record.contexts and m.record.kind in ("observation", "paragraph")
             and m.record.status == "confirmed" and (m.names or m.pairs or m.words & definite or m.record.id in lead or len(m.words - WEAK) >= 2)]
-    return [m.record.id for m in sorted(rows, key=lambda m: (-strength(m), m.record.date, m.record.id))]
+    return [m.record.id for m in sorted(rows, key=lambda m: (-strength(m), m.record.date, m.record.place, m.record.id))]
+
+
+@dataclass(frozen=True)
+class Strong:
+    """A note a question points at so clearly that it counts wherever it is filed."""
+    id: str
+    contexts: tuple
+
+
+_WHEN = frozenset(map(recall._stem, "monday tuesday wednesday thursday friday saturday sunday january february march april june july august "
+                      "september october november december spring summer autumn winter morning noon afternoon evening night weekend".split()))
+
+
+def strong_matches(found, message, cfg, limit=3):
+    """For a question about the user's own life: the notes with a word hardly any other has, a phrase of the question, or a name
+    together with something else it says about them. A name alone, however rare, never opens a section. The strongest first; equal ones
+    by their date and then in the order they were recorded."""
+    if not asks_record(message):
+        return []
+    names = {recall._stem(n) for n in found.names}
+    lone = {i for r in distinct_words(found, cfg).values() for i in r.ids}
+    rows = []
+    for i, m in found.matches.items():
+        if m.record.kind not in ("observation", "paragraph") or m.record.status not in ("confirmed", "tentative"):
+            continue
+        telling = (m.words - WEAK | m.words & _WHEN) - names
+        if i in lone or m.pairs or m.names and (telling or m.period):
+            points = 2 * (i in lone) + 2 * bool(m.pairs) + len(m.names) + len(telling) + bool(m.period)
+            rows.append((-points, m.record.date, m.record.place, i, tuple(sorted(m.record.contexts))))
+    rows.sort()
+    best = -rows[0][0] if rows else 0
+    return [Strong(i, contexts) for points, _, _, i, contexts in rows if -points >= max(2, best / 2)][:limit]
 
 
 # ---------------------------------------------------------------- putting them together
@@ -257,7 +289,7 @@ def plan(message, contexts, tags, earlier, found, cfg):
         follow = last if continues(message) else []
     # A question with a word that hardly any note has: those notes are what it asks about, whatever the tag says.
     lone = {i for r in distinct_words(found, cfg).values() for i in r.ids if found.matches[i].record.kind in ("observation", "paragraph")} if asks else set()
-    leads = {c: [i for i in sorted(lone) if c in found.matches[i].record.contexts] for c in clear}
+    leads = {c: [i for i in sorted(lone, key=lambda i: (found.matches[i].record.place, i)) if c in found.matches[i].record.contexts] for c in clear}
     rows = []
     for c in allowed:
         parts = dict(local.get(c, {}))
@@ -294,5 +326,5 @@ def plan(message, contexts, tags, earlier, found, cfg):
         r.role = "main" if main else "side"
         r.lead = led or []
         if not main:
-            r.notes = _named_notes(found, r.context_id, message, r.lead)
+            r.notes = named_notes(found, r.context_id, message, r.lead)
     return Plan(rows, follow)

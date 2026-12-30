@@ -45,6 +45,13 @@ class AgentsSection:
         WrapLabel(self.frame, text="Off by default, because a search can carry words from your message to a search "
                                    "service. Yapping always has web search; the sub-agent never does.",
                   style="Muted.TLabel").pack(fill="x")
+        links = tk.BooleanVar(value=ctl.pref("context_links") == "1")
+        ttk.Checkbutton(self.frame, text="Suggest and use connections between contexts", variable=links,
+                        command=lambda: ctl.set_pref("context_links", "1" if links.get() else "0")).pack(anchor="w", pady=(t.s(10), 0))
+        self._links = links
+        WrapLabel(self.frame, text="Off by default. The comparison at End session may then suggest that two contexts matter for each other in a certain "
+                                   "situation. A connection is used only after you accepted it under Contexts, and only shows the sub-agent one more "
+                                   "context to choose from.", style="Muted.TLabel").pack(fill="x")
         ttk.Button(self.frame, text="Check availability again", style="Link.TButton",
                    command=self.app.check_providers).pack(anchor="w", pady=(t.s(4), 0))
 

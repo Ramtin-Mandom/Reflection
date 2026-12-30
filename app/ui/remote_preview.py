@@ -111,9 +111,16 @@ def review_helper(app, helper):
         ttk.Label(body, text="App instructions", style="Muted.TLabel").pack(anchor="w", padx=t.s(20),
                                                                             pady=(t.s(6), 0))
         text_box(t, body, job.system, 4, editable=False).pack(fill="x", padx=t.s(20), pady=(t.s(2), 0))
+    if helper.later:
+        text = "\n".join(helper.later)
+        ttk.Label(body, text="It may then see these names and descriptions", style="Heading.TLabel").pack(
+            anchor="w", padx=t.s(20), pady=(t.s(8), 0))
+        WrapLabel(body, style="Muted.TLabel", text="To narrow a section down, a second request (a third in broader recall) has the same "
+                  "message and some of these. Contexts you closed are not among them.").pack(fill="x", padx=t.s(20))
+        text_box(t, body, text, box_height(text, 8), editable=False).pack(fill="x", padx=t.s(20), pady=(t.s(2), 0))
     WrapLabel(body, style="Muted.TLabel", text=(
         "“Allow for this session” also covers later messages here, for the same purposes and the same section and "
-        "goal names. A new name, purpose or destination asks again. The main agent's request is reviewed "
+        "goal names. A new name, description, purpose or destination asks again. The main agent's request is reviewed "
         "separately.")).pack(fill="x", padx=t.s(20), pady=(t.s(12), 0))
     other = t.frame(body)
     other.pack(fill="x", padx=t.s(20), pady=(t.s(8), t.s(16)))
@@ -199,6 +206,9 @@ def review(app, prepared):
                 removed.add(key)
                 frame.pack_forget()
             ttk.Button(head, text="Remove", style="Link.TButton", command=remove).pack(side="right")
+        path, why = prepared.reasons.get(s.key.removeprefix("context:"), ("", ""))
+        if why:
+            WrapLabel(f, style="Muted.TLabel", text=f"{path}. {why}" if "→" in path else why).pack(fill="x")
         box = text_box(t, f, s.text, box_height(s.text), editable=s.editable)
         box.pack(fill="x", pady=(t.s(2), 0))
         boxes[s.key] = box

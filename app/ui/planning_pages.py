@@ -7,7 +7,9 @@ from app import clock
 from app.contexts_repo import ContextConflict, ContextInUse
 from app.timefmt import day_label
 from app.ui.pages import page_header
+from app.ui.people_view import PeopleCard
 from app.ui.section_view import SectionView
+from app.ui.tree_view import MappingCard, PlaceForm, in_order
 from app.ui.widgets import ScrollPage, WrapLabel, clear
 
 STATUS_LABELS = {"active": "Active", "paused": "Paused", "closed": "Closed"}
@@ -65,6 +67,9 @@ class ContextsPage(_Page):
         self.selected = None
         self.tab = "summary"
         self.section = None
+        self.people_open = False
+        self.last_decision = None   # the last answer to an open question, for Undo while the app runs
+        self.later = False          # the placing of earlier contexts was put off until the app starts again
 
     def refresh(self, select=None):
         t, body = self.theme, self.body
@@ -76,8 +81,9 @@ class ContextsPage(_Page):
         intro.pack(fill="x", padx=t.s(24), pady=(t.s(16), t.s(4)))
         WrapLabel(intro, style="Muted.TLabel", text=(
             "A context is a short document about one part of your life, such as study, work or family, in your own "
-            "words, with a dated history. In a conversation only the contexts you select can be used, and only short "
-            "parts of them.")).pack(fill="x")
+            "words, with a dated history. With automatic background the sub-agent sees names and descriptions, never the "
+            "notes, and finds the fitting context. Without it only the contexts you select are used. Either way only short "
+            "parts are sent.")).pack(fill="x")
         add = t.frame(body)
         add.pack(fill="x", padx=t.s(24), pady=(t.s(8), t.s(8)))
         name = ttk.Entry(add, font=t.fonts["label"])
@@ -85,13 +91,24 @@ class ContextsPage(_Page):
         name.bind("<Return>", lambda e: self._create(name.get()))
         ttk.Button(add, text="New context", command=lambda: self._create(name.get())).pack(side="left",
                                                                                          padx=(t.s(8), 0))
-        contexts = self.ctl.contexts()
+        contexts, tree = self.ctl.contexts(), self.ctl.tree()
+        if any(not n.placed for n in tree.values()) and self.ctl.missing_seeds() and not self.later:
+            MappingCard(self, [n for n in tree.values() if not n.placed])
+        if contexts:
+            self.people_card = PeopleCard(self)
         if not contexts:
             WrapLabel(body, text="No contexts yet. Name one above to start.", style="Muted.TLabel").pack(
                 fill="x", padx=t.s(24))
         selected_now = set(self.ctl.current.context_ids)
-        for c in contexts:
-            self._row(c, c["id"] == self.selected, c["id"] in selected_now)
+        by_id = {c["id"]: c for c in contexts}
+        for node in in_order(tree):
+            self._row(by_id[node.id], node.id == self.selected, node.id in selected_now, node, tree)
+
+    def after_decision(self):
+        """An open question was settled: only its card and the entries of the open context change. Unsaved text stays."""
+        self.people_card.refresh()
+        if self.section:
+            self.section.refresh_entries()
 
     def _create(self, name):
         try:
@@ -102,17 +119,20 @@ class ContextsPage(_Page):
         self.app.announce("Context created")
         self.refresh(select=cid)
 
-    def _row(self, c, expanded, in_session):
+    def _row(self, c, expanded, in_session, node, tree):
         t = self.theme
         role = "panel" if expanded else "background"
         pre = "Panel." if expanded else ""
         card = self._card(role)
+        card.pack_configure(padx=(t.s(24 + 20 * min(len(node.path) - 1, 3)), t.s(24)))
         top = t.frame(card, role)
         top.pack(fill="x", padx=t.s(12), pady=t.s(8))
         ttk.Button(top, text=c["name"], style=f"{pre}Link.TButton", command=lambda: self.refresh(select=c["id"])).pack(
             side="left")
         goals = [g for g in self.ctl.goals() if c["id"] in {x["id"] for x in self.ctl.goal_contexts(g["id"])}]
-        extra = f"{len(goals)} goal{'s' if len(goals) != 1 else ''}" + (" · in this session" if in_session else "")
+        use = {"manual": "by hand only", "excluded": "not used automatically"}.get(node.use, "")
+        extra = " · ".join(x for x in (use, "pinned" if node.pinned else "", f"{len(goals)} goal{'s' if len(goals) != 1 else ''}",
+                                       "in this session" if in_session else "") if x)
         ttk.Label(top, text=extra, style=f"{pre}Muted.TLabel").pack(side="right")
         if not expanded:
             return
@@ -122,6 +142,7 @@ class ContextsPage(_Page):
         name = ttk.Entry(form, font=t.fonts["label"])
         name.insert(0, c["name"])
         name.pack(fill="x")
+        place = PlaceForm(form, self, node, tree)
         section = self.section = SectionView(form, self.app, c, self.tab, lambda tab: setattr(self, "tab", tab))
         ttk.Label(section.summary, text="Background text", style="Panel.Muted.TLabel").pack(anchor="w",
                                                                                           pady=(t.s(8), 0))
@@ -139,6 +160,7 @@ class ContextsPage(_Page):
                     self.ctl.update_context(c["id"], name=name.get(), body=body.get("1.0", "end-1c"),
                                             expected_version=c["version"])
                     c.update(self.ctl.context(c["id"]))      # so a second Save after a refused overview works
+                place.save()
                 section.save_overview()
             except ContextConflict:
                 messagebox.showinfo("Context changed", "This context was changed since you opened it, for example "

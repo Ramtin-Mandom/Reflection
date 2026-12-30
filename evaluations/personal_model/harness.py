@@ -27,7 +27,7 @@ from evaluations.personal_model.corpus import APP_SCHEMAS, body_paragraphs
 
 # Database versions the importer below was reviewed for. The corpus was locked for version 6; version 7 only adds the
 # wording of a stated time to check-ins, which the importer leaves empty.
-READY_SCHEMAS = (*APP_SCHEMAS, 7, 8)
+READY_SCHEMAS = (*APP_SCHEMAS, 7, 8, 9)
 PURPOSES = ((recall.TAG_SCHEMA, "tagging"), (router.ROUTE_SCHEMA, "routing"), (REPLY_SCHEMA, "main"),
             (ex.SUMMARY_SCHEMA, "summary"), (ex.OBSERVE_SCHEMA, "observations"), (ex.FEELINGS_SCHEMA, "feelings"),
             (ex.COMPARE_SCHEMA, "compare"), (ex.OVERVIEW_SCHEMA, "overviews"))
@@ -37,7 +37,9 @@ PURPOSES = ((recall.TAG_SCHEMA, "tagging"), (router.ROUTE_SCHEMA, "routing"), (R
 def purpose_of(schema, purposes=PURPOSES):
     """The kind of a request, by its answer format. The app adds the labels of the request to it, so formats are compared
     without the lists of allowed values."""
-    return next((p for s, p in purposes if s is schema or bare(s) == bare(schema)), "other")
+    found = next((p for s, p in purposes if s is schema or bare(s) == bare(schema)), None)
+    # The comparison asks further questions (people, connections) only when the request holds any.
+    return found or ("compare" if "decisions" in (schema or {}).get("properties", {}) and any(p == "compare" for _, p in purposes) else "other")
 
 
 def bare(schema):

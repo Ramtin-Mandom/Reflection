@@ -1,6 +1,6 @@
 # Context remake plan
 
-**Desktop proposal for review.** This extends the [Personal Model plan](personal_model_implementation_plan.md) and prepares for [Pattern Detective](../future.md#2-pattern-detective). The [architecture guide](../architecture.md) describes the current implementation. All examples are fictional. The limits below are starting points to measure.
+**Implemented on desktop, milestone complete since 2026-12-30.** Broader live validation is [deferred](../deep_testing/context_remake.md#still-open). Sections are chosen in one compact request instead of the staged descent described below, as section 4 allowed for ([decision](../decision.md)). This extends the [Personal Model plan](personal_model_implementation_plan.md) and prepares for [Pattern Detective](../future.md#2-pattern-detective). The [architecture guide](../architecture.md) describes the current implementation. All examples are fictional. The limits below are starting points to measure.
 
 The user can open a conversation with a question and let Reflection find the relevant history. Start with ten broad sections. Ask the sub-agent to narrow the search, give the main agent a small amount of evidence, and follow a connection only when the conversation gives a reason. Build and revise the organization of memory after **End session**.
 

@@ -24,7 +24,7 @@ import time
 import uuid
 from dataclasses import dataclass, field
 
-from app import clock, continuity, db, evidence, goals_repo, mental_repo, personal_repo, providers, recall, remote_request
+from app import clock, contexts_repo, continuity, db, evidence, goals_repo, mental_repo, personal_repo, providers, recall, remote_request
 from app import retrieval, router
 from app import safety, yapping
 from app import proposals as proposals_mod
@@ -57,6 +57,9 @@ class PreparedSend:
     topics: list = field(default_factory=list)    # sections the message matched
     sections: list = field(default_factory=list)  # sections included as background
     notice: str = ""                              # something the user should know, e.g. the sub-agent failed
+    reasons: dict = field(default_factory=dict)   # sections the app chose: context ID -> (its path, why)
+    state: dict = field(default_factory=dict)     # what the included sections looked like, checked again before sending
+    found: tuple = ()                             # what the sub-agent answered, to build the request again
 
 
 @dataclass
@@ -70,6 +73,9 @@ class Matched:
     lead: dict = field(default_factory=dict)      # section -> notes with a word of the question that hardly any other note has
     recent: list = field(default_factory=list)    # [(ref, text)] open questions of earlier conversations
     kind: str = ""                                # what the message leans on (`app/continuity.py`)
+    reasons: dict = field(default_factory=dict)   # sections the app chose: context ID -> (its path, why)
+    people: list = field(default_factory=list)    # [(ref, text)] who is meant, or that it isn't clear (`app/who.py`)
+    deeper: bool = False                          # the sub-agent asked for something earlier or for an exception
 
 
 class RemoteChatMixin:
@@ -172,12 +178,24 @@ class RemoteChatMixin:
         if reason:
             raise ValueError(reason)
         self.prepared = self.helper_prepared = None
-        if not (yap or danger or self._only_closes(text)) and origin == "pc" and self.helper_mode() == "auto":
-            jobs, scope = self._helper_jobs(text, self.selected_contexts(), self.goal_details(self.goals_in_view()),
-                                            self.request_catalog()[0])
+        asks = not (yap or danger or self._only_closes(text)) and origin == "pc"
+        if asks and self.helper_mode() in ("auto", "directory"):
+            later = []
+            if self.automatic():
+                self.check_picks()
+                meant = self.who_is_meant(text)
+                elig = meant.eligible
+                jobs, scope = self._helper_jobs(text, [], self.goal_details(self._eligible_goals(elig, self.goals_in_view())),
+                                                self.request_catalog()[0])
+                job, cards, later = self._selecting_job(text, meant)
+                if job:
+                    jobs, scope = [job, *jobs], scope | cards
+            else:
+                jobs, scope = self._helper_jobs(text, self.selected_contexts(), self.goal_details(self.goals_in_view()),
+                                                self.request_catalog()[0])
             if jobs:
                 dest = self._helper_destination()
-                helper = PreparedHelper(self.current, text, jobs, dest["provider"], dest, scope)
+                helper = PreparedHelper(self.current, text, jobs, dest["provider"], dest, scope, later)
                 if self._helper_allowed(dest, scope):
                     self._run_helpers(helper)
                 else:
@@ -302,7 +320,7 @@ class RemoteChatMixin:
                             "questions": [ref for ref, _ in out.recent]})
         return out
 
-    def _add_continuity(self, out, text, contexts, delivered):
+    def _add_continuity(self, out, text, contexts, delivered, skip=()):
         """Adds what earlier sessions left behind when the message leans on it (`app/continuity.py`). A message whose sections
         are known gets it from those; one that names nothing may get it from every selected section."""
         kind = continuity.wanted(text)
@@ -310,8 +328,8 @@ class RemoteChatMixin:
             return
         order, sid = [c["id"] for c in contexts], self.current.id
         main = [i for i in out.topics if i not in out.only and i in order]
-        memory = continuity.load(self.store, order, sid, self.continuity_limits)
-        tried = continuity.strategies(self.store, order) if kind in (continuity.WORKED, continuity.SELF) else []
+        memory = continuity.load(self.store, order, sid, self.continuity_limits, skip)
+        tried = continuity.strategies(self.store, order, skip) if kind in (continuity.WORKED, continuity.SELF) else []
         picked = continuity.pick(text, kind, memory, tried, main or order, delivered, self.continuity_limits)
         out.kind, out.recent = kind, picked.questions
         out.first = picked.by_context(main or order)
@@ -323,9 +341,9 @@ class RemoteChatMixin:
             if i not in out.topics:
                 out.topics.append(i)
 
-    def _continue_remote(self, text, origin, helper, ran):
+    def _continue_remote(self, text, origin, helper, ran, review=False):
         """Builds the main request from what the helpers found (`helper`: purpose -> result, `ran`: the purposes
-        that were tried), then asks for review or sends it."""
+        that were tried), then asks for review or sends it. `review`: ask in any case."""
         cur, sid = self.current, self.current.id
         provider_id = self.session_provider_id()
         yap = cur.mode == "yapping"
@@ -337,7 +355,7 @@ class RemoteChatMixin:
         turn_ref = f"T-{turn_id[:12]}"
         closing = self._only_closes(text)
         web = not (danger or closing) and (yap or self.pref("web_search_reflection") == "1")
-        found = Matched()
+        found, elig = Matched(), None
         if yap:
             ctx = [{**c, "refs": (f"body:{c['id']}@{c['version']}",)} for c in contexts]
             request = remote_request.build_yapping(cur.settings, flags, turn_ref, text, ctx, history)
@@ -348,34 +366,54 @@ class RemoteChatMixin:
         else:
             mode = self.helper_mode()
             earlier, delivered = self._earlier_topics(sid), self._delivered(sid)
-            found = self._match_sections(text, contexts, earlier, helper, ran, mode, delivered)
+            if self.automatic(origin):
+                meant = self.who_is_meant(text)      # once for this message, and used by every step below
+                elig = meant.eligible
+                found = self._match_tree(text, meant, earlier, helper, ran, delivered)
+                contexts = contexts_repo.get_many(self.store, elig.allowed)
+            else:                                    # a message from the phone uses the sections picked for the session
+                found = self._match_sections(text, contexts, earlier, helper, ran, "sections" if mode == "directory" else mode, delivered)
             included, topics = found.sections, found.topics
+            entries = {c["id"]: personal_repo.history(self.store, c) for c in included}
+            views = {c["id"]: personal_repo.overview(self.store, c) for c in included}
+            if elig:
+                entries = {i: elig.usable(rows) for i, rows in entries.items()}
+                views = {i: elig.overview(i, v) for i, v in views.items()}
+                for i, only in found.only.items():        # a detail of the same occasion belongs to its note
+                    events = {e.event for e in entries.get(i, ()) if e.id in only and e.event}
+                    only += [e.id for e in entries.get(i, ()) if e.event in events and e.id not in only]
             past, deep = recall.looks_back(text), found.kind == continuity.SELF
             picked = recall.select([{
                 "context": c,        # a question about the past goes deeper where it belongs, else in every section
-                "level": max(recall.level(c["id"], earlier, text), 2 if deep else 1)
+                "level": max(recall.level(c["id"], earlier, text), 2 if deep or found.deeper else 1)
                 if c["id"] in topics or past and not topics else 1,
                 "only": found.only.get(c["id"]), "first": list(dict.fromkeys([*found.first.get(c["id"], ()), *found.lead.get(c["id"], ())])),
-                "entries": personal_repo.history(self.store, c), "overview": personal_repo.overview(self.store, c)}
+                "entries": entries[c["id"]], "overview": views[c["id"]]}
                 for c in included], text, delivered, explain=self.recall_trace,
-                ranker=evidence.Ranker(text, "".join(self._user_texts(1))) if self.retrieval.rank_notes else None)
+                ranker=evidence.Ranker(text, "".join(self._user_texts(1))) if self.retrieval.rank_notes else None,
+                total=self.recall_budget().evidence_tokens if elig else None)
             ctx = [{**p.context, "body": p.text, "refs": p.refs} for p in picked]
             catalog, every_goal = self.request_catalog()
             r = helper.get("routing") or router.rules(text, explicit_only=True)
             if r.goals:   # the change may concern any goal, and a new goal needs the names of the sections
-                goals = self.goal_details([g["goal"] for g in every_goal])
+                goals = [g["goal"] for g in every_goal]
+                goals = self.goal_details(self._eligible_goals(elig, goals) if elig else goals)
                 ctx += [{**c, "body": "(name only)", "refs": ()} for c in contexts if c not in included]
+            elif elig:
+                goals = self.goal_details(self._tree_goals(text, elig, included, not found.notice and remote_request.asks_about_goals(text)))
+                goals = remote_request.relevant_goals(goals, text, before="".join(self._user_texts(1)))
             else:
                 goals = self._background_goals(text, contexts, included, mode, not found.notice)
             request = remote_request.build(cur.settings, flags, turn_ref, text, ctx, goals, history,
-                                           self._mental_excerpts(text, origin, delivered), clock.reference(), found.recent)
+                                           self._mental_excerpts(text, origin, delivered), clock.reference(), found.recent, found.people)
             request = request.with_app(router.task_text(r, review_dot=origin == "pc"))
             app = {"route": r.to_json()}
         app.update(origin=origin, web=web)
         dest = self.destination(provider_id)
-        review = remote_request.needs_review(self.session_consent(), dest, request.sources())
+        review = review or remote_request.needs_review(self.session_consent(), dest, request.sources())
         self.prepared = PreparedSend(cur, text, turn_id, provider_id, request, review, app, origin, dest, found.topics,
-                                     [c["id"] for c in found.sections], found.notice)
+                                     [c["id"] for c in found.sections], found.notice, found.reasons,
+                                     self._state_now(text, origin, [c["id"] for c in found.sections]), (helper, ran))
         if review:
             self.listener(self._event("remote_review", cur.id, {"origin": origin}))
         else:
@@ -411,10 +449,14 @@ class RemoteChatMixin:
 
     def approve_remote(self, request=None):
         """Sends the prepared turn with the (possibly edited or reduced) request the user approved. A section
-        removed on the PC is also left out of the rest of the session."""
+        removed on the PC is also left out of the rest of the session. When a section in it changed since the request was built, nothing is sent: {"rebuilt": True}, and the new request comes for review."""
         p = self.prepared
         if p is None or p.session_key is not self.current:
             raise ValueError("nothing is waiting to be sent")
+        if p.state and self._state_now(p.text, p.origin, p.state) != p.state:
+            self.prepared = None
+            self._continue_remote(p.text, p.origin, *p.found, review=True)
+            return {"rebuilt": True}
         request = request or p.request
         result = self._commit_remote(p, request, approved=True)
         return result
@@ -444,10 +486,10 @@ class RemoteChatMixin:
                               for i in dict.fromkeys([*p.topics, *removed])])
             # The calls made for this message since the last turn belong to it.
             conn.execute("UPDATE helper_calls SET turn_id = ? WHERE session_id = ? AND turn_id IS NULL AND "
-                         "purpose IN (?, ?)", (tid, sid, *MESSAGE_PURPOSES))
+                         f"purpose IN ({','.join('?' * len(MESSAGE_PURPOSES))})", (tid, sid, *MESSAGE_PURPOSES))
         if p.origin == "pc":
             for i in removed:
-                self.unselect_context(i)
+                (self.exclude_here if p.reasons else self.unselect_context)(i)
         self.current.share_mental = False
         srepo.set_draft(conn, sid, "")
         self._send_remote(sid, tid)

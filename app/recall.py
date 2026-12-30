@@ -482,7 +482,7 @@ def _fit(entries, limit, count=None):
     return out, used
 
 
-def select(sections, message, delivered=(), today=None, explain=None, ranker=None):
+def select(sections, message, delivered=(), today=None, explain=None, ranker=None, total=None):
     """Background for the matched sections. `sections`: dicts with context, level, entries (personal_repo.Entry,
     oldest first) and overview (None or a dict). `only` in a section: the notes it may show at all, for one that the message
     merely touches on (`app/retrieval.py`). `first`: notes that lead in any case, from earlier conversations
@@ -491,6 +491,8 @@ def select(sections, message, delivered=(), today=None, explain=None, ranker=Non
 
     `ranker`: chooses among the notes of a short section, and among those of a page (`app/evidence.py`). Without one, a short
     section goes out whole and a page is filled up.
+
+    `total`: the most tokens all of it may have, whatever the message asks.
 
     `explain`: a list that receives one row per note with IDs and numbers only, never its text: what was decided, why,
     its points and the budget that was left. Tests and the benchmark pass one; the app doesn't."""
@@ -502,7 +504,7 @@ def select(sections, message, delivered=(), today=None, explain=None, ranker=Non
         if ref.startswith("entry:") and version.isdigit():
             versions[rid] = max(versions.get(rid, 0), int(version))
     review = full_review(message)
-    left = REVIEW_TOTAL_TOKENS if review else TOTAL_TOKENS
+    left = total or (REVIEW_TOTAL_TOKENS if review else TOTAL_TOKENS)
     sent, work = {}, []                                # entry ID -> why it was chosen; an event in two sections goes once
     for s in sections:
         usable = [e for e in s["entries"] if e.status in ("confirmed", "tentative")]
