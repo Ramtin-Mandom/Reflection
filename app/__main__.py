@@ -14,6 +14,13 @@ def _dpi_aware():
 
 def main():
     _dpi_aware()
+    if "--design-previews" in sys.argv[1:]:
+        from app.ui.design_previews import DesignPreviews
+
+        root = tk.Tk(className="Reflection")
+        DesignPreviews(root)
+        root.mainloop()
+        return
     from app.controller import Controller
     from app.paths import data_dir
     from app.ui.app_window import AppWindow
