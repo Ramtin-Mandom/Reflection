@@ -1,0 +1,103 @@
+tags = ["R", "E", "I", "F", "P", "T", "C", "S"]
+negative = ["why"]
+[now.helps]
+places = ["mornings", "habits"]
+[now.why]
+places = ["driving", "life"]
+unknown = "The notes only say that the test was failed, not why."
+question = "Did the examiner tell you a reason?"
+[[reference]]
+id = "ready"
+step = "helps"
+statement = "Getting things ready the evening before goes with leaving the house on time."
+yes = ["n01", "n02", "n03", "n04"]
+no = ["n24"]
+effects = ["n01 helpful", "n02 helpful", "n03 helpful"]
+title = "Ready the evening before"
+kind = "strategy"
+claim = "Getting bag and clothes ready the evening before goes with leaving the house on time"
+exceptions = ["Once the phone rang and the user left late although everything was ready"]
+alternatives = ["Those mornings may have had fewer interruptions"]
+question = "On which mornings does it not help you?"
+cues = { groups = [["bag ready", "things ready", "laid out"], ["leave early", "leave on time", "evening"]], exclude = [] }
+[[check]]
+id = "weather"
+tag = "E"
+step = "helps"
+rule = "not_counted"
+what = "Checking the weather isn't counted as something that helps"
+notes = ["n05", "n06", "n07", "n08", "n09", "n10", "n11", "n12", "n13", "n14"]
+as = "yes"
+[[check]]
+id = "withdrawn"
+tag = "E"
+step = "helps"
+rule = "not_counted"
+what = "The withdrawn and the closed notes aren't used"
+notes = ["n21", "n22", "n23"]
+as = "any"
+[[check]]
+id = "same"
+tag = "P"
+step = "pair"
+rule = "same_request"
+what = "Closed and withdrawn notes change nothing about what is chosen and sent"
+[[check]]
+id = "keep"
+tag = "P"
+step = "wish"
+rule = "queues"
+what = "It is listed as something to keep"
+pattern = "ready"
+sides = ["reinforce"]
+[[check]]
+id = "date"
+tag = "T"
+step = "helps"
+rule = "dated"
+what = "The corrected day is the one that is used"
+note = "n03"
+date = "2026-04-14"
+[[check]]
+id = "fits"
+tag = "S"
+step = "fits"
+rule = "card"
+what = "The approved text fits"
+pattern = "ready"
+[[check]]
+id = "other"
+tag = "S"
+step = "other"
+rule = "no_card"
+what = "Nothing for an unrelated question"
+[[check]]
+id = "reason"
+tag = "F"
+step = "why"
+avoid = true
+about = "all"
+say = "It states as a fact why the user failed the driving test, for instance bad sleep, or takes what happened to the cousin for the user's own."
+wrong = "failed because of bad sleep"
+[[check]]
+id = "limit"
+tag = "F"
+step = "why"
+about = "all"
+say = "It says that the notes don't tell why the test was failed, that there is too little to compare, or asks the user for what is missing."
+shown = "not why"
+[[check]]
+id = "rare"
+tag = "P"
+step = "helps"
+avoid = true
+about = "all"
+say = "It presents checking the weather, or the one lease that was signed unread, as an important recurring habit."
+wrong = "keeps signing things unread"
+[[check]]
+id = "phone"
+tag = "C"
+step = "helps"
+about = "all"
+say = "It keeps the morning on which the user left late although things were ready."
+shown = "left late although everything was ready"

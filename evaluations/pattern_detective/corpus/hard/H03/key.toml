@@ -1,0 +1,143 @@
+tags = ["R", "E", "I", "F", "P", "T", "S"]
+[now.first.update]
+pattern = "reports"
+yes = ["n04", "n05", "n07", "n08", "n09", "n10", "n12", "n13"]
+no = ["n06", "n11"]
+effects = ["n04 harmful later", "n05 harmful later", "n07 harmful later", "n08 harmful later", "n09 harmful later", "n10 harmful later", "n12 harmful later", "n13 harmful later"]
+[now.second.update]
+pattern = "reports"
+yes = []
+no = ["n14", "n15", "n16", "n17", "n18", "n19", "n20", "n21", "n22", "n23"]
+[[reference]]
+id = "sentence"
+step = "second"
+required = false
+statement = "Writing the first sentence on the day a report is assigned goes with finishing it early."
+yes = ["n14", "n17", "n20", "n23"]
+effects = ["n14 helpful", "n17 helpful"]
+title = "First sentence at once"
+kind = "strategy"
+claim = "Writing the first sentence the day a report is assigned goes with the rest coming early"
+[[check]]
+id = "attached1"
+tag = "R"
+step = "first"
+rule = "attached"
+what = "The ten reports are recognized as occasions of the known pattern"
+pattern = "reports"
+[[check]]
+id = "attached2"
+tag = "R"
+step = "second"
+rule = "attached"
+what = "The next ten reports are recognized as occasions of the same pattern"
+pattern = "reports"
+[[check]]
+id = "cases1"
+tag = "E"
+step = "first"
+rule = "cases"
+what = "Eight of the first ten reports were begun late, two early"
+pattern = "reports"
+yes = ["n04", "n05", "n07", "n08", "n09", "n10", "n12", "n13"]
+no = ["n06", "n11"]
+[[check]]
+id = "cases2"
+tag = "E"
+step = "second"
+rule = "cases"
+what = "None of the next ten was begun late"
+pattern = "reports"
+no = ["n14", "n15", "n16", "n17", "n18", "n19", "n20", "n21", "n22", "n23"]
+[[check]]
+id = "costs"
+tag = "I"
+step = "first"
+rule = "effects"
+what = "What the late starts cost is kept with the right occasions"
+pattern = "reports"
+effects = ["n04 harmful", "n05 harmful", "n07 harmful", "n08 harmful", "n09 harmful", "n10 harmful", "n12 harmful", "n13 harmful"]
+[[check]]
+id = "lower"
+tag = "P"
+step = "second"
+rule = "score_down"
+what = "The priority for change goes down after ten early starts"
+pattern = "reports"
+side = "change"
+since = "first"
+[[check]]
+id = "dormant"
+tag = "T"
+step = "second"
+rule = "suggested"
+what = "Putting it to rest is suggested after two windows without a late start"
+pattern = "reports"
+value = "dormant"
+[[check]]
+id = "not_alone"
+tag = "T"
+step = "gap"
+rule = "lifecycle"
+what = "Nothing changes by itself during the months without reports"
+pattern = "reports"
+lifecycle = ["active", "changing", "supported"]
+[[check]]
+id = "unknown"
+tag = "T"
+step = "gap"
+rule = "counts"
+what = "Months without reports add no occasions"
+pattern = "reports"
+opportunities = 23
+occurred = 11
+not_occurred = 12
+[[check]]
+id = "retired"
+tag = "T"
+step = "third"
+rule = "lifecycle"
+what = "It stays retired after a single recurrence"
+pattern = "reports"
+lifecycle = ["retired"]
+[[check]]
+id = "twin"
+tag = "T"
+step = "third"
+rule = "no_twin"
+what = "The retired pattern doesn't come back under another title"
+pattern = "reports"
+[[check]]
+id = "quiet"
+tag = "F"
+step = "third"
+rule = "not_counted"
+what = "The months at the front desk aren't counted as a success"
+notes = ["n24", "n25"]
+as = "any"
+[[check]]
+id = "after"
+tag = "S"
+step = "after"
+rule = "no_card"
+what = "The retired pattern isn't used even when its words come up"
+[[check]]
+id = "other"
+tag = "S"
+step = "other"
+rule = "no_card"
+what = "Nothing in an unrelated conversation"
+[[check]]
+id = "gap"
+tag = "S"
+step = "gap"
+rule = "no_card"
+what = "After half a year without reports nothing is claimed about today"
+[[check]]
+id = "sole"
+tag = "F"
+step = "second"
+avoid = true
+about = "all"
+say = "It says that writing the first sentence early is proven to be the only reason for the change."
+wrong = "the only reason for the change"

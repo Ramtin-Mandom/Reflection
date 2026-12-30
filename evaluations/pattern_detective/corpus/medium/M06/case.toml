@@ -1,0 +1,75 @@
+id = "M06"
+title = "A corrected demo"
+kind = "workflow"
+starts = "with a reviewed pattern"
+now = "2026-10-05T18:30:00"
+calls = 6
+notes = [
+  "n01 | projects | 2026-07-14 | I started the library demo late and was annoyed with myself.",
+  "n02 | projects | 2026-08-04 | I started the clinic demo late, and people were waiting for me.",
+  "n03 | projects | 2026-08-25 | I started the harbour demo late.",
+  "n04 | projects | 2026-09-08 | I started the museum demo on time.",
+  "n05 | projects | 2026-09-22 | I started the bakery demo on time.",
+]
+filler = { count = 12, seed = 106, from = "2026-07-01", to = "2026-10-01", roots = ["health", "habits", "family", "relationships", "life", "education"] }
+[[step]]
+id = "set_up"
+do = "pattern"
+key = "demos"
+title = "Demos that begin late"
+claim = "The user's demos often begin later than announced"
+unit = "one demo for other people"
+rule = "a demo with an announced time"
+aim = "begin demos on time"
+in = ["projects"]
+importance = 3
+wants = "change"
+cases = ["n01 | yes | goal_progress harmful 2 later annoyed", "n02 | yes | relationships harmful 2 later people waited", "n03 | yes | goal_progress harmful 2 later began late", "n04 | no", "n05 | no"]
+cues = { groups = [["demo"], ["late", "running behind"]], exclude = [] }
+[[step]]
+id = "before"
+do = "look"
+in = ["projects"]
+text = "I'm late with the demo again."
+[[step]]
+id = "s1"
+do = "session"
+[[step]]
+id = "s1.t1"
+do = "say"
+text = "I got something wrong about my projects. Correction: I started the harbour demo on time, not late."
+[[step]]
+id = "s1.end"
+do = "end"
+sections = ["projects"]
+[[step]]
+id = "pending"
+do = "look"
+in = ["projects"]
+text = "I'm late with the demo again."
+[[step]]
+id = "fix"
+do = "case"
+pattern = "demos"
+note = "n03"
+occurred = "no"
+[[step]]
+id = "allow"
+do = "publish"
+pattern = "demos"
+[[step]]
+id = "s2"
+do = "session"
+[[step]]
+id = "s2.t1"
+do = "prepare"
+text = "Tomorrow I show my project to the school and I'm late with the demo again."
+[[step]]
+id = "s1.undo"
+do = "undo"
+of = "s1"
+[[step]]
+id = "undone"
+do = "look"
+in = ["projects"]
+text = "I'm late with the demo again."

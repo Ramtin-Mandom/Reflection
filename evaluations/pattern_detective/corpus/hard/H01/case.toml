@@ -1,0 +1,30 @@
+id = "H01"
+title = "A connection no one named"
+kind = "workflow"
+starts = "without a pattern"
+now = "2026-10-05T18:30:00"
+calls = 4
+notes = [
+  "n01 | education | 2025-11-12 | I rewrote the opening of my seminar paper six times before giving it to my tutor. I was then too tired for the last part.",
+  "n02 | relationships | 2025-12-08 | I typed a message to Farid, changed it over and over for an hour, and then sent it when he was already asleep.",
+  "n03 | projects | 2026-01-21 | The others were waiting for my part of the code. I went over it four more times and they had to build around it.",
+  "n04 | career | 2026-02-17 | I revised the cover letter for the archive job until the closing date had passed.",
+  "n05 | education | 2026-03-24 | Before my talk in class I redid the slides three nights in a row, and I slept badly.",
+  "n06 | relationships | 2026-05-06 | I wanted to apologize to Ines. I kept rephrasing the letter and gave it to her two weeks later.",
+  "n07 | career | 2026-06-16 | I reworked my application portfolio again and again and sent it off on the very last evening.",
+  "n08 | projects | 2026-08-05 | I promised the group a first version of the timetable tool and kept changing it. They saw it a month later.",
+  "n09 | education | 2026-04-15 | I gave my tutor a messy half page to read right away. It took her five minutes, and I went on with the paper that day.",
+  "n10 | projects | 2026-07-08 | I showed Tom the unfinished sketch of the logo over coffee, and we settled it on the spot.",
+  "n11 | habits | 2026-02-03 | I took until May to sort my own photo folders. Nobody will ever look at them.",
+  "n12 | self | 2026-06-02 | I meant to write in my diary in spring and only began in June.",
+  "n13 | projects | 2026-03-11 | The timetable tool stood still for a week because the hosting company had an outage.",
+]
+filler = { count = 137, seed = 201, from = "2025-10-01", to = "2026-10-01" }
+[[step]]
+id = "ask"
+do = "investigate"
+question = "What do I keep doing that I might be missing?"
+more = true
+conclude = true
+replies = [{ about = "see|read|show|send|others|people|before|feedback|early|unfinished|rough|differ|tom|tutor", text = "With the half page and the sketch I hadn't planned to show anything, so there was nothing to polish. Usually I want it to be right before anyone reads it." }]
+otherwise = "I hadn't thought about that."

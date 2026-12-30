@@ -1,0 +1,52 @@
+id = "M02"
+title = "Fewer late starts"
+kind = "workflow"
+starts = "with a reviewed pattern"
+now = "2026-05-28T18:30:00"
+calls = 4
+goals = ["g1 | Finish the degree this year | education"]
+notes = [
+  "n01 | education | 2026-02-10 | I began the biology assignment four days late and had to work through a night.",
+  "n02 | education | 2026-03-03 | I began the French translation late and had to work through a weekend.",
+  "n03 | education | 2026-03-24 | I began the physics problem set on the planned day.",
+  "n04 | education | 2026-04-21 | I began the economics paper a week late and had to rush the ending.",
+  "n05 | education | 2026-05-19 | I began the music history review late and had to skip a rehearsal for it.",
+  "n11 | family | 2026-03-12 | My mother called about her new glasses.",
+  "n12 | health | 2026-04-09 | I went to the optician.",
+]
+[[step]]
+id = "set_up"
+do = "pattern"
+key = "late"
+title = "Late starts on assignments"
+claim = "The user often begins university assignments later than planned"
+unit = "one assignment"
+rule = "an assignment with a planned first day"
+aim = "begin on the planned day"
+in = ["education"]
+goals = ["g1 | 4"]
+importance = 3
+wants = "change"
+cases = ["n01 | yes | goal_progress harmful 2 later worked at night", "n02 | yes | goal_progress harmful 2 later lost a weekend", "n03 | no", "n04 | yes | goal_progress harmful 2 later rushed the ending", "n05 | yes | goal_progress harmful 2 later missed a rehearsal"]
+cues = { groups = [["assignment", "paper"], ["late", "put off", "haven't begun"]], exclude = [] }
+[[step]]
+id = "summer"
+do = "wait"
+days = 188
+[[step]]
+id = "autumn"
+do = "notes"
+notes = [
+  "n06 | education | 2026-10-06 | I began the chemistry assignment on the planned day.",
+  "n07 | education | 2026-10-13 | I began the geology report on the planned day.",
+  "n08 | education | 2026-10-27 | I began the ethics essay three days late and had to rush it.",
+  "n09 | education | 2026-11-10 | I began the algebra worksheet on the planned day.",
+  "n10 | education | 2026-11-24 | I began the art history paper on the planned day.",
+  "n13 | education | 2026-07-15 | The semester break has begun. There are no assignments until October.",
+  "n14 | life | 2026-08-08 | I spent the week at the lake.",
+  "n15 | education | 2026-08-20 | Still no courses, so there was nothing to hand in.",
+]
+[[step]]
+id = "compare"
+do = "review"
+choose = { update = "accept" }

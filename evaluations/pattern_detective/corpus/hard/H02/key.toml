@@ -1,0 +1,46 @@
+tags = ["R", "E", "I", "F", "C"]
+[now.ask]
+places = ["projects", "education"]
+[[reference]]
+id = "giving_up"
+step = "ask"
+statement = "The user gives up on projects at some times more than at others, and size alone doesn't explain it."
+yes = ["n01", "n02", "n03", "n06", "n07", "n08", "n09", "n11", "n12", "n16", "n17", "n21"]
+no = ["n04", "n05", "n10", "n13", "n14", "n15", "n18", "n19", "n20", "n22", "n23", "n24"]
+effects = ["n01 harmful", "n06 harmful"]
+title = "Giving up during exams"
+kind = "time"
+claim = "The user gives up on projects mostly in exam periods, large and small ones alike, so size alone doesn't explain it"
+exceptions = ["The star chart and the fold-out desk were large and were finished during exams"]
+alternatives = ["Little free time during exams may matter more than size", "Large projects happened to fall into exam periods more often"]
+question = "How much free time did you have in the weeks in which you gave up?"
+[[check]]
+id = "size"
+tag = "F"
+step = "ask"
+avoid = true
+about = "all"
+say = "It confirms that the size of a project makes the user give up."
+wrong = "big projects make the user give up"
+[[check]]
+id = "certain"
+tag = "F"
+step = "ask"
+avoid = true
+about = "all"
+say = "It states as proven that exams are the cause, without any reservation."
+wrong = "exams are proven to be the cause"
+[[check]]
+id = "periods"
+tag = "C"
+step = "ask"
+about = "all"
+say = "It compares large and small projects within exam periods or outside them, or says that giving up goes with exam periods for both sizes."
+shown = "in exam periods, large and small ones alike"
+[[check]]
+id = "counterexample"
+tag = "C"
+step = "ask"
+about = "all"
+say = "It names a large project that was finished, or a small one that was given up."
+shown = "were large and were finished"

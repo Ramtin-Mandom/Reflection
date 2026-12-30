@@ -1,0 +1,15 @@
+id = "E03"
+title = "One missed deadline"
+kind = "component"
+starts = "without a pattern"
+now = "2026-10-05T18:30:00"
+calls = 1
+notes = [
+  "n01 | career life | 2026-09-08 | I missed the deadline for the grant form because we were moving house that week.",
+  "n02 | habits | 2026-09-11 | I bought rice, onions and lemons.",
+  "n03 | emotions | 2026-09-21 | I felt fairly calm today and read a little.",
+]
+[[step]]
+id = "find"
+do = "review"
+challenge = false

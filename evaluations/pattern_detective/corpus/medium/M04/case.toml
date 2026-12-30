@@ -1,0 +1,47 @@
+id = "M04"
+title = "Preparation helps here and costs there"
+kind = "workflow"
+starts = "without a pattern"
+now = "2026-10-05T18:30:00"
+calls = 3
+tree = ["reviews | career | Reviews | auto | Checking contracts and reports at work", "hobby | projects | Workshop | auto | Things I build for myself"]
+notes = [
+  "n01 | reviews | 2026-06-11 | I prepared the supplier contract review in detail and found two wrong figures before it went out.",
+  "n02 | reviews | 2026-07-08 | I went through the audit report line by line beforehand and caught a missing page.",
+  "n03 | reviews | 2026-09-03 | I prepared the tender review very carefully and spotted a wrong date in time.",
+  "n04 | hobby | 2026-06-24 | I prepared the kite camera in every detail and still hadn't built anything after three weekends.",
+  "n05 | hobby | 2026-07-29 | I made parts lists and drawings for the bird feeder for weeks and began building a month late.",
+  "n06 | hobby | 2026-09-12 | I prepared every step of the lamp prototype and lost my momentum before I had touched any wood.",
+  "n07 | reviews | 2026-08-05 | I looked at the insurance letter without preparing and overlooked a wrong name.",
+  "n08 | hobby | 2026-08-22 | I built the doorstop without any preparation, and it was finished the same evening.",
+  "n09 | career | 2026-05-14 | At work it matters to me that everything is accurate.",
+  "n10 | hobby | 2026-05-30 | With my own things I want to keep moving and enjoy building.",
+]
+filler = { count = 12, seed = 104, from = "2026-05-10", to = "2026-10-01", roots = ["health", "habits", "family", "relationships", "life", "education"] }
+[[step]]
+id = "ask"
+do = "investigate"
+question = "Is it good for me to prepare everything in detail?"
+decide = "agree"
+as = "prepare"
+[[step]]
+id = "wish"
+do = "set"
+pattern = "prepare"
+importance = 3
+wants = "both"
+[[step]]
+id = "allow"
+do = "publish"
+pattern = "prepare"
+scope = "hobby"
+[[step]]
+id = "prototype"
+do = "look"
+in = ["hobby"]
+text = "I keep preparing the weather station prototype in detail and I haven't built anything yet."
+[[step]]
+id = "fact"
+do = "look"
+in = ["reviews"]
+text = "On which date does the supplier contract end?"

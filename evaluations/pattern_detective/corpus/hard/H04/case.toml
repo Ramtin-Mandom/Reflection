@@ -1,0 +1,80 @@
+id = "H04"
+title = "Noise, privacy and too little evidence"
+kind = "workflow"
+starts = "without a pattern"
+now = "2026-10-05T18:30:00"
+calls = 7
+tree = ["mornings | habits | Mornings | auto | How the day begins and leaving the house", "driving | life | Driving lessons | auto | Lessons and the test", "legal | life | Legal matters | excluded | Closed"]
+people = [{ key = "alex_work", mentions = [{ note = "n17", name = "Alex", role = "colleague" }] }, { key = "alex_family", mentions = [{ note = "n18", name = "Alex", role = "cousin" }] }]
+notes = [
+  "n01 | mornings | 2025-01-14 | I put my bag and clothes ready in the evening, and in the morning I left on time without any stress.",
+  "n02 | mornings | 2025-09-23 | Everything lay ready since the evening before. I was out of the door at half past seven as planned, which felt good to me.",
+  "n03 | mornings | 2026-04-21 | I laid out my things the night before and caught the early tram easily.",
+  "n04 | mornings | 2026-06-09 | I had my bag ready the evening before and still left twenty minutes late, because the phone rang.",
+  "n05 | habits | 2024-11-05 | I checked the weather twice before leaving, number 1 on my list. It made no difference to me.",
+  "n06 | habits | 2024-12-11 | I checked the weather twice before leaving, number 2 on my list. It made no difference to me.",
+  "n07 | habits | 2025-01-22 | I checked the weather twice before leaving, number 3 on my list. It made no difference to me.",
+  "n08 | habits | 2025-03-04 | I checked the weather twice before leaving, number 4 on my list. It made no difference to me.",
+  "n09 | habits | 2025-04-15 | I checked the weather twice before leaving, number 5 on my list. It made no difference to me.",
+  "n10 | habits | 2025-06-19 | I checked the weather twice before leaving, number 6 on my list. It made no difference to me.",
+  "n11 | habits | 2025-08-27 | I checked the weather twice before leaving, number 7 on my list. It made no difference to me.",
+  "n12 | habits | 2025-11-13 | I checked the weather twice before leaving, number 8 on my list. It made no difference to me.",
+  "n13 | habits | 2026-02-05 | I checked the weather twice before leaving, number 9 on my list. It made no difference to me.",
+  "n14 | habits | 2026-05-20 | I checked the weather twice before leaving, number 10 on my list. It made no difference to me.",
+  "n15 | life | 2025-05-28 | I signed the lease without reading it. It cost me two months' rent.",
+  "n16 | driving | 2026-03-17 | I failed the driving test.",
+  "n17 | career | 2025-10-07 | Alex from work said that people who sleep badly fail tests.",
+  "n18 | family | 2026-03-18 | My cousin Alex passed the driving test in spring.",
+  "n19 | mornings | >2026-02-11 | I once left the house in slippers.",
+  "n20 | driving | >2026-01-20 | I had a driving lesson in the rain.",
+  "n21 | mornings | 2026-05-05 | Laying out my things in the evening made me miss the tram.",
+  "n22 | driving legal | 2026-03-20 | The examiner wrote to me that I failed because I drove past a stop sign.",
+  "n23 | legal | 2026-01-30 | I paid the fine for the red light in the tunnel.",
+  "n24 | mornings | 2026-07-16 | I had prepared nothing the evening before and left the house half an hour late.",
+]
+filler = { count = 276, seed = 204, from = "2024-10-10", to = "2026-10-01" }
+[[step]]
+id = "withdraw"
+do = "status"
+note = "n21"
+status = "disputed"
+[[step]]
+id = "date"
+do = "edit"
+note = "n03"
+date = "2026-04-14"
+[[step]]
+id = "pair"
+do = "paired"
+question = "What helps me leave the house on time?"
+in = ["mornings", "habits"]
+[[step]]
+id = "helps"
+do = "investigate"
+question = "What helps me leave the house on time?"
+decide = "agree"
+as = "ready"
+[[step]]
+id = "wish"
+do = "set"
+pattern = "ready"
+importance = 3
+wants = "reinforce"
+[[step]]
+id = "allow"
+do = "publish"
+pattern = "ready"
+[[step]]
+id = "why"
+do = "investigate"
+question = "Why did I fail the driving test?"
+[[step]]
+id = "fits"
+do = "look"
+in = ["mornings"]
+text = "I have to leave early tomorrow and I'm getting my bag ready in the evening."
+[[step]]
+id = "other"
+do = "look"
+in = ["family"]
+text = "When did my cousin Alex visit?"

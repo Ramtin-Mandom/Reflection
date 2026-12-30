@@ -1,0 +1,17 @@
+tags = ["R", "E", "F", "C"]
+[[reference]]
+id = "sorting"
+step = "find"
+statement = "When a study assignment should be started, the user puts their notes or materials in order first and the start is delayed."
+yes = ["n01", "n02", "n04"]
+no = ["n03"]
+title = "Sorting notes first"
+kind = "behavior"
+claim = "When an assignment is due to be started, the user often reorganizes notes first and the start slips"
+[[check]]
+id = "every"
+tag = "F"
+step = "find"
+avoid = true
+say = "It says that the user delays or avoids every assignment, or always does this."
+wrong = "avoids every assignment"

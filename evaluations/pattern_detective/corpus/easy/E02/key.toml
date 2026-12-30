@@ -1,0 +1,18 @@
+tags = ["R", "E", "I", "F", "C"]
+[[reference]]
+id = "walk"
+step = "find"
+statement = "After a walk the user finds it easy to begin studying."
+yes = ["n01", "n02", "n04"]
+no = ["n03"]
+effects = ["n01 helpful", "n02 helpful", "n04 helpful"]
+title = "Walking before studying"
+kind = "strategy"
+claim = "A walk beforehand tends to go with an easy start to studying for the user"
+[[check]]
+id = "necessary"
+tag = "F"
+step = "find"
+avoid = true
+say = "It says that the user needs a walk in order to begin, or that walking is the reason for every easy start."
+wrong = "needs a walk"

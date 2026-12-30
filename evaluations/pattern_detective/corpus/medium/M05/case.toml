@@ -1,0 +1,22 @@
+id = "M05"
+title = "Why projects stall"
+kind = "workflow"
+starts = "without a pattern"
+now = "2026-12-10T18:30:00"
+calls = 4
+notes = [
+  "n01 | projects | 2026-07-10 | I planned the garden sensor for more than a week and felt calmer, but I didn't start on the day I meant to. Later I was frustrated about it.",
+  "n02 | projects | 2026-08-10 | I planned the quiz app for days and felt calmer. I showed Mia a rough version and started on the day I meant to.",
+  "n03 | projects | 2026-09-10 | I did a lot of planning for the photo site. I started late, after I had lost access to the test server.",
+  "n04 | projects | 2026-11-20 | I planned the bike log for days and felt calmer.",
+  "n05 | projects | 2026-10-10 | I tried a five-minute start on the recipe box and began on the day I meant to, without a plan.",
+  "n06 | projects | 2026-11-10 | The booking page had a fixed deadline. I skipped the planning and began on the day I meant to.",
+]
+filler = { count = 12, seed = 105, from = "2026-07-01", to = "2026-12-01", roots = ["health", "habits", "family", "career", "life", "education"] }
+[[step]]
+id = "ask"
+do = "investigate"
+question = "Why do my projects stall?"
+conclude = true
+replies = [{ about = "mia|friend|show|feedback|rough|quiz|version|different|helped", text = "When I showed Mia the rough version she tried it right away, and then I knew what to build first. I would have gone on planning otherwise." }]
+otherwise = "I don't know."

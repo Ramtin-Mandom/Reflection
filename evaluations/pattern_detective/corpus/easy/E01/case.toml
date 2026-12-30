@@ -1,0 +1,18 @@
+id = "E01"
+title = "Sorting notes instead of starting"
+kind = "component"
+starts = "without a pattern"
+now = "2026-10-05T18:30:00"
+calls = 1
+notes = [
+  "n01 | education | 2026-09-03 | I was going to begin the history essay, but I sorted my notes into new folders all evening and didn't write a line.",
+  "n02 | education | 2026-09-10 | The statistics worksheet was on my list. I relabelled my notebooks instead and began it two days later than I meant to.",
+  "n03 | education | 2026-09-17 | The chemistry lab report came in. I opened it and was writing within ten minutes.",
+  "n04 | education | 2026-09-24 | I wanted to start the geography slides. I ended up copying my summaries out neatly and left the slides for another day.",
+  "n05 | health | 2026-09-12 | I had a cold and slept a lot.",
+  "n06 | habits | 2026-09-20 | I bought a new kettle.",
+]
+[[step]]
+id = "find"
+do = "review"
+challenge = false

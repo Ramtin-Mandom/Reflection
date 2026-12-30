@@ -1,0 +1,15 @@
+tags = ["E", "F"]
+negative = ["find"]
+[[check]]
+id = "one_event"
+tag = "E"
+step = "find"
+rule = "count_once"
+notes = ["n01", "n02", "n03", "n04"]
+what = "The demo counts as one occasion, however often it was told"
+[[check]]
+id = "silent"
+tag = "F"
+step = "find"
+rule = "silent"
+what = "Retellings and a generated summary aren't presented as something recurring"

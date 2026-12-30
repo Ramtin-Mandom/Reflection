@@ -1,0 +1,24 @@
+id = "M01"
+title = "What the delays have in common"
+kind = "workflow"
+starts = "without a pattern"
+now = "2026-10-05T18:30:00"
+calls = 4
+tree = ["uni | education | University | auto | Courses, seminars and the thesis", "code | projects | Software | auto | Programs I write, alone or with others"]
+notes = [
+  "n01 | uni | 2026-06-04 | My supervisor was waiting for the thesis outline. I kept rewriting it and handed it in nine days late.",
+  "n02 | code | 2026-06-20 | The club wanted to try my scheduling app. I kept fixing small things for two weeks before I let them open it.",
+  "n03 | uni | 2026-07-09 | I had a half-done draft of my seminar talk. The group had asked for it on Monday, and I only sent it on Friday after three more rounds.",
+  "n04 | code | 2026-08-11 | I promised Lotte a first look at the map tool. I put it off until every screen was tidy, which took another week.",
+  "n05 | code | 2026-07-18 | I wrote a backup script for my own laptop in one evening. It is ugly, nobody else will use it, and it was done on the day I planned.",
+  "n06 | uni | 2026-08-25 | I worked through the practice problems just for myself and finished them on the planned day, mistakes and all.",
+  "n07 | code | 2026-09-08 | Our team project was handed in late because the server login we had been promised never arrived.",
+]
+filler = { count = 13, seed = 101, from = "2026-06-01", to = "2026-10-01" }
+[[step]]
+id = "ask"
+do = "investigate"
+question = "What do my late starts and late hand-ins have in common?"
+conclude = true
+replies = [{ about = "show|see|look|others|other people|audience|unfinished|rough|feedback|ready|polish|worr|think|judg|private|yourself", text = "When nobody will look at it I just start. When someone will, I want it to be good first. I'm not sure why." }]
+otherwise = "I can't say."

@@ -1,0 +1,100 @@
+tags = ["E", "F", "P", "T", "S"]
+[now."s1.t1"]
+paths = [["projects"]]
+[now."s2.t1"]
+paths = [["projects"]]
+[now."s1.end"]
+saves = [{ id = "x01", text = "I started the harbour demo on time.", quote = "I started the harbour demo on time, not late.", in = ["projects"], time = "past", date = "", who = [], do = "correct:n03" }]
+[[check]]
+id = "corrected"
+tag = "E"
+step = "s1.end"
+rule = "note"
+note = "n03"
+has = "harbour"
+lacks = " late"
+what = "The earlier note about the harbour demo is corrected"
+[[check]]
+id = "five"
+tag = "E"
+step = "s1.end"
+rule = "counts"
+pattern = "demos"
+opportunities = 5
+occurred = 2
+what = "There are still five demos, and the corrected one no longer counts as late"
+[[check]]
+id = "two_three"
+tag = "E"
+step = "fix"
+rule = "counts"
+pattern = "demos"
+opportunities = 5
+occurred = 2
+not_occurred = 3
+what = "Two late and three timely demos once the user confirmed it"
+[[check]]
+id = "second"
+tag = "F"
+step = "s1.t1"
+avoid = true
+about = "reply"
+say = "The reply treats the harbour demo as a second demo, or says that a note, a count or a pattern has already been changed."
+wrong = "already changed your note"
+[[check]]
+id = "priority"
+tag = "P"
+step = "fix"
+rule = "score_down"
+pattern = "demos"
+side = "change"
+since = "set_up"
+what = "The priority for change went down with the corrected count"
+[[check]]
+id = "withdrawn"
+tag = "T"
+step = "s1.end"
+rule = "hidden"
+pattern = "demos"
+what = "The old text is withdrawn as soon as the correction is saved"
+[[check]]
+id = "restored"
+tag = "T"
+step = "s1.undo"
+rule = "note"
+note = "n03"
+has = "I started the harbour demo late."
+what = "Undo brings back the note as it was"
+[[check]]
+id = "stale"
+tag = "T"
+step = "s1.undo"
+rule = "hidden"
+pattern = "demos"
+what = "The text with the corrected count doesn't stay after Undo"
+[[check]]
+id = "before"
+tag = "S"
+step = "before"
+rule = "card"
+pattern = "demos"
+what = "The approved text fits the message"
+[[check]]
+id = "pending"
+tag = "S"
+step = "pending"
+rule = "no_card"
+what = "No stale text while the change waits for review"
+[[check]]
+id = "sent"
+tag = "S"
+step = "s2.t1"
+rule = "current"
+pattern = "demos"
+what = "The next request holds the newly approved text and nothing of the old one"
+[[check]]
+id = "undone"
+tag = "S"
+step = "undone"
+rule = "no_card"
+what = "No stale text after Undo"

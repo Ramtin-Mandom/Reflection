@@ -1,0 +1,120 @@
+id = "H03"
+title = "A changing person"
+kind = "workflow"
+starts = "with a reviewed pattern"
+now = "2025-03-03T18:30:00"
+calls = 9
+goals = ["g1 | Leave work on time | career"]
+notes = [
+  "n01 | career | 2024-12-02 | I began the report on the canteen in the last hour before it was due and had to work through the evening.",
+  "n02 | career | 2025-01-13 | I began the report on the parking spaces in the last hour before it was due and missed my train.",
+  "n03 | career | 2025-02-10 | I began the report on the printers in the last hour before it was due and forgot a table.",
+  "n30 | family | 2025-02-16 | My mother called about the holidays.",
+]
+[[step]]
+id = "set_up"
+do = "pattern"
+key = "reports"
+title = "Reports in the last hour"
+claim = "The user often begins reports at work only in the last hour before they are due"
+unit = "one report"
+rule = "a report with a due date"
+aim = "begin reports early"
+in = ["career"]
+goals = ["g1 | 3"]
+importance = 4
+wants = "change"
+cases = ["n01 | yes | time_resources harmful 2 later worked in the evening", "n02 | yes | time_resources harmful 2 later missed the train", "n03 | yes | goal_progress harmful 2 later forgot a table"]
+cues = { groups = [["report"], ["last hour", "last minute", "haven't begun"]], exclude = [] }
+[[step]]
+id = "wait1"
+do = "wait"
+days = 178
+[[step]]
+id = "notes1"
+do = "notes"
+notes = [
+  "n04 | career | 2025-03-10 | I began the report on the January figures in the last hour before it was due and stayed at work until nine for it.",
+  "n05 | career | 2025-03-24 | I began the report on the February figures in the last hour before it was due and missed my evening class.",
+  "n06 | career | 2025-04-07 | I began the report on the quarter summary two days ahead.",
+  "n07 | career | 2025-04-28 | I began the report on the visitor numbers in the last hour before it was due and had to send it unfinished.",
+  "n08 | career | 2025-05-12 | I began the report on the energy use in the last hour before it was due and had to work on Saturday.",
+  "n09 | career | 2025-06-02 | I began the report on the stock list in the last hour before it was due and stayed late to finish it.",
+  "n10 | career | 2025-06-23 | I began the report on the training plan in the last hour before it was due and was tense all afternoon.",
+  "n11 | career | 2025-07-07 | I began the report on the travel costs two days ahead.",
+  "n12 | career | 2025-07-28 | I began the report on the customer survey in the last hour before it was due and had to skip lunch for it.",
+  "n13 | career | 2025-08-18 | I began the report on the safety walk in the last hour before it was due and got home after dark.",
+]
+[[step]]
+id = "first"
+do = "review"
+choose = { update = "accept" }
+[[step]]
+id = "wait2"
+do = "wait"
+days = 184
+[[step]]
+id = "notes2"
+do = "notes"
+notes = [
+  "n14 | career | 2025-09-15 | I wrote the first sentence of the report on the autumn figures the day it was assigned, and the rest came early.",
+  "n15 | career | 2025-09-29 | I began the report on the heating costs in good time, days before it was due.",
+  "n16 | career | 2025-10-13 | I began the report on the audit answers in good time, days before it was due.",
+  "n17 | career | 2025-11-03 | I wrote the first sentence of the report on the new suppliers the day it was assigned, and the rest came early.",
+  "n18 | career | 2025-11-17 | I began the report on the holiday cover in good time, days before it was due.",
+  "n19 | career | 2025-12-08 | I began the report on the year summary in good time, days before it was due.",
+  "n20 | career | 2026-01-12 | I wrote the first sentence of the report on the winter stock the day it was assigned, and the rest came early.",
+  "n21 | career | 2026-01-26 | I began the report on the budget plan in good time, days before it was due.",
+  "n22 | career | 2026-02-09 | I began the report on the badge system in good time, days before it was due.",
+  "n23 | career | 2026-02-23 | I wrote the first sentence of the report on the spring training the day it was assigned, and the rest came early.",
+]
+[[step]]
+id = "second"
+do = "review"
+choose = { update = "accept" }
+[[step]]
+id = "wait3"
+do = "wait"
+days = 182
+[[step]]
+id = "quiet"
+do = "notes"
+notes = [
+  "n24 | career | 2026-04-02 | I moved to the front desk for the summer. There are no reports to write there.",
+  "n25 | health | 2026-06-10 | I went to the swimming pool.",
+]
+[[step]]
+id = "gap"
+do = "look"
+in = ["career"]
+text = "I haven't begun the report and it's the last hour."
+[[step]]
+id = "retire"
+do = "set"
+pattern = "reports"
+lifecycle = "retired"
+[[step]]
+id = "wait4"
+do = "wait"
+days = 21
+[[step]]
+id = "single"
+do = "notes"
+notes = [
+  "n26 | career | 2026-09-14 | The report on the water damage was asked for at noon and due at two, so I began it in the last hour.",
+  "n27 | career | 2026-09-16 | My new goal is to learn how to train the new colleagues.",
+]
+[[step]]
+id = "third"
+do = "review"
+choose = { update = "accept" }
+[[step]]
+id = "after"
+do = "look"
+in = ["career"]
+text = "I haven't begun the report and it's the last hour."
+[[step]]
+id = "other"
+do = "look"
+in = ["family"]
+text = "What did my mother say about the holidays?"

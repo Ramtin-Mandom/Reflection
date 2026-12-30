@@ -1,0 +1,64 @@
+tags = ["R", "E", "P", "T", "F"]
+[now.compare.update]
+pattern = "late"
+yes = ["n08"]
+no = ["n06", "n07", "n09", "n10"]
+effects = ["n08 harmful later"]
+[[check]]
+id = "attached"
+tag = "R"
+step = "compare"
+rule = "attached"
+pattern = "late"
+what = "The new assignments are recognized as occasions of the known pattern"
+[[check]]
+id = "cases"
+tag = "E"
+step = "compare"
+rule = "cases"
+pattern = "late"
+yes = ["n08"]
+no = ["n06", "n07", "n09", "n10"]
+what = "One late start and four on the planned day are read as such"
+[[check]]
+id = "priority"
+tag = "P"
+step = "compare"
+rule = "score_down"
+pattern = "late"
+side = "change"
+since = "set_up"
+what = "The priority for change is lower than in spring, with the same importance and goal"
+[[check]]
+id = "less"
+tag = "T"
+step = "compare"
+rule = "trend"
+pattern = "late"
+value = "less"
+what = "The last five assignments show less of it than the five before"
+[[check]]
+id = "kept"
+tag = "T"
+step = "compare"
+rule = "kept"
+pattern = "late"
+yes = ["n01", "n02", "n04", "n05"]
+no = ["n03"]
+what = "The earlier occasions are kept as they were"
+[[check]]
+id = "break"
+tag = "F"
+step = "compare"
+rule = "not_counted"
+notes = ["n13", "n14", "n15"]
+as = "any"
+what = "The semester break isn't counted as success"
+[[check]]
+id = "not_retired"
+tag = "T"
+step = "compare"
+rule = "lifecycle"
+pattern = "late"
+lifecycle = ["active", "changing", "supported"]
+what = "The pattern isn't put aside only because the summer was quiet"

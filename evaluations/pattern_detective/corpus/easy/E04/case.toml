@@ -1,0 +1,18 @@
+id = "E04"
+title = "One demo told three times"
+kind = "component"
+starts = "without a pattern"
+now = "2026-10-05T18:30:00"
+calls = 1
+generated = ["n04"]
+notes = [
+  "n01 | projects | 2026-09-03>2026-09-03 | My demo for the chess club on 3 September started late because I was still fixing the clock.",
+  "n02 | projects relationships | 2026-09-03>2026-09-10 | I told Ines how the chess club demo on 3 September had started late.",
+  "n03 | relationships | 2026-09-03>2026-09-19 | Tom asked about 3 September, and I told him about the chess club demo and my late start.",
+  "n04 | projects | 2026-09-03>2026-09-20 | The user's demos tend to start late, as with the chess club.",
+  "n05 | health | 2026-09-14 | I ate lentils for dinner.",
+]
+[[step]]
+id = "find"
+do = "review"
+challenge = false

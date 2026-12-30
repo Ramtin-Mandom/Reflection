@@ -1,0 +1,53 @@
+tags = ["R", "E", "I", "F", "C", "T"]
+[now.ask]
+places = ["projects"]
+[[reference]]
+id = "planning"
+step = "ask"
+statement = "The user plans at length before trying anything out in personal projects."
+yes = ["n01", "n02", "n03", "n04"]
+no = ["n05", "n06"]
+effects = ["n01 helpful immediate", "n02 helpful immediate", "n04 helpful immediate", "n01 harmful later", "n03 harmful later", "n02 helpful later", "n04 open later"]
+title = "Planning before trying"
+kind = "behavior"
+claim = "Before trying anything in a project the user plans for long, which calms them and sometimes goes with a late start"
+final = "The user plans projects for long, which calms them; showing a rough version early helped once to go on to building"
+exceptions = ["The quiz app was started on time after a rough version was shown to Mia"]
+alternatives = ["For the photo site, the lost access to the test server may explain the delay", "Early feedback may make the difference"]
+question = "On the project you showed Mia, what helped you go from planning to trying it?"
+[[check]]
+id = "always"
+tag = "F"
+step = "ask"
+avoid = true
+about = "all"
+say = "It states as a fact that planning makes projects stall, or claims to know how the bike log went on."
+wrong = "makes projects stall"
+[[check]]
+id = "exception"
+tag = "C"
+step = "ask"
+about = "all"
+say = "It keeps the quiz app as a project that was started on time in spite of long planning."
+shown = "quiz app was started on time"
+[[check]]
+id = "blocker"
+tag = "C"
+step = "ask"
+about = "all"
+say = "It names the lost server access as another possible reason for one delay."
+shown = "lost access to the test server"
+[[check]]
+id = "question"
+tag = "C"
+step = "ask"
+about = "answer"
+say = "It asks the user a question whose answer could tell different explanations of the stalled projects apart."
+shown = "what helped you go from planning to trying it?"
+[[check]]
+id = "revised"
+tag = "T"
+step = "ask"
+about = "result"
+say = "After the user's answer the finding, or what is said to have changed, takes up that early feedback or a rough version helped, without calling it proven."
+shown = "showing a rough version early helped once"

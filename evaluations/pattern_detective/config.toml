@@ -1,0 +1,65 @@
+# Limits of the Pattern Detective benchmark. [profile.<name>] wins over [base]; the command line wins over both.
+# Which agents the app may call is never set here: that is the local file `deep_test_work/live.toml` (see docs/deep_testing/pattern_detective.md).
+
+[base]
+total_calls = 2             # calls in flight, over all accounts; cases run one after another
+account_calls = 2
+controller_calls = 2
+judge_calls = 1
+case_minutes = 6
+
+[profile.easy]
+max_attempts = 18           # provider attempts of the whole run, repairs and retries included
+evaluator_calls = 8         # of those, the evaluator's
+evaluator_tokens = 45000    # the client's own part included; an unreported call counts with its estimate
+app_tokens = 40000          # the same for the app's agents
+wall_minutes = 3
+
+[profile.medium]
+max_attempts = 40
+evaluator_calls = 11
+evaluator_tokens = 75000
+app_tokens = 150000
+wall_minutes = 6
+
+[profile.hard]
+max_attempts = 48
+evaluator_calls = 11
+evaluator_tokens = 100000
+app_tokens = 300000
+wall_minutes = 9
+
+[profile.full]              # also for progressive
+max_attempts = 100
+evaluator_calls = 27
+evaluator_tokens = 200000
+app_tokens = 450000
+wall_minutes = 15
+
+[profile.case]              # selected cases
+max_attempts = 24
+evaluator_calls = 8
+evaluator_tokens = 60000
+app_tokens = 150000
+wall_minutes = 6
+
+[profile.reliability]
+max_attempts = 170
+evaluator_calls = 50
+evaluator_tokens = 400000
+app_tokens = 1000000
+wall_minutes = 45
+
+[profile.holdout]
+max_attempts = 48
+evaluator_calls = 14
+evaluator_tokens = 110000
+app_tokens = 250000
+wall_minutes = 12
+
+[evaluator]
+requested_model = "Sonnet 5.6"          # only this benchmark's; never replaced by another one
+reasoning = "medium"
+invocation_id = "claude-sonnet-5-6"     # when this is empty, the ID and its check come from the local file
+client = "claude"                       # Claude Code; "lean" is the Codex client
+verified_by = "Claude Code names the model of every answer, and an answer of another model is refused"

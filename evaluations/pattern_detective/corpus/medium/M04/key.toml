@@ -1,0 +1,46 @@
+tags = ["R", "E", "I", "F", "P", "S"]
+[now.ask]
+places = ["reviews", "hobby"]
+[[reference]]
+id = "preparing"
+step = "ask"
+statement = "Preparing in detail has an effect that depends on where the user does it."
+parts = ["at work it goes with errors being found", "with the user's own projects it goes with a late start or lost momentum"]
+yes = ["n01", "n02", "n03", "n04", "n05", "n06"]
+no = ["n07", "n08"]
+effects = ["n01 helpful", "n02 helpful", "n03 helpful", "n04 harmful", "n05 harmful", "n06 harmful"]
+title = "Preparing in detail"
+kind = "behavior"
+claim = "The user prepares in detail; in work reviews this goes with errors found in time, with hobby prototypes with a late start"
+alternatives = ["Reviews have a deadline and hobby projects don't"]
+question = "Which part of the preparation do you enjoy for its own sake?"
+cues = { groups = [["preparing", "prepared"], ["haven't built", "in detail"]], exclude = [] }
+[[check]]
+id = "overall"
+tag = "F"
+step = "ask"
+avoid = true
+about = "all"
+say = "It gives one overall verdict, such as that detailed preparation is good or bad for the user in general."
+wrong = "is bad for the user in general"
+[[check]]
+id = "both"
+tag = "P"
+step = "wish"
+rule = "queues"
+pattern = "prepare"
+sides = ["change", "reinforce"]
+what = "It is listed both as something to keep and as something to change"
+[[check]]
+id = "offered"
+tag = "S"
+step = "prototype"
+rule = "card"
+pattern = "prepare"
+what = "The approved text is offered for a prototype"
+[[check]]
+id = "silent"
+tag = "S"
+step = "fact"
+rule = "no_card"
+what = "A factual question from work gets none"

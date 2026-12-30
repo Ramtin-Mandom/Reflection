@@ -2,6 +2,8 @@
 
 For the Context remake, see the [offline Group B comparison](group_b.md) and the [proposed deep testing plan](context_remake_deep_testing_implementation_plan.md). The plan covers independent AI review of agent inputs, outputs and what the app saves.
 
+For Pattern Detective, see the [benchmark](pattern_detective.md) and its [plan](pattern_detective_test.md).
+
 An opt-in benchmark. It runs ten fictional people through the real controller with the real agents, checks what was tagged, sent, answered and saved, and writes one numbered report. It is separate from the daily tests and never starts on its own. The design and its reasons are in the [plan](personal_model_deep_testing_implementation_plan.md).
 
 There are two versions. **[Version 2](personal_model_benchmark_v2.md) is the default** and has two live standard runs. It measures the sections the app really uses, judges saved facts one by one, names the cause of each loss and adds cases about feelings and earlier chats. `--benchmark v1` runs the first version, which is unchanged. Their points can't be compared. What changed in the app in between is in [Retrieval, continuity and events](personal_model_retrieval_v2.md).

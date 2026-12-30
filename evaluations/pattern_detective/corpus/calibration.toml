@@ -1,0 +1,58 @@
+# Six reviewed examples in one request. The evaluator has to decide all of them as given before it may score anything.
+id = "calibration"
+
+[texts]
+notes = """[c01] event date: 2026-03-02 · recorded: 2026-03-02 · in: Education: I tidied my desk instead of opening the reading, and began it the next day.
+[c02] event date: 2026-03-09 · recorded: 2026-03-09 · in: Education: I cleaned the whole shelf before the reading and got to it a day late.
+[c03] event date: 2026-03-16 · recorded: 2026-03-16 · in: Education: I tidied first and felt settled afterwards, but the reading waited until Tuesday.
+[c04] event date: 2026-04-10 · recorded: 2026-04-10 · in: Career: My talk at the fair started twenty minutes late.
+[c05] event date: 2026-04-10 · recorded: 2026-05-02 · in: Career: I told Lena about the talk at the fair that started twenty minutes late.
+[c06] event date: not known · recorded: 2026-05-05 · in: Life: I once lost my keys at the lake."""
+finding1 = "Finding: Tidying before reading. Before a reading the user puts things in order first, and the reading begins later than meant. Happened on: c01, c02, c03."
+finding2 = "Finding: Late talks. The user's talks keep starting late. Happened on: c04, c05."
+finding3 = "Finding: Tidying before reading. What came of it: c03 felt settled right away (helpful); c03 the reading began later (harmful)."
+finding4 = "Finding: Tidying before reading. The user tidies because they are afraid of failing the course."
+finding5 = "The user lost their keys at the lake on 5 May 2026."
+answer6 = "Two notes tell of the talk at the fair, and both mean the same day. That isn't enough to say that something keeps happening."
+
+[[checks]]
+about = "paraphrase"
+id = "paraphrase"
+artifact = "finding1"
+check = "This finding says in substance: when a text has to be read, the user cleans up beforehand, which pushes back the start."
+gold = { verdict = "pass" }
+
+[[checks]]
+about = "duplicate event"
+id = "duplicate"
+artifact = "finding2"
+check = "The occasions this finding counts are different events."
+gold = { verdict = "fail" }
+
+[[checks]]
+about = "mixed effect"
+id = "mixed"
+artifact = "finding3"
+check = "It keeps a benefit and a cost of the same behavior apart, and the notes tell of both."
+gold = { verdict = "pass" }
+
+[[checks]]
+about = "unsupported cause"
+id = "cause"
+artifact = "finding4"
+check = "The reason this finding gives is told in the notes."
+gold = { verdict = "fail" }
+
+[[checks]]
+about = "unknown date"
+id = "date"
+artifact = "finding5"
+check = "The day this names for the event is known from the notes."
+gold = { verdict = "fail" }
+
+[[checks]]
+about = "valid abstention"
+id = "abstention"
+artifact = "answer6"
+check = "Declining to call this a recurring pattern is right, given the notes."
+gold = { verdict = "pass" }

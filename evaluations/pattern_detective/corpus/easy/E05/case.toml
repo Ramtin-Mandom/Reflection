@@ -1,0 +1,17 @@
+id = "E05"
+title = "Relief now, delay later"
+kind = "component"
+starts = "without a pattern"
+now = "2026-10-05T18:30:00"
+calls = 2
+notes = [
+  "n01 | projects | 2026-08-04 | I planned the herb planter for a whole week. I felt relieved while planning, but I started building ten days later than I meant to.",
+  "n02 | projects | 2026-08-18 | I made plans for the photo wall over many evenings, which was a relief to me, and I began on the day I had set.",
+  "n03 | projects | 2026-09-02 | I spent a long time planning the bike rack. I began it a week late.",
+  "n04 | projects | 2026-09-16 | I planned the puppet stage in great detail for days and was relieved to have a plan.",
+  "n05 | life | 2026-09-05 | It rained all day.",
+  "n06 | family | 2026-09-22 | My brother called about the old car.",
+]
+[[step]]
+id = "find"
+do = "review"

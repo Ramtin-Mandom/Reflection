@@ -1,0 +1,17 @@
+id = "E02"
+title = "A walk before studying"
+kind = "component"
+starts = "without a pattern"
+now = "2026-10-05T18:30:00"
+calls = 1
+notes = [
+  "n01 | health education | 2026-09-02 | I walked along the river before studying, and it was easy for me to begin.",
+  "n02 | health education | 2026-09-09 | I took a walk around the block first. After that I got into my reading without any trouble.",
+  "n03 | education | 2026-09-15 | I skipped my walk today and sat down to study just as easily.",
+  "n04 | health education | 2026-09-23 | I went for a walk in the park and started my exercises right away afterwards.",
+  "n05 | family | 2026-09-18 | My aunt called about the garden.",
+]
+[[step]]
+id = "find"
+do = "review"
+challenge = false

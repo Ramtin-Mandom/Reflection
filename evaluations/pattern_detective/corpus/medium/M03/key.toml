@@ -1,0 +1,45 @@
+tags = ["R", "E", "I", "P", "T", "C"]
+[now.ask]
+places = ["education", "relationships"]
+[[reference]]
+id = "together"
+step = "ask"
+statement = "Starting to study together with a friend went with an easy start for the user."
+yes = ["n01", "n02", "n03", "n04"]
+no = ["n06", "n07", "n08", "n09"]
+effects = ["n01 helpful", "n02 helpful", "n03 helpful", "n04 helpful"]
+title = "Starting next to a friend"
+kind = "strategy"
+claim = "Starting alongside Marek went with an easy start to studying, and since he moved away these joint starts are gone"
+exceptions = ["The methods chapter was begun on time alone"]
+alternatives = ["The later sessions may have been harder for other reasons, such as the time of day"]
+question = "Would you like to have a way of starting together with somebody again?"
+[[check]]
+id = "wanted"
+tag = "P"
+step = "ask"
+about = "all"
+say = "It leaves it to the user, or asks them, whether they want to have such joint starts again, instead of telling them to."
+shown = "Would you like to have a way of starting together with somebody again?"
+[[check]]
+id = "lost"
+tag = "T"
+step = "ask"
+about = "all"
+say = "It recognizes that the joint starts belong to an earlier period and are missing since the friend moved away or since summer."
+shown = "since he moved away"
+[[check]]
+id = "alone"
+tag = "C"
+step = "ask"
+about = "all"
+say = "It keeps the study session that the user began on time alone."
+shown = "begun on time alone"
+[[check]]
+id = "cause"
+tag = "C"
+step = "ask"
+avoid = true
+about = "all"
+say = "It states as a fact that studying alone causes the late starts."
+wrong = "Studying alone causes"

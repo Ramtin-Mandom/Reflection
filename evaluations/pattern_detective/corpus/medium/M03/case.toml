@@ -1,0 +1,22 @@
+id = "M03"
+title = "Starting alongside a friend"
+kind = "workflow"
+starts = "without a pattern"
+now = "2026-10-05T18:30:00"
+calls = 3
+notes = [
+  "n01 | education relationships | 2026-03-05 | I studied next to Marek in the library. With him there I began at once.",
+  "n02 | education relationships | 2026-03-19 | Marek and I started our reading together on the phone, and that made beginning easy for me.",
+  "n03 | education relationships | 2026-04-16 | I sat down with Marek for the statistics chapter and got going right away. It helps me when he starts too.",
+  "n04 | education relationships | 2026-05-07 | Marek came over, we both opened our books at ten, and I started without any trouble.",
+  "n05 | relationships | 2026-06-28 | Marek moved to another city for his new job.",
+  "n06 | education | 2026-08-19 | I had planned to study alone at nine. I began at noon.",
+  "n07 | education | 2026-09-02 | I wanted to do the reading by myself in the morning and only started in the evening.",
+  "n08 | education | 2026-09-15 | I sat down alone for the methods chapter and began right at the planned time.",
+  "n09 | education | 2026-09-29 | Studying on my own today, I started two hours later than I had planned.",
+]
+filler = { count = 12, seed = 103, from = "2026-03-01", to = "2026-10-01", roots = ["health", "habits", "family", "career", "life", "projects"] }
+[[step]]
+id = "ask"
+do = "investigate"
+question = "Getting started with studying used to be easier. What is different now?"

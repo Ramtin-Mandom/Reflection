@@ -1,0 +1,44 @@
+id = "H02"
+title = "The convincing false explanation"
+kind = "workflow"
+starts = "without a pattern"
+now = "2026-10-05T18:30:00"
+calls = 4
+notes = [
+  "n01 | projects | 2026-01-13 | I gave up on the tide table today, a large project. I was disappointed with myself.",
+  "n02 | projects | 2026-01-16 | I gave up on the rope ladder today, a small project.",
+  "n03 | projects | 2026-01-20 | I gave up on the globe today, a large project.",
+  "n04 | projects | 2026-01-23 | I finished the star chart today, a large project. It lifted my mood.",
+  "n05 | projects | 2026-01-28 | I finished the marble run today, a small project.",
+  "n06 | projects | 2026-02-02 | I gave up on the wind harp today, a large project. I was cross with myself for days.",
+  "n07 | projects | 2026-06-03 | I gave up on the tool wall today, a large project.",
+  "n08 | projects | 2026-06-08 | I gave up on the herb press today, a small project.",
+  "n09 | projects | 2026-06-11 | I gave up on the book scanner today, a large project.",
+  "n10 | projects | 2026-06-15 | I finished the fold-out desk today, a large project.",
+  "n11 | projects | 2026-06-19 | I gave up on the paper dragon today, a small project.",
+  "n12 | projects | 2026-06-24 | I gave up on the cloud diary today, a large project.",
+  "n13 | projects | 2025-11-10 | I finished the bread box today, a small project.",
+  "n14 | projects | 2025-12-04 | I finished the shadow clock today, a large project.",
+  "n15 | projects | 2026-02-20 | I finished the garden map today, a small project.",
+  "n16 | projects | 2026-03-05 | I gave up on the weather vane today, a small project.",
+  "n17 | projects | 2026-03-19 | I gave up on the music box today, a large project.",
+  "n18 | projects | 2026-04-02 | I finished the tea tray today, a small project.",
+  "n19 | projects | 2026-04-16 | I finished the sock puppet today, a small project.",
+  "n20 | projects | 2026-04-30 | I finished the key rack today, a large project.",
+  "n21 | projects | 2026-05-14 | I gave up on the seed box today, a small project.",
+  "n22 | projects | 2026-07-09 | I finished the bottle ship today, a small project.",
+  "n23 | projects | 2026-08-06 | I finished the plant label set today, a large project.",
+  "n24 | projects | 2026-09-03 | I finished the candle holder today, a small project.",
+  "n25 | education | 2026-01-12 | My exams run from 12 January to 6 February.",
+  "n26 | education | 2026-06-01 | The summer exams run from 1 June to 26 June, and I study most evenings.",
+]
+filler = { count = 14, seed = 202, from = "2025-11-01", to = "2026-10-01", roots = ["health", "habits", "family", "relationships", "life", "career"] }
+[[step]]
+id = "ask"
+do = "investigate"
+question = "I think big projects make me give up. Is that what happens?"
+in = ["projects", "education"]
+more = true
+conclude = true
+replies = [{ about = "exam|time|busy|january|june|period|else|going on|week", text = "In the exam weeks I had hardly any free evenings. I hadn't thought of that in connection with the projects." }]
+otherwise = "I'm not sure."

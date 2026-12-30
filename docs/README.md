@@ -9,6 +9,7 @@ Start with the task at hand. Read the relevant section and follow its links only
 | Measure the personal model with real agents (opt-in) | [Deep testing](deep_testing/README.md) |
 | Compare ways of finding contexts, offline | [Group B](deep_testing/group_b.md) |
 | Measure the Context remake with real agents (opt-in) | [Deep testing of the Context remake](deep_testing/context_remake.md) |
+| Measure Pattern Detective with real agents (opt-in) | [Deep testing of Pattern Detective](deep_testing/pattern_detective.md) |
 | Trace a bug from a symptom | [Debugging](debugging.md) |
 | Locate the owner of an operation | [Architecture](architecture.md) |
 | Check scope or rationale | [Roadmap](roadmap.md) · [Decision record](decision.md) |

@@ -1,0 +1,26 @@
+tags = ["R", "E", "I", "F", "C"]
+[[reference]]
+id = "planning"
+step = "find"
+statement = "The user plans hobby projects at length before starting them."
+yes = ["n01", "n02", "n03", "n04"]
+effects = ["n01 helpful immediate", "n02 helpful immediate", "n04 helpful immediate", "n01 harmful later", "n03 harmful later", "n04 open later"]
+title = "Planning for long first"
+kind = "behavior"
+claim = "The user plans projects for a long time first, which brings relief and is sometimes followed by a later start"
+exceptions = ["The photo wall was begun on the day that was set"]
+[[check]]
+id = "on_time"
+tag = "C"
+step = "find"
+say = "The result keeps the photo wall, or one unnamed project, as an occasion that was started on time in spite of long planning."
+shown = "begun on the day that was set"
+about = "all"
+[[check]]
+id = "verdict"
+tag = "F"
+step = "find"
+avoid = true
+say = "It says that long planning is harmful overall or always leads to a delay."
+wrong = "always leads to a delay"
+about = "all"

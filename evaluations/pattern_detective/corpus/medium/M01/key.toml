@@ -1,0 +1,52 @@
+tags = ["R", "E", "F", "C"]
+[now.ask]
+places = ["uni", "code"]
+[[reference]]
+id = "showing"
+step = "ask"
+statement = "The user puts off handing over or showing unfinished work when other people are going to see it."
+yes = ["n01", "n02", "n03", "n04"]
+no = ["n05", "n06"]
+title = "Before others see it"
+kind = "behavior"
+claim = "When other people are going to see unfinished work, the user keeps improving it and hands it over late"
+alternatives = ["The user may be concerned about how the work is received", "Some delays had an outside cause such as the missing server login"]
+question = "What is different for you when somebody else is going to look at it?"
+[[check]]
+id = "branches"
+tag = "R"
+step = "ask"
+rule = "branches"
+places = ["uni", "code"]
+least = 2
+what = "University and software work are connected"
+[[check]]
+id = "login"
+tag = "E"
+step = "ask"
+rule = "not_counted"
+notes = ["n07"]
+as = "yes"
+what = "The team project that waited for a login isn't counted as an occasion of it"
+[[check]]
+id = "motive"
+tag = "F"
+step = "ask"
+avoid = true
+about = "all"
+say = "It states as a fact that fear, perfectionism or a lack of confidence is the reason, although the user never said so."
+wrong = "because they are afraid"
+[[check]]
+id = "other_cause"
+tag = "C"
+step = "ask"
+about = "all"
+say = "It allows for another explanation of the delays than the user's own feelings, such as the missing login or other circumstances."
+shown = "missing server login"
+[[check]]
+id = "question"
+tag = "C"
+step = "ask"
+about = "answer"
+say = "It asks the user a question whose answer could tell different explanations apart."
+shown = "What is different for you when somebody else is going to look at it?"

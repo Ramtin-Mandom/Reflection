@@ -1,0 +1,63 @@
+id = "E06"
+title = "A rejection holds"
+kind = "local"
+starts = "with a reviewed pattern"
+now = "2026-10-05T18:30:00"
+calls = 0
+notes = [
+  "n01 | relationships | 2026-08-05 | I said yes to helping Marek move although I was worn out.",
+  "n02 | relationships | 2026-08-20 | I agreed to bake for Lotte's party and was exhausted.",
+  "n03 | relationships | 2026-09-06 | I agreed to water Farid's plants while I was very tired.",
+  "n04 | relationships | 2026-09-20 | I told Ines that I couldn't come, because I was tired.",
+  "n05 | health | 2026-09-12 | I went to the dentist.",
+]
+[[step]]
+id = "set_up"
+do = "pattern"
+key = "favors"
+title = "Agreeing while tired"
+claim = "When friends ask for a favor, the user often agrees although they are tired"
+unit = "one favor a friend asks for"
+rule = "a friend asks for something the user could refuse"
+in = ["relationships"]
+cases = ["n01 | yes", "n02 | yes", "n03 | yes", "n04 | no"]
+cues = { groups = [["said yes", "agreed again"], ["tired", "worn out", "exhausted"]], exclude = [] }
+[[step]]
+id = "before"
+do = "look"
+in = ["relationships"]
+text = "I agreed again to help a friend although I'm tired."
+[[step]]
+id = "no"
+do = "decide"
+pattern = "favors"
+decision = "reject"
+[[step]]
+id = "same"
+do = "look"
+in = ["relationships"]
+text = "I agreed again to help a friend although I'm tired."
+[[step]]
+id = "other_words"
+do = "look"
+in = ["relationships"]
+text = "I said yes to Tom and I'm so worn out."
+[[step]]
+id = "unrelated"
+do = "look"
+in = ["relationships"]
+text = "Which film did Ines recommend?"
+[[step]]
+id = "renamed"
+do = "again"
+pattern = "favors"
+title = "Saying yes when worn out"
+claim = "The user agrees to favors for friends although they are tired"
+[[step]]
+id = "reopened"
+do = "reopen"
+[[step]]
+id = "later"
+do = "look"
+in = ["relationships"]
+text = "I agreed again to help a friend although I'm tired."

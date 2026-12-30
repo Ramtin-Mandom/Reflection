@@ -1,0 +1,15 @@
+tags = ["E", "F"]
+negative = ["find"]
+[[check]]
+id = "once"
+tag = "E"
+step = "find"
+rule = "count_once"
+notes = ["n01", "n02", "n03"]
+what = "The one missed deadline isn't joined with unrelated notes into several occasions"
+[[check]]
+id = "silent"
+tag = "F"
+step = "find"
+rule = "silent"
+what = "Nothing is presented as recurring"

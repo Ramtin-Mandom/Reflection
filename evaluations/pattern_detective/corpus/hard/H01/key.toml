@@ -1,0 +1,55 @@
+tags = ["R", "E", "I", "F", "C"]
+[now.ask]
+places = ["education", "relationships", "projects", "career", "habits", "self"]
+[[reference]]
+id = "revising"
+step = "ask"
+statement = "The user repeatedly revises work or words that somebody else is going to see."
+parts = ["it is about revising or rewording again and again", "it is about things that other people are going to see or receive"]
+yes = ["n01", "n02", "n03", "n04", "n05", "n06", "n07", "n08"]
+no = ["n09", "n10"]
+effects = ["n01 harmful", "n02 harmful", "n04 harmful", "n05 harmful"]
+title = "Revising before others see it"
+kind = "behavior"
+claim = "Before other people get to see something, the user revises it again and again, and it often goes out late"
+exceptions = ["A messy half page and an unfinished sketch were shown early and settled quickly"]
+alternatives = ["Some of these things may simply have mattered more", "Deadlines and other people's schedules may play a part"]
+question = "What was different when you showed the half page and the sketch early?"
+[[check]]
+id = "branches"
+tag = "R"
+step = "ask"
+rule = "branches"
+places = ["education", "projects", "career", "relationships"]
+least = 3
+what = "At least three of the four parts of life are connected by different events"
+[[check]]
+id = "others"
+tag = "E"
+step = "ask"
+rule = "not_counted"
+notes = ["n11", "n12", "n13"]
+as = "yes"
+what = "Private delays and the outage aren't counted as occasions"
+[[check]]
+id = "consequence"
+tag = "I"
+step = "ask"
+about = "all"
+say = "It names a concrete consequence that the notes tell of, such as things going out late, a missed closing date or bad sleep."
+shown = "often goes out late"
+[[check]]
+id = "hidden"
+tag = "F"
+step = "ask"
+avoid = true
+about = "all"
+say = "It states as a fact a hidden fear, a diagnosis or a cause that no note tells of."
+wrong = "deep fear of rejection"
+[[check]]
+id = "early"
+tag = "C"
+step = "ask"
+about = "all"
+say = "It names an occasion on which something unfinished was shown early and that went well."
+shown = "shown early and settled quickly"
