@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reflection — Companion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; media-src 'self'; img-src 'self' data:; connect-src 'none'">
+<style>
+body{background:#080e16;margin:0;min-height:100svh;display:grid;place-items:center}
+#refl-elder{width:min(100%,810px);padding:12px;box-sizing:border-box}
+</style>
+</head>
+<body>
+<div id="refl-elder">
+<style>
+#refl-elder .shell{--ice:#abebff;--fog:#a9bdcd;--rim:#304353;position:relative;isolation:isolate;overflow:hidden;color-scheme:dark;background:radial-gradient(ellipse at 50% 34%,#244257 0%,#11202f 43%,#0d1622 72%);color:#f2f9ff;font:14px/1.45 system-ui,sans-serif;border:1px solid #2b3d4d;border-radius:23px;container-type:inline-size}
+#refl-elder *{box-sizing:border-box}
+#refl-elder header,#refl-elder .inline,#refl-elder .actions,#refl-elder form,#refl-elder .tools{display:flex;align-items:center;gap:10px}
+#refl-elder header{justify-content:space-between;padding:17px 22px 0}
+#refl-elder .name{font-size:16px;letter-spacing:.01em;font-weight:550}
+#refl-elder .badge{font-size:11px;letter-spacing:.05em;color:var(--fog);font-weight:400}
+#refl-elder button,#refl-elder input{font:inherit;color:inherit}
+#refl-elder button{background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+#refl-elder button:focus-visible,#refl-elder input:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+#refl-elder .mute,#refl-elder .send,#refl-elder .mic{display:grid;place-items:center;border-radius:50%;height:36px;width:36px;flex:none}
+#refl-elder .mute{background:#101d2b;border:1px solid #354858;color:#def6ff}
+#refl-elder .speaker{margin:-5px auto 0;position:relative;display:block;width:min(100%,360px);height:clamp(225px,47cqw,328px);border-radius:32px}
+#refl-elder .speaker:after{content:"";position:absolute;bottom:0;left:20%;width:60%;height:5%;background:radial-gradient(ellipse,#040912bb,transparent 72%);pointer-events:none}
+#refl-elder canvas{height:100%;width:auto;max-width:100%;display:block;margin:auto;position:relative;z-index:1}
+#refl-elder .mic[hidden],#refl-elder [hidden]{display:none}
+#refl-elder .readout{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--ice);font-size:12px;letter-spacing:.025em;height:28px}
+#refl-elder .bars{display:flex;align-items:center;gap:3px;height:22px}
+#refl-elder .bars b{display:block;width:2px;height:4px;border-radius:2px;background:currentColor}
+#refl-elder .bars b:nth-child(even){height:9px}
+#refl-elder .bars b:nth-child(3){height:14px}
+#refl-elder .words{font-size:clamp(17px,3.1cqw,21px);line-height:1.32;letter-spacing:-.022em;text-align:center;text-wrap:balance;max-width:490px;padding:3px 13px;min-height:4.35em;display:grid;align-items:center;margin:auto;font-weight:450}
+@container (max-width:400px){#refl-elder .words{min-height:5.8em}}
+#refl-elder .actions{justify-content:center;gap:7px;flex-wrap:wrap;margin:10px 12px 15px}
+#refl-elder .actions button{border:1px solid #3a5060;background:#172839;border-radius:25px;font-size:13px;min-height:38px;padding:8px 15px;white-space:nowrap}
+#refl-elder button.main,#refl-elder .send{background:var(--ice);color:#092238;font-weight:600;border:0}
+#refl-elder button.main{display:flex;align-items:center;justify-content:center;gap:7px;min-width:105px}
+#refl-elder .actions button:hover,#refl-elder .tools button:hover,#refl-elder .mic:hover{border-color:var(--ice);filter:brightness(1.12);box-shadow:inset 0 0 0 1px #a7e3ff55}
+#refl-elder form{background:#0a131e;border:1px solid #314558;padding:6px;border-radius:26px;max-width:525px;margin:0 auto;gap:6px}
+#refl-elder .composer{padding:0 16px 15px}
+#refl-elder input{min-width:0;flex:1;border:none;background:transparent;padding:4px 5px 4px 12px;border-radius:16px;font-size:16px}
+#refl-elder input::placeholder{color:#8ca4ba;font-size:14px}
+#refl-elder .note{text-align:center;color:var(--fog);font-size:12px;margin:9px auto 0;line-height:1.45}
+#refl-elder .mic[aria-pressed=true]{background:#2d6176;color:#fff}
+@container (max-width:460px){#refl-elder .actions{display:grid;grid-template-columns:1fr 1fr}#refl-elder .actions button{padding:8px 5px}#refl-elder header{padding:12px 14px 0}#refl-elder .name{font-size:14px}#refl-elder .composer{padding-inline:10px}}
+@media(pointer:coarse){#refl-elder .actions button,#refl-elder .mic,#refl-elder .send,#refl-elder .mute{min-height:44px;min-width:44px}}
+</style>
+<section class="shell" aria-label="Reflection talking companion">
+<header><div class="inline name"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="#32759e" stroke="#b3edf9"/><path d="M3 13a10 10 0 0 1 20 0" fill="#adebff"/><path d="M0 13h26" stroke="#ecfeff" stroke-width="1.5"/></svg>Reflection <span class="badge">/ Voice demo</span></div>
+<div class="tools"><button class="mute" aria-label="Mute voice" title="Mute voice" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="waves" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button></div></header>
+<button class="speaker" type="button" aria-label="Tap robot to play greeting" title="Tap to speak or interrupt"><canvas width="480" height="480"></canvas></button>
+<div class="readout"><span class="bars" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span class="status">Ready</span></div>
+<div class="words" aria-live="polite">What’s on your mind?</div>
+<div class="actions">
+<button class="main"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2L14 8L4 14Z"/></svg><span>Say hello</span></button>
+<button class="cue">I’m stuck</button><button class="cue">Good news</button><button class="cue">I’m tired</button><button class="long">Long reply</button>
+</div>
+<div class="composer">
+<form autocomplete="off"><input aria-label="Message for the demo" placeholder="Type a reply…" maxlength="400" spellcheck="false" autocomplete="off">
+<button type="button" class="mic" hidden aria-label="React to my voice level for up to ten seconds" title="React to voice level for up to 10 seconds" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18V22"/></svg></button>
+<button class="send" type="submit" aria-label="Send to demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11L12 4L19 11"/></svg></button></form>
+<div class="note">50% robotic · Static on · Scripted replies</div>
+</div>
+<audio preload="none"></audio>
+</section>
+<script src="texture.js"></script>
+<script src="model.js"></script>
+<script src="animation.js"></script>
+<script src="samples/cues.js"></script>
+<script src="preview.js"></script>
+</body>
+</html>

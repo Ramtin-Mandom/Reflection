@@ -15,6 +15,7 @@ Start with the task at hand. Read the relevant section and follow its links only
 | Check scope or rationale | [Roadmap](roadmap.md) · [Decision record](decision.md) |
 | Plan changes to memory and retrieval | [Personal Model](blueprint/personal_model_implementation_plan.md) · [Context remake](blueprint/context_remake_plan.md) · [Pattern Detective](blueprint/pattern_detective_plan.md) |
 | Design a screen or examine a stutter | [UI specification](UI%20design.md) · [Frontend method](frontend_method.md) · [Artwork](../logos/README.md) |
+| Plan transitions, completion feedback or companion gestures | [Animation](animation.md) |
 | Record a change that affects Android | [Feature ledger](feature_parity.md) |
 | Align Android with a desktop milestone | [Synchronization and contract map](mobile_app_synchornization.md) |
 | Explore long-term proposals | [Product vision](future.md) |
