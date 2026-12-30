@@ -561,7 +561,10 @@ class SessionMixin:
         return session_commit.details(self.store, self.conn_for(commit["session_id"]), commit) if commit else None
 
     def undo_commit(self, sid):
-        """Reverses the latest commit's changes (see session_commit.undo)."""
+        """Reverses the latest commit's changes (see session_commit.undo), a pattern review that followed it included."""
+        commit = self.last_commit(sid)
+        if commit:
+            self._drop_pattern_work(commit["id"])
         return session_commit.undo(self.store, self.conn_for(sid), sid)
 
     # ------------------------------------------------------------------ back to the conversation

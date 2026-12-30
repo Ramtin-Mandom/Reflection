@@ -43,6 +43,7 @@ Integration tests share the fake agents in `tests/fakes.py`. Each entry below is
 | Tree of contexts, automatic background | `tree_repo`, `selector` | `automatic` for sends, consent and closed contexts, `links` for connections with both ways of choosing, `tree_page` for the page |
 | People, occasions, periods and what rests on a note | `entity_repo` | `people_flow` for End session and Undo, `people_page` for the page |
 | Splits, merges and connections between contexts | `organize`, `links` | `people_page` for the cards |
+| Patterns: counting, cards, review and investigation | `patterns` for rules, storage and lookup | `pattern_flow` for requests, recovery, Undo and chats, `pattern_page` for the page |
 | Agent roles, permission for the sub-agent, recall | `recall` | `agents_integration` for sends and consent, `agents_window` for Settings and review dialogs |
 | Context history and Mental State | `personal_repo`, `mental_repo`, `stated_time` for times in the user's words, `happened` for when something happened, `undated_feelings` for feelings without a date | `agents_window` for the pages |
 | The [deep testing benchmark](deep_testing/README.md) itself, with stand-in agents | `evaluation_scoring` | `evaluation_harness` for the driver, contracts and judge, `evaluation_runner` for limits, recovery and reports, `evaluation_v2` for the cases, checks and causes of version 2, `evaluation_integrity` for what became of a statement and its notes, `evaluation_v21`, `evaluation_v22` and `evaluation_v23` for versions 2.1 to 2.3 |

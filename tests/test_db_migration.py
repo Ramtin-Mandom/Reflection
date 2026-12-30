@@ -39,7 +39,7 @@ def make_v1(path, with_goal=True):
 
 
 def test_fresh_database_is_the_current_version(conn):
-    assert db.schema_version(conn) == db.SCHEMA_VERSION == 9
+    assert db.schema_version(conn) == db.SCHEMA_VERSION == 10
     assert "session_commits" in tables(conn)
     assert NEW_TABLES <= tables(conn)
     assert {"route", "provider", "provider_conversation", "provider_state", "context_ids",
@@ -57,7 +57,7 @@ def test_v1_file_migrates_and_keeps_history(tmp_path):
     make_v1(path)
     conn = db.connect(path)
     try:
-        assert db.schema_version(conn) == 9
+        assert db.schema_version(conn) == 10
         assert NEW_TABLES | {"session_commits"} <= tables(conn)
         s = conn.execute("SELECT * FROM sessions WHERE id = 's1'").fetchone()
         assert (s["title"], s["approach"], s["route"], s["context_ids"], s["provider_state"]) == \
@@ -94,7 +94,7 @@ def test_migration_runs_once(tmp_path):
     make_v1(path)
     db.connect(path).close()
     conn = db.connect(path)
-    assert db.schema_version(conn) == 9
+    assert db.schema_version(conn) == 10
     assert conn.execute("SELECT COUNT(*) FROM contexts").fetchone()[0] == 1
     conn.close()
 
@@ -143,7 +143,7 @@ def test_v2_file_gains_committed_seq(tmp_path, monkeypatch):
         c.close()
     conn = db.connect(path)
     try:
-        assert db.schema_version(conn) == 9
+        assert db.schema_version(conn) == 10
         seqs = dict(conn.execute("SELECT id, committed_seq FROM sessions").fetchall())
         assert seqs == {"s1": 1, "s2": 0}            # only reviewed sessions count as covered
         assert os.path.exists(path + ".v2.bak")
@@ -169,7 +169,7 @@ def test_v8_file_keeps_every_id_and_membership_and_gets_no_place_by_itself(tmp_p
     c.close()
     conn = db.connect(path)
     try:
-        assert db.schema_version(conn) == 9 and os.path.exists(path + ".v8.bak") and set(db.TREE_TABLES) <= tables(conn)
+        assert db.schema_version(conn) == 10 and os.path.exists(path + ".v8.bak") and set(db.TREE_TABLES) <= tables(conn)
         o = conn.execute("SELECT * FROM personal_observations").fetchone()
         assert (o["id"], o["source_key"], o["unfiled"], o["topic"]) == ("o", "e1/T1:a", 0, "")
         assert conn.execute("SELECT context_id FROM observation_contexts").fetchone()[0] == "study"
@@ -192,8 +192,32 @@ def test_v6_check_ins_keep_everything_and_gain_an_empty_wording(tmp_path):
     c.close()
     conn = db.connect(path)
     try:
-        assert db.schema_version(conn) == 9 and os.path.exists(path + ".v6.bak")
+        assert db.schema_version(conn) == 10 and os.path.exists(path + ".v6.bak")
         e = conn.execute("SELECT * FROM mental_entries").fetchone()
         assert (e["time"], e["words"], e["time_text"]) == ("09:00", "Synthetic.", "")
     finally:
         conn.close()
+
+
+def test_v9_keeps_everything_and_gains_empty_pattern_tables_that_work(tmp_path):
+    path = str(tmp_path / "reflection.db")
+    c = db.connect(path)
+    c.execute("INSERT INTO contexts(id, name, body, created_utc, updated_utc) VALUES('study', 'Study', 'Second year.', 'x', 'x')")
+    c.execute("INSERT INTO personal_observations(id, text, precision, origin, status, recorded_utc, updated_utc) VALUES('o', 'Synthetic.', 'unknown', 'user_entry', 'confirmed', 'x', 'x')")
+    for (name,) in c.execute("SELECT name FROM sqlite_master WHERE type = 'trigger'").fetchall():
+        c.execute(f"DROP TRIGGER {name}")
+    for table in reversed(db.PATTERN_TABLES):
+        c.execute(f"DROP TABLE {table}")
+    c.execute("UPDATE meta SET value = '9' WHERE key = 'schema_version'")
+    c.commit()
+    c.close()
+    conn, fresh = db.connect(path), db.connect(str(tmp_path / "fresh.db"))
+    try:
+        shape = "SELECT type, name FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY 1, 2"
+        assert db.schema_version(conn) == 10 and os.path.exists(path + ".v9.bak")
+        assert [tuple(r) for r in conn.execute(shape)] == [tuple(r) for r in fresh.execute(shape)]
+        assert conn.execute("SELECT text FROM personal_observations").fetchone()[0] == "Synthetic."
+        assert conn.execute("SELECT COUNT(*) FROM patterns").fetchone()[0] == 0 and conn.execute("PRAGMA foreign_key_check").fetchall() == []
+    finally:
+        conn.close()
+        fresh.close()

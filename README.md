@@ -198,6 +198,18 @@ Good to know:
 
 **Check it yourself:** start the phone server, log in from the phone on the same Wi-Fi, open a session on the Sessions tab, choose **Remote** under **Replies from**, send a message on Talk and wait for the reply. The PC window shows the same turns. Then **End session** on the phone and finish the review on the PC. The summary then appears on the Summary tab. Tick a milestone on Goals, and the PC's progress panel shows it.
 
+## Patterns
+
+**Patterns**, in the right panel, holds what keeps happening in your life: for example, that planning for long calms you and sometimes delays the start. Each one shows how often it happened out of the comparable occasions, what it gave you, what it cost you and what isn't known. You can write one down yourself from your own notes, without any agent.
+
+Three switches under **Settings → AI agents** are off until you turn them on:
+
+- **A pattern review after End session.** Your session is saved first. The summary page then offers to look for what repeats across your contexts for automatic use. You read every request before it is sent, a second reading looks for what speaks against each finding, and you decide about each one. You can stop and go on later. **Undo what was added** takes the accepted ones back too, except those you changed since.
+- **One fitting pattern in a chat.** Only patterns you allowed one by one, in the exact text you approved, and only with automatic background. The text appears in the request, where you can remove it. If you correct a note it rests on, it is withdrawn at once.
+- **Investigations.** Ask a question such as “What tends to help when I'm stuck?”. The app compares occasions with you, step by step, and says so when there is too little to compare. Nothing of the finding is saved until you decide; an answer you choose to save as a note stays.
+
+A pattern isn't a diagnosis, and a score only orders the page. Deleting a pattern keeps your notes. Deleting a note removes what rested on it alone. How good the findings of real providers are hasn't been measured.
+
 ## Contexts, goals and Achievements
 
 - **Contexts** are short documents about parts of your life, such as Study, Work or Family, in your own words. Pick one or more for a session from **Context (n)** above the composer; they appear as tags you can remove with ✕. A chat works fine with none. Manage them under **Contexts** in the right panel.

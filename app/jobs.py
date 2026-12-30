@@ -1,7 +1,8 @@
 """Background work: model calls, transcription and Slack.
 
-Two lanes, each with one thread. "chat" holds what the user waits for in the conversation, one job after the
-other; "background" holds End session work, so a reply never queues behind a summary. Results are posted to a
+Three lanes, each with one thread. "chat" holds what the user waits for in the conversation, one job after the
+other; "background" holds End session work, so a reply never queues behind a summary; "patterns" holds the longer
+pattern review, so neither of them queues behind that. Results are posted to a
 thread-safe queue that the UI thread drains; the UI only polls while a job is outstanding. Each job has a cancel
 token; a cancelled job's late result is dropped and reported as cancelled.
 
@@ -15,7 +16,7 @@ from contextlib import contextmanager
 
 from app.cancel import CancelToken, Cancelled
 
-LANES = ("chat", "background")
+LANES = ("chat", "background", "patterns")
 MAX_CALLS = 2
 
 

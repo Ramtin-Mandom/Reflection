@@ -116,6 +116,23 @@ Schema version 9 (`db._migrate_9`, after a copy as `reflection.db.v8.bak`) adds 
 | `context_links`, `link_evidence` | Connections between contexts and the notes for and against them. |
 | `commit_receipts` | Makes saving a session-only chat happen once. |
 
+Schema version 10 (`db._migrate_10`, after a copy as `reflection.db.v9.bak`) adds **patterns**: what the user found out about themself, resting on the same notes.
+
+| Tables | Use today |
+| --- | --- |
+| `patterns`, `pattern_revisions`, `pattern_contexts`, `pattern_goals`, `pattern_components`, `pattern_lineage`, `pattern_relations` | The pattern with its state, the user's verdict and permission, and each reviewed wording as its own revision. |
+| `pattern_cases`, `pattern_evidence`, `pattern_impacts`, `pattern_interventions`, `pattern_*_sources` | The comparable occasions of a revision, also those where it did not happen, with the note and version each rests on and what came of it. |
+| `pattern_snapshots`, `pattern_reviews`, `pattern_suppressions` | Earlier counts, decisions, and marks of refused claims without their wording. |
+| `pattern_cards`, `pattern_cues`, `pattern_dependencies` | The approved text for chats, the words that find it and everything it depends on. |
+| `pattern_runs`, `pattern_run_batches`, `pattern_batch_sources` | Checkpoints of a review, one per exact request. |
+
+**Patterns.** [`app/pattern_rules.py`](../app/pattern_rules.py) counts, scores and decides whether a message fits, with no storage. [`app/pattern_repo.py`](../app/pattern_repo.py) stores revisions and holds the lookup, [`app/pattern_sources.py`](../app/pattern_sources.py) reacts to a changed or deleted note (called by the ledger), [`app/pattern_extract.py`](../app/pattern_extract.py) writes the requests and checks the answers, and [`app/pattern_flow.py`](../app/pattern_flow.py) is the controller part. A model proposes readings of notes by label. It never sets a count, a score, a state or a permission.
+
+- **Withdrawal.** Triggers in `app/db.py` empty a card in the same transaction as any change to a note, context, goal or decision it depends on. After an audit the identical text may return. Any other text needs approval again.
+- **In a chat.** Only with automatic background on the PC. `lookup` matches cue words in the matched contexts, drops every card with a source this chat may not use, then ranks. The card is a removable section `pattern:<id>`, charged to the budget for notes and checked again right before sending. Phone messages, Yapping, safety and closing turns never get one.
+- **Review after End session.** The session is saved first. Requests run one by one on their own job lane, each answer is a checkpoint, and an interrupted review goes on without asking twice. A second request looks for what speaks against each finding. Accepted changes carry the session's commit ID, so its Undo takes them back unless the user changed them since.
+- **Investigation.** Kept in memory until the user decides. An answer changes a count only when the user saves it as a note.
+
 [`app/ledger.py`](../app/ledger.py) gives each of these records a version and writes earlier values to `personal_revisions` under the ID of the operation. `source_changed` runs when a note is corrected, taken back, moved or restored and `source_gone` before one is deleted: what rested on it is checked again by fixed rules or set aside in the same transaction.
 
 **Organization** (`app/reorganize.py`, `app/organize_flow.py`). When a context of the session has grown large, or the user asked, End session offers to let the sub-agent read that one branch and propose a split or a merge. Its exact text is reviewed first, and nothing is moved before the user accepted the proposal. The answer format has two places for new sections and lists only what `check` could accept; `check` decides all the same. Only the place of a note changes. The change is part of the End session transaction; when it no longer fits, the rest is saved without it.

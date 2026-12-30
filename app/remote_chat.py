@@ -60,6 +60,7 @@ class PreparedSend:
     reasons: dict = field(default_factory=dict)   # sections the app chose: context ID -> (its path, why)
     state: dict = field(default_factory=dict)     # what the included sections looked like, checked again before sending
     found: tuple = ()                             # what the sub-agent answered, to build the request again
+    cards: tuple = ()                             # the approved patterns in it (`app/pattern_repo.py`), checked again before sending
 
 
 @dataclass
@@ -355,7 +356,7 @@ class RemoteChatMixin:
         turn_ref = f"T-{turn_id[:12]}"
         closing = self._only_closes(text)
         web = not (danger or closing) and (yap or self.pref("web_search_reflection") == "1")
-        found, elig = Matched(), None
+        found, elig, cards = Matched(), None, []
         if yap:
             ctx = [{**c, "refs": (f"body:{c['id']}@{c['version']}",)} for c in contexts]
             request = remote_request.build_yapping(cur.settings, flags, turn_ref, text, ctx, history)
@@ -404,8 +405,11 @@ class RemoteChatMixin:
                 goals = remote_request.relevant_goals(goals, text, before="".join(self._user_texts(1)))
             else:
                 goals = self._background_goals(text, contexts, included, mode, not found.notice)
+            used = sum(recall.tokens(c["body"]) for c in ctx) + sum(recall.tokens(line) for _, line in [*found.recent, *found.people])
+            cards = self._pattern_cards(text, elig, included, delivered, used)
             request = remote_request.build(cur.settings, flags, turn_ref, text, ctx, goals, history,
-                                           self._mental_excerpts(text, origin, delivered), clock.reference(), found.recent, found.people)
+                                           self._mental_excerpts(text, origin, delivered), clock.reference(), found.recent, found.people,
+                                           [(c.pattern_id, c.ref, c.text) for c in cards])
             request = request.with_app(router.task_text(r, review_dot=origin == "pc"))
             app = {"route": r.to_json()}
         app.update(origin=origin, web=web)
@@ -413,7 +417,7 @@ class RemoteChatMixin:
         review = review or remote_request.needs_review(self.session_consent(), dest, request.sources())
         self.prepared = PreparedSend(cur, text, turn_id, provider_id, request, review, app, origin, dest, found.topics,
                                      [c["id"] for c in found.sections], found.notice, found.reasons,
-                                     self._state_now(text, origin, [c["id"] for c in found.sections]), (helper, ran))
+                                     self._state_now(text, origin, [c["id"] for c in found.sections]), (helper, ran), tuple(c.id for c in cards))
         if review:
             self.listener(self._event("remote_review", cur.id, {"origin": origin}))
         else:
@@ -453,7 +457,7 @@ class RemoteChatMixin:
         p = self.prepared
         if p is None or p.session_key is not self.current:
             raise ValueError("nothing is waiting to be sent")
-        if p.state and self._state_now(p.text, p.origin, p.state) != p.state:
+        if p.state and self._state_now(p.text, p.origin, p.state) != p.state or not self._cards_hold(p):
             self.prepared = None
             self._continue_remote(p.text, p.origin, *p.found, review=True)
             return {"rebuilt": True}
@@ -490,6 +494,9 @@ class RemoteChatMixin:
         if p.origin == "pc":
             for i in removed:
                 (self.exclude_here if p.reasons else self.unselect_context)(i)
+            for i in p.request.pattern_ids():
+                if i not in request.pattern_ids():
+                    self.drop_pattern_here(i)
         self.current.share_mental = False
         srepo.set_draft(conn, sid, "")
         self._send_remote(sid, tid)

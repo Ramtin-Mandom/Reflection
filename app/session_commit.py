@@ -18,7 +18,7 @@ Suggestions from the chat that nobody confirmed are closed by the commit and lis
 import json
 from dataclasses import dataclass, field
 
-from app import clock, contexts_repo, corrections, db, entity_repo, goals_repo, ledger, links_repo, matching, mental_repo, personal_repo, reorganize
+from app import clock, contexts_repo, corrections, db, entity_repo, goals_repo, ledger, links_repo, matching, mental_repo, pattern_repo, personal_repo, reorganize
 from app import proposals as proposals_mod
 from app import validation
 
@@ -390,6 +390,7 @@ def undo(store, session_conn, session_id):
     out = {"restored": [], "kept": [], "notes": 0, "milestones": 0, "entries": 0, "feelings": 0}
     store.execute("BEGIN IMMEDIATE")
     try:
+        out["kept"] += [f"the pattern “{t}”" for t in pattern_repo.undo(store, c["id"])]     # before the notes it rests on
         moved_back = reorganize.undo(store, c["id"])        # first, so that every note is where the rest expects it
         out["kept"] += moved_back
         for v in rec.get("overviews", []):

@@ -2,13 +2,15 @@
 import json
 import time
 
+from app import pattern_extract as px
 from app import providers, recall, router, selector
 from app import session_extract as ex
 from app.cancel import Cancelled
 
 MAIN, SUB = "claude-opus-5-5", "claude-sonnet-5-5"
 SCHEMAS = {"summary": ex.SUMMARY_SCHEMA, "observations": ex.OBSERVE_SCHEMA, "feelings": ex.FEELINGS_SCHEMA,
-           "compare": ex.COMPARE_SCHEMA, "overviews": ex.OVERVIEW_SCHEMA}
+           "compare": ex.COMPARE_SCHEMA, "overviews": ex.OVERVIEW_SCHEMA,
+           **{k: px.SCHEMAS[k] for k in ("reconstruct", "discovery", "inventory", "challenge", "scope", "conclude")}}
 
 
 def is_for(schema, base):
@@ -114,7 +116,11 @@ def summary(text="You talked about the exam.", goals=(), **log):
 
 
 EMPTY = {"summary": summary(), "observations": {"observations": []}, "feelings": {"reports": []},
-         "compare": {"decisions": []}, "overviews": {"overviews": []}}
+         "compare": {"decisions": []}, "overviews": {"overviews": []},
+         "reconstruct": {"candidates": [], "alternatives": [], "question": "", "unknown": ""}, "discovery": {"candidates": []},
+         "inventory": {"patterns": []}, "challenge": {"claims": []},
+         "scope": {"premise": "", "unit": "", "rule": "", "exception": "", "sections": []},
+         "conclude": {"claim": "", "title": "", "strongest": "", "exception": "", "remaining": "", "changed": "", "cases": []}}
 
 
 def seen(quote, section, text=None, **kw):

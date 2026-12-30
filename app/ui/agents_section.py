@@ -11,6 +11,14 @@ ABOUT = {"main": "Talks with you. Each session keeps one conversation with it.",
                 "job is a new conversation that gets only the text of that job."}
 OFF = {"main": "None (writing only)", "sub": "None"}
 MISSING = " (unavailable)"
+PATTERNS = (("pattern_review", "Offer a pattern review after End session",
+             "Off by default. After a session is saved, its summary offers to look for what keeps happening across your notes. The sub-agent then gets notes "
+             "from your contexts for automatic use. You see every request first, and decide about everything it finds."),
+            ("pattern_chat", "Let the main agent see a pattern that fits my message",
+             "Off by default, and only with automatic background. Only patterns you allowed one by one under Patterns, in the text you approved, at most one unless you ask for more. It is found on "
+             "this computer and shown in the request, where you can remove it."),
+            ("pattern_investigate", "Let me look into questions about myself",
+             "Off by default. Under Patterns you can then ask a question. The sub-agent compares your notes in several requests, and you see each one first."))
 
 
 class AgentsSection:
@@ -52,6 +60,11 @@ class AgentsSection:
         WrapLabel(self.frame, text="Off by default. The comparison at End session may then suggest that two contexts matter for each other in a certain "
                                    "situation. A connection is used only after you accepted it under Contexts, and only shows the sub-agent one more "
                                    "context to choose from.", style="Muted.TLabel").pack(fill="x")
+        self._patterns = {}
+        for key, label, about in PATTERNS:
+            var = self._patterns[key] = tk.BooleanVar(value=ctl.pref(key) == "1")
+            ttk.Checkbutton(self.frame, text=label, variable=var, command=lambda k=key, v=var: ctl.set_pref(k, "1" if v.get() else "0")).pack(anchor="w", pady=(t.s(10), 0))
+            WrapLabel(self.frame, text=about, style="Muted.TLabel").pack(fill="x")
         ttk.Button(self.frame, text="Check availability again", style="Link.TButton",
                    command=self.app.check_providers).pack(anchor="w", pady=(t.s(4), 0))
 

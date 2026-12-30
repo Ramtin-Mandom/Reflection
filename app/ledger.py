@@ -13,7 +13,7 @@ and the version of it they rest on. Two things follow from that, and both are do
 import json
 import re
 
-from app import db
+from app import db, pattern_sources
 
 TABLES = {"entity": ("entities", "id"), "name": ("entity_names", "id"), "mention": ("mentions", "id"),
           "event": ("event_members", "observation_id"), "period": ("relationship_periods", "id"), "link": ("context_links", "id")}
@@ -109,6 +109,7 @@ def source_changed(conn, observation_id, op=None, same_as=None):
     if o is None:
         return
     usable = o["status"] in USABLE
+    pattern_sources.changed(conn, observation_id, o["version"], same_as)
     if same_as is not None:
         for table in ("mentions", "entity_names", "period_sources", "link_evidence", "event_members"):
             conn.execute(f"UPDATE {table} SET observation_version = ? WHERE observation_id = ? AND observation_version = ?",
@@ -134,6 +135,7 @@ def source_changed(conn, observation_id, op=None, same_as=None):
 
 def source_gone(conn, observation_id):
     """Right before a note is deleted: what rests on it is set aside. Its own rows go with it."""
+    pattern_sources.gone(conn, observation_id)
     periods = [r[0] for r in conn.execute("SELECT period_id FROM period_sources WHERE observation_id = ?", (observation_id,))]
     links = [r[0] for r in conn.execute("SELECT link_id FROM link_evidence WHERE observation_id = ?", (observation_id,))]
     people = {r[0] for r in conn.execute("SELECT entity_id FROM mentions WHERE observation_id = ? AND entity_id IS NOT NULL UNION SELECT "

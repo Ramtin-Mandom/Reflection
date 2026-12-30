@@ -6,14 +6,15 @@ on the UI thread and are announced with `Event`s to the listener. No model runs 
 recognizer: without an agent the user can write, check in and edit everything.
 Contexts, goals and milestones are in `app/planning.py`; section history and Mental State in
 `app/record_flow.py`; the two AI roles in `app/agents.py`; remote-assisted turns in `app/remote_chat.py`;
-dispatching the parts of an answer in `app/routing_flow.py` (with `app/router.py`); End session in `app/session_flow.py`.
+dispatching the parts of an answer in `app/routing_flow.py` (with `app/router.py`); End session in `app/session_flow.py`;
+patterns in `app/pattern_flow.py`.
 """
 import json
 import os
 from dataclasses import dataclass, field
 
 from app import approaches, backup, clock, contexts_repo, db, deletion, dictation, export_data, export_format, memory_repo
-from app import personal_repo, providers, secret_store, slack_dot
+from app import pattern_repo, personal_repo, providers, secret_store, slack_dot
 from app import yapping
 from app import sessions_repo as srepo
 from app.agents import AgentsMixin
@@ -22,6 +23,7 @@ from app.dictation_flow import DictationMixin
 from app.dot_flow import DotMixin, open_url
 from app.jobs import Jobs
 from app.organize_flow import OrganizeMixin
+from app.pattern_flow import PatternMixin
 from app.people_flow import PeopleMixin
 from app.planning import PlanningMixin
 from app.record_flow import RecordMixin
@@ -34,14 +36,14 @@ from app.timefmt import session_title
 PREF_DEFAULTS = {"theme": "light", "text_scale": "100", "storage_default": "saved",
                  "sessions_hidden": "0", "progress_hidden": "0", "default_approach": approaches.DEFAULT_ID,
                  "mental_share": "0", "mental_record": "0", "mental_helper": "0", "web_search_reflection": "0",
-                 "context_links": "0"}
+                 "context_links": "0", "pattern_review": "0", "pattern_chat": "0", "pattern_investigate": "0"}
 
 
 @dataclass
 class Event:
     kind: str           # reply, reply_failed, reply_stopped, session_review, review_ready, review_failed,
     #                     remote_review, remote_sent, remote_failed, remote_blocked, providers_checked,
-    #                     helper_review, agent_tested, danger
+    #                     helper_review, agent_tested, danger, pattern_progress
     session_id: str = ""
     data: dict = field(default_factory=dict)
 
@@ -60,7 +62,7 @@ class Current:
 
 
 class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsMixin, SelectMixin, RemoteChatMixin,
-                 SessionMixin, RoutingMixin, DotMixin, DictationMixin):
+                 SessionMixin, PatternMixin, RoutingMixin, DotMixin, DictationMixin):
     def __init__(self, data_dir, listener=None, adapters=None, slack=None, secrets=None,
                  url_opener=None, audio=None, transcriber=None):
         os.makedirs(data_dir, exist_ok=True)
@@ -340,6 +342,7 @@ class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsM
     def export(self, path, fmt):
         data = export_data.collect(self.store)
         data["personal"] = personal_repo.collect(self.store)
+        data["patterns"] = pattern_repo.collect(self.store)
         stamp = db.utc_now()
         text = export_format.to_json(data, stamp) if fmt == "json" else export_format.to_markdown(data, stamp)
         with open(path, "w", encoding="utf-8", newline="\n") as f:
@@ -356,6 +359,7 @@ class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsM
             self.pending[2].cancel()
         for sid in list(self.processing):
             self._drop_processing(sid)
+        self._drop_pattern_work()
         self.store.close()
         backup.replace(staged, self.db_path)
         self.store = db.connect(self.db_path)
@@ -367,7 +371,8 @@ class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsM
     def shutdown(self):
         self.cancel_dictation()
         tokens = [t for t in (self.pending[2] if self.pending else None, self.preparing, self.testing,
-                              *(p.token for p in self.processing.values())) if t]
+                              *(p.token for p in self.processing.values()),
+                              *(x.token for x in (self.pattern_run, self.investigation) if x)) if t]
         self.jobs.shutdown(tokens)
         self._leave_current()
         self.store.close()

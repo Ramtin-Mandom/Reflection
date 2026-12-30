@@ -131,7 +131,7 @@ def test_a_version_7_file_keeps_every_entry_and_its_parts(tmp_path):
     c.close()
     c = db.connect(path)
     try:
-        assert db.schema_version(c) == 9 and os.path.exists(path + ".v7.bak")
+        assert db.schema_version(c) == 10 and os.path.exists(path + ".v7.bak")
         e = mr.get(c, eid)
         assert (e["day"], e["time"], e["emotions"], e["links"]) == ("2026-05-20", "09:00", [("Calm", 3)], [("helped", "A walk")])
         assert c.execute("SELECT text, superseded_by FROM personal_observations").fetchone()[:] == ("A note.", None)

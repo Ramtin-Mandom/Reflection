@@ -419,6 +419,12 @@ class ReviewPage:
         self._para("You can continue this session at any time; the next End session covers only what comes "
                    "after this point." + (" The Claude or Codex conversation is kept, so it picks up where it left "
                                           "off." if s.get("provider_conversation") else ""), "Muted.TLabel")
+        offer = self.ctl.pattern_review_open(s["id"])
+        if offer:
+            self._heading("Pattern review")
+            self._para("The session is saved. If you like, look now for what keeps happening across your notes. It is checked on this computer first, and you see "
+                       "everything before it is sent.")
+            self._buttons(("Prepare the pattern review", lambda: self.app.show_page("patterns", commit=offer), "TButton"), top=4)
         buttons = [("Continue session", self._continue, "Accent.TButton")]
         changed = any(rec.get(k) for k in ("contexts", "observations", "evidence", "corrected", "feelings", "notes", "milestones",
                                            "overviews", "links")) or (rec.get("structure") or {}).get("kind") in ("split", "merge")

@@ -139,6 +139,7 @@ class ProgressPanel:
         links.pack(side="bottom", fill="x", padx=t.s(8), pady=t.s(10))
         t.frame(self.frame, "border", height=1).pack(side="bottom", fill="x")
         for label, icon, page in (("Contexts", "privacy", "contexts"), ("Goals", "goals", "goals"),
+                                  ("Patterns", "session-history", "patterns"),
                                   ("Mental State", "ready", "mental"),
                                   ("Progress", "progress", "progress"), ("Achievements", "next-step", "achievements"),
                                   ("Session summary", "summary", "summary")):

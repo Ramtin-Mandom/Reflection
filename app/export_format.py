@@ -11,7 +11,8 @@ def to_json(data: dict, exported_utc: str) -> str:
         "contexts": data.get("contexts", []),
         "goals": data.get("goals", []),
         "memories": data.get("memories", []),
-        "personal": data.get("personal", {"observations": [], "items": [], "overviews": []})
+        "personal": data.get("personal", {"observations": [], "items": [], "overviews": []}),
+        "patterns": data.get("patterns", [])
     }
     return json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
 
@@ -54,6 +55,21 @@ def to_markdown(data: dict, exported_utc: str) -> str:
                 state = "" if x["status"] == "confirmed" else f", {x['status']}"
                 lines.append(f"- {head} · {where}{state} · {x['text']}")
         lines.append("")
+
+    # Patterns: the finding, the user's view of it and the occasions with the counts left to the reader
+    if data.get("patterns"):
+        lines.append("## Patterns")
+        lines.append("")
+        for p in data["patterns"]:
+            lines.append(f"### {p['title']} ({p['lifecycle']})")
+            lines.append("")
+            lines.append(p["claim"])
+            if p["aim"]:
+                lines.append(f"Aim: {p['aim']}")
+            for c in p["cases"]:
+                effects = ", ".join(f"{i['dimension']}: {i['outcome'] or i['direction']}" for i in c["impacts"])
+                lines.append(f"- {c['date'] or 'date unknown'} · {c['label']} · happened: {c['occurred']}" + (f" · {effects}" if effects else ""))
+            lines.append("")
 
     # Goals section
     lines.append("## Goals")

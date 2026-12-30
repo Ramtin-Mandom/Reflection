@@ -16,7 +16,7 @@ import uuid
 
 from app import clock
 
-SCHEMA_VERSION = 9
+SCHEMA_VERSION = 10
 
 
 class SchemaTooNew(RuntimeError):
@@ -485,7 +485,322 @@ CREATE TABLE IF NOT EXISTS commit_receipts(
     record_json TEXT NOT NULL,
     created_utc TEXT NOT NULL
 );
+""" + """
+CREATE TABLE IF NOT EXISTS patterns(
+    id TEXT PRIMARY KEY,
+    current_rev INTEGER NOT NULL DEFAULT 1,
+    lifecycle TEXT NOT NULL DEFAULT 'candidate' CHECK(lifecycle IN ('candidate', 'investigating', 'supported', 'active',
+        'changing', 'dormant', 'retired')),
+    verdict TEXT NOT NULL DEFAULT 'none' CHECK(verdict IN ('none', 'agree', 'partly', 'disagree', 'rejected')),
+    use_chat INTEGER NOT NULL DEFAULT 0,
+    muted INTEGER NOT NULL DEFAULT 0,
+    wants TEXT NOT NULL DEFAULT '' CHECK(wants IN ('', 'change', 'reinforce', 'both')),
+    importance INTEGER CHECK(importance BETWEEN 0 AND 4),
+    snooze_until TEXT,
+    review_days INTEGER NOT NULL DEFAULT 90 CHECK(review_days > 0),
+    card_sha TEXT NOT NULL DEFAULT '',
+    version INTEGER NOT NULL DEFAULT 1,
+    commit_id TEXT,
+    created_utc TEXT NOT NULL,
+    updated_utc TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS pattern_revisions(
+    pattern_id TEXT NOT NULL REFERENCES patterns(id) ON DELETE CASCADE,
+    rev INTEGER NOT NULL,
+    parent_rev INTEGER,
+    title TEXT NOT NULL,
+    kind TEXT NOT NULL CHECK(kind IN ('behavior', 'emotion', 'relationship', 'time', 'thought', 'strategy', 'sequence', 'lesson')),
+    claim TEXT NOT NULL,
+    unit TEXT NOT NULL DEFAULT '',
+    opportunity_rule TEXT NOT NULL DEFAULT '',
+    start_date TEXT,
+    end_date TEXT,
+    aim TEXT NOT NULL DEFAULT '',
+    cues_json TEXT NOT NULL DEFAULT '{}',
+    origin TEXT NOT NULL CHECK(origin IN ('user_entry', 'model_inference')),
+    reason TEXT NOT NULL DEFAULT '',
+    run_id TEXT,
+    commit_id TEXT,
+    created_utc TEXT NOT NULL,
+    PRIMARY KEY(pattern_id, rev)
+);
+CREATE INDEX IF NOT EXISTS pattern_revisions_commit ON pattern_revisions(commit_id);
+CREATE TABLE IF NOT EXISTS pattern_components(
+    id TEXT PRIMARY KEY,
+    pattern_id TEXT NOT NULL,
+    rev INTEGER NOT NULL,
+    kind TEXT NOT NULL CHECK(kind IN ('circumstance', 'trigger', 'thought', 'emotion', 'behavior', 'exception')),
+    position INTEGER NOT NULL DEFAULT 0,
+    text TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'confirmed' CHECK(status IN ('tentative', 'confirmed', 'disputed')),
+    FOREIGN KEY(pattern_id, rev) REFERENCES pattern_revisions(pattern_id, rev) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS pattern_components_rev ON pattern_components(pattern_id, rev);
+CREATE TABLE IF NOT EXISTS pattern_contexts(
+    pattern_id TEXT NOT NULL,
+    rev INTEGER NOT NULL,
+    context_id TEXT NOT NULL REFERENCES contexts(id) ON DELETE CASCADE,
+    relation TEXT NOT NULL DEFAULT 'include' CHECK(relation IN ('include', 'exclude')),
+    PRIMARY KEY(pattern_id, rev, context_id),
+    FOREIGN KEY(pattern_id, rev) REFERENCES pattern_revisions(pattern_id, rev) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS pattern_contexts_context ON pattern_contexts(context_id);
+CREATE TABLE IF NOT EXISTS pattern_goals(
+    pattern_id TEXT NOT NULL,
+    rev INTEGER NOT NULL,
+    goal_id TEXT NOT NULL REFERENCES goals(id) ON DELETE CASCADE,
+    relation TEXT NOT NULL DEFAULT 'uncertain' CHECK(relation IN ('helped', 'hindered', 'uncertain')),
+    level INTEGER NOT NULL DEFAULT 2 CHECK(level BETWEEN 0 AND 4),
+    goal_updated TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY(pattern_id, rev, goal_id),
+    FOREIGN KEY(pattern_id, rev) REFERENCES pattern_revisions(pattern_id, rev) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS pattern_goals_goal ON pattern_goals(goal_id);
+CREATE TABLE IF NOT EXISTS pattern_relations(
+    id TEXT PRIMARY KEY,
+    from_pattern TEXT NOT NULL REFERENCES patterns(id) ON DELETE CASCADE,
+    from_rev INTEGER NOT NULL,
+    to_pattern TEXT NOT NULL REFERENCES patterns(id) ON DELETE CASCADE,
+    to_rev INTEGER NOT NULL,
+    kind TEXT NOT NULL CHECK(kind IN ('precedes', 'together', 'shared_trigger', 'may_reinforce', 'interrupts', 'replaces')),
+    scope TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'proposed' CHECK(status IN ('proposed', 'active', 'declined')),
+    commit_id TEXT,
+    created_utc TEXT NOT NULL,
+    UNIQUE(from_pattern, to_pattern, kind),
+    CHECK(from_pattern != to_pattern)
+);
+CREATE INDEX IF NOT EXISTS pattern_relations_to ON pattern_relations(to_pattern);
+CREATE TABLE IF NOT EXISTS pattern_lineage(
+    from_pattern TEXT NOT NULL REFERENCES patterns(id) ON DELETE CASCADE,
+    from_rev INTEGER NOT NULL,
+    to_pattern TEXT NOT NULL REFERENCES patterns(id) ON DELETE CASCADE,
+    to_rev INTEGER NOT NULL,
+    operation TEXT NOT NULL CHECK(operation IN ('split', 'merge', 'replace')),
+    commit_id TEXT,
+    created_utc TEXT NOT NULL,
+    PRIMARY KEY(from_pattern, to_pattern, operation)
+);
+CREATE INDEX IF NOT EXISTS pattern_lineage_to ON pattern_lineage(to_pattern);
+CREATE TABLE IF NOT EXISTS pattern_cases(
+    id TEXT PRIMARY KEY,
+    pattern_id TEXT NOT NULL,
+    rev INTEGER NOT NULL,
+    comparison_key TEXT NOT NULL,
+    event_id TEXT,
+    entity_id TEXT REFERENCES entities(id) ON DELETE SET NULL,
+    label TEXT NOT NULL DEFAULT '',
+    event_date TEXT,
+    eligible TEXT NOT NULL DEFAULT 'yes' CHECK(eligible IN ('yes', 'no', 'unknown')),
+    occurred TEXT NOT NULL DEFAULT 'unknown' CHECK(occurred IN ('yes', 'no', 'unknown')),
+    status TEXT NOT NULL DEFAULT 'confirmed' CHECK(status IN ('tentative', 'confirmed', 'disputed')),
+    UNIQUE(pattern_id, rev, comparison_key),
+    FOREIGN KEY(pattern_id, rev) REFERENCES pattern_revisions(pattern_id, rev) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS pattern_cases_date ON pattern_cases(pattern_id, rev, event_date);
+CREATE INDEX IF NOT EXISTS pattern_cases_entity ON pattern_cases(entity_id);
+CREATE TABLE IF NOT EXISTS pattern_evidence(
+    id TEXT PRIMARY KEY,
+    pattern_id TEXT NOT NULL,
+    rev INTEGER NOT NULL,
+    case_id TEXT REFERENCES pattern_cases(id) ON DELETE CASCADE,
+    observation_id TEXT NOT NULL REFERENCES personal_observations(id) ON DELETE CASCADE,
+    observation_version INTEGER NOT NULL,
+    event_id TEXT,
+    member_version INTEGER,
+    role TEXT NOT NULL DEFAULT 'support' CHECK(role IN ('support', 'contrary', 'qualify', 'correction', 'interpretation')),
+    status TEXT NOT NULL DEFAULT 'confirmed' CHECK(status IN ('tentative', 'confirmed', 'disputed')),
+    UNIQUE(pattern_id, rev, case_id, observation_id),
+    FOREIGN KEY(pattern_id, rev) REFERENCES pattern_revisions(pattern_id, rev) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS pattern_evidence_observation ON pattern_evidence(observation_id);
+CREATE INDEX IF NOT EXISTS pattern_evidence_case ON pattern_evidence(case_id);
+CREATE TABLE IF NOT EXISTS pattern_impacts(
+    id TEXT PRIMARY KEY,
+    case_id TEXT NOT NULL REFERENCES pattern_cases(id) ON DELETE CASCADE,
+    dimension TEXT NOT NULL,
+    horizon TEXT NOT NULL CHECK(horizon IN ('immediate', 'later', 'ongoing')),
+    outcome TEXT NOT NULL DEFAULT '',
+    direction TEXT NOT NULL DEFAULT 'unknown' CHECK(direction IN ('helpful', 'harmful', 'negligible', 'unknown')),
+    magnitude INTEGER CHECK(magnitude BETWEEN 0 AND 4),
+    start_date TEXT,
+    end_date TEXT,
+    attribution TEXT NOT NULL DEFAULT 'uncertain' CHECK(attribution IN ('reported', 'together', 'disputed', 'uncertain')),
+    confidence TEXT NOT NULL DEFAULT 'unclear' CHECK(confidence IN ('clear', 'some', 'unclear')),
+    assessment TEXT NOT NULL DEFAULT '' CHECK(assessment IN ('', 'matters', 'not_important')),
+    UNIQUE(case_id, dimension, horizon, outcome)
+);
+CREATE TABLE IF NOT EXISTS pattern_interventions(
+    id TEXT PRIMARY KEY,
+    pattern_id TEXT NOT NULL,
+    rev INTEGER NOT NULL,
+    case_id TEXT REFERENCES pattern_cases(id) ON DELETE CASCADE,
+    strategy TEXT NOT NULL,
+    prediction TEXT NOT NULL DEFAULT '',
+    attempted TEXT NOT NULL DEFAULT 'suggested' CHECK(attempted IN ('suggested', 'rehearsed', 'attempted', 'unknown')),
+    impact_id TEXT REFERENCES pattern_impacts(id) ON DELETE SET NULL,
+    interpretation TEXT NOT NULL DEFAULT '',
+    FOREIGN KEY(pattern_id, rev) REFERENCES pattern_revisions(pattern_id, rev) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS pattern_interventions_rev ON pattern_interventions(pattern_id, rev);
+CREATE INDEX IF NOT EXISTS pattern_interventions_case ON pattern_interventions(case_id);
+CREATE INDEX IF NOT EXISTS pattern_interventions_impact ON pattern_interventions(impact_id);
+CREATE TABLE IF NOT EXISTS pattern_component_sources(
+    component_id TEXT NOT NULL REFERENCES pattern_components(id) ON DELETE CASCADE,
+    evidence_id TEXT NOT NULL REFERENCES pattern_evidence(id) ON DELETE CASCADE,
+    PRIMARY KEY(component_id, evidence_id)
+);
+CREATE INDEX IF NOT EXISTS pattern_component_sources_evidence ON pattern_component_sources(evidence_id);
+CREATE TABLE IF NOT EXISTS pattern_impact_sources(
+    impact_id TEXT NOT NULL REFERENCES pattern_impacts(id) ON DELETE CASCADE,
+    evidence_id TEXT NOT NULL REFERENCES pattern_evidence(id) ON DELETE CASCADE,
+    PRIMARY KEY(impact_id, evidence_id)
+);
+CREATE INDEX IF NOT EXISTS pattern_impact_sources_evidence ON pattern_impact_sources(evidence_id);
+CREATE TABLE IF NOT EXISTS pattern_relation_sources(
+    relation_id TEXT NOT NULL REFERENCES pattern_relations(id) ON DELETE CASCADE,
+    evidence_id TEXT NOT NULL REFERENCES pattern_evidence(id) ON DELETE CASCADE,
+    PRIMARY KEY(relation_id, evidence_id)
+);
+CREATE INDEX IF NOT EXISTS pattern_relation_sources_evidence ON pattern_relation_sources(evidence_id);
+CREATE TABLE IF NOT EXISTS pattern_intervention_sources(
+    intervention_id TEXT NOT NULL REFERENCES pattern_interventions(id) ON DELETE CASCADE,
+    evidence_id TEXT NOT NULL REFERENCES pattern_evidence(id) ON DELETE CASCADE,
+    PRIMARY KEY(intervention_id, evidence_id)
+);
+CREATE INDEX IF NOT EXISTS pattern_intervention_sources_evidence ON pattern_intervention_sources(evidence_id);
+CREATE TABLE IF NOT EXISTS pattern_snapshots(
+    id TEXT PRIMARY KEY,
+    pattern_id TEXT NOT NULL REFERENCES patterns(id) ON DELETE CASCADE,
+    rev INTEGER NOT NULL,
+    scope_id TEXT NOT NULL DEFAULT '',
+    window_start TEXT,
+    window_end TEXT,
+    data_json TEXT NOT NULL,
+    policy TEXT NOT NULL,
+    created_utc TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS pattern_snapshots_pattern ON pattern_snapshots(pattern_id, scope_id, created_utc);
+CREATE TABLE IF NOT EXISTS pattern_reviews(
+    id TEXT PRIMARY KEY,
+    pattern_id TEXT NOT NULL REFERENCES patterns(id) ON DELETE CASCADE,
+    rev INTEGER NOT NULL,
+    decision TEXT NOT NULL,
+    reason TEXT NOT NULL DEFAULT '',
+    created_utc TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS pattern_reviews_pattern ON pattern_reviews(pattern_id);
+CREATE TABLE IF NOT EXISTS pattern_suppressions(
+    id TEXT PRIMARY KEY,
+    marks_json TEXT NOT NULL,
+    keys_json TEXT NOT NULL DEFAULT '[]',
+    created_utc TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS pattern_runs(
+    id TEXT PRIMARY KEY,
+    kind TEXT NOT NULL CHECK(kind IN ('review', 'investigation')),
+    commit_id TEXT,
+    scope_json TEXT NOT NULL DEFAULT '[]',
+    policy TEXT NOT NULL,
+    state TEXT NOT NULL CHECK(state IN ('running', 'incomplete', 'differences', 'done', 'cancelled')),
+    coverage_json TEXT NOT NULL DEFAULT '{}',
+    created_utc TEXT NOT NULL,
+    updated_utc TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS pattern_runs_commit ON pattern_runs(commit_id);
+CREATE TABLE IF NOT EXISTS pattern_run_batches(
+    op_key TEXT PRIMARY KEY,
+    run_id TEXT NOT NULL REFERENCES pattern_runs(id) ON DELETE CASCADE,
+    purpose TEXT NOT NULL,
+    position INTEGER NOT NULL DEFAULT 0,
+    provider TEXT NOT NULL,
+    model TEXT NOT NULL,
+    effort TEXT NOT NULL,
+    request_text TEXT NOT NULL DEFAULT '',
+    state TEXT NOT NULL DEFAULT 'waiting' CHECK(state IN ('waiting', 'unknown', 'done', 'failed', 'stale')),
+    result_json TEXT NOT NULL DEFAULT '',
+    error TEXT NOT NULL DEFAULT '',
+    created_utc TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS pattern_run_batches_run ON pattern_run_batches(run_id);
+CREATE TABLE IF NOT EXISTS pattern_batch_sources(
+    op_key TEXT NOT NULL REFERENCES pattern_run_batches(op_key) ON DELETE CASCADE,
+    observation_id TEXT NOT NULL,
+    observation_version INTEGER NOT NULL,
+    PRIMARY KEY(op_key, observation_id)
+);
+CREATE INDEX IF NOT EXISTS pattern_batch_sources_observation ON pattern_batch_sources(observation_id);
+CREATE TABLE IF NOT EXISTS pattern_cards(
+    id TEXT PRIMARY KEY,
+    pattern_id TEXT NOT NULL REFERENCES patterns(id) ON DELETE CASCADE,
+    rev INTEGER NOT NULL,
+    scope_id TEXT NOT NULL DEFAULT '',
+    generation INTEGER NOT NULL,
+    size TEXT NOT NULL DEFAULT 'chat',
+    text TEXT NOT NULL,
+    tokens INTEGER NOT NULL,
+    groups INTEGER NOT NULL,
+    cues_json TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active', 'stale')),
+    valid_until TEXT,
+    snapshot_id TEXT REFERENCES pattern_snapshots(id) ON DELETE SET NULL,
+    created_utc TEXT NOT NULL,
+    UNIQUE(pattern_id, rev, scope_id, generation, size)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS pattern_cards_current ON pattern_cards(pattern_id, scope_id, size) WHERE status = 'active';
+CREATE INDEX IF NOT EXISTS pattern_cards_snapshot ON pattern_cards(snapshot_id);
+CREATE TABLE IF NOT EXISTS pattern_cues(
+    context_id TEXT NOT NULL,
+    kind TEXT NOT NULL CHECK(kind IN ('match', 'name')),
+    cue TEXT NOT NULL,
+    card_id TEXT NOT NULL REFERENCES pattern_cards(id) ON DELETE CASCADE,
+    part INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY(context_id, kind, cue, card_id, part)
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS pattern_cues_card ON pattern_cues(card_id);
+CREATE TABLE IF NOT EXISTS pattern_dependencies(
+    card_id TEXT NOT NULL REFERENCES pattern_cards(id) ON DELETE CASCADE,
+    source_kind TEXT NOT NULL CHECK(source_kind IN ('observation', 'context', 'goal')),
+    source_id TEXT NOT NULL,
+    source_version INTEGER,
+    generation INTEGER NOT NULL,
+    PRIMARY KEY(card_id, source_kind, source_id)
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS pattern_dependencies_source ON pattern_dependencies(source_kind, source_id, generation);
 """
+
+# A prepared pattern card must not outlive what it rests on, whichever part of the app changes that. So the database itself
+# withdraws the card, in the same transaction (`app/pattern_repo.py`). (table, event, kind of source, its ID)
+_CARD_SOURCES = (
+    ("personal_observations", "UPDATE OF text, event_date, status, version, superseded_by, speaker", "observation", "NEW.id"),
+    ("personal_observations", "DELETE", "observation", "OLD.id"),
+    ("observation_contexts", "INSERT", "observation", "NEW.observation_id"),
+    ("observation_contexts", "DELETE", "observation", "OLD.observation_id"),
+    ("event_members", "INSERT", "observation", "NEW.observation_id"),
+    ("event_members", "UPDATE OF event_id, status", "observation", "NEW.observation_id"),
+    ("event_members", "DELETE", "observation", "OLD.observation_id"),
+    ("mentions", "UPDATE OF entity_id, status", "observation", "NEW.observation_id"),
+    ("context_nodes", "UPDATE OF use, parent_id, merged_into", "context", "NEW.context_id"),
+    ("contexts", "DELETE", "context", "OLD.id"),
+    ("goals", "UPDATE OF text, status", "goal", "NEW.id"),
+    ("goals", "DELETE", "goal", "OLD.id"))
+
+
+def _card_triggers():
+    out = []
+    for n, (table, event, kind, ref) in enumerate(_CARD_SOURCES):
+        cards = f"(SELECT card_id FROM pattern_dependencies WHERE source_kind = '{kind}' AND source_id = {ref})"
+        batches = "" if table != "personal_observations" else (
+            f"UPDATE pattern_run_batches SET result_json = ''{', request_text = ' + repr('') if event == 'DELETE' else ''}, "
+            f"state = CASE state WHEN 'done' THEN 'stale' ELSE state END WHERE op_key IN "
+            f"(SELECT op_key FROM pattern_batch_sources WHERE observation_id = {ref});")
+        out.append(f"CREATE TRIGGER IF NOT EXISTS pattern_source_{n} AFTER {event} ON {table} BEGIN "
+                   f"DELETE FROM pattern_cues WHERE card_id IN {cards}; "
+                   f"UPDATE pattern_cards SET status = 'stale', text = '', cues_json = '{{}}' WHERE id IN {cards}; {batches} END;")
+    return "\n".join(out)
+
+
+TRIGGERS = _card_triggers()
 
 
 def utc_now():
@@ -507,7 +822,7 @@ def init_schema(conn):
             raise SchemaTooNew(f"database schema {version} is newer than this app ({SCHEMA_VERSION})")
         for target in range(version + 1, SCHEMA_VERSION + 1):
             _run_migration(conn, target)
-    conn.executescript(SCHEMA)
+    conn.executescript(SCHEMA + TRIGGERS)
     with conn:
         conn.execute("INSERT OR IGNORE INTO meta(key, value) VALUES('schema_version', ?)",
                      (str(SCHEMA_VERSION),))
@@ -638,8 +953,18 @@ def _migrate_9(conn):
         conn.execute(_table_sql(name))
 
 
+PATTERN_TABLES = tuple(name for name in re.findall(r"CREATE TABLE IF NOT EXISTS (\w+)\(", SCHEMA) if name.startswith("pattern"))
+
+
+def _migrate_10(conn):
+    """Patterns with their evidence, reviews and prepared cards. Only new tables: nothing that was saved before changes, and no
+    pattern is made from it by itself. The triggers that withdraw a card follow with the rest of the schema."""
+    for name in PATTERN_TABLES:
+        conn.execute(_table_sql(name))
+
+
 MIGRATIONS = {2: _migrate_2, 3: _migrate_3, 4: _migrate_4, 5: _migrate_5, 6: _migrate_6, 7: _migrate_7,
-              8: _migrate_8, 9: _migrate_9}
+              8: _migrate_8, 9: _migrate_9, 10: _migrate_10}
 
 
 def connect(path=":memory:"):

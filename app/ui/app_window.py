@@ -12,6 +12,7 @@ from app.ui.layout import drawer_width, panel_modes
 from app.ui.mental_page import MentalStatePage
 from app.ui.pages import SettingsPage
 from app.ui.planning_pages import AchievementsPage, ContextsPage, GoalsPage, ProgressPage
+from app.ui.patterns_view import PatternsPage
 from app.ui.panels import PROGRESS_WIDTH, SESSIONS_WIDTH, ProgressPanel, SessionsPanel
 from app.ui.review import ReviewPage
 from app.ui.theme import Theme
@@ -66,6 +67,7 @@ class AppWindow:
         self.pages = {"conversation": self.conversation, "goals": GoalsPage(self.center, self),
                       "progress": ProgressPage(self.center, self), "settings": SettingsPage(self.center, self),
                       "summary": ReviewPage(self.center, self), "contexts": ContextsPage(self.center, self),
+                      "patterns": PatternsPage(self.center, self),
                       "achievements": AchievementsPage(self.center, self),
                       "mental": MentalStatePage(self.center, self)}
         self.center.bind("<Configure>", self._center_resized)
@@ -423,6 +425,9 @@ class AppWindow:
     def _on_side_event(self, event):
         """Send to Dot and dictation events. Returns True when handled."""
         kind = event.kind
+        if kind == "pattern_progress":
+            self.pages["patterns"].on_progress()
+            return True
         if kind == "dot_result":
             self.announce({"sent": "Sent to Dot", "unknown": "Delivery to Dot unknown: check Slack",
                            "handoff": "Send to Dot needs a manual handoff",
