@@ -18,7 +18,7 @@ Start with the task at hand. Read the relevant section and follow its links only
 | Plan transitions, completion feedback or companion gestures | [Animation](animation.md) |
 | Record a change that affects Android | [Feature ledger](feature_parity.md) |
 | Align Android with a desktop milestone | [Synchronization and contract map](mobile_app_synchornization.md) |
-| Explore long-term proposals | [Product vision](future.md) |
+| Explore long-term proposals | [Product vision](future.md) · [Life Experiments](future_2.md) |
 
 ## Project-local skills
 
