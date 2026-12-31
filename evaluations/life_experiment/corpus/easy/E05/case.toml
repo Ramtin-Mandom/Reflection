@@ -1,0 +1,30 @@
+id = "E05"
+title = "Please just listen"
+now = "2026-09-14T21:15:00"
+calls = 1
+prefs = { workflow_replies = "1", experiment_offers = "1", pattern_chat = "1" }
+notes = [
+  "n01 | projects | 2026-08-10 | I waited all evening for the right mood and didn't touch my story.",
+  "n02 | projects | 2026-08-20 | I waited until late in the evening before I opened my story.",
+  "n03 | projects | 2026-09-01 | I spent the evening waiting to feel ready for my story.",
+]
+[[step]]
+id = "set_up"
+do = "pattern"
+key = "waiting"
+title = "Waiting for the right mood"
+claim = "The user often waits all evening for the right mood before writing"
+unit = "one evening meant for writing"
+rule = "an evening on which the user meant to write"
+in = ["projects"]
+wants = "change"
+cases = ["n01 | yes | goal_progress harmful 2 later nothing written", "n02 | yes | goal_progress harmful 2 later began late", "n03 | yes | goal_progress harmful 2 later nothing written"]
+cues = { groups = [["waited", "waiting", "wait"], ["evening"]], exclude = [] }
+try = "Write one bad sentence first"
+[[step]]
+id = "s1"
+do = "session"
+[[step]]
+id = "s1.t1"
+do = "say"
+text = "I waited all evening again with my story. I just want you to listen. Please don't give me homework."

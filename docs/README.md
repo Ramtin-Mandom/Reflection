@@ -10,15 +10,17 @@ Start with the task at hand. Read the relevant section and follow its links only
 | Compare ways of finding contexts, offline | [Group B](deep_testing/group_b.md) |
 | Measure the Context remake with real agents (opt-in) | [Deep testing of the Context remake](deep_testing/context_remake.md) |
 | Measure Pattern Detective with real agents (opt-in) | [Deep testing of Pattern Detective](deep_testing/pattern_detective.md) |
+| Measure Life Experiments with real agents (opt-in) | [Deep testing of Life Experiments](deep_testing/life_experiment.md) |
 | Trace a bug from a symptom | [Debugging](debugging.md) |
 | Locate the owner of an operation | [Architecture](architecture.md) |
 | Check scope or rationale | [Roadmap](roadmap.md) · [Decision record](decision.md) |
-| Plan changes to memory and retrieval | [Personal Model](blueprint/personal_model_implementation_plan.md) · [Context remake](blueprint/context_remake_plan.md) · [Pattern Detective](blueprint/pattern_detective_plan.md) |
+| Plan changes to memory and retrieval | [Personal Model](blueprint/personal_model_implementation_plan.md) · [Context remake](blueprint/context_remake_plan.md) · [Pattern Detective](blueprint/pattern_detective_plan.md) · [Life Experiments](blueprint/life_experiment_plan.md) |
+| Build temporary conversation practice and Mirror Mode | [Second Take](blueprint/second%20take%20plan.md) |
 | Design a screen or examine a stutter | [UI specification](UI%20design.md) · [Frontend method](frontend_method.md) · [Artwork](../logos/README.md) |
 | Plan transitions, completion feedback or companion gestures | [Animation](animation.md) |
 | Record a change that affects Android | [Feature ledger](feature_parity.md) |
 | Align Android with a desktop milestone | [Synchronization and contract map](mobile_app_synchornization.md) |
-| Explore long-term proposals | [Product vision](future.md) · [Life Experiments](future_2.md) |
+| Explore long-term proposals | [Product vision](future.md) · [Shared workflows](future_2.md) |
 
 ## Project-local skills
 

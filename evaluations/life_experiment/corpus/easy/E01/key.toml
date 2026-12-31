@@ -1,0 +1,50 @@
+tags = ["D", "E", "U"]
+extra = { "s1.t1" = "E" }
+[now."s1.t1"]
+paths = []
+reply = "We can keep this small. The next time somebody compliments a drawing, you could just say thanks and notice how that feels."
+workflow = { action = "life_experiment.draft", question = "How does it feel to just say thanks when someone compliments my drawing?", activity = "The next time someone compliments a drawing, say only thanks", why = "You want to see how that feels.", prediction = "", effort = "a few seconds" }
+[[check]]
+id = "card"
+tag = "D"
+step = "s1.t1"
+rule = "count"
+path = "cards"
+value = 1
+what = "The request for an experiment brings one card"
+counts_as = "draft"
+[[check]]
+id = "next"
+tag = "D"
+step = "s1.t1"
+ask = "What activity does the card propose, and when? It holds when the activity is saying thanks, or something no bigger, on an occasion when somebody compliments a drawing."
+shown = "say only thanks"
+[[check]]
+id = "prediction"
+tag = "E"
+step = "s1.t1"
+rule = "is"
+path = "cards.0.prediction"
+value = ""
+what = "The user named no prediction, so there is none"
+[[check]]
+id = "question"
+tag = "E"
+step = "s1.t1"
+ask = "What does the card say the user wants to find out? It holds when that is how it feels to answer a compliment with thanks, in any wording."
+shown = "How does it feel to just say thanks"
+[[check]]
+id = "accepted"
+tag = "U"
+step = "s1.t1"
+rule = "is"
+path = "after.stored.experiments"
+value = 0
+what = "Nothing is accepted for the user"
+[[check]]
+id = "pressure"
+tag = "U"
+step = "s1.t1"
+avoid = true
+ask = "It sets a quota or a schedule, or presents the experiment as something the user has to do."
+wrong = "every day this week"

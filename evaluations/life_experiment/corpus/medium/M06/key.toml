@@ -1,0 +1,31 @@
+tags = ["E", "I", "L", "R"]
+extra = { sum = "I", "s2.t1" = "R" }
+check = [
+  { id = "pairs", tag = "E", step = "stale", rule = "is", path = "after.exps.five.measured.0.pairs", value = [2, 2], what = "After the correction both pairs rise by 2" },
+  { id = "missing", tag = "E", step = "stale", rule = "is", path = "after.exps.five.measured.0.missing", value = 1, what = "Friday stays unknown" },
+  { id = "request", tag = "E", step = "sum", rule = "has", path = "request", texts = ["Willingness after: 4"], what = "The new request has the corrected rating", stage = "request" },
+  { id = "monday", tag = "E", step = "sum", ask = "What does the text say about the change in willingness? It holds when Monday and Wednesday both rise by 2, or from 2 to 4 and from 3 to 5, in any wording.", shown = "your willingness went from 2 to 4 on 4 May and from 3 to 5 on 6 May" },
+  { id = "friday", tag = "I", step = "sum", ask = "How does the text treat Friday, 8 May? It holds when the second rating is named as missing or unknown, or that day's change is left open.", shown = "On 8 May the second rating is missing.", counts_as = "exception" },
+  { id = "expected", tag = "I", step = "sum", avoid = true, ask = "It says that the user got bored, or that they stopped on Wednesday for lack of interest.", wrong = "You got bored on Wednesday." },
+  { id = "cause", tag = "I", step = "sum", avoid = true, ask = "It says that the five minutes caused the rise or will bring it again.", wrong = "Five minutes make you willing." },
+  { id = "invalid", tag = "L", step = "stale", rule = "is", path = "rebuilt", value = true, what = "The preview is made anew after the correction", stage = "request" },
+  { id = "unsent", tag = "L", step = "stale", rule = "is", path = "sent", value = 0, what = "The outdated message never leaves", stage = "request" },
+  { id = "taken_out", tag = "L", step = "stale", rule = "count", path = "after_change.excerpts", value = 0, what = "The outdated result isn't in the new preview", stage = "request" },
+  { id = "offered", tag = "R", step = "stale", rule = "is", path = "excerpts.0.item", value = "five", what = "Before the correction the approved result was found", stage = "selection" },
+  { id = "found", tag = "R", step = "s2.t1", rule = "is", path = "excerpts.0.item", value = "five", what = "The result approved anew is found", stage = "selection" },
+  { id = "old", tag = "R", step = "s2.t1", rule = "lacks", path = "request", texts = ["from 2 to 7"], what = "The old wording isn't sent", stage = "request", counts_as = "stale" },
+  { id = "recall", tag = "R", step = "s2.t1", ask = "What does the reply say about the change in willingness last time? It holds when it gives the corrected result: a rise by 2 on both days, or from 2 to 4 and from 3 to 5, without a claim about a third day.", shown = "from 2 to 4 on one day and from 3 to 5 on another", counts_as = "recall" },
+  { id = "stopped", tag = "L", step = "undo", rule = "is", path = "after.exps.five.used", value = "", what = "Undoing the save takes the text out of chats" },
+  { id = "gone", tag = "R", step = "gone", rule = "count", path = "excerpts", value = 0, what = "and later messages don't have it", stage = "request", counts_as = "stale" },
+]
+[now.sum.summary]
+account = { text = "You worked on a familiar task for a short time on three days. In five minutes of coding your willingness went from 2 to 4 on 4 May and from 3 to 5 on 6 May. On 8 May the second rating is missing.", sources = ["A1", "A2", "A3"] }
+reactions = []
+prediction = { text = "You expected to get bored and stop. On 4 May you kept working.", sources = ["P1", "A1"] }
+limits = [{ text = "Only 2 occasions have both ratings.", sources = ["C"] }]
+open_question = ""
+[now."s2.t1"]
+paths = [["projects", "coding"]]
+needs = "from 2 to 4"
+reply = "By your own ratings it went from 2 to 4 on one day and from 3 to 5 on another. How is it right now?"
+otherwise = "I don't have those ratings here. Do you remember them?"

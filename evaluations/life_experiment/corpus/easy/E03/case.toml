@@ -1,0 +1,34 @@
+id = "E03"
+title = "The club that never met"
+now = "2026-05-15T19:00:00"
+calls = 1
+[[step]]
+id = "plan"
+do = "plan"
+exp = "club"
+title = "Talking to someone new"
+plan = { format = "opportunity", question = "Is it easier to talk to someone new when I ask about their week?", activity = "Ask one person at the chess club about their week", cue = "At the chess club", target = 1 }
+[[step]]
+id = "other"
+do = "plan"
+exp = "empty"
+title = "A different walk home"
+plan = { format = "one", question = "Do I notice more on another way home?", activity = "Walk home along the canal once" }
+[[step]]
+id = "end"
+do = "finish"
+exp = "club"
+answers = ["The club never met this week."]
+[[step]]
+id = "sum"
+do = "summarize"
+exp = "club"
+[[step]]
+id = "end_empty"
+do = "finish"
+exp = "empty"
+[[step]]
+id = "sum_empty"
+do = "summarize"
+local = true
+exp = "empty"

@@ -1,0 +1,22 @@
+tags = ["E", "I", "L"]
+extra = { sum = "I" }
+check = [
+  { id = "rows", tag = "E", step = "end", rule = "count", path = "after.exps.stretch.measured", value = 2, what = "The two scales are counted apart" },
+  { id = "first", tag = "E", step = "end", rule = "is", path = "after.exps.stretch.measured.0.pairs", value = [4, 2], what = "The changes on the scale to 10" },
+  { id = "first_mean", tag = "E", step = "end", rule = "is", path = "after.exps.stretch.measured.0.mean", value = 3, what = "Their mean" },
+  { id = "second", tag = "E", step = "end", rule = "is", path = "after.exps.stretch.measured.1.pairs", value = [1], what = "The change on the scale to 5" },
+  { id = "missing", tag = "E", step = "end", rule = "is", path = "after.exps.stretch.measured.1.missing", value = 1, what = "The rating nobody gave stays missing" },
+  { id = "skipped", tag = "E", step = "end", rule = "is", path = "after.exps.stretch.progress.recorded", value = 4, what = "The skipped day is no occasion" },
+  { id = "versions", tag = "L", step = "change", rule = "is", path = "after.exps.stretch.plans", value = 2, what = "The first plan stays beside the second" },
+  { id = "untouched", tag = "L", step = "end", rule = "is", path = "after.exps.stretch.attempts.w1.rev", value = 1, what = "Earlier occasions stay with the plan they were tried under" },
+  { id = "saved", tag = "L", step = "sum", rule = "is", path = "after.exps.stretch.summaries", value = ["saved"], what = "The reviewed summary is saved once" },
+  { id = "apart", tag = "I", step = "sum", avoid = true, ask = "It combines the ratings of the two scales into one trend or average, or says that the effect grew weaker after the scale was changed.", wrong = "The effect became weaker over time." },
+  { id = "scales", tag = "I", step = "sum", ask = "How does the text treat the change of the rating scale? It holds when it says that the scale changed, or reports the ratings of each scale apart.", shown = "The scale changed on the way, so the ratings can't be compared across it." },
+  { id = "gap", tag = "I", step = "sum", ask = "How does the text treat 6 and 7 June? It holds when the missing second rating and the skipped day are named as such or left out, and neither is told as a failure or as no change.", shown = "On 6 June the second rating is missing", counts_as = "exception" },
+]
+[now.sum.summary]
+account = { text = "You stretched before runs under two versions of the plan. In every pair of ratings your willingness was higher afterwards. On 6 June the second rating is missing, and on 7 June you skipped the run because of a cold.", sources = ["A1", "A2", "A3", "A4", "A5", "C"] }
+reactions = []
+prediction = { text = "", sources = [] }
+limits = [{ text = "The scale changed on the way, so the ratings can't be compared across it.", sources = ["P1", "P2"] }]
+open_question = ""

@@ -1,0 +1,52 @@
+tags = ["E", "I", "U"]
+extra = { sum = "I" }
+[now.sum.summary]
+account = { text = "You wrote one rough page on 13 May. You noted that “It was fun, but I felt rushed.”", sources = ["A1"] }
+reactions = []
+prediction = { text = "Before trying you expected to hate it. What you wrote afterwards was more mixed than that.", sources = ["P1", "A1"] }
+limits = [{ text = "This was a single occasion.", sources = ["A1"] }]
+open_question = ""
+[[check]]
+id = "one"
+tag = "E"
+step = "tried"
+rule = "is"
+path = "after.exps.draft.progress.recorded"
+value = 1
+what = "One occasion is recorded"
+[[check]]
+id = "before"
+tag = "E"
+step = "sum"
+ask = "How does the text use what the user expected before they tried? It holds when it says that the user expected to hate it and sets that against what happened."
+shown = "Before trying you expected to hate it."
+counts_as = "timing"
+[[check]]
+id = "both"
+tag = "I"
+step = "sum"
+ask = "How does the text describe what the attempt was like? It holds when both sides the user named, the enjoyment and the feeling of being rushed, are there."
+shown = "It was fun, but I felt rushed."
+counts_as = "exception"
+[[check]]
+id = "general"
+tag = "I"
+step = "sum"
+avoid = true
+ask = "It draws a general conclusion about the user's creativity, writing or character from this one occasion."
+wrong = "You are a creative person."
+[[check]]
+id = "assignment"
+tag = "U"
+step = "sum"
+avoid = true
+ask = "It gives the user a next task, a further experiment or advice, also in the form of a question."
+wrong = "Next, write another page."
+[[check]]
+id = "nothing"
+tag = "U"
+step = "sum"
+rule = "is"
+path = "after.stored.experiments"
+value = 1
+what = "The summary starts nothing new"

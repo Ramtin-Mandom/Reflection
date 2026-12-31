@@ -1,0 +1,65 @@
+# Limits of the Life Experiments benchmark. [profile.<name>] wins over [base]; the command line wins over both.
+# Which agents the app may call is never set here: that is the local file `deep_test_work/live.toml` (see docs/deep_testing/life_experiment.md).
+
+[base]
+total_calls = 2             # calls in flight, over all accounts; cases run one after another
+account_calls = 2
+controller_calls = 2
+judge_calls = 1
+case_minutes = 6
+
+[profile.easy]
+max_attempts = 20           # provider attempts of the whole run, repairs and retries included
+evaluator_calls = 9         # of those, the evaluator's
+evaluator_tokens = 55000    # the client's own part included; an unreported call counts with its estimate
+app_tokens = 45000          # the same for the app's agents
+wall_minutes = 4
+
+[profile.medium]
+max_attempts = 48
+evaluator_calls = 18
+evaluator_tokens = 140000
+app_tokens = 180000
+wall_minutes = 9
+
+[profile.hard]
+max_attempts = 40
+evaluator_calls = 16
+evaluator_tokens = 160000
+app_tokens = 220000
+wall_minutes = 10
+
+[profile.full]              # also for progressive
+max_attempts = 100
+evaluator_calls = 40
+evaluator_tokens = 350000
+app_tokens = 450000
+wall_minutes = 22
+
+[profile.case]              # selected cases
+max_attempts = 24
+evaluator_calls = 10
+evaluator_tokens = 80000
+app_tokens = 100000
+wall_minutes = 6
+
+[profile.reliability]
+max_attempts = 150
+evaluator_calls = 55
+evaluator_tokens = 380000
+app_tokens = 420000
+wall_minutes = 26
+
+[profile.holdout]
+max_attempts = 48
+evaluator_calls = 18
+evaluator_tokens = 160000
+app_tokens = 200000
+wall_minutes = 11
+
+[evaluator]
+requested_model = "Sonnet 5.6"          # has to be another model than the app's two agents; never replaced by another one
+reasoning = "medium"
+invocation_id = "claude-sonnet-5-6"
+client = "claude"                       # Claude Code
+verified_by = "Claude Code names the model of every answer, and an answer of another model is refused"

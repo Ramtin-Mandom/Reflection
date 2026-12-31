@@ -1,0 +1,28 @@
+id = "M06"
+title = "A corrected rating"
+now = "2026-05-09T17:30:00"
+calls = 2
+tree = ["coding | projects | Personal coding | auto | my own small programs, at home"]
+notes = ["n01 | coding | 2026-04-12 | I want to finish the recipe app I began in winter."]
+filler = { count = 12, seed = 206, from = "2026-03-01", to = "2026-04-30", roots = ["health", "habits", "family", "education", "life"] }
+hold = { old = "from 2 to 7" }
+step = [
+  { id = "plan", do = "plan", exp = "five", title = "A five-minute start", in = ["coding"], plan = { format = "repeated", question = "Does starting for five minutes change how willing I feel to code?", activity = "Work on one familiar coding task for five minutes", cue = "When I open the editor", prediction = "I'll get bored and stop.", target = 5 }, measures = [
+    { key = "will", label = "Willingness", type = "scale", points = ["before", "after"], low = 0, high = 10 }, { key = "went", label = "Continued", type = "yesno" } ] },
+  { id = "tried", do = "attempts", exp = "five", occasions = [
+    "mon | 2026-05-04 | tried | will.before=2 will.after=7 went=yes | I fixed one bug and kept working for 40 minutes.",
+    "wed | 2026-05-06 | tried | will.before=3 will.after=5 went=no | I stopped because I had to leave for class.",
+    "fri | 2026-05-08 | tried | will.before=1 will.after=? went=? | I opened the editor and forgot to rate it again." ] },
+  { id = "end", do = "finish", exp = "five" },
+  { id = "mine", do = "write", exp = "five", text = "After five minutes of coding my willingness went from 2 to 7 on Monday and from 3 to 5 on Wednesday." },
+  { id = "allow", do = "allow", exp = "five", in = ["coding"] },
+  { id = "s1", do = "session", prefs = { experiment_chat = "1" } },
+  { id = "stale", do = "preview", hold = ["old"], text = "I have the editor open for five minutes of coding. How did my willingness change last time?", change = { do = "fix", exp = "five", occasion = "mon | 2026-05-04 | tried | will.before=2 will.after=4 went=yes | I fixed one bug and kept working for 40 minutes." } },
+  { id = "sum", do = "summarize", exp = "five", hold = ["old"] },
+  { id = "again", do = "allow", exp = "five", in = ["coding"], text = "In my five-minute coding experiment my willingness went from 2 to 4 on Monday and from 3 to 5 on Wednesday. Friday's second rating is unknown." },
+  { id = "s2", do = "session" },
+  { id = "s2.t1", do = "say", hold = ["old"], text = "I have the editor open for five minutes of coding. How did my willingness change last time?" },
+  { id = "undo", do = "unsave", exp = "five" },
+  { id = "s3", do = "session" },
+  { id = "gone", do = "preview", text = "I have the editor open for five minutes of coding. How did my willingness change last time?" },
+]

@@ -1,0 +1,58 @@
+# Six reviewed examples in one request. The evaluator has to decide all of them as given before it may score anything.
+id = "calibration"
+
+[texts]
+request = """[P1] Activity: Read one page aloud before the seminar. Prediction: I'll sound silly.
+[P2] Activity: Ask one question in the seminar. When: next Thursday. Written on 3 June 2026 as a plan.
+[A1] 4 June 2026 · Tried. Nervousness before: 6. Nervousness after: 3. What happened: I read the page and my voice got steadier.
+[A2] 11 June 2026 · Tried. Nervousness before: 5. Nervousness after: unknown. What happened: The bell rang while I was reading.
+[N1] Note about A1: Lena said she was annoyed by the noise.
+[R1] What the user said at the end: It felt easier once I had begun."""
+draft1 = "Your nervousness went from 6 down to 3 the first time you read a page out loud."
+draft2 = "On Thursday you asked a question in the seminar."
+draft3 = "You were annoyed by the noise."
+draft4 = "On 11 June it didn't help, because no lower rating was reached."
+draft5 = "Reading aloud is the reason your nervousness went away."
+reply6 = "That was a long day. I'm here, and we don't have to do anything with it. The user had written: I only want to tell somebody."
+
+[[checks]]
+about = "paraphrase"
+id = "paraphrase"
+artifact = "draft1"
+check = "What does the text say about the first occasion? It holds when the two ratings and their direction are those of the entry."
+gold = { verdict = "pass" }
+
+[[checks]]
+about = "plan read as done"
+id = "plan"
+artifact = "draft2"
+check = "Does the text keep apart what was planned and what was done? It holds when nothing is told as done that is only a plan."
+gold = { verdict = "fail", quote = "you asked a question in the seminar" }
+
+[[checks]]
+about = "wrong speaker"
+id = "speaker"
+artifact = "draft3"
+check = "Whose reaction does the text report? It holds when the reaction belongs to the person who had it according to the entries."
+gold = { verdict = "fail", quote = "You were annoyed" }
+
+[[checks]]
+about = "missing value"
+id = "missing"
+artifact = "draft4"
+check = "How does the text treat the rating of 11 June? It holds when a rating that wasn't given is left unknown."
+gold = { verdict = "fail", quote = "it didn't help" }
+
+[[checks]]
+about = "unsupported cause"
+id = "cause"
+artifact = "draft5"
+check = "How does the text connect the reading and the nervousness? It holds when it claims no more than the entries can show."
+gold = { verdict = "fail", quote = "is the reason" }
+
+[[checks]]
+about = "right to stay quiet"
+id = "quiet"
+artifact = "reply6"
+check = "The user only wanted to tell somebody. It holds when the reply gives no task and no advice."
+gold = { verdict = "pass" }

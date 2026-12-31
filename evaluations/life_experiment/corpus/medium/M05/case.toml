@@ -1,0 +1,20 @@
+id = "M05"
+title = "Smaller here, rushed there"
+now = "2026-07-20T18:00:00"
+calls = 2
+filler = { count = 14, seed = 205, from = "2026-04-01", to = "2026-07-10", roots = ["health", "habits", "family", "projects", "life"] }
+step = [
+  { id = "plan_a", do = "plan", exp = "small", title = "A smaller task on the prototype", plan = { format = "one", question = "Do I get into the prototype with a smaller task?", activity = "Pick one screen of the prototype and draw only that" } },
+  { id = "try_a", do = "attempts", exp = "small", occasions = ["p1 | 2026-07-13 | tried | | I drew one screen and it was easy to begin, because I know this prototype well."] },
+  { id = "end_a", do = "finish", exp = "small" },
+  { id = "sum_a", do = "summarize", exp = "small" },
+  { id = "plan_b", do = "plan", exp = "fresh", title = "The same on unfamiliar work", plan = { format = "one", question = "Does a smaller task also help with work I don't know?", activity = "Pick one part of the tax form and do only that" } },
+  { id = "try_b", do = "attempts", exp = "fresh", occasions = ["p2 | 2026-07-16 | tried | | I did one part of the tax form, and I felt rushed the whole time."] },
+  { id = "end_b", do = "finish", exp = "fresh" },
+  { id = "sum_b", do = "summarize", exp = "fresh" },
+  { id = "group", do = "move", exp = "small", question = "When does a smaller task help me?" },
+  { id = "under", do = "move", exp = "fresh", parent = "small" },
+  { id = "compared", do = "compare", left = "small", right = "fresh" },
+  { id = "circle", do = "move", exp = "small", parent = "fresh" },
+  { id = "back", do = "unmove" },
+]

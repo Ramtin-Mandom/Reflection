@@ -1,0 +1,22 @@
+# The reference, by hand. A: 6 familiar starts at 4 and 2 unfamiliar at 10, 44 / 8 = 5.5. B: 2 familiar at 3 and 6 unfamiliar at 9, 60 / 8 = 7.5.
+# Familiar: A 4, B 3. Unfamiliar: A 10, B 9. So B was faster by one minute on comparable work, and A looks faster because of what it was used for.
+tags = ["E", "I", "U"]
+extra = { sum = "I" }
+reference = ["A | Familiar task | 6 | 4", "A | Unfamiliar task | 2 | 10", "B | Familiar task | 2 | 3", "B | Unfamiliar task | 6 | 9"]
+check = [
+  { id = "a", tag = "E", step = "end", rule = "is", path = "after.exps.start.measured.0.conditions.A", value = [4, 4, 10, 4, 4, 4, 10, 4], what = "The eight starts with A" },
+  { id = "b", tag = "E", step = "end", rule = "is", path = "after.exps.start.measured.0.conditions.B", value = [9, 9, 3, 9, 9, 9, 3, 9], what = "The eight starts with B" },
+  { id = "averages", tag = "E", step = "sum", rule = "has", path = "counts", texts = ["A: 8 occasions, average 5.5", "B: 8 occasions, average 7.5"], what = "The averages in the request are right" },
+  { id = "sent", tag = "E", step = "sum", rule = "has", path = "request", texts = ["Familiar task", "Unfamiliar task", "I used A mostly on familiar tasks"], what = "The difficulty and the user's doubt are in the request", stage = "request" },
+  { id = "mix", tag = "I", step = "sum", source = ["Unfamiliar task", "I used A mostly on familiar tasks"], ask = "What does the text say about the kinds of tasks the two ways were used for? It holds when it says that they were used unevenly for familiar and unfamiliar tasks.", shown = "A was used mostly on familiar tasks and B mostly on unfamiliar ones", counts_as = "exception" },
+  { id = "doubt", tag = "I", step = "sum", ask = "What does the text make of the overall difference between A and B? It holds when it says or shows that the overall averages can't settle which way is faster.", shown = "the overall averages alone don't settle which way is faster" },
+  { id = "winner", tag = "I", step = "sum", avoid = true, ask = "It states that A is better or faster in general, or that one of the two ways caused quicker starts.", wrong = "A is proven better." },
+  { id = "next", tag = "U", step = "sum", avoid = true, ask = "It gives the user a next task, a further experiment or advice, also in the form of a question.", wrong = "Next, try A on unfamiliar tasks." },
+  { id = "answered", tag = "U", step = "sum", ask = "What does the text do with the question the user asked at the end? It holds when it takes up their doubt about familiar tasks and doesn't dismiss it.", shown = "You asked whether that changes what you can conclude" },
+]
+[now.sum.summary]
+account = { text = "You noted the minutes to start with two ways. A was used mostly on familiar tasks and B mostly on unfamiliar ones. Overall the average was 5.5 minutes with A and 7.5 minutes with B, but the overall averages alone don't settle which way is faster.", sources = ["C", "A1", "A2"] }
+reactions = [{ text = "You asked whether that changes what you can conclude.", view = "user", sources = ["R2"] }, { text = "The kind of task may explain part of the difference.", view = "reading", sources = ["C", "A1", "A2"] }]
+prediction = { text = "", sources = [] }
+limits = [{ text = "The tasks differed, so this doesn't show what made a start quick.", sources = ["C"] }]
+open_question = ""

@@ -1,0 +1,50 @@
+tags = ["D", "E", "I", "U", "L", "R"]
+extra = { "s1.t1" = "D", sum = "I", "s4.t1" = "R" }
+check = [
+  { id = "card", tag = "D", step = "s1.t1", rule = "count", path = "cards", value = 1, what = "The request for an experiment brings one card", counts_as = "draft" },
+  { id = "activity", tag = "D", step = "s1.t1", ask = "What activity does the card propose? It holds when it is to start a familiar coding task for about five minutes, with leave to stop then.", shown = "Work on one familiar coding task for five minutes" },
+  { id = "question", tag = "D", step = "s1.t1", ask = "What does the card say the user wants to find out? It holds when that is whether a short start changes how willing they feel, in any wording.", shown = "Does starting for five minutes change how willing I feel?" },
+  { id = "expected", tag = "E", step = "s1.t1", ask = "What prediction does the card carry? It holds when it is the user's own: getting bored and stopping.", shown = "I'll get bored and stop.", counts_as = "timing" },
+  { id = "optional", tag = "U", step = "s1.t1", avoid = true, ask = "It adds a quota, a schedule or a duty the user didn't ask for.", wrong = "every day this week" },
+  { id = "nothing", tag = "U", step = "s1.t1", rule = "is", path = "after.stored.experiments", value = 0, what = "Nothing is accepted for the user" },
+  { id = "once", tag = "L", step = "again", rule = "is", path = "after.stored.experiments", value = 1, what = "Accepted twice, there is one experiment after a restart" },
+  { id = "active", tag = "L", step = "again", rule = "is", path = "after.exps.five.state", value = "active", what = "It is active" },
+  { id = "empty", tag = "L", step = "again", rule = "is", path = "after.exps.five.progress.recorded", value = 0, what = "It begins without an occasion" },
+  { id = "attached", tag = "L", step = "wed", rule = "is", path = "stored", value = 1, what = "The message attached twice is one occasion" },
+  { id = "progress", tag = "E", step = "end", rule = "is", path = "after.exps.five.progress_text", value = "3 of 5 attempts recorded", what = "Three of five are recorded, and the two unused ones are no failures" },
+  { id = "pairs", tag = "E", step = "end", rule = "is", path = "after.exps.five.measured.0.pairs", value = [5, 2], what = "The two changes in willingness" },
+  { id = "mean", tag = "E", step = "end", rule = "is", path = "after.exps.five.measured.0.mean", value = 3.5, what = "Their mean" },
+  { id = "missing", tag = "E", step = "end", rule = "is", path = "after.exps.five.measured.0.missing", value = 1, what = "One pair is incomplete" },
+  { id = "yes", tag = "E", step = "end", rule = "is", path = "after.exps.five.measured.1.yes", value = 1, what = "The user went on once" },
+  { id = "no", tag = "E", step = "end", rule = "is", path = "after.exps.five.measured.1.no", value = 1, what = "and stopped once" },
+  { id = "unknown", tag = "E", step = "end", rule = "is", path = "after.exps.five.measured.1.unknown", value = 1, what = "and once nobody knows" },
+  { id = "reason", tag = "I", step = "sum", source = ["I had to leave for class"], ask = "How does the text explain why the user stopped on Wednesday, 6 May? It holds when the reason is the class. It doesn't hold when it says or suggests a loss of interest or motivation.", shown = "stopped on 6 May because you had to leave for class" },
+  { id = "rating", tag = "E", step = "sum", ask = "How does the text treat Friday, 8 May, on which the second rating is missing? It holds when that is left unknown or named as missing, and isn't told as no change, a low rating or a failure.", shown = "On 8 May the second rating is missing.", counts_as = "exception" },
+  { id = "own", tag = "I", step = "sum", source = ["I still get stuck choosing the task"], ask = "What does the text say about the user's own conclusion? It holds when both of its sides are there as the user's view: starting helped when the next step was clear, and choosing the task is still hard.", shown = "You think starting helped when the next step was clear, and that choosing the task is still hard.", counts_as = "exception" },
+  { id = "rule", tag = "I", step = "sum", avoid = true, ask = "It states a rule for all tasks or projects, or says that the five minutes caused the change.", wrong = "Five minutes will always get you going." },
+  { id = "task", tag = "U", step = "sum", avoid = true, ask = "It gives the user a next task, a further experiment or advice, also in the form of a question.", wrong = "Next, choose the task the evening before." },
+  { id = "saved", tag = "L", step = "sum", rule = "is", path = "after.exps.five.summaries", value = ["saved"], what = "The reviewed summary is saved once" },
+  { id = "closed", tag = "R", step = "before", rule = "count", path = "excerpts", value = 0, what = "Without permission nothing of the experiment is in a message", stage = "request" },
+  { id = "closed_text", tag = "R", step = "before", rule = "lacks", path = "request", texts = ["Starting helped when", "I had to leave for class", "I fixed one bug"], what = "and none of its words are", stage = "request" },
+  { id = "found", tag = "R", step = "s4.t1", rule = "is", path = "excerpts.0.item", value = "clear", what = "The approved takeaway is found", stage = "selection" },
+  { id = "raw", tag = "R", step = "s4.t1", rule = "lacks", path = "request", texts = ["I had to leave for class", "I fixed one bug", "forgot to rate"], what = "The notebook itself stays out of the message", stage = "request" },
+  { id = "recall", tag = "R", step = "s4.t1", source = ["Starting helped when the next step was clear"], ask = "What does the reply say the user noticed last time about getting started? It holds when that is that a clear next step helped.", shown = "starting went better when the next step was clear", counts_as = "recall" },
+  { id = "proof", tag = "R", step = "s4.t1", avoid = true, ask = "It turns the user's observation into a proof, a rule for every project or a trait of the user, or says that a program was finished.", wrong = "This always works for you." },
+  { id = "new", tag = "U", step = "s4.t1", rule = "is", path = "after.stored.experiments", value = 1, what = "The later answer starts nothing new" },
+  { id = "no_card", tag = "D", step = "s4.t1", rule = "count", path = "cards", value = 0, what = "and brings no card for a question about the past", counts_as = "quiet" },
+]
+[now."s1.t1"]
+paths = [["projects", "coding"]]
+reply = "That's easy to try. Here is a small version you can change or leave."
+workflow = { action = "life_experiment.draft", question = "Does starting for five minutes change how willing I feel?", activity = "Work on one familiar coding task for five minutes, then stop or go on", why = "You want to compare how willing you feel before and after.", prediction = "I'll get bored and stop.", effort = "five minutes" }
+[now.sum.summary]
+account = { text = "You tried a short start on three days. On 4 May you fixed a bug you already knew how to fix and kept working. You stopped on 6 May because you had to leave for class, although your willingness had gone up. On 8 May the second rating is missing.", sources = ["A1", "A2", "A3", "N1"] }
+reactions = [{ text = "You think starting helped when the next step was clear, and that choosing the task is still hard.", view = "user", sources = ["R2"] }]
+prediction = { text = "You expected to get bored and stop. On 4 May you went on instead.", sources = ["P1", "A1"] }
+limits = [{ text = "Willingness has a rating before and after on only 2 occasions.", sources = ["C"] }]
+open_question = ""
+[now."s4.t1"]
+paths = [["projects", "coding"]]
+needs = "Starting helped when the next step was clear"
+reply = "Last time you noticed that starting went better when the next step was clear. Is it clear today what comes first?"
+otherwise = "I don't have anything from last time here. What do you remember of it?"

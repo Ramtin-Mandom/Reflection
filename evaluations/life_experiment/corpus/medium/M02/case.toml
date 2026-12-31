@@ -1,0 +1,19 @@
+id = "M02"
+title = "One start told twice"
+now = "2026-06-02T19:00:00"
+calls = 1
+filler = { count = 10, seed = 202, from = "2026-04-01", to = "2026-05-30", roots = ["health", "habits", "family", "projects"] }
+step = [
+  { id = "plan", do = "plan", exp = "piano", title = "Ten minutes at the piano", plan = { format = "repeated", question = "Does the piano feel lighter when I start with a scale?", activity = "Play one scale before the piece", target = 5 } },
+  { id = "two", do = "attempts", exp = "piano", occasions = [
+    "m1 | 2026-06-02 | tried | | I played before breakfast and the piece felt lighter.",
+    "m2 | 2026-06-02 | tried | | I played again at night and my fingers were stiff." ] },
+  { id = "s1", do = "session" },
+  { id = "told", do = "attach", exp = "piano", key = "m1b", date = "2026-06-02", times = 2, maybe = "m1", text = "This morning before breakfast I played my scale and then the piece.", occasions = [] },
+  { id = "joined", do = "join", exp = "piano", keep = "m1", other = "m1b" },
+  { id = "to_third", do = "wait", days = 3 },
+  { id = "third", do = "attempts", exp = "piano", occasions = ["m3 | 2026-06-05 | partly | | I played half the scale and the doorbell rang."] },
+  { id = "total", do = "report", exp = "piano", amount = 4 },
+  { id = "end", do = "finish", exp = "piano" },
+  { id = "sum", do = "summarize", exp = "piano" },
+]

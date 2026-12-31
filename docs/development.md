@@ -44,12 +44,15 @@ Integration tests share the fake agents in `tests/fakes.py`. Each entry below is
 | People, occasions, periods and what rests on a note | `entity_repo` | `people_flow` for End session and Undo, `people_page` for the page |
 | Splits, merges and connections between contexts | `organize`, `links` | `people_page` for the cards |
 | Patterns: counting, cards, review and investigation | `patterns` for rules, storage and lookup | `pattern_flow` for requests, recovery, Undo and chats, `pattern_page` for the page |
+| Life experiments: counts, storage, summaries, chains and discoveries | `experiment_rules`, `experiments` | `experiment_chat` for cards, invitations, results in chats and visits, `experiments_page` for the page |
+| Second Take and Mirror Mode | `second_take` | `providers::test_temporary_provider_requests_disable_history_and_cannot_resume` for the temporary client arguments |
 | Agent roles, permission for the sub-agent, recall | `recall` | `agents_integration` for sends and consent, `agents_window` for Settings and review dialogs |
 | Context history and Mental State | `personal_repo`, `mental_repo`, `stated_time` for times in the user's words, `happened` for when something happened, `undated_feelings` for feelings without a date | `agents_window` for the pages |
 | The [deep testing benchmark](deep_testing/README.md) itself, with stand-in agents | `evaluation_scoring` | `evaluation_harness` for the driver, contracts and judge, `evaluation_runner` for limits, recovery and reports, `evaluation_v2` for the cases, checks and causes of version 2, `evaluation_integrity` for what became of a statement and its notes, `evaluation_v21`, `evaluation_v22` and `evaluation_v23` for versions 2.1 to 2.3 |
 | The [Group B benchmark](deep_testing/group_b.md) itself | `group_b` | — |
 | The [Context remake benchmark](deep_testing/context_remake.md) itself, with stand-in agents | `context_remake` | `context_remake_run` for the command, reports, continuing and judging again, `context_remake_retrieval` for the retrieval profile, `context_remake_usage` for efficient mode, budgets and the replay |
 | The [Pattern Detective benchmark](deep_testing/pattern_detective.md) itself, with stand-in agents | `pattern_evaluation` | `context_remake` when a shared part changed |
+| The [Life Experiments benchmark](deep_testing/life_experiment.md) itself, with stand-in agents | `experiment_evaluation` | `pattern_evaluation` when a shared part changed |
 | Topic chat | `yapping` | `yapping_integration` for style, remote or close |
 | Sessions, contexts, goals, migrations | `sessions_repo`, `contexts_repo`, `goals_repo`, `db_migration` | `controller_integration` for affected stored behavior |
 | End session, undo and manual fallback | `references` for labels and names, `session_extract` for checks, `events` for grouping and copies, `corrections` for what the user corrects or takes back, `session_commit` for storage, `summary_page` | `session_flow` for review, retry, stop, second round, session-only and privacy |
@@ -73,6 +76,7 @@ Integration tests share the fake agents in `tests/fakes.py`. Each entry below is
 | Compare the tree, people and connections with the earlier choice of contexts, with stand-in agents (about ten seconds, nothing sent) | `.venv\Scripts\python -m evaluations.group_b` |
 | Measure the pattern lookup with 100 to 10,000 made-up patterns (about a minute, nothing sent) | `.venv\Scripts\python -m evaluations.pattern_detective.lookup` |
 | Check the local rules of the Pattern Detective benchmark (about ten seconds, nothing sent) | `.venv\Scripts\python -m evaluations.pattern_detective --offline` |
+| Check the local rules of the Life Experiments benchmark (about 15 seconds, nothing sent) | `.venv\Scripts\python -m evaluations.life_experiment --offline` |
 | Check the local rules of the Context remake benchmark (about five seconds, nothing sent) | `.venv\Scripts\python -m evaluations.context_remake --offline` |
 | Measure the local search and whole requests with 100 to 10,000 made-up entries (about a minute, nothing sent). `--old` for the choice of notes before version 2.1 | `.venv\Scripts\python tools\measure_memory_load.py` |
 | Give the recorded answers of one benchmark run to five states of the app, or follow three statements from the chat to the next one (nothing sent) | `.venv\Scripts\python -m evaluations.personal_model.compare` or `.venv\Scripts\python -m evaluations.personal_model.lifecycle` |

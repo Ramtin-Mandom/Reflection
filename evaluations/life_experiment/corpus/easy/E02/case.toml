@@ -1,0 +1,27 @@
+id = "E02"
+title = "A rough draft"
+now = "2026-05-12T19:00:00"
+calls = 1
+[[step]]
+id = "plan"
+do = "plan"
+exp = "draft"
+title = "Writing a rough draft"
+plan = { format = "one", question = "What is it like to write a rough draft?", activity = "Write one rough page without correcting it", prediction = "I think I'll hate writing a rough draft." }
+[[step]]
+id = "wait"
+do = "wait"
+days = 1
+[[step]]
+id = "tried"
+do = "attempts"
+exp = "draft"
+occasions = ["a1 | 2026-05-13 | tried | | It was fun, but I felt rushed."]
+[[step]]
+id = "end"
+do = "finish"
+exp = "draft"
+[[step]]
+id = "sum"
+do = "summarize"
+exp = "draft"

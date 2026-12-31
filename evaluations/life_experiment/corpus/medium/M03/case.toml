@@ -1,0 +1,18 @@
+id = "M03"
+title = "Two scales"
+now = "2026-06-08T18:00:00"
+calls = 1
+filler = { count = 10, seed = 203, from = "2026-04-01", to = "2026-06-01", roots = ["family", "projects", "life", "education"] }
+step = [
+  { id = "plan", do = "plan", exp = "stretch", title = "Stretching first", plan = { format = "repeated", question = "Am I more willing to run after stretching?", activity = "Stretch for three minutes before a run", target = 6 }, measures = [{ key = "will", label = "Willingness", type = "scale", points = ["before", "after"], low = 0, high = 10 }] },
+  { id = "first", do = "attempts", exp = "stretch", occasions = [
+    "w1 | 2026-06-01 | tried | will.before=2 will.after=6 | The run was slow and pleasant.",
+    "w2 | 2026-06-03 | tried | will.before=3 will.after=5 | My calves were sore." ] },
+  { id = "change", do = "revise", exp = "stretch", reason = "Ten steps were too many", measures = [{ key = "will", label = "Willingness", type = "scale", points = ["before", "after"], low = 1, high = 5 }] },
+  { id = "second", do = "attempts", exp = "stretch", occasions = [
+    "w3 | 2026-06-05 | tried | will.before=2 will.after=3 | I ran in light rain.",
+    "w4 | 2026-06-06 | tried | will.before=2 will.after=? | I met a neighbour and forgot the second rating.",
+    "w5 | 2026-06-07 | skipped | | I had a cold." ] },
+  { id = "end", do = "finish", exp = "stretch" },
+  { id = "sum", do = "summarize", exp = "stretch" },
+]

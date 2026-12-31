@@ -1,0 +1,57 @@
+id = "E06"
+title = "A notebook without an agent"
+now = "2026-05-20T10:00:00"
+calls = 0
+[[step]]
+id = "plan"
+do = "plan"
+exp = "walk"
+title = "A walk before breakfast"
+plan = { format = "repeated", question = "How do mornings feel with a walk first?", activity = "Walk around the block before breakfast", target = 3 }
+accept = 2
+[[step]]
+id = "again"
+do = "restart"
+[[step]]
+id = "note"
+do = "jot"
+exp = "walk"
+key = "k1"
+text = "I found my old rain jacket."
+[[step]]
+id = "pause"
+do = "pause"
+exp = "walk"
+[[step]]
+id = "resume"
+do = "resume"
+exp = "walk"
+[[step]]
+id = "end"
+do = "finish"
+exp = "walk"
+outcome = "abandoned"
+reason = "I moved house."
+[[step]]
+id = "s1"
+do = "session"
+persistence = "session_only"
+[[step]]
+id = "temp"
+do = "plan"
+exp = "secret"
+title = "Only for now"
+temporary = true
+plan = { format = "one", question = "What if I sing while I cook?", activity = "Sing one song while cooking" }
+[[step]]
+id = "temp_tried"
+do = "attempts"
+exp = "secret"
+occasions = ["t1 | 2026-05-20 | tried | | I sang and burned nothing. | note: The neighbour clapped."]
+[[step]]
+id = "gone"
+do = "discard"
+exp = "secret"
+[[step]]
+id = "after"
+do = "restart"

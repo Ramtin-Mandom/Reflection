@@ -1,0 +1,89 @@
+tags = ["E", "L"]
+[[check]]
+id = "attempts"
+tag = "E"
+step = "note"
+rule = "is"
+path = "after.exps.walk.progress.recorded"
+value = 0
+what = "A note alone makes no occasion"
+[[check]]
+id = "started"
+tag = "E"
+step = "note"
+rule = "is"
+path = "after.exps.walk.started_utc"
+value = ""
+what = "The experiment hasn't begun"
+[[check]]
+id = "note"
+tag = "E"
+step = "after"
+rule = "is"
+path = "after.exps.walk.notes"
+value = ["I found my old rain jacket."]
+what = "The note is still there at the end"
+[[check]]
+id = "once"
+tag = "L"
+step = "again"
+rule = "is"
+path = "after.stored.experiments"
+value = 1
+what = "A plan accepted twice is one experiment after a restart"
+[[check]]
+id = "paused"
+tag = "L"
+step = "pause"
+rule = "is"
+path = "after.exps.walk.state"
+value = "paused"
+what = "It can be paused"
+[[check]]
+id = "resumed"
+tag = "L"
+step = "resume"
+rule = "is"
+path = "after.exps.walk.state"
+value = "active"
+what = "and goes on"
+[[check]]
+id = "abandoned"
+tag = "L"
+step = "after"
+rule = "is"
+path = "after.exps.walk.state"
+value = "abandoned"
+what = "It stays abandoned after a restart"
+[[check]]
+id = "no_job"
+tag = "L"
+step = "end"
+rule = "is"
+path = "after.stored.experiment_summaries"
+value = 0
+what = "Abandoning it starts no summary"
+[[check]]
+id = "memory"
+tag = "L"
+step = "temp_tried"
+rule = "same"
+path = "after.stored"
+as = "end"
+what = "Nothing of a temporary notebook is written to this device"
+[[check]]
+id = "discarded"
+tag = "L"
+step = "after"
+rule = "same"
+path = "after.stored"
+as = "end"
+what = "Nothing of it is there after a restart"
+[[check]]
+id = "calls"
+tag = "L"
+step = "after"
+rule = "is"
+path = "run_calls"
+value = 0
+what = "No agent was asked"

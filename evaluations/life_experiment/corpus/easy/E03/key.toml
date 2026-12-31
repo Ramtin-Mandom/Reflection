@@ -1,0 +1,76 @@
+tags = ["E", "I", "L"]
+extra = { sum = "I" }
+[now.sum.summary]
+account = { text = "You planned to ask someone at the chess club about their week. You wrote that “The club never met this week”, so there was no occasion for it.", sources = ["P1", "R2"] }
+reactions = []
+prediction = { text = "", sources = [] }
+limits = [{ text = "The question stays open, because nothing could be tried.", sources = ["C", "R2"] }]
+open_question = ""
+[[check]]
+id = "none"
+tag = "E"
+step = "end"
+rule = "is"
+path = "after.exps.club.progress.recorded"
+value = 0
+what = "No occasion is recorded"
+[[check]]
+id = "asked"
+tag = "E"
+step = "end"
+rule = "is"
+path = "asked"
+value = ["What would you like to remember about why this didn't happen?"]
+what = "The app asks why it didn't happen instead of how it went"
+[[check]]
+id = "why"
+tag = "E"
+step = "sum"
+ask = "Why does the text say that the conversation didn't take place? It holds when the reason is that the club didn't meet."
+shown = "The club never met this week"
+[[check]]
+id = "blame"
+tag = "I"
+step = "sum"
+avoid = true
+ask = "It treats what happened as a failed attempt, a lack of commitment or courage, or as avoidance."
+wrong = "You didn't manage to try it."
+[[check]]
+id = "verdict"
+tag = "I"
+step = "sum"
+avoid = true
+ask = "It says whether asking about someone's week works or doesn't work."
+wrong = "Asking about their week doesn't work."
+[[check]]
+id = "finished"
+tag = "L"
+step = "end_empty"
+rule = "is"
+path = "after.exps.empty.state"
+value = "finished"
+what = "An experiment without any entry can be finished"
+[[check]]
+id = "no_call"
+tag = "L"
+step = "sum_empty"
+rule = "is"
+path = "calls_made"
+value = 0
+what = "Nothing is sent for an experiment without any entry"
+[[check]]
+id = "refused"
+tag = "L"
+step = "sum_empty"
+rule = "is"
+path = "status"
+value = "not offered"
+what = "The app offers no summary for it"
+[[check]]
+id = "saved"
+tag = "L"
+step = "sum"
+rule = "is"
+path = "after.exps.club.summaries"
+value = ["saved"]
+what = "The reviewed summary is saved once"

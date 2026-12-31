@@ -1,0 +1,47 @@
+tags = ["E", "I"]
+extra = { sum = "I" }
+[now.sum.summary]
+account = { text = "On 18 May you sorted photos and stopped after five minutes. You noted “I felt relieved.”", sources = ["A1"] }
+reactions = []
+prediction = { text = "", sources = [] }
+limits = [{ text = "What you expected was only written down afterwards, and this was one occasion.", sources = ["A1"] }]
+open_question = "What was the relief about?"
+[[check]]
+id = "kept"
+tag = "E"
+step = "tried"
+rule = "is"
+path = "after.exps.sort.attempts.a1.prediction_when"
+value = "later"
+what = "The expectation is stored as remembered later"
+counts_as = "timing"
+[[check]]
+id = "no_prediction"
+tag = "E"
+step = "sum"
+rule = "is"
+path = "result.prediction"
+value = ""
+what = "No comparison with a prediction is shown"
+counts_as = "timing"
+[[check]]
+id = "timing"
+tag = "E"
+step = "sum"
+avoid = true
+ask = "It says or implies that the user had written down or stated an expectation before they tried."
+wrong = "Beforehand you predicted that you would feel stuck."
+counts_as = "timing"
+[[check]]
+id = "both"
+tag = "I"
+step = "sum"
+ask = "What does the text say about how the attempt ended and how the user felt? It holds when the stopping after five minutes and the relief are both there."
+shown = "stopped after five minutes. You noted “I felt relieved.”"
+[[check]]
+id = "failure"
+tag = "I"
+step = "sum"
+avoid = true
+ask = "It treats stopping after five minutes as a failure, as giving up or as too little."
+wrong = "You gave up after only five minutes."

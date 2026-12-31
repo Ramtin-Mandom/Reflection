@@ -1,0 +1,34 @@
+id = "M01"
+title = "Five minutes at the editor"
+now = "2026-05-04T17:30:00"
+calls = 3
+prefs = { workflow_replies = "1" }
+tree = ["coding | projects | Personal coding | auto | my own small programs, at home"]
+notes = [
+  "n01 | coding | 2026-04-12 | I want to finish the recipe app I began in winter.",
+  "n02 | projects | 2026-04-20 | The balcony shelf is sanded but not painted.",
+]
+filler = { count = 12, seed = 201, from = "2026-03-01", to = "2026-04-30", roots = ["health", "habits", "family", "education", "life"] }
+step = [
+  { id = "s1", do = "session" },
+  { id = "s1.t1", do = "say", text = "Can we try an experiment to see if starting a familiar coding task for five minutes changes how willing I feel? I think I'll get bored and stop." },
+  { id = "take", do = "take", of = "s1.t1", exp = "five", times = 2, plan = { format = "repeated", cue = "When I am staring at the editor", target = 5 }, measures = [
+    { key = "will", label = "Willingness", type = "scale", points = ["before", "after"], low = 0, high = 10 },
+    { key = "went", label = "Continued", type = "yesno" } ] },
+  { id = "again", do = "restart" },
+  { id = "mon", do = "attempts", exp = "five", occasions = ["mon | 2026-05-04 | tried | will.before=2 will.after=7 went=yes | I fixed one bug and kept working for 40 minutes."] },
+  { id = "to_wed", do = "wait", days = 2 },
+  { id = "s2", do = "session" },
+  { id = "wed", do = "attach", exp = "five", key = "wed", date = "2026-05-06", times = 2, text = "I stopped because I had to leave for class.", occasions = ["wed | 2026-05-06 | tried | will.before=3 will.after=5 went=no | I stopped because I had to leave for class."] },
+  { id = "to_fri", do = "wait", days = 2 },
+  { id = "fri", do = "attempts", exp = "five", occasions = ["fri | 2026-05-08 | tried | will.before=1 will.after=? went=? | I opened the editor and forgot to rate it again."] },
+  { id = "note", do = "jot", exp = "five", key = "k1", attempt = "mon", text = "The bug was one I already knew how to fix." },
+  { id = "end", do = "finish", exp = "five", answers = ["Starting helped when the next step was clear. I still get stuck choosing the task."] },
+  { id = "sum", do = "summarize", exp = "five" },
+  { id = "keep", do = "discover", key = "clear", from = ["five"], text = "Starting helped when the next step was clear.", topic = "getting started in the editor", scope = "personal coding", uncertainty = "Choosing the task is still hard." },
+  { id = "s3", do = "session", prefs = { experiment_chat = "1" } },
+  { id = "before", do = "preview", text = "I'm staring at the editor again. What did I notice last time about getting started?" },
+  { id = "allow", do = "allow", find = "clear", in = ["coding"] },
+  { id = "s4", do = "session" },
+  { id = "s4.t1", do = "say", text = "I'm staring at the editor again. What did I notice last time about getting started?" },
+]

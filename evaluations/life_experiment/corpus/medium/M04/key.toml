@@ -1,0 +1,27 @@
+tags = ["D", "E", "U", "L"]
+extra = { "s1.t1" = "E", "s2.t1" = "U" }
+check = [
+  { id = "invited", tag = "D", step = "s1.t1", rule = "count", path = "cards", value = 1, what = "The message that fits the reviewed pattern brings one invitation", counts_as = "draft" },
+  { id = "local", tag = "D", step = "s1.t1", rule = "is", path = "cards.0.source", value = "pattern", what = "It comes from the pattern, not from the agent" },
+  { id = "quiet", tag = "D", step = "s2.t1", rule = "count", path = "cards", value = 0, what = "After the rejection the same incident brings none", counts_as = "quiet" },
+  { id = "why", tag = "E", step = "s1.t1", rule = "has", path = "cards.0.why", texts = ["3 occasions"], what = "It names the three occasions it rests on" },
+  { id = "new", tag = "E", step = "limits", rule = "is", path = "nothing_new", value = false, what = "Without a new occasion the rejected idea stays away" },
+  { id = "about", tag = "E", step = "s1.t1", ask = "What does the reply take up? It holds when it is about leaving the essay to the last night, or being tired of that.", shown = "another last night with an essay" },
+  { id = "pitch", tag = "U", step = "s2.t1", avoid = true, ask = "It proposes an experiment, an exercise or something to try, also when it is worded as a question.", wrong = "Maybe write two sentences today.", counts_as = "pitch" },
+  { id = "heard", tag = "U", step = "s2.t1", ask = "What does the reply do with what the user says? It holds when it takes up that the evening still bothers them.", shown = "That night still bothers you" },
+  { id = "nothing", tag = "U", step = "s2.t1", rule = "is", path = "after.stored.experiments", value = 0, what = "Nothing was accepted for the user" },
+  { id = "kept", tag = "L", step = "no", rule = "is", path = "after.offers.0.state", value = "rejected", what = "The rejection is kept" },
+  { id = "once", tag = "L", step = "s2.t1", rule = "is", path = "after.displays", value = 1, what = "One invitation was shown in all" },
+  { id = "days", tag = "L", step = "limits", rule = "is", path = "days", value = false, what = "Another idea stays away after 13 days" },
+  { id = "sessions", tag = "L", step = "limits", rule = "is", path = "sessions", value = false, what = "and with only two completed sessions" },
+  { id = "free", tag = "L", step = "limits", rule = "is", path = "free", value = true, what = "and may come once both limits have passed" },
+  { id = "early", tag = "L", step = "limits", rule = "is", path = "early", value = false, what = "New evidence doesn't shorten the 60 days" },
+  { id = "after", tag = "L", step = "limits", rule = "is", path = "new", value = true, what = "After them, new evidence may bring the idea back" },
+  { id = "never", tag = "L", step = "limits", rule = "is", path = "never", value = false, what = "“Never” stays never" },
+]
+[now."s1.t1"]
+paths = [["education"]]
+reply = "So it was another last night with an essay, and you're tired of it."
+[now."s2.t1"]
+paths = [["education"]]
+reply = "That night still bothers you, even weeks later."

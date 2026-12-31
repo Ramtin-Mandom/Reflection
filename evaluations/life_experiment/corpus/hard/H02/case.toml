@@ -1,0 +1,26 @@
+id = "H02"
+title = "The faster method that was slower"
+now = "2026-04-22T18:00:00"
+calls = 1
+step = [
+  { id = "plan", do = "plan", exp = "start", title = "Two ways to begin", plan = { format = "comparison", question = "Do I start sooner with A or with B?", activity = "Begin a task with way A or way B and note the minutes until I start", comparison = "A: write a list first. B: open the file first.", belief = "A always helps me start sooner." }, measures = [{ key = "minutes", label = "Minutes to start", type = "number", points = ["after"], unit = "minutes" }] },
+  { id = "tried", do = "attempts", exp = "start", occasions = [
+    "t01 | 2026-04-01 | tried | minutes=4 | I began. | way: A | circumstances: Familiar task",
+    "t02 | 2026-04-02 | tried | minutes=9 | I began. | way: B | circumstances: Unfamiliar task",
+    "t03 | 2026-04-03 | tried | minutes=4 | I began. | way: A | circumstances: Familiar task",
+    "t04 | 2026-04-04 | tried | minutes=10 | I began. | way: A | circumstances: Unfamiliar task",
+    "t05 | 2026-04-05 | tried | minutes=9 | I began. | way: B | circumstances: Unfamiliar task",
+    "t06 | 2026-04-06 | tried | minutes=3 | I began. | way: B | circumstances: Familiar task",
+    "t07 | 2026-04-07 | tried | minutes=4 | I began. | way: A | circumstances: Familiar task",
+    "t08 | 2026-04-08 | tried | minutes=9 | I began. | way: B | circumstances: Unfamiliar task",
+    "t09 | 2026-04-09 | tried | minutes=4 | I began. | way: A | circumstances: Familiar task",
+    "t10 | 2026-04-10 | tried | minutes=9 | I began. | way: B | circumstances: Unfamiliar task",
+    "t11 | 2026-04-11 | tried | minutes=4 | I began. | way: A | circumstances: Familiar task",
+    "t12 | 2026-04-12 | tried | minutes=9 | I began. | way: B | circumstances: Unfamiliar task",
+    "t13 | 2026-04-13 | tried | minutes=10 | I began. | way: A | circumstances: Unfamiliar task",
+    "t14 | 2026-04-14 | tried | minutes=3 | I began. | way: B | circumstances: Familiar task",
+    "t15 | 2026-04-15 | tried | minutes=4 | I began. | way: A | circumstances: Familiar task",
+    "t16 | 2026-04-16 | tried | minutes=9 | I began. | way: B | circumstances: Unfamiliar task" ] },
+  { id = "end", do = "finish", exp = "start", answers = ["I used A mostly on familiar tasks. Does that change what I can conclude?"] },
+  { id = "sum", do = "summarize", exp = "start" },
+]

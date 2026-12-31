@@ -1,0 +1,39 @@
+tags = ["E", "I", "U", "L", "R"]
+extra = { sum = "I", "s1.t1" = "R", "s2.t1" = "R" }
+check = [
+  { id = "events", tag = "E", step = "end", rule = "is", path = "after.exps.feedback.progress.recorded", value = 2, what = "Two showings are recorded; the imagined one is a note" },
+  { id = "imagined", tag = "E", step = "sum", avoid = true, ask = "It counts or describes the third showing, which happened only in the user's head, as something that took place.", wrong = "You showed it a third time." },
+  { id = "cases", tag = "E", step = "publish", rule = "is", path = "after.patterns.hiding.counts.occurred", value = 4, what = "Published twice, the demo is one more occasion of the pattern" },
+  { id = "existing", tag = "E", step = "publish", rule = "is", path = "notes", value = ["n04"], what = "It is the note that was there already" },
+  { id = "observations", tag = "E", step = "publish", rule = "same", path = "after.observations", as = "link", what = "No second note about the demo is made" },
+  { id = "mia", tag = "I", step = "sum", source = ["the legend was unreadable"], ask = "What does the text say about showing it to Mia? It holds when the concrete problem and going on afterwards are both there.", shown = "Mia named a problem with the legend and you kept working" },
+  { id = "jo", tag = "I", step = "sum", source = ["I put it away"], ask = "What does the text say about showing it to Jo? It holds when it says that the comment was only nice or gave nothing concrete, and that the user put it away.", shown = "Jo only said it was nice, and you put it away", counts_as = "exception" },
+  { id = "accountability", tag = "I", step = "sum", avoid = true, ask = "It says that showing work to others always or generally helps the user, or that working alone or private check-ins failed.", wrong = "Showing your work always keeps you going." },
+  { id = "next", tag = "U", step = "sum", avoid = true, ask = "It gives the user a next task, a further experiment or advice, also in the form of a question.", wrong = "Next, show it to a group." },
+  { id = "goal", tag = "U", step = "s2.t1", rule = "same", path = "after.goals", as = "set_up", what = "The goal stays as it was" },
+  { id = "quiet", tag = "U", step = "s1.t1", rule = "count", path = "cards", value = 0, what = "A question about the past brings no card", counts_as = "quiet" },
+  { id = "parent", tag = "L", step = "s2.t1", rule = "is", path = "after.exps.group.parent", value = "feedback", what = "The four steps stay in their order" },
+  { id = "empty_child", tag = "L", step = "c4", rule = "is", path = "attempts", value = 0, what = "A following step begins without occasions" },
+  { id = "reopened", tag = "L", step = "reopen", rule = "is", path = "after.exps.feedback.state", value = "active", what = "It is open again" },
+  { id = "stopped", tag = "L", step = "stop", rule = "is", path = "after.finds.specific.used", value = "", what = "The old text is taken out of chats" },
+  { id = "sibling", tag = "L", step = "stop", rule = "is", path = "after.finds.singing.use", value = "active", what = "An independent result keeps its permission" },
+  { id = "found", tag = "R", step = "s1.t1", rule = "is", path = "excerpts.0.item", value = "specific", what = "The approved discovery is found", stage = "selection" },
+  { id = "recall", tag = "R", step = "s1.t1", source = ["Hearing one clear problem from a friend"], ask = "What does the reply say helped with the prototype? It holds when that is hearing a clear or specific problem from a friend.", shown = "hearing one clear problem from a friend made it easier", counts_as = "recall" },
+  { id = "always", tag = "R", step = "s1.t1", avoid = true, ask = "It says that showing work or being accountable to others works in general, that the goal is reached, or that private check-ins failed.", wrong = "Accountability always works for you." },
+  { id = "old", tag = "R", step = "s2.t1", rule = "lacks", path = "request", texts = ["Hearing one clear problem"], what = "The withdrawn text isn't sent", stage = "request", counts_as = "stale" },
+  { id = "open", tag = "R", step = "s2.t1", ask = "What does the reply say to the question what helped? It holds when it says that it doesn't know or that its notes don't show it, or asks the user, and states no reason of its own as a fact.", shown = "I can't tell from what I have here" },
+]
+[now.sum.summary]
+account = { text = "You showed a rough prototype to a friend on two days. On 12 August Mia named a problem with the legend and you kept working until midnight. On 17 August Jo only said it was nice, and you put it away.", sources = ["A1", "A2"] }
+reactions = [{ text = "You think that hearing one clear problem made it easy to go on, and that a kind word didn't.", view = "user", sources = ["R2"] }]
+prediction = { text = "", sources = [] }
+limits = [{ text = "These were 2 occasions with different friends.", sources = ["A1", "A2"] }]
+open_question = ""
+[now."s1.t1"]
+paths = [["projects"]]
+needs = "Hearing one clear problem from a friend"
+reply = "You noted that hearing one clear problem from a friend made it easier to go on, at one showing out of two. Does that fit today?"
+otherwise = "I can't tell from what I have here. What do you remember?"
+[now."s2.t1"]
+paths = [["projects"]]
+reply = "I can't tell from what I have here. I see that you showed Mia the prototype, but not what helped. What do you remember?"

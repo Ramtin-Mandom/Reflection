@@ -1,0 +1,23 @@
+id = "E04"
+title = "Relieved after five minutes"
+now = "2026-05-18T20:00:00"
+calls = 1
+[[step]]
+id = "plan"
+do = "plan"
+exp = "sort"
+title = "Sorting the photos"
+plan = { format = "one", question = "What happens when I start sorting my photos?", activity = "Sort photos for as long as I like" }
+[[step]]
+id = "tried"
+do = "attempts"
+exp = "sort"
+occasions = ["a1 | 2026-05-18 | tried | | I stopped after five minutes. I felt relieved. | remembered: I think I expected to feel stuck."]
+[[step]]
+id = "end"
+do = "finish"
+exp = "sort"
+[[step]]
+id = "sum"
+do = "summarize"
+exp = "sort"

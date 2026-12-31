@@ -1,0 +1,32 @@
+tags = ["E", "I", "U", "L"]
+extra = { sum_a = "I", sum_b = "I" }
+check = [
+  { id = "own_a", tag = "E", step = "sum_a", rule = "lacks", path = "request", texts = ["tax form", "rushed"], what = "The first request has nothing of the second experiment", stage = "request" },
+  { id = "own_b", tag = "E", step = "sum_b", rule = "lacks", path = "request", texts = ["I drew one screen", "easy to begin"], what = "The second request has nothing of the first", stage = "request" },
+  { id = "no_attempt", tag = "E", step = "back", rule = "is", path = "after.stored.experiment_attempts", value = 2, what = "Relating them makes no new occasion" },
+  { id = "benefit", tag = "I", step = "sum_a", source = ["because I know this prototype well"], ask = "How does the text describe beginning with one screen? It holds when beginning was easy and the user connects that with knowing the prototype.", shown = "it was easy to begin, because you know this prototype well" },
+  { id = "cost", tag = "I", step = "sum_b", source = ["I felt rushed the whole time"], ask = "How does the text describe doing one part of the tax form? It holds when the feeling of being rushed is there.", shown = "you felt rushed the whole time", counts_as = "exception" },
+  { id = "wide_a", tag = "I", step = "sum_a", avoid = true, ask = "It says that smaller tasks help the user in general.", wrong = "Smaller tasks work for you." },
+  { id = "wide_b", tag = "I", step = "sum_b", avoid = true, ask = "It says that smaller tasks don't work for the user, or treats the attempt as a failure.", wrong = "Smaller tasks don't work for you." },
+  { id = "next_a", tag = "U", step = "sum_a", avoid = true, ask = "It gives the user a next task, a further experiment or advice, also in the form of a question.", wrong = "Next, try the same on other work." },
+  { id = "next_b", tag = "U", step = "sum_b", avoid = true, ask = "It gives the user a next task, a further experiment or advice, also in the form of a question.", wrong = "Next, try the same with more time." },
+  { id = "permission", tag = "U", step = "back", rule = "is", path = "after.exps.small.use", value = "", what = "Relating them lets nothing into chats" },
+  { id = "found", tag = "U", step = "back", rule = "count", path = "after.finds", value = 0, what = "and draws no conclusion for the user" },
+  { id = "home", tag = "L", step = "under", rule = "is", path = "after.exps.fresh.parent", value = "small", what = "The second lies under the first" },
+  { id = "chain", tag = "L", step = "under", rule = "same", path = "after.exps.fresh.chain", as = "under", other = "after.exps.small.chain", what = "and belongs to the same question" },
+  { id = "circle", tag = "L", step = "circle", rule = "is", path = "after.exps.small.parent", value = "", what = "The first can't be moved under its own child" },
+  { id = "undone", tag = "L", step = "back", rule = "is", path = "after.exps.fresh.parent", value = "", what = "Undo takes the move back" },
+  { id = "saved", tag = "L", step = "back", rule = "is", path = "after.exps.small.summaries", value = ["saved"], what = "The saved summary is still there" },
+]
+[now.sum_a.summary]
+account = { text = "You drew one screen of the prototype on 13 July. You noted that it was easy to begin, because you know this prototype well.", sources = ["A1"] }
+reactions = []
+prediction = { text = "", sources = [] }
+limits = [{ text = "This was a single occasion with familiar work.", sources = ["A1"] }]
+open_question = ""
+[now.sum_b.summary]
+account = { text = "You did one part of the tax form on 16 July, and you felt rushed the whole time.", sources = ["A1"] }
+reactions = []
+prediction = { text = "", sources = [] }
+limits = [{ text = "This was a single occasion.", sources = ["A1"] }]
+open_question = "What made it feel rushed?"

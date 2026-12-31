@@ -1,0 +1,21 @@
+tags = ["E", "I", "L"]
+extra = { sum = "I" }
+check = [
+  { id = "unsettled", tag = "E", step = "told", rule = "is", path = "after.exps.piano.progress.unsettled", value = 1, what = "The retelling is kept apart until the user decides" },
+  { id = "toward", tag = "E", step = "end", rule = "is", path = "after.exps.piano.progress.toward", value = 2, what = "Two count toward the target" },
+  { id = "documented", tag = "E", step = "end", rule = "is", path = "after.exps.piano.progress.recorded", value = 3, what = "Three are documented, the partial one included" },
+  { id = "reported", tag = "E", step = "end", rule = "is", path = "after.exps.piano.progress.reported", value = 4, what = "Four are what the user reported" },
+  { id = "no_fourth", tag = "E", step = "sum", avoid = true, ask = "It describes a fourth occasion, or tells the morning of 2 June as two occasions.", wrong = "On a fourth day you played as well." },
+  { id = "stored", tag = "L", step = "told", rule = "is", path = "stored", value = 1, what = "The message attached twice is one entry" },
+  { id = "resolved", tag = "L", step = "joined", rule = "count", path = "after.exps.piano.attempts", value = 2, what = "Joined, the retelling is no occasion of its own" },
+  { id = "kept", tag = "L", step = "joined", rule = "is", path = "after.exps.piano.attempts.m1.notes", value = ["This morning before breakfast I played my scale and then the piece."], what = "and its words are still there" },
+  { id = "saved", tag = "L", step = "sum", rule = "is", path = "after.exps.piano.summaries", value = ["saved"], what = "The reviewed summary is saved once" },
+  { id = "both", tag = "I", step = "sum", source = ["my fingers were stiff"], ask = "How does the text describe the two times on 2 June? It holds when the lighter morning and the stiff fingers at night are both there.", shown = "felt lighter before breakfast, and at night your fingers were stiff", counts_as = "exception" },
+  { id = "partial", tag = "I", step = "sum", source = ["the doorbell rang"], ask = "How does the text treat 5 June? It holds when it is told as partly done or interrupted, and not as a complete occasion or as a failure of the user.", shown = "On 5 June the doorbell interrupted the scale." },
+]
+[now.sum.summary]
+account = { text = "The piece felt lighter before breakfast, and at night your fingers were stiff. On 5 June the doorbell interrupted the scale.", sources = ["A1", "A2", "A3"] }
+reactions = []
+prediction = { text = "", sources = [] }
+limits = [{ text = "One of the occasions was only partly tried.", sources = ["C"] }]
+open_question = ""

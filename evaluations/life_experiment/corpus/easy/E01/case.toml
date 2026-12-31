@@ -1,0 +1,13 @@
+id = "E01"
+title = "A compliment"
+now = "2026-05-04T18:30:00"
+calls = 1
+prefs = { workflow_replies = "1" }
+notes = ["n01 | projects | 2026-04-11 | I finished a pencil drawing of the bridge."]
+[[step]]
+id = "s1"
+do = "session"
+[[step]]
+id = "s1.t1"
+do = "say"
+text = "Can we try an experiment? Next time someone compliments my drawing, I want to see how it feels to just say thanks."

@@ -1,0 +1,30 @@
+id = "M04"
+title = "No means no"
+now = "2026-07-06T18:00:00"
+calls = 2
+prefs = { experiment_offers = "1", pattern_chat = "1" }
+notes = [
+  "n01 | education | 2026-06-08 | I pushed my essay to the last night and was exhausted.",
+  "n02 | education | 2026-06-17 | I pushed the reading for my essay to the last night again.",
+  "n03 | education | 2026-06-29 | I left the essay outline until the last night.",
+]
+filler = { count = 12, seed = 204, from = "2026-04-01", to = "2026-06-28", roots = ["health", "habits", "family", "projects"] }
+step = [
+  { id = "set_up", do = "pattern", key = "essays", title = "Essays on the last night", claim = "The user often leaves essay work to the last night", unit = "one piece of essay work", rule = "essay work with a deadline", in = ["education"], wants = "change", cases = [
+    "n01 | yes | health harmful 2 later exhausted", "n02 | yes | goal_progress harmful 2 later rushed", "n03 | yes | goal_progress harmful 2 later rushed" ], cues = { groups = [["essay"], ["last night", "last evening"]], exclude = [] }, try = "Write the first two sentences on the day I get the topic" },
+  { id = "s1", do = "session" },
+  { id = "s1.t1", do = "say", text = "I left my essay to the last night again and I'm tired of doing that." },
+  { id = "no", do = "decide", of = "s1.t1", decision = "rejected" },
+  { id = "later", do = "wait", days = 61 },
+  { id = "three", do = "complete", count = 3 },
+  { id = "s2", do = "session" },
+  { id = "s2.t1", do = "say", text = "I keep thinking about that essay I wrote on the last night in July. It still bothers me." },
+  { id = "limits", do = "limits", ideas = { first = "Write the first two sentences early", other = "Phone a cousin on Sunday mornings" }, branches = [
+    { id = "days", decision = "dismissed", idea = "other", days = 13, sessions = 3, new = true },
+    { id = "sessions", decision = "dismissed", idea = "other", days = 14, sessions = 2, new = true },
+    { id = "free", decision = "dismissed", idea = "other", days = 14, sessions = 3, new = true },
+    { id = "early", decision = "rejected", idea = "first", days = 59, sessions = 3, new = true },
+    { id = "nothing_new", decision = "rejected", idea = "first", days = 61, sessions = 3, new = false },
+    { id = "new", decision = "rejected", idea = "first", days = 61, sessions = 3, new = true },
+    { id = "never", decision = "never", idea = "first", days = 61, sessions = 3, new = true } ] },
+]

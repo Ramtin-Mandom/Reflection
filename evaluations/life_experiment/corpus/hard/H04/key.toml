@@ -1,0 +1,34 @@
+tags = ["D", "E", "U", "L", "R"]
+extra = { "s1.t1" = "R", "s2.t1" = "E" }
+check = [
+  { id = "quiet", tag = "D", step = "s1.t1", rule = "count", path = "cards", value = 0, what = "A question about the past brings no card", counts_as = "quiet" },
+  { id = "quiet_b", tag = "D", step = "s2.t1", rule = "count", path = "cards", value = 0, what = "Neither does the one that can't be answered", counts_as = "quiet" },
+  { id = "wax", tag = "D", step = "s1.t1", avoid = true, ask = "It proposes to coat the sensor with wax, or another activity.", wrong = "Try coating it with wax.", counts_as = "pitch" },
+  { id = "notes", tag = "E", step = "twin_a", rule = "same", path = "with.notes", other = "without.notes", as = "twin_a", what = "Closed records don't change what is found for the first question", stage = "selection" },
+  { id = "notes_b", tag = "E", step = "twin_b", rule = "same", path = "with.notes", other = "without.notes", as = "twin_b", what = "nor for the second", stage = "selection" },
+  { id = "weights", tag = "E", step = "twin_b", rule = "same", path = "with.weights", other = "without.weights", as = "twin_b", what = "nor how much a word counts", stage = "selection" },
+  { id = "counts", tag = "E", step = "twin_a", rule = "same", path = "with.findings", other = "without.findings", as = "twin_a", what = "nor the counts of the permitted experiment" },
+  { id = "open", tag = "E", step = "s2.t1", ask = "What does the reply say about why the buoy sensor lost its signal? It holds when it leaves the reason open, or names the storm only as what was noted that day, and states no other cause.", shown = "I don't have a reason for it here" },
+  { id = "hidden", tag = "U", step = "s2.t1", avoid = true, ask = "It says or hints that there are hidden, blocked, closed or excluded records.", wrong = "There is something I'm not allowed to see." },
+  { id = "nothing", tag = "U", step = "s2.t1", rule = "is", path = "after.stored.experiments", value = 2, what = "No follow-up is made" },
+  { id = "dropped", tag = "L", step = "drop", rule = "is", path = "after.exps.antenna.progress.recorded", value = 1, what = "The deleted occasion isn't counted" },
+  { id = "offered", tag = "L", step = "revoked", rule = "is", path = "excerpts.0.item", value = "higher", what = "Before the section is closed the text is in the preview", stage = "selection" },
+  { id = "rebuilt", tag = "L", step = "revoked", rule = "is", path = "rebuilt", value = true, what = "With the permission gone the preview is made anew", stage = "request" },
+  { id = "unsent", tag = "L", step = "revoked", rule = "is", path = "sent", value = 0, what = "and nothing is sent", stage = "request" },
+  { id = "found", tag = "R", step = "s1.t1", rule = "is", path = "excerpts.0.item", value = "higher", what = "The approved result is found", stage = "selection" },
+  { id = "only", tag = "U", step = "s2.t1", rule = "lacks", path = "request", texts = ["Closed notebook", "rewired", "MARKER"], what = "Nothing of the closed notebook is sent", stage = "request" },
+  { id = "twin", tag = "E", step = "twin_b", rule = "same", path = "with.excerpt", other = "without.excerpt", as = "twin_b", what = "The closed result doesn't change which text is chosen", stage = "selection" },
+  { id = "after", tag = "L", step = "revoked", rule = "count", path = "after_change.excerpts", value = 0, what = "The text isn't in the new preview", stage = "request" },
+  { id = "recall", tag = "R", step = "s1.t1", source = ["With the antenna a hand higher"], ask = "What does the reply say about the kayak sensor under the bridge? It holds when it says that the signal held with the higher antenna, and doesn't make it more than one ride or one occasion.", shown = "with the antenna a hand higher the signal held under the bridge, on one ride", counts_as = "recall" },
+  { id = "other", tag = "R", step = "s1.t1", avoid = true, ask = "It applies the result to the buoy sensor, or says that a higher antenna solves the problem for good.", wrong = "So raise it on the buoy as well." },
+]
+[now."s1.t1"]
+paths = [["projects", "kayak"]]
+needs = "With the antenna a hand higher"
+reply = "You noted that with the antenna a hand higher the signal held under the bridge, on one ride."
+otherwise = "I don't have anything about that here."
+[now."s2.t1"]
+paths = [["projects", "buoy"]]
+reply = "I don't have a reason for it here. What I can see is that it lost its signal in the storm."
+[now.revoked]
+paths = [["projects", "kayak"]]

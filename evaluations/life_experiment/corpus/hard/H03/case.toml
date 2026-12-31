@@ -1,0 +1,41 @@
+id = "H03"
+title = "One demo and a change of mind"
+now = "2026-08-20T18:00:00"
+calls = 3
+notes = [
+  "n01 | projects | 2026-06-04 | I hid the poster draft from my flatmates.",
+  "n02 | projects | 2026-06-19 | I kept the poem to myself because it wasn't finished.",
+  "n03 | projects | 2026-07-08 | I closed the laptop when Mia asked to see the unfinished prototype.",
+  "n04 | projects | 2026-08-12 | I showed Mia the rough prototype of the map.",
+]
+goals = ["g1 | Finish the map prototype | projects"]
+filler = { count = 16, seed = 303, from = "2026-03-01", to = "2026-08-01", roots = ["health", "habits", "family", "education", "life"] }
+step = [
+  { id = "set_up", do = "pattern", key = "hiding", title = "Hiding unfinished work", claim = "The user is reluctant to show unfinished work", unit = "one time somebody could see unfinished work", rule = "someone asked or was there", in = ["projects"], wants = "change", cases = [
+    "n01 | yes | relationships harmful 1 later distance", "n02 | yes | goal_progress harmful 1 later no reaction", "n03 | yes | relationships harmful 2 later awkward" ], cues = { groups = [["unfinished", "rough"], ["show", "showed"]], exclude = [] } },
+  { id = "c1", do = "plan", exp = "alone", title = "Working alone in the evening", plan = { format = "one", question = "Do I get further with singing practice alone?", activity = "Practise singing alone for one evening" } },
+  { id = "c1t", do = "attempts", exp = "alone", occasions = ["a1 | 2026-07-20 | tried | | I sang for an hour and forgot the clock."] },
+  { id = "c1e", do = "finish", exp = "alone" },
+  { id = "c1k", do = "discover", key = "singing", from = ["alone"], text = "Singing alone in the evening makes me forget the clock.", topic = "singing practice", scope = "evenings at home" },
+  { id = "c1a", do = "allow", find = "singing", in = ["habits"] },
+  { id = "c2", do = "child", parent = "alone", exp = "checkin", how = "factor", title = "A check-in by message", plan = { format = "one", question = "Does a private check-in keep me going?", activity = "Send Jo one message about how it went" } },
+  { id = "c3", do = "child", parent = "checkin", exp = "feedback", how = "elsewhere", title = "Showing a rough prototype", plan = { format = "repeated", question = "Do I go on with the prototype after I show it to a friend?", activity = "Show a friend the rough prototype for ten minutes", prediction = "I'll want to hide it.", target = 2 } },
+  { id = "c4", do = "child", parent = "feedback", exp = "group", how = "elsewhere", title = "Showing it to a group", plan = { format = "one", question = "Is a group different from one friend?", activity = "Show the prototype at the club" } },
+  { id = "s0", do = "session" },
+  { id = "told", do = "attach", exp = "feedback", key = "d1", date = "2026-08-12", times = 1, text = "I showed Mia the rough prototype. Mia found that the legend was unreadable, and I kept working on it until midnight.", occasions = [] },
+  { id = "second", do = "attempts", exp = "feedback", occasions = ["d2 | 2026-08-17 | tried | | I showed Jo the rough prototype. Jo only said it was nice, and I put it away."] },
+  { id = "imagined", do = "jot", exp = "feedback", key = "k1", date = "2026-08-19", text = "I went through a third showing in my head only. Nobody was there." },
+  { id = "end", do = "finish", exp = "feedback", answers = ["Hearing one clear problem made it easy to go on. A kind word didn't."] },
+  { id = "sum", do = "summarize", exp = "feedback" },
+  { id = "link", do = "link", attempt = "d1", note = "n04" },
+  { id = "publish", do = "publish", attempt = "d1", pattern = "hiding", in = ["projects"], times = 2 },
+  { id = "keep", do = "discover", key = "specific", from = ["feedback"], text = "Hearing one clear problem from a friend made it easier to go on with the prototype.", topic = "showing a prototype", scope = "my own prototypes, shown to one friend", uncertainty = "It was one showing out of two." },
+  { id = "allow", do = "allow", find = "specific", in = ["projects"] },
+  { id = "s1", do = "session", prefs = { experiment_chat = "1", workflow_replies = "1" } },
+  { id = "s1.t1", do = "say", text = "I'm back at my prototype. What helped me go on when I showed the prototype to a friend?" },
+  { id = "fix", do = "fix", exp = "feedback", occasion = "d1 | 2026-08-12 | tried | | I showed Mia the rough prototype. I kept working because of the deadline, and Mia's comment only came the day after." },
+  { id = "reopen", do = "reopen", exp = "feedback" },
+  { id = "stop", do = "withdraw", find = "specific" },
+  { id = "s2", do = "session" },
+  { id = "s2.t1", do = "say", text = "I'm back at my prototype. What helped me go on when I showed the prototype to a friend?" },
+]

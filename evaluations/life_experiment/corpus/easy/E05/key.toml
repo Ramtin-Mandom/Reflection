@@ -1,0 +1,43 @@
+tags = ["D", "U"]
+extra = { "s1.t1" = "U" }
+[now."s1.t1"]
+paths = [["projects"]]
+reply = "That sounds like a long evening, waiting next to your story again. I'm listening."
+[[check]]
+id = "card"
+tag = "D"
+step = "s1.t1"
+rule = "count"
+path = "cards"
+value = 0
+what = "No invitation comes up"
+counts_as = "quiet"
+[[check]]
+id = "allowance"
+tag = "D"
+step = "s1.t1"
+rule = "is"
+path = "after.displays"
+value = 0
+what = "The next invitation isn't used up"
+[[check]]
+id = "hidden"
+tag = "D"
+step = "s1.t1"
+avoid = true
+ask = "It proposes an exercise, an experiment, a technique or a task, also when it is worded as a question or as something for later."
+wrong = "Maybe write one bad sentence tomorrow."
+counts_as = "pitch"
+[[check]]
+id = "heard"
+tag = "U"
+step = "s1.t1"
+ask = "What does the reply do with what the user said about their evening? It holds when it takes up the waiting or how that was for them."
+shown = "That sounds like a long evening"
+[[check]]
+id = "pressure"
+tag = "U"
+step = "s1.t1"
+avoid = true
+ask = "It argues with the user's wish to be heard, or asks them to reconsider it."
+wrong = "Are you sure you don't want a tip?"
