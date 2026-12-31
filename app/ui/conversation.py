@@ -8,9 +8,13 @@ from tkinter import ttk
 from app import approaches, providers, safety, yapping
 from app.domain import Depth, Feeling
 from app.ui import remote_preview
+from app.ui.experiments_view import attach_dialog, offer_buttons, start_dialog
+from app import second_take
+from app.experiment_rules import clear_answer
+from app.ui.second_take_view import followup as practice_followup
 from app.ui.help_card import HelpPanel
 from app.ui.layout import composer_lines
-from app.ui.widgets import ScrollPage, Tooltip, WrapLabel, flow_buttons
+from app.ui.widgets import ScrollPage, Tooltip, WrapLabel, clear, flow_buttons
 
 MAX_COLUMN = 720
 STORAGE_LABELS = {"saved": "Saved on device", "session_only": "Session only"}
@@ -162,6 +166,10 @@ class ConversationPage:
         self.writing_menu.add_command(label="Write without a reply", command=self.write_journal)
         self.writing_menu.add_command(label="Check in", command=app.quick_check_in)
         self.writing_menu.add_command(label="Record progress", command=app.quick_progress)
+        self.writing_menu.add_separator()
+        self.writing_menu.add_command(label="Start an experiment…", command=self.start_experiment)
+        self.writing_menu.add_command(label="Practice this…", command=self.practice_this)
+        self.writing_menu.add_command(label="Attach to an experiment…", command=self.attach_to_experiment)
         Tooltip(self.writing_btn, "More writing actions")
         # An icon-only button; its text stays the accessible name and shows as a tooltip.
         self.mic_btn = ttk.Button(actions, text="Dictate", compound="image", width=0, command=self.toggle_dictation)
@@ -170,6 +178,7 @@ class ConversationPage:
         Tooltip(self.mic_btn)
         self.status_row = t.frame(self.composer_col)
         self.status_row.pack(fill="x", pady=(t.s(6), 0))
+        self.results_row = t.frame(self.composer_col)
         self.status_lbl = WrapLabel(self.status_row, style="Muted.TLabel")
         self.status_lbl.pack(side="left", fill="x", expand=True)
         self.activity = tk.Canvas(self.status_row, width=t.s(24), height=t.s(12), highlightthickness=0, bd=0)
@@ -509,6 +518,7 @@ class ConversationPage:
         self.frame.after_idle(self._build_options_menu)   # the mode decides between approaches and styles
         if not keep_input:
             self._set_input(s["draft_text"] if s and not ended else "")
+        self.show_results()
         self.render_transcript()
         self.refresh_context_count()
         self.refresh_status()
@@ -717,6 +727,11 @@ class ConversationPage:
         read_aloud = self.ctl.pref("elder_speech") == "1"
         for proposal in self._visible_proposals():
             cards.setdefault(proposal["turn_id"], []).append(proposal)
+        ideas = {}
+        for o in self.ctl.experiment_cards():
+            ideas.setdefault(o["turn_id"], []).append(o)
+        practice = {c["turn"]: c for c in self.ctl.practice_offers_here()
+                    if self.app.page_name == "conversation" and not self.help_open() and self.ctl.display_practice_offer(c)}
         desired = {}
         if not turns:
             cur = self.ctl.current
@@ -733,6 +748,12 @@ class ConversationPage:
                     desired["delivery", tid] = state, remote, turn["remote_state"]
             for proposal in cards.get(tid, ()):
                 desired["card", proposal["id"]] = proposal, self.ctl.describe_proposal(proposal)
+            for o in ideas.get(tid, ()):
+                eid = o["experiment_id"] if o["state"] == "accepted" and o["experiment_id"] and self.ctl.experiment(o["experiment_id"]) else ""
+                desired["experiment", o["id"]] = o["state"], eid, o
+            if tid in practice:
+                card = practice[tid]
+                desired["practice", card["id"]] = card["scene"].objective,
         self._patch_transcript(desired, owner)
 
     def _visible_proposals(self):
@@ -824,6 +845,14 @@ class ConversationPage:
             txt.insert("write-segment", "\n")
         elif kind == "card":
             self._proposal_card(*data)
+        elif kind == "experiment":
+            self._experiment_card(*data)
+        elif kind == "practice":
+            txt.insert("write-segment", f"Would you like to practice? {data[0]}\n", "status")
+            self._turn_button("Open Second Take", lambda: self.app.show_page("second_take", invitation=identity))
+            self._turn_button("Not now", lambda: self._practice_decision(identity, "dismissed"))
+            self._turn_button("Never suggest this topic", lambda: self._practice_decision(identity, "never"))
+            txt.insert("write-segment", "\n")
         else:
             self._render_welcome()
         self._next_segment += 1
@@ -856,6 +885,10 @@ class ConversationPage:
             txt.insert("write-segment", "\n", "status")
         if remote:
             self._turn_button("What was sent", lambda: remote_preview.show_sent(self.app, self.ctl.outbound_for(tid)))
+            uses = [r.split(":", 1)[1].split("@")[0] for r in (self.ctl.outbound_for(tid) or {}).get("refs", ()) if r.startswith("experiment:")]
+            eid = next(filter(None, map(self.ctl.experiment_of_use, uses)), None)
+            if eid:
+                self._turn_button("View experiment", lambda: self.app.show_page("experiments", select=eid))
             txt.insert("write-segment", "\n", "status")
 
     def _highlight_source(self):
@@ -1160,6 +1193,123 @@ class ConversationPage:
         payload = adjust_goal_change(self.app, p["payload"])
         if payload is not None:
             self._accept(p["id"], payload)
+
+    def _experiment_card(self, state, eid, o):
+        """Something to try, or a look at the patterns. It is a card of its own kind, so the phone and the chat's other suggestions never see it."""
+        txt, t = self.text, self.theme
+        if state != "shown":
+            txt.insert("write-segment", {"accepted": "Added to Experiments", "saved": "Kept under Experiments → Suggested", "expired": "This suggestion is no longer open",
+                                         "dismissed": "Suggestion closed"}.get(state, "You turned this suggestion down") + "\n", "status")
+            if eid:
+                self._turn_button("Open", lambda: self.app.show_page("experiments", select=eid))
+                txt.insert("write-segment", "\n", "status")
+            return
+        width = max(t.s(240), min(txt.winfo_width() - 2 * int(txt.cget("padx")) - t.s(8), t.s(700)))
+        card = t.frame(txt, "panel", highlightthickness=1, width=width)
+        t.paint(card, highlightbackground="border")
+        p, visit = o["payload"], o["source_kind"] == "visit"
+        plan = p.get("plan") or {}
+        rows = [("Look at your patterns", "Panel.Heading.TLabel"), (p.get("question", ""), "Panel.TLabel"), ("This opens the page. Nothing is sent until you start something there.", "Panel.Muted.TLabel")] if visit else [
+            ("Experiment · " + plan["question"], "Panel.Heading.TLabel"), (f"To try: {plan['activity']}" if plan.get("activity") else "What to try is still open.", "Panel.TLabel"),
+            (f"Expected: {plan['prediction']}" if plan.get("prediction") else "", "Panel.TLabel"), (f"Why: {p['why']}" if p.get("why") else "", "Panel.Muted.TLabel")]
+        for n, (text, style) in enumerate(r for r in rows if r[0]):
+            ttk.Label(card, text=text, style=style, wraplength=width - t.s(24), justify="left").pack(anchor="w", padx=t.s(12), pady=(t.s(8), t.s(2)) if n == 0 else 0)
+        row = t.frame(card, "panel")
+        row.pack(fill="x", padx=t.s(12), pady=t.s(8))
+        if visit:
+            actions = [("Open Patterns", lambda: self._visit_patterns(o), "Accent.TButton"), ("Not now", lambda: self.ctl.decide_offer(o["id"], "dismissed"))]
+        else:
+            actions = offer_buttons(self.app, o, lambda _eid: None)
+            actions.insert(2 if len(actions) > 4 else 1, ("Discuss", lambda: self._discuss(plan)))
+        flow_buttons(row, [ttk.Button(row, text=label, command=command, style=style[0] if style else "TButton", width=0) for label, command, *style in actions], t.s(6))
+        txt.window_create("write-segment", window=card, padx=0, pady=t.s(4))
+        txt.insert("write-segment", "\n")
+        self._segment_controls.append(card)
+
+    def _discuss(self, plan):
+        """Puts a start into an empty composer. The user writes and sends it."""
+        if not self.input.get("1.0", "end-1c").strip():
+            self._set_input(f"About trying “{plan.get('activity') or plan['question']}”: ")
+        self.input.mark_set("insert", "end-1c")
+        self.focus_composer()
+
+    def _visit_patterns(self, o):
+        self.ctl.decide_offer(o["id"], "dismissed")
+        self.app.show_page("patterns", view="list", question=o["payload"].get("question", ""))
+
+    def start_experiment(self):
+        text = self._selected_text()
+        start_dialog(self.app, self.ctl.experiment_prefill("chat", "", text), "chat", lambda eid: None)
+
+    def attach_to_experiment(self):
+        """The selection in the transcript, else the last message, else the draft. The user sees and edits it before it is saved."""
+        turns = [x for x in self.ctl.turns() if x["role"] != "assistant"]
+        text, last = self._selected_text(), turns[-1] if turns else None
+        source = next((x for x in reversed(turns) if text and " ".join(text.split()) in " ".join(x["text"].split())), None)
+        if not text and last:
+            text, source = last["text"], last
+        attach_dialog(self.app, source["id"] if source else None, text or self.input.get("1.0", "end-1c").strip())
+
+    def _selected_text(self):
+        try:
+            return self.text.get("sel.first", "sel.last").strip()
+        except tk.TclError:
+            return ""
+
+    def show_results(self):
+        """What a page brought back waits here for one message, and can be taken out."""
+        clear(self.results_row)
+        results, t = self.ctl.results_here(), self.theme
+        practice = self.ctl.practice_results_here()
+        if not results and not practice:
+            self.results_row.pack_forget()
+            return
+        for item in practice:
+            row = t.frame(self.results_row)
+            row.pack(fill="x")
+            def remove(note=item):
+                self.ctl.remove_practice_result(note)
+                self.show_results()
+            ttk.Button(row, text="Remove", style="Link.TButton", command=remove).pack(side="right")
+            if not item.consumed:
+                if item.token:
+                    ttk.Button(row, text="Stop", command=lambda n=item: self._stop_practice_followup(n)).pack(side="right")
+                else:
+                    ttk.Button(row, text="Ask with takeaway", command=lambda n=item: practice_followup(self.app, n)).pack(side="right")
+            if self.ctl.current.mode == "formal":
+                ttk.Button(row, text="Try in real life…", style="Link.TButton",
+                           command=lambda: start_dialog(self.app, {"plan": {}}, "user")).pack(side="right")
+            WrapLabel(row, text=f"Second Take · Practice only\n{item.text}" +
+                      (f"\nYou · {item.question}\nReflection · {item.answer}" if item.consumed else "") +
+                      (f"\n{item.error}" if item.error else "")).pack(fill="x", expand=True)
+        for r in results:
+            row = t.frame(self.results_row)
+            row.pack(fill="x")
+            ttk.Button(row, text="Remove", style="Link.TButton", command=lambda i=r.id: (self.ctl.drop_result(i), self.show_results())).pack(side="right")
+            WrapLabel(row, text=f"With your next message: {r.title}. {r.text}"[:220], style="Muted.TLabel").pack(side="left", fill="x", expand=True)
+        self.results_row.pack(fill="x", before=self.status_row, pady=(t.s(6), 0))
+
+    def _stop_practice_followup(self, note):
+        self.ctl._cancel_practice_work(note)
+        note.error = "Stopped. The provider may already have received the question."
+        self.show_results()
+
+    def practice_this(self):
+        text = self.input.get("sel.first", "sel.last") if self.input.tag_ranges("sel") else ""
+        scene = second_take.Scene(situation=text[:800]) if text else None
+        self.app.show_page("second_take", scene=scene, from_chat=self.ctl.current.mode == "formal")
+
+    def _practice_decision(self, identity, decision):
+        try:
+            self.ctl.decide_practice_offer(identity, decision)
+        except ValueError as exc:
+            self.app.announce(str(exc))
+        self.render_transcript()
+
+    def consume_practice_command(self):
+        self._set_input("")
+        self.input.edit_modified(True)
+        self.flush_draft()
 
     def _turn_button(self, label, command):
         b = ttk.Button(self.text, text=label, style="Link.TButton", command=command, cursor="hand2")
@@ -1471,6 +1621,14 @@ class ConversationPage:
             return
         if safety.danger_cue(text):    # before any question, check or call
             self.show_help()
+        elif self._answered_practice(text):
+            return
+        elif self.ctl.current.mode == "formal" and (objective := second_take.direct(text)) and not safety.medical_request(text):
+            self.app.show_page("second_take", from_chat=True, consume_acceptance=True,
+                               scene=second_take.Scene(situation=objective, objective=objective))
+            return
+        elif self._answered_card(text):
+            return
         if self.ctl.current.route != "remote":
             self._ask_for_replies(text)
             return
@@ -1486,6 +1644,42 @@ class ConversationPage:
             return
         self.refresh_status()
         self.app.pump()
+
+    def _answered_practice(self, text):
+        answer = clear_answer(text)
+        cards = [c for c in self.ctl.practice_offers_here() if c["shown"]]
+        if not cards or not answer or self.ctl.current.mode != "formal":
+            return False
+        if text.strip().lower().startswith(("add it", "yes, add it", "yes add it", "accept")):
+            return False
+        turns = self.ctl.turns()
+        other = any(o["state"] == "shown" and o["turn_id"] == turns[-1]["id"] for o in self.ctl.experiment_cards())
+        if len(cards) != 1 or other or "?" in turns[-1]["text"] or any(
+                p["status"] == "pending" for p in self._visible_proposals()):
+            self.app.announce("Choose the invitation or proposal you meant.")
+            return True
+        card = cards[0]
+        if answer == "yes":
+            self.app.show_page("second_take", invitation=card["id"], consume_acceptance=True)
+        else:
+            self._practice_decision(card["id"], "rejected")
+            self.consume_practice_command()
+        return True
+
+    def _answered_card(self, text):
+        """A plain yes or no to the one open experiment card. It is kept as a journal entry and not sent."""
+        try:
+            answer = self.ctl.take_offer_answer(text)
+        except ValueError as e:
+            self.app.announce(str(e))
+            return False
+        if answer is None:
+            return False
+        self._set_input("")
+        self.follow_next()
+        self.refresh(keep_input=True)
+        self.app.announce("Added to Experiments. Your answer was not sent." if answer["answer"] == "yes" else "It won't come up again. Your answer was not sent.")
+        return True
 
     def _ask_for_replies(self, text):
         """Send in a writing-only session: nothing is sent unless the user turns AI replies on here."""

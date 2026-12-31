@@ -254,7 +254,7 @@ Use seven registered workflows. Personal Model opens a correction, Pattern Detec
 
 ### Life Experiments
 
-**Rollout.** Follow the [Life Experiments blueprint](blueprint/live_experiment_plan.md). The first offline notebook needs only Active, Completed, New experiment and local finish with an optional reason. Add reflection and summary in LE-2, Suggested and chat entry in LE-3, chain tools in LE-4 and Discoveries in LE-5. The layout below shows the complete destination.
+**Rollout.** Follow the [Life Experiments blueprint](blueprint/life_experiment_plan.md). The first offline notebook needs only Active, Completed, New experiment and local finish with an optional reason. Add reflection and summary in LE-2, Suggested and chat entry in LE-3, chain tools in LE-4 and Discoveries in LE-5. The layout below shows the complete destination.
 
 Enter through Explore → Plan, a reviewed pattern, a goal, a direct request or an eligible offer. A small offer shows the question, why now, activity, observation and effort. Expand for evidence and an optional prediction. Offer **Accept**, Edit, Discuss and Reject. Accept changes the card to **Added to Experiments · Open** and leaves the reader in place. Only Open enters the workspace. A session-only user sees the persistence choice before creating a durable record.
 

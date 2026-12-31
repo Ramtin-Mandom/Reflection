@@ -12,7 +12,8 @@ def to_json(data: dict, exported_utc: str) -> str:
         "goals": data.get("goals", []),
         "memories": data.get("memories", []),
         "personal": data.get("personal", {"observations": [], "items": [], "overviews": []}),
-        "patterns": data.get("patterns", [])
+        "patterns": data.get("patterns", []),
+        "life_experiments": data.get("experiments") or {"experiments": [], "questions": [], "discoveries": []}
     }
     return json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
 
@@ -70,6 +71,8 @@ def to_markdown(data: dict, exported_utc: str) -> str:
                 effects = ", ".join(f"{i['dimension']}: {i['outcome'] or i['direction']}" for i in c["impacts"])
                 lines.append(f"- {c['date'] or 'date unknown'} · {c['label']} · happened: {c['occurred']}" + (f" · {effects}" if effects else ""))
             lines.append("")
+
+    _experiments(lines, data.get("experiments") or {})
 
     # Goals section
     lines.append("## Goals")
@@ -184,3 +187,28 @@ def to_markdown(data: dict, exported_utc: str) -> str:
         lines.pop()
     
     return "\n".join(lines) + "\n"
+
+
+def _experiments(lines, data):
+    """Life experiments: the plan, what the user reported and what they concluded, kept apart."""
+    if not data:
+        return
+    lines += ["## Life experiments", ""]
+    for e in data["experiments"]:
+        plan = e["plans"][-1]
+        lines += [f"### {e['title']} ({e['state']})", "", f"Question: {plan['question']}", f"Activity: {plan['activity']}"]
+        if plan["prediction"]:
+            lines.append(f"Prediction: {plan['prediction']}")
+        for a in e["attempts"]:
+            values = ", ".join(f"{v['label']} {v['when']}: {'unknown' if v['value'] is None else v['value']}" for v in a["values"])
+            lines.append(" · ".join(["- " + (a["date"] or "date unknown"), a["status"].replace("_", " "), *(x for x in (values, a["outcome"]) if x)]))
+            lines += [f"  - {n}" for n in a["notes"]]
+        lines += [f"- Note: {n['text']}" for n in e["notes"]]
+        lines += [f"- {'You said' if t['speaker'] == 'user' else 'Asked'} at the end: {t['text']}" for f in e["finishes"] for t in f["reflection"]]
+        if e["summary"]:
+            lines.append(f"Summary: {e['summary']}")
+        lines.append("")
+    for title, rows in (("Questions", [f"{q['question']} ({q['status']})" + (f": {q['understanding']}" if q["understanding"] else "") for q in data["questions"]]),
+                        ("Discoveries", [d["text"] + (f" (applies to: {d['scope']})" if d["scope"] else "") + ("" if d["status"] == "kept" else f" ({d['status']})") for d in data["discoveries"]])):
+        if rows:
+            lines += [f"### {title}", "", *(f"- {r}" for r in rows), ""]

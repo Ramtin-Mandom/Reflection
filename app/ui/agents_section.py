@@ -18,7 +18,20 @@ PATTERNS = (("pattern_review", "Offer a pattern review after End session",
              "Off by default, and only with automatic background. Only patterns you allowed one by one under Patterns, in the text you approved, at most one unless you ask for more. It is found on "
              "this computer and shown in the request, where you can remove it."),
             ("pattern_investigate", "Let me look into questions about myself",
-             "Off by default. Under Patterns you can then ask a question. The sub-agent compares your notes in several requests, and you see each one first."))
+             "Off by default. Under Patterns you can then ask a question. The sub-agent compares your notes in several requests, and you see each one first."),
+            ("experiment_offers", "Suggest a life experiment occasionally",
+             "Off by default, and only with automatic background. After a reply, this computer may show one small thing to try from a pattern you allowed in chats: at most one a day, "
+             "and never in Yapping, after a refusal or when you want quiet. Nothing is sent for it, and nothing starts until you accept."),
+            ("experiment_chat", "Let the main agent see an experiment result that fits my message",
+             "Off by default, and only with automatic background. Only summaries and discoveries you allowed one by one, in the text you approved, at most one at a time. You see it in the "
+             "request and can remove it."),
+            ("practice_offers", "Suggest Second Take occasionally",
+             "Off by default. With workflow replies enabled, relevant practice offers share the experiment limits."),
+            ("workflow_replies", "Let replies suggest what to do next",
+             "Off by default and still being tried out. A reply may then carry one card: a goal, an experiment to try or a look at your patterns. This adds instructions to every request; you see them "
+             "in the review. Nothing on a card happens until you press it."))
+
+QUIET = {"": "No quiet hours", "20-8": "20:00 and 8:00", "22-7": "22:00 and 7:00", "22-10": "22:00 and 10:00", "0-9": "0:00 and 9:00"}
 
 
 class AgentsSection:
@@ -65,6 +78,13 @@ class AgentsSection:
             var = self._patterns[key] = tk.BooleanVar(value=ctl.pref(key) == "1")
             ttk.Checkbutton(self.frame, text=label, variable=var, command=lambda k=key, v=var: ctl.set_pref(k, "1" if v.get() else "0")).pack(anchor="w", pady=(t.s(10), 0))
             WrapLabel(self.frame, text=about, style="Muted.TLabel").pack(fill="x")
+        row = t.frame(self.frame)
+        row.pack(fill="x", pady=(t.s(10), 0))
+        ttk.Label(row, text="No experiment or practice suggestions between").pack(side="left")
+        quiet = ttk.Combobox(row, values=list(QUIET.values()), state="readonly", width=24, font=t.fonts["label"])
+        quiet.set(QUIET.get(ctl.pref("quiet_hours"), ctl.pref("quiet_hours")))
+        quiet.pack(side="left", padx=(t.s(8), 0))
+        quiet.bind("<<ComboboxSelected>>", lambda e: ctl.set_pref("quiet_hours", next(k for k, v in QUIET.items() if v == quiet.get())))
         ttk.Button(self.frame, text="Check availability again", style="Link.TButton",
                    command=self.app.check_providers).pack(anchor="w", pady=(t.s(4), 0))
 

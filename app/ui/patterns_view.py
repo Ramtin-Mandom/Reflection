@@ -8,6 +8,7 @@ from tkinter import messagebox, simpledialog, ttk
 from app import pattern_extract as px
 from app import pattern_rules as rules
 from app import personal_repo
+from app.second_take import Scene, MODES
 from app.ui.help_card import HelpPanel
 from app.ui.pages import page_header
 from app.ui.remote_preview import box_height, note_panel, show_destination, text_box
@@ -115,12 +116,14 @@ class PatternsPage:
         self.view, self.selected = "list", None
         self.open_cases, self.progress = set(), None
         self.urgent = False
+        self.practice_note = None
 
     # ------------------------------------------------------------------ which view
-    def refresh(self, view=None, select=None, commit=None):
+    def refresh(self, view=None, select=None, commit=None, question=""):
         """`view`: list, detail, review or investigate. `commit`: prepare the review that follows this End session."""
         clear(self.body)
-        self.progress = None
+        self.practice_note = None
+        self.progress, self.asked = None, question
         if commit:
             view = "review"
             try:
@@ -248,7 +251,7 @@ class PatternsPage:
         self._para("Things that keep happening in your life, with the occasions they rest on, what they give you and what they cost you. You decide what is true. Nothing here goes into a "
                    "chat unless you allow it for that pattern.", "Muted.TLabel")
         if ctl.pref("pattern_investigate") == "1":
-            self._start_form()
+            self._start_form(self.asked)
         else:
             self._para("To look into a question with the sub-agent, turn on investigations in Settings → AI agents.", "Muted.TLabel")
         run = ctl.pattern_run
@@ -387,6 +390,7 @@ class PatternsPage:
             self._heading("Things to try")
             for x in spec["tries"]:
                 self._para(f"• {x['strategy']}" + (f" (you expect: {x['prediction']})" if x["prediction"] else ""))
+                self._buttons(("Try it as an experiment…", lambda s=x["strategy"]: self._try(pid, s), "Link.TButton"), top=0)
         self._occasions(p)
         self._over_time(p)
         self._priority(p)
@@ -401,7 +405,44 @@ class PatternsPage:
             buttons.append(("Take it up again", lambda: self._set(pid, lifecycle="investigating")))
         else:
             buttons += [("Pause it", lambda: self._set(pid, lifecycle="dormant")), ("Retire it", lambda: self._set(pid, lifecycle="retired"))]
+        if self.ctl.visit is not None:
+            buttons.append(("Bring this to the chat…", lambda: self._bring_back(p)))
+        if p["verdict"] in ("agree", "partly"):
+            buttons.append(("Practice this", lambda: self._practice_pattern(pid)))
         self._buttons(*buttons, ("Delete…", lambda: self._delete(p)))
+
+    def _practice_pattern(self, pid):
+        source = self.ctl._practice_source(f"pattern:{pid}")
+        if source is None:
+            self.app.announce("This pattern has no current permitted excerpt for practice.")
+            return
+        self.app.show_page("second_take", from_pattern=True, source=source,
+                           scene=Scene(mode=MODES[3], objective="Try one behavior from this pattern."))
+
+    def show_practice_note(self, text):
+        self.clear_practice_note()
+        panel = self.practice_note = self.theme.frame(self.body, "panel")
+        first = self.body.winfo_children()[0]
+        panel.pack(fill="x", padx=self.theme.s(24), pady=self.theme.s(8),
+                   **({"before": first} if first is not panel else {}))
+        ttk.Button(panel, text="Remove", command=self.clear_practice_note).pack(side="right")
+        WrapLabel(panel, text=f"Second Take · Practice only\n{text}", style="Panel.TLabel").pack(fill="x")
+
+    def clear_practice_note(self):
+        if self.practice_note is not None:
+            self.practice_note.destroy()
+            self.practice_note = None
+
+    def _try(self, pid, strategy):
+        from app.ui.experiments_view import start_dialog
+        start_dialog(self.app, self.ctl.experiment_prefill("pattern", pid, strategy), "pattern", lambda eid: self.app.show_page("experiments", select=eid))
+
+    def _bring_back(self, p):
+        out = {}
+        form_dialog(self.app, "Bring this to the chat", [("text", "What the main agent would read with your next message", "text", p["spec"]["claim"], None)], out.update,
+                    "It waits in the chat you came from, for one message. You can take it out there, and you see it again in the request.")
+        if out.get("text", "").strip():
+            self.app.finish_visit(p["spec"]["title"], out["text"], {"pattern": p["id"], "rev": p["current_rev"]})
 
     def _set(self, pid, **changes):
         self._do(lambda: self.ctl.set_pattern(pid, **changes), "Saved")
@@ -772,6 +813,9 @@ class PatternsPage:
     def _investigate(self):
         inv = self.ctl.investigation
         self._heading(inv.question, 8)
+        if inv.state != "running":
+            self._buttons(("Practice this", lambda: self.app.show_page("second_take", from_pattern=True,
+                           scene=Scene(mode=MODES[3], objective=inv.question)), "Link.TButton"), top=0)
         self._para("Nothing of this is saved until you decide.", "Muted.TLabel")
         if inv.partial_answers:
             self._para("Some details from the sub-agent could not be verified. This investigation may be incomplete.")

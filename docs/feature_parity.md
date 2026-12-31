@@ -35,6 +35,8 @@ Use a stable ID. Change only the row for a user-visible difference, a changed sh
 | M01 | Mental State check-ins, timeline with stated times, feelings without a date, feelings from sessions, support plan and separate export | Not on the phone. Never include entries in a phone response. | Gap | — |
 | H01 | Context overview, dated history with corrections (also from End session), grouped notes, people, occasions, periods and connections between contexts | None of the people or connections are shown. Phone edits the background text only, which marks the overview as out of date. | Gap | — |
 | H02 | Patterns: reviewed findings with their occasions, a review after End session, investigations and one approved text in a chat | Not on the phone. Messages from the phone never carry a pattern, and no request or response changed. | Gap | — |
+| H03 | Life experiments: plans, attempts, notes, a reviewed summary, chains, discoveries, cards in a chat and one approved result in a chat | Not on the phone. Its messages never carry a result or a card, and no request or response changed. | Gap | — |
+| H04 | Second Take and Mirror Mode, including temporary chat follow-up | Desktop practice. The phone uses the existing chat protocol and ordinary provider conversation. | Gap | — |
 | A02 | Review legacy memory and dictate locally | Phone lacks memory review and in-app dictation. Keyboard dictation is separate. | Gap | — |
 | P01 | Session-only content, credentials, provider setup, files, export, backup and restore | Outside the phone surface. | PC only | — |
 | P02 | Direct deletion from management screens | No dedicated phone delete operation. Card actions need separate review. | PC only | — |

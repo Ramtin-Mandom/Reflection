@@ -67,6 +67,7 @@ class SessionMixin:
         sid = self.current.id
         if sid is None:
             raise ValueError("nothing to end")
+        self.clear_practice(sid)
         conn = self.conn_for(sid)
         srepo.set_draft(conn, sid, "")
         if srepo.get_session(conn, sid).get("mode") == "yapping":

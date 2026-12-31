@@ -220,7 +220,7 @@ def review(app, prepared):
     ttk.Label(body, text="App instructions sent with every request", style="Heading.TLabel").pack(
         anchor="w", pady=(t.s(14), 0), **pad)
     header = remote_request.header_for(app.ctl.current.mode if app.ctl.current.mode == "yapping" else "reflection",
-                                       app.ctl.current.settings, clock.reference())
+                                       app.ctl.current.settings, clock.reference(), workflow=(prepared.app or {}).get("workflow"))
     text_box(t, body, header, 8, editable=False).pack(fill="x", pady=(t.s(2), t.s(16)), **pad)
 
     def approve():
@@ -259,7 +259,7 @@ def show_sent(app, outbound):
     WrapLabel(win, text="This is the request exactly as it left this computer, followed by the app's "
                         "instructions.", style="Muted.TLabel").pack(fill="x", padx=t.s(20))
     header = remote_request.header_for("yapping", app.ctl.current.settings) \
-        if (outbound.get("app") or {}).get("mode") == "yapping" else remote_request.HEADER
+        if (outbound.get("app") or {}).get("mode") == "yapping" else remote_request.header_for("reflection", workflow=(outbound.get("app") or {}).get("workflow"))
     box = text_box(t, win, outbound["request"] + "\n\n— App instructions —\n" + header, 20, editable=False)
     box.pack(fill="both", expand=True, padx=t.s(20), pady=t.s(8))
     _run(app, win, close)

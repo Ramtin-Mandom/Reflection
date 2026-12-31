@@ -338,7 +338,13 @@ class GoalsPage(_Page):
         if not g["pinned"]:
             ttk.Button(buttons, text="Pin as active goal", command=lambda: self._pin(g["id"])).pack(
                 side="left", padx=(t.s(8), 0))
+        ttk.Button(buttons, text="Try something…", command=lambda: self._experiment(g["id"])).pack(side="left", padx=(t.s(8), 0))
         ttk.Button(buttons, text="Delete…", command=lambda: self._delete(g)).pack(side="right")
+
+    def _experiment(self, gid):
+        """An experiment about this goal. It changes neither the goal nor its progress."""
+        from app.ui.experiments_view import start_dialog
+        start_dialog(self.app, self.ctl.experiment_prefill("goal", gid), "goal", lambda eid: self.app.show_page("experiments", select=eid))
 
     def _milestones(self, card, g, role):
         t = self.theme

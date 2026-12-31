@@ -200,10 +200,11 @@ class _ProcessHandle:
 
 
 class SubprocessRunner:
-    def run(self, args, stdin_text, cwd, token, timeout, on_line=None):
+    def run(self, args, stdin_text, cwd, token, timeout, on_line=None, env_overrides=None):
         """Runs a client with the request on stdin. Returns (exit code, stdout, stderr).
         Raises Cancelled when stopped and RunTimeout when it takes too long."""
         env = {k: v for k, v in os.environ.items() if not k.startswith("REFLECTION_")}
+        env.update(env_overrides or {})
         flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
         proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                 cwd=cwd, env=env, text=True, encoding="utf-8", errors="replace", creationflags=flags)
@@ -309,7 +310,7 @@ class ClaudeAdapter:
             return Availability(False, f"Claude Code did not start: {e}")
 
     def send(self, *, conversation_id, create, prompt, system, schema, cwd, token, timeout=300,
-             on_conversation=None, web_search=False, effort=None):
+             on_conversation=None, web_search=False, effort=None, temporary=False):
         s = self.spec
         tools = ["--tools", "WebSearch", "--allowedTools", "WebSearch"] if web_search else ["--tools", ""]
         args = [self.exe, "-p", "--model", s.model, "--effort", effort or s.default_effort, *tools, "--strict-mcp-config",
@@ -317,9 +318,15 @@ class ClaudeAdapter:
                 "--output-format", "json", "--system-prompt", system or CLAUDE_PLAIN_SYSTEM]
         if schema is not None:
             args += ["--json-schema", json.dumps(schema)]
-        args += ["--session-id", conversation_id] if create else ["--resume", conversation_id]
+        if temporary:
+            if not create or web_search:
+                raise ValueError("Temporary requests require a fresh conversation without search.")
+            args += ["--no-session-persistence"]
+        else:
+            args += ["--session-id", conversation_id] if create else ["--resume", conversation_id]
         try:
-            code, out, err = self.runner.run(args, prompt, cwd, token, timeout)
+            env = {"env_overrides": {"CLAUDE_CODE_SKIP_PROMPT_HISTORY": "1"}} if temporary else {}
+            code, out, err = self.runner.run(args, prompt, cwd, token, timeout, **env)
         except RunTimeout:
             raise ProviderError("unknown", "Claude did not answer in time; it may have received the message", timed_out=True)
         except OSError as e:
@@ -343,7 +350,7 @@ class ClaudeAdapter:
         if meta.identity != "confirmed":
             raise ProviderError("model_mismatch", f"Claude answered with {', '.join(meta.reported_models) or 'an unknown model'}",
                                 meta)
-        if result.get("session_id") not in (None, conversation_id):
+        if not temporary and result.get("session_id") not in (None, conversation_id):
             raise ProviderError("continuation", "Claude answered in a different conversation")
         if schema is None:
             text = result.get("result")
@@ -392,13 +399,17 @@ class CodexAdapter:
         return path
 
     def send(self, *, conversation_id, create, prompt, system, schema, cwd, token, timeout=300,
-             on_conversation=None, web_search=False, effort=None):
+             on_conversation=None, web_search=False, effort=None, temporary=False):
         s = self.spec
         search = "live" if web_search else "disabled"
         common = ["--json", "-m", s.model, "-c", f'model_reasoning_effort="{effort or s.default_effort}"', "-c", f'web_search="{search}"']
         for feature in CODEX_OFF:
             common += ["--disable", feature]
         common += ["--skip-git-repo-check", "--ignore-user-config", "--ignore-rules"]
+        if temporary:
+            if not create or web_search:
+                raise ValueError("Temporary requests require a fresh conversation without search.")
+            common += ["--ephemeral", "-c", 'history.persistence="none"']
         if schema is not None:
             common += ["--output-schema", self._schema_file(schema)]
         if create:

@@ -15,8 +15,8 @@ class FakeRunner:
         self.results = list(results)
         self.calls = []
 
-    def run(self, args, stdin_text, cwd, token, timeout, on_line=None):
-        self.calls.append({"args": args, "stdin": stdin_text, "cwd": cwd, "timeout": timeout})
+    def run(self, args, stdin_text, cwd, token, timeout, on_line=None, env_overrides=None):
+        self.calls.append({"args": args, "stdin": stdin_text, "cwd": cwd, "timeout": timeout, "env": env_overrides})
         r = self.results.pop(0)
         if isinstance(r, Exception):
             raise r
@@ -139,6 +139,21 @@ def test_codex_create_disables_tools_and_reports_thread(tmp_path):
     assert json.load(open(args[args.index("--output-schema") + 1])) == SCHEMA
     assert args[-1] == "-" and r.calls[0]["stdin"].startswith("HEADER") and "REQUEST" in r.calls[0]["stdin"]
     assert seen == ["th-1"] and res.conversation_id == "th-1" and res.data["reply"] == "Hi"
+
+
+def test_temporary_provider_requests_disable_history_and_cannot_resume(tmp_path):
+    claude_run = FakeRunner(claude_ok())
+    codex_run = FakeRunner(codex_events())
+    send(claude(claude_run), cid=None, temporary=True)
+    send(codex(codex_run, tmp_path), cid=None, temporary=True)
+    assert "--no-session-persistence" in claude_run.calls[0]["args"]
+    assert "--session-id" not in claude_run.calls[0]["args"]
+    assert claude_run.calls[0]["env"]["CLAUDE_CODE_SKIP_PROMPT_HISTORY"] == "1"
+    assert "--ephemeral" in codex_run.calls[0]["args"]
+    assert 'history.persistence="none"' in codex_run.calls[0]["args"]
+    for adapter in (claude(claude_run), codex(codex_run, tmp_path)):
+        with pytest.raises(ValueError, match="fresh conversation"):
+            send(adapter, create=False, temporary=True)
 
 
 def test_codex_continue_uses_exec_resume(tmp_path):

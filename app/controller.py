@@ -7,13 +7,13 @@ recognizer: without an agent the user can write, check in and edit everything.
 Contexts, goals and milestones are in `app/planning.py`; section history and Mental State in
 `app/record_flow.py`; the two AI roles in `app/agents.py`; remote-assisted turns in `app/remote_chat.py`;
 dispatching the parts of an answer in `app/routing_flow.py` (with `app/router.py`); End session in `app/session_flow.py`;
-patterns in `app/pattern_flow.py`.
+patterns in `app/pattern_flow.py`; life experiments in `app/experiment_flow.py`.
 """
 import json
 import os
 from dataclasses import dataclass, field
 
-from app import approaches, backup, clock, contexts_repo, db, deletion, dictation, export_data, export_format, memory_repo
+from app import approaches, backup, clock, contexts_repo, db, deletion, dictation, experiment_repo, export_data, export_format, memory_repo
 from app import pattern_repo, personal_repo, providers, secret_store, slack_dot
 from app import yapping
 from app import sessions_repo as srepo
@@ -21,6 +21,7 @@ from app.agents import AgentsMixin
 from app.domain import Depth, Feeling, SessionSettings
 from app.dictation_flow import DictationMixin
 from app.dot_flow import DotMixin, open_url
+from app.experiment_flow import ExperimentMixin
 from app.jobs import Jobs
 from app.organize_flow import OrganizeMixin
 from app.pattern_flow import PatternMixin
@@ -29,6 +30,7 @@ from app.planning import PlanningMixin
 from app.record_flow import RecordMixin
 from app.remote_chat import RemoteChatMixin
 from app.routing_flow import RoutingMixin
+from app.second_take_flow import SecondTakeMixin
 from app.select_flow import SelectMixin
 from app.session_flow import SessionMixin
 from app.timefmt import session_title
@@ -36,14 +38,16 @@ from app.timefmt import session_title
 PREF_DEFAULTS = {"theme": "light", "text_scale": "100", "storage_default": "saved",
                  "sessions_hidden": "0", "progress_hidden": "0", "default_approach": approaches.DEFAULT_ID,
                  "mental_share": "0", "mental_record": "0", "mental_helper": "0", "web_search_reflection": "0",
-                 "context_links": "0", "pattern_review": "0", "pattern_chat": "0", "pattern_investigate": "0"}
+                 "context_links": "0", "pattern_review": "0", "pattern_chat": "0", "pattern_investigate": "0",
+                 "experiment_offers": "0", "experiment_chat": "0", "workflow_replies": "0", "quiet_hours": "",
+                 "practice_offers": "0"}
 
 
 @dataclass
 class Event:
     kind: str           # reply, reply_failed, reply_stopped, session_review, review_ready, review_failed,
     #                     remote_review, remote_sent, remote_failed, remote_blocked, providers_checked,
-    #                     helper_review, agent_tested, danger, pattern_progress
+    #                     helper_review, agent_tested, danger, pattern_progress, experiment_changed, visit_result
     session_id: str = ""
     data: dict = field(default_factory=dict)
 
@@ -62,7 +66,7 @@ class Current:
 
 
 class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsMixin, SelectMixin, RemoteChatMixin,
-                 SessionMixin, PatternMixin, RoutingMixin, DotMixin, DictationMixin):
+                 SessionMixin, PatternMixin, ExperimentMixin, SecondTakeMixin, RoutingMixin, DotMixin, DictationMixin):
     def __init__(self, data_dir, listener=None, adapters=None, slack=None, secrets=None,
                  url_opener=None, audio=None, transcriber=None):
         os.makedirs(data_dir, exist_ok=True)
@@ -92,7 +96,11 @@ class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsM
         self._speech = None
         self.speech_install = None
         self.dictation = None
+        # Life experiments (app/experiment_flow.py): summaries under way, the page a chat opened, and what it brings back
+        self.experiment_jobs, self.visit, self.visit_results = {}, None, []
+        self.practice, self.practice_results, self.practice_invites = None, [], {}
         self.current = self._blank_current()
+        self._start_experiments()
 
     def _event(self, kind, session_id=None, data=None):
         return Event(kind, session_id or "", data or {})
@@ -179,6 +187,7 @@ class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsM
         return self._audio_backend
 
     def _leave_current(self):
+        self.suspend_practice()
         self.cancel_dictation()                       # a transcript never lands in another session
         self.prepared = self.helper_prepared = None
         sid = self.current.id
@@ -331,10 +340,12 @@ class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsM
         return deletion.preview(self.store, self.conn_for(session_id), session_id)
 
     def delete_session(self, session_id, keep_derived=False):
+        self.clear_practice(session_id)
         if self.pending and self.pending[0] == session_id:
             self.pending[2].cancel()
         self._drop_processing(session_id)
         self.pending_commits.pop(session_id, None)
+        self._forget_experiment_session(session_id)
         deletion.delete_session(self.store, self.conn_for(session_id), session_id, keep_derived)
         if self.current.id == session_id:
             self.current = self._blank_current()
@@ -343,6 +354,7 @@ class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsM
         data = export_data.collect(self.store)
         data["personal"] = personal_repo.collect(self.store)
         data["patterns"] = pattern_repo.collect(self.store)
+        data["experiments"] = experiment_repo.collect(self.store)
         stamp = db.utc_now()
         text = export_format.to_json(data, stamp) if fmt == "json" else export_format.to_markdown(data, stamp)
         with open(path, "w", encoding="utf-8", newline="\n") as f:
@@ -355,24 +367,29 @@ class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsM
         return backup.stage_restore(path, self.db_path)
 
     def apply_restore(self, staged):
+        self.clear_practice()
         if self.pending:
             self.pending[2].cancel()
         for sid in list(self.processing):
             self._drop_processing(sid)
         self._drop_pattern_work()
+        self._drop_experiment_work()
         self.store.close()
         backup.replace(staged, self.db_path)
         self.store = db.connect(self.db_path)
         self.current = self._blank_current()
+        self._start_experiments()
 
     def has_unsaved_session_only(self):
-        return bool(srepo.list_sessions(self.mem))
+        return bool(srepo.list_sessions(self.mem) or experiment_repo.listed(self.mem))
 
     def shutdown(self):
+        self.clear_practice()
         self.cancel_dictation()
         tokens = [t for t in (self.pending[2] if self.pending else None, self.preparing, self.testing,
                               *(p.token for p in self.processing.values()),
                               *(x.token for x in (self.pattern_run, self.investigation) if x)) if t]
+        self._drop_experiment_work()
         self.jobs.shutdown(tokens)
         self._leave_current()
         self.store.close()

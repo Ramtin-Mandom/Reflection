@@ -26,8 +26,9 @@ from evaluations.personal_model import clock
 from evaluations.personal_model.corpus import APP_SCHEMAS, body_paragraphs
 
 # Database versions the importer below was reviewed for. The corpus was locked for version 6; version 7 only adds the
-# wording of a stated time to check-ins, which the importer leaves empty.
-READY_SCHEMAS = (*APP_SCHEMAS, 7, 8, 9, 10)
+# wording of a stated time to check-ins, which the importer leaves empty. Version 11 only adds the tables of the life experiments: no importer writes
+# them, a fresh store has them empty, and `evaluations/life_experiment` takes its own snapshot of them.
+READY_SCHEMAS = (*APP_SCHEMAS, 7, 8, 9, 10, 11)
 PURPOSES = ((recall.TAG_SCHEMA, "tagging"), (router.ROUTE_SCHEMA, "routing"), (REPLY_SCHEMA, "main"),
             (ex.SUMMARY_SCHEMA, "summary"), (ex.OBSERVE_SCHEMA, "observations"), (ex.FEELINGS_SCHEMA, "feelings"),
             (ex.COMPARE_SCHEMA, "compare"), (ex.OVERVIEW_SCHEMA, "overviews"))

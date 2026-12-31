@@ -170,6 +170,8 @@ class Theme:
                      bordercolor=c["background"], lightcolor=c["panel"], darkcolor=c["panel"],
                      arrowcolor=c["muted"], gripcount=0)
         st.map("Vertical.TScrollbar", background=[("active", c["border"])])
+        st.configure("Horizontal.TProgressbar", background=c["accent"], troughcolor=c["panel"], bordercolor=c["border"],
+                     lightcolor=c["accent"], darkcolor=c["accent"], thickness=self.s(8))
         # Session list and other lists: flat rows; selection by fill colour, no image elements.
         st.configure("Treeview", background=c["panel"], fieldbackground=c["panel"], foreground=c["text"],
                      bordercolor=c["panel"], lightcolor=c["panel"], darkcolor=c["panel"], borderwidth=0,

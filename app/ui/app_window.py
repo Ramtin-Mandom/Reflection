@@ -9,6 +9,7 @@ from app.phone_api import PhoneApi
 from app.phone_auth import PhoneAccount
 from app.phone_server import DEFAULT_PORT, Bridge, PhoneServer
 from app.ui.conversation import ConversationPage
+from app.ui.experiments_view import ExperimentsPage
 from app.ui.layout import drawer_width, panel_modes, resize_destination
 from app.ui.mental_page import MentalStatePage
 from app.ui.pages import SettingsPage
@@ -18,16 +19,19 @@ from app.ui import quick_tasks
 from app.ui import elder_voice
 from app.ui.panels import PROGRESS_WIDTH, SESSIONS_WIDTH, ProgressPanel, SessionsPanel
 from app.ui.review import ReviewPage
+from app.ui.second_take_view import SecondTakePage
 from app.ui.theme import Theme
 from app.ui.widgets import ScrollPage, WrapLabel, flow_buttons
 from app.ui.window_modes import NativeResize, place_client, system_animation_enabled, work_area
 
 PUMP_MS = 50
 PHONE_POLL_MS = 100
+VISITS = ("patterns", "experiments")      # pages that can bring one approved text back to the conversation they were opened from
 STANDARD_SIZE = (1200, 760)
 COMPACT_SIZE = (408, 720)
 PAGE_LABELS = {"goals": "Goals", "progress": "Progress", "settings": "Settings", "summary": "Session summary",
-               "contexts": "Contexts", "patterns": "Patterns", "achievements": "Achievements", "mental": "Mental State"}
+               "contexts": "Contexts", "patterns": "Patterns", "experiments": "Experiments", "achievements": "Achievements", "mental": "Mental State",
+               "second_take": "Practice"}
 
 
 class WorkspacePages(dict):
@@ -105,10 +109,11 @@ class AppWindow:
         self.conversation = ConversationPage(self.center, self)
         self.pages = WorkspacePages(self.center, self, {
             "goals": GoalsPage, "progress": ProgressPage, "settings": SettingsPage, "summary": ReviewPage,
-            "contexts": ContextsPage, "patterns": PatternsPage, "achievements": AchievementsPage,
-            "mental": MentalStatePage,
+            "contexts": ContextsPage, "patterns": PatternsPage, "experiments": ExperimentsPage, "achievements": AchievementsPage,
+            "mental": MentalStatePage, "second_take": SecondTakePage,
         })
         self.pages["conversation"] = self.conversation
+        self._practice_bookmark = None
         self.resize = NativeResize(root, self._preview_resize, self._finish_native_resize)
         root.after_idle(self.resize.install)
         root.bind("<Configure>", self._root_resized)
@@ -238,15 +243,36 @@ class AppWindow:
             return
         self.close_drawer()
         self.close_sheet()
+        if name == "second_take" and name != self.page_name:
+            try:
+                if not remember and self._practice_bookmark and self.ctl.practice:
+                    self.ctl._practice()
+                else:
+                    self._enter_practice(**kw)
+            except ValueError as exc:
+                self.announce(str(exc))
+                return
+            kw = {}
+        elif self.page_name == "second_take" and name != "second_take":
+            if self.suspended_page == "second_take" or self._practice_bookmark is None:
+                self.ctl.suspend_practice()
+            else:
+                self.ctl.leave_practice()
+                self._practice_bookmark = None
+                self.pages["second_take"].discard_widgets()
         if name != self.page_name:
             self._capture_after_voice = None
             self.stop_speaking()
+            if self.page_name == "patterns" and name != "second_take":
+                self.pages["patterns"].clear_practice_note()
         if self.page_name == "conversation" and name != "conversation":
             self.conversation.flush_draft()
             self.hide_companion()
         if self.page_name != name:
             if remember:
                 self._page_history.append(self.page_name)
+                if name in VISITS and (self.page_name == "conversation" or self.ctl.visit is not None):
+                    self.ctl.begin_visit(name)
             self.pages[self.page_name].frame.place_forget()
         page = self.get_page(name)
         page.frame.place(in_=self.center, x=0, y=0, relwidth=1, relheight=1, width=0, height=0)
@@ -257,11 +283,80 @@ class AppWindow:
                 page.scroll.to_top()
             self._opened_pages.add(name)
         if name == "conversation":
+            while self.ctl.visit is not None and self.suspended_page != "second_take":
+                self.ctl.end_visit()
             self.conversation.focus_composer()
         elif hasattr(page, "heading"):
             page.heading.focus_set()
 
+    def _enter_practice(self, scene=None, from_chat=False, from_pattern=False, invitation=None,
+                        consume_acceptance=False, source=None):
+        if invitation:
+            scene = self.ctl.decide_practice_offer(invitation, "accept")
+            from_chat = True
+        parent = "patterns" if from_pattern else None
+        if self.ctl.practice is None:
+            p = self.ctl.open_practice(scene, from_chat=from_chat, parent=parent)
+            if parent:
+                p.parent_key = self.ctl.investigation
+            if source:
+                try:
+                    self.ctl.set_practice_sources([source])
+                except ValueError:
+                    self.ctl.leave_practice()
+                    raise
+        else:
+            if scene or invitation:
+                raise ValueError("Resume or leave the current practice first.")
+            if self.ctl.practice.origin and not self.ctl._same_practice_origin(self.ctl.practice.origin):
+                if self.choose("Practice is paused", "Open the original chat to resume, or discard the paused scene.",
+                               ["Keep paused", "Discard and start new"]) != "Discard and start new":
+                    raise ValueError("Practice remains paused in its original chat.")
+                self.ctl.leave_practice()
+                self.pages["second_take"].discard_widgets()
+                self.ctl.open_practice()
+            self.ctl._practice()
+        conv = self.conversation
+        if consume_acceptance:
+            conv.consume_practice_command()
+        self.ctl.cancel_dictation()
+        view = conv.capture_reflow() if self.page_name == "conversation" else None
+        if view and view[0] != "end":
+            conv.text.mark_set("practice-return", view[0])
+            conv.text.mark_gravity("practice-return", "right")
+            view = ("practice-return", view[1])
+        self._practice_bookmark = (self.page_name, self.ctl.current, self.root.focus_get(), view)
+
+    def finish_practice_page(self, text=""):
+        page, origin, focus, view = self._practice_bookmark or ("conversation", self.ctl.current, None, None)
+        self.ctl.return_practice(text)
+        self.pages["second_take"].discard_widgets()
+        self._practice_bookmark = None
+        self._go_back()
+        if page == "patterns" and text and self.page_name == "patterns":
+            self.pages["patterns"].show_practice_note(text)
+        if self.ctl.current is origin:
+            if page == "conversation":
+                self.conversation.show_results()
+                self.conversation.restore_reflow(view)
+            if focus is not None and focus.winfo_exists() and focus.winfo_ismapped():
+                focus.focus_set()
+        self.conversation.text.mark_unset("practice-return")
+
+    def finish_visit(self, title, text, checks):
+        """Goes back with one approved text for the next message of the conversation the visit started in."""
+        self.ctl.end_visit(title, text, checks)
+        self._go_back()
+
     def back_to_conversation(self):
+        if self.page_name == "second_take" and self.ctl.practice:
+            self.finish_practice_page()
+            return
+        if self.ctl.visit is not None and self.ctl.visit.page == self.page_name:
+            self.ctl.end_visit()                   # without a result
+        self._go_back()
+
+    def _go_back(self):
         origin = self._page_history.pop() if self._page_history else "conversation"
         if origin == "conversation":
             self.conversation.clear_source()
@@ -694,6 +789,10 @@ class AppWindow:
         self.suspended_page = self.compact_origin = None
         self._resume_review = False
         self._page_history.clear()
+        self._practice_bookmark = None
+        self.conversation.text.mark_unset("practice-return")
+        while self.ctl.visit is not None:
+            self.ctl.end_visit()
         self.conversation.update_header_buttons(*self.modes)
 
     def open_end_review(self):
@@ -820,12 +919,17 @@ class AppWindow:
 
     def on_event(self, event):
         conv = self.conversation
+        if event.kind == "practice_changed":
+            self._on_side_event(event)
+            return
         if self.phone is not None:
             self.phone.api.on_event(event)
             self.phone.bridge.changed()       # wakes phones waiting for a reply or summary
         if self._on_side_event(event):
             return
         if event.kind == "danger":                # before any question, check or call
+            if self.page_name == "second_take" and self.ctl.practice:
+                self.finish_practice_page()
             conv.show_help()
             return
         if event.kind == "providers_checked":
@@ -906,6 +1010,15 @@ class AppWindow:
             if "patterns" in self.pages:
                 self.pages["patterns"].on_progress()
             return True
+        if kind == "experiment_changed":
+            if event.data.get("offer") or event.session_id == self.ctl.current.id:
+                self.conversation.render_transcript()
+            if "experiments" in self.pages:
+                self.pages["experiments"].on_changed(event.data)
+            return True
+        if kind == "visit_result":
+            self.conversation.show_results()
+            return True
         if kind == "dot_result":
             self.announce({"sent": "Sent to Dot", "unknown": "Delivery to Dot unknown: check Slack",
                            "handoff": "Send to Dot needs a manual handoff",
@@ -919,7 +1032,22 @@ class AppWindow:
             if self.page_name == "settings":
                 self.pages["settings"].refresh()
             return True
+        if kind == "practice_changed":
+            if self.page_name == "second_take":
+                if self.ctl.practice is None:
+                    self.pages["second_take"].discard_widgets()
+                    self._practice_bookmark = None
+                    self._go_back()
+                else:
+                    self.pages["second_take"].on_changed()
+            elif self.page_name == "conversation":
+                self.conversation.show_results()
+            return True
         if kind in ("dictation_done", "dictation_failed"):
+            if "second_take" in self.pages and self.pages["second_take"].on_dictation(event):
+                return True
+            if "experiments" in self.pages and self.pages["experiments"].on_dictation(event):
+                return True
             (self.conversation.on_dictation_done if kind == "dictation_done"
              else self.conversation.on_dictation_failed)(event)
             return True
@@ -1088,7 +1216,7 @@ class AppWindow:
     def close(self):
         self.conversation.flush_draft()
         if self.ctl.has_unsaved_session_only():
-            choice = self.choose("Session-only chats", "Session-only chats and their drafts live only in "
+            choice = self.choose("Session-only chats", "Session-only chats, their drafts and experiments live only in "
                                                        "memory and will be lost when the app closes.",
                                  ["Keep open", "Close and discard"])
             if choice != "Close and discard":

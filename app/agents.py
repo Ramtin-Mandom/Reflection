@@ -33,7 +33,8 @@ PURPOSES = {"tagging": "find which of your contexts the message is about",
             "feelings": "find what you said about how you felt, for Mental State",
             "compare": "compare the new entries with similar earlier ones",
             "overviews": "write short overviews for contexts that changed",
-            "organize": "look at how one large context is organized"}
+            "organize": "look at how one large context is organized",
+            "experiment_summary": "summarize an experiment you finished"}
 CHECK_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["ok"],
                 "properties": {"ok": {"type": "boolean"}}}
 

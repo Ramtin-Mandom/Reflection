@@ -15,7 +15,7 @@ import dataclasses
 import re
 from dataclasses import dataclass, field
 
-from app import approaches, clock, prompts, recall, router, yapping
+from app import approaches, clock, prompts, recall, router, workflows, yapping
 
 _OWN_PLANS = re.compile(
     r"\bmy (\w+ ){0,2}(goals?|milestones?|plans?|targets?)\b|\b(which|what) (goals?|milestones?)\b|"
@@ -117,7 +117,7 @@ REPLY_SCHEMA = router.OUTPUT_SCHEMA
 
 @dataclass(frozen=True)
 class Section:
-    key: str            # settings | now | app | context:<id> | people | recent | mental | pattern:<id> | goals | history | message
+    key: str            # settings | now | app | context:<id> | people | recent | mental | pattern:<id> | experiment:<use> | result:<id> | goals | history | message
     title: str
     text: str
     source: str | None  # consent key; None for app-owned text
@@ -149,6 +149,9 @@ class OutboundRequest:
 
     def pattern_ids(self):
         return [s.key[8:] for s in self.sections if s.key.startswith("pattern:")]
+
+    def keys(self, kind):
+        return [s.key[len(kind) + 1:] for s in self.sections if s.key.startswith(f"{kind}:")]
 
     def without(self, key):
         s = self.section(key)
@@ -237,10 +240,10 @@ def build_yapping(settings, flags, turn_ref, message, contexts, history):
     return dataclasses.replace(r, sections=sections, kind="yapping")
 
 
-def header_for(kind, settings=None, today=None):
-    """The system prompt: the reflection header, or for yapping only the style, the depth and the day
+def header_for(kind, settings=None, today=None, workflow=False):
+    """The system prompt: the reflection header (`workflow`: with the one decision a desktop answer may carry), or for yapping only the style, the depth and the day
     (`yapping.instructions`)."""
-    return yapping.instructions(settings, web=True, today=today) if kind == "yapping" else HEADER
+    return yapping.instructions(settings, web=True, today=today) if kind == "yapping" else HEADER + workflows.HEADERS.get(workflow, "")
 
 
 def goal_match(goal, message):
@@ -278,13 +281,14 @@ def _other_day(turn, now):
     return "" if at.date().isoformat() == now["current_date"] else f" [{recall.date_label(at.date().isoformat())}, {at:%H:%M}]"
 
 
-def build(settings, flags, turn_ref, message, contexts, goals, history, mental=(), now=None, recent=(), people=(), patterns=()):
+def build(settings, flags, turn_ref, message, contexts, goals, history, mental=(), now=None, recent=(), people=(), patterns=(), extra=()):
     """Assembles the request. `contexts`: dicts with id, name, body (the text to send), version and optionally
     `refs`. `mental`: Mental State excerpts the user shares, as (ref, text).
     `goals`: dicts with goal, milestones, notes, summary. `history`: turn dicts (role, text and, when known,
     created_utc). `now`: when the message was written (`clock.reference`). `recent`: matters earlier conversations left
     open, as (ref, text). `people`: who a name means or can mean, as (ref, text). `patterns`: findings about themself the user
-    approved for chats, as (pattern ID, ref, text). Their wording can't be edited here, only left out."""
+    approved for chats, as (pattern ID, ref, text). Their wording can't be edited here, only left out.
+    `extra`: other single texts the user approved, as (key, title, text, ref), with the same limits (`ExperimentMixin._working`)."""
     sections = [Section("settings", "session settings", settings_text(settings, flags), None, False, False)]
     if now:
         sections.append(Section("now", "date and time", clock.describe(now), None, False, False))
@@ -309,6 +313,8 @@ def build(settings, flags, turn_ref, message, contexts, goals, history, mental=(
         sections.append(Section(f"pattern:{pid}", "a finding from the user's own notes that they approved. It may or may not fit this message: use it only if it "
                                 "helps, as something to compare with, never as a verdict, a cause or proof that it is happening again", text, f"pattern:{pid}", True, False,
                                 refs=(ref,)))
+    for key, title, text, ref in extra:
+        sections.append(Section(key, title, text, key, True, False, refs=(ref,)))
     if goals:
         lines, m_no = [], 0
         for gi, g in enumerate(goals, start=1):

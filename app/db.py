@@ -16,7 +16,7 @@ import uuid
 
 from app import clock
 
-SCHEMA_VERSION = 10
+SCHEMA_VERSION = 11
 
 
 class SchemaTooNew(RuntimeError):
@@ -767,6 +767,314 @@ CREATE TABLE IF NOT EXISTS pattern_dependencies(
     PRIMARY KEY(card_id, source_kind, source_id)
 ) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS pattern_dependencies_source ON pattern_dependencies(source_kind, source_id, generation);
+""" + """
+CREATE TABLE IF NOT EXISTS experiment_chains(
+    id TEXT PRIMARY KEY,
+    question TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open', 'answered', 'inconclusive', 'paused', 'irrelevant')),
+    focus_id TEXT,
+    rev INTEGER NOT NULL DEFAULT 0,
+    merged_into TEXT,
+    archived_utc TEXT,
+    created_utc TEXT NOT NULL,
+    updated_utc TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS experiment_chain_revisions(
+    chain_id TEXT NOT NULL REFERENCES experiment_chains(id) ON DELETE CASCADE,
+    rev INTEGER NOT NULL,
+    status TEXT NOT NULL,
+    understanding TEXT NOT NULL DEFAULT '',
+    unresolved TEXT NOT NULL DEFAULT '',
+    support_json TEXT NOT NULL DEFAULT '[]',
+    deps_json TEXT NOT NULL DEFAULT '{}',
+    created_utc TEXT NOT NULL,
+    PRIMARY KEY(chain_id, rev)
+);
+CREATE TABLE IF NOT EXISTS experiments(
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    origin TEXT NOT NULL DEFAULT 'user' CHECK(origin IN ('user', 'chat', 'pattern', 'goal', 'branch')),
+    state TEXT NOT NULL DEFAULT 'draft' CHECK(state IN ('draft', 'active', 'paused', 'finished', 'abandoned')),
+    plan_rev INTEGER NOT NULL DEFAULT 1,
+    chain_id TEXT REFERENCES experiment_chains(id) ON DELETE SET NULL,
+    parent_id TEXT REFERENCES experiments(id) ON DELETE SET NULL,
+    struct_rev INTEGER NOT NULL DEFAULT 1,
+    version INTEGER NOT NULL DEFAULT 1,
+    accept_key TEXT UNIQUE,
+    archived_utc TEXT,
+    created_utc TEXT NOT NULL,
+    accepted_utc TEXT,
+    started_utc TEXT,
+    finished_utc TEXT,
+    updated_utc TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS experiments_parent ON experiments(parent_id);
+CREATE INDEX IF NOT EXISTS experiments_chain ON experiments(chain_id);
+CREATE TABLE IF NOT EXISTS experiment_plans(
+    experiment_id TEXT NOT NULL REFERENCES experiments(id) ON DELETE CASCADE,
+    rev INTEGER NOT NULL,
+    format TEXT NOT NULL DEFAULT 'one' CHECK(format IN ('one', 'opportunity', 'repeated', 'comparison', 'measured')),
+    question TEXT NOT NULL,
+    belief TEXT NOT NULL DEFAULT '',
+    activity TEXT NOT NULL,
+    cue TEXT NOT NULL DEFAULT '',
+    alternatives TEXT NOT NULL DEFAULT '',
+    effort TEXT NOT NULL DEFAULT '',
+    prediction TEXT NOT NULL DEFAULT '',
+    prediction_by TEXT NOT NULL DEFAULT 'user',
+    target REAL CHECK(target IS NULL OR target > 0),
+    unit TEXT NOT NULL DEFAULT 'attempts',
+    partly_counts INTEGER NOT NULL DEFAULT 0,
+    observed TEXT NOT NULL DEFAULT '',
+    comparison TEXT NOT NULL DEFAULT '',
+    stopping TEXT NOT NULL DEFAULT '',
+    reason TEXT NOT NULL DEFAULT '',
+    frozen INTEGER NOT NULL DEFAULT 0,
+    created_utc TEXT NOT NULL,
+    PRIMARY KEY(experiment_id, rev)
+);
+CREATE TABLE IF NOT EXISTS experiment_measures(
+    id TEXT PRIMARY KEY,
+    experiment_id TEXT NOT NULL,
+    rev INTEGER NOT NULL,
+    key TEXT NOT NULL,
+    label TEXT NOT NULL,
+    type TEXT NOT NULL CHECK(type IN ('scale', 'number', 'yesno', 'choice', 'text')),
+    unit TEXT NOT NULL DEFAULT '',
+    low REAL,
+    high REAL,
+    low_label TEXT NOT NULL DEFAULT '',
+    high_label TEXT NOT NULL DEFAULT '',
+    points_json TEXT NOT NULL DEFAULT '["after"]',
+    choices_json TEXT NOT NULL DEFAULT '[]',
+    position INTEGER NOT NULL DEFAULT 0,
+    UNIQUE(experiment_id, rev, key),
+    FOREIGN KEY(experiment_id, rev) REFERENCES experiment_plans(experiment_id, rev) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS experiment_attempts(
+    id TEXT PRIMARY KEY,
+    experiment_id TEXT NOT NULL,
+    plan_rev INTEGER NOT NULL,
+    occasion_key TEXT NOT NULL,
+    status TEXT NOT NULL CHECK(status IN ('planned', 'tried', 'partly', 'skipped', 'no_opportunity', 'unclear')),
+    event_date TEXT,
+    precision TEXT NOT NULL CHECK(precision IN ('day', 'month', 'year', 'unknown')),
+    condition TEXT NOT NULL DEFAULT '',
+    amount REAL,
+    effort TEXT NOT NULL DEFAULT '',
+    prediction TEXT NOT NULL DEFAULT '',
+    prediction_when TEXT NOT NULL DEFAULT '' CHECK(prediction_when IN ('', 'before', 'later')),
+    outcome TEXT NOT NULL DEFAULT '',
+    circumstances TEXT NOT NULL DEFAULT '',
+    entry TEXT NOT NULL DEFAULT 'typed' CHECK(entry IN ('typed', 'dictated', 'chat')),
+    maybe_same_as TEXT NOT NULL DEFAULT '',
+    version INTEGER NOT NULL DEFAULT 1,
+    created_utc TEXT NOT NULL,
+    updated_utc TEXT NOT NULL,
+    UNIQUE(experiment_id, occasion_key),
+    FOREIGN KEY(experiment_id, plan_rev) REFERENCES experiment_plans(experiment_id, rev) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS experiment_attempts_date ON experiment_attempts(experiment_id, event_date);
+CREATE TABLE IF NOT EXISTS experiment_values(
+    attempt_id TEXT NOT NULL REFERENCES experiment_attempts(id) ON DELETE CASCADE,
+    measure_id TEXT NOT NULL REFERENCES experiment_measures(id) ON DELETE CASCADE,
+    point TEXT NOT NULL,
+    number REAL,
+    text TEXT NOT NULL DEFAULT '',
+    unknown INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY(attempt_id, measure_id, point)
+);
+CREATE INDEX IF NOT EXISTS experiment_values_measure ON experiment_values(measure_id);
+CREATE TABLE IF NOT EXISTS experiment_notes(
+    id TEXT PRIMARY KEY,
+    experiment_id TEXT NOT NULL REFERENCES experiments(id) ON DELETE CASCADE,
+    attempt_id TEXT REFERENCES experiment_attempts(id) ON DELETE CASCADE,
+    text TEXT NOT NULL,
+    author TEXT NOT NULL DEFAULT 'user',
+    entry TEXT NOT NULL DEFAULT 'typed' CHECK(entry IN ('typed', 'dictated', 'chat')),
+    event_date TEXT,
+    version INTEGER NOT NULL DEFAULT 1,
+    created_utc TEXT NOT NULL,
+    updated_utc TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS experiment_notes_experiment ON experiment_notes(experiment_id);
+CREATE INDEX IF NOT EXISTS experiment_notes_attempt ON experiment_notes(attempt_id);
+CREATE TABLE IF NOT EXISTS experiment_edits(
+    id TEXT PRIMARY KEY,
+    experiment_id TEXT NOT NULL REFERENCES experiments(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL CHECK(kind IN ('attempt', 'note', 'summary')),
+    item_id TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    before_json TEXT NOT NULL,
+    created_utc TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS experiment_edits_item ON experiment_edits(item_id);
+CREATE INDEX IF NOT EXISTS experiment_edits_experiment ON experiment_edits(experiment_id);
+CREATE TABLE IF NOT EXISTS experiment_progress(
+    id TEXT PRIMARY KEY,
+    experiment_id TEXT NOT NULL REFERENCES experiments(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL CHECK(kind IN ('attempts', 'fraction', 'minutes', 'text')),
+    amount REAL,
+    total REAL,
+    text TEXT NOT NULL DEFAULT '',
+    period TEXT NOT NULL DEFAULT '',
+    created_utc TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS experiment_progress_experiment ON experiment_progress(experiment_id);
+CREATE TABLE IF NOT EXISTS experiment_finishes(
+    id TEXT PRIMARY KEY,
+    experiment_id TEXT NOT NULL REFERENCES experiments(id) ON DELETE CASCADE,
+    rev INTEGER NOT NULL,
+    outcome TEXT NOT NULL DEFAULT '' CHECK(outcome IN ('', 'finished', 'abandoned')),
+    reason TEXT NOT NULL DEFAULT '',
+    reflection TEXT NOT NULL DEFAULT 'unstarted' CHECK(reflection IN ('unstarted', 'in_progress', 'submitted', 'skipped')),
+    draft TEXT NOT NULL DEFAULT '',
+    created_utc TEXT NOT NULL,
+    closed_utc TEXT,
+    reopened_utc TEXT,
+    UNIQUE(experiment_id, rev)
+);
+CREATE TABLE IF NOT EXISTS experiment_turns(
+    id TEXT PRIMARY KEY,
+    finish_id TEXT NOT NULL REFERENCES experiment_finishes(id) ON DELETE CASCADE,
+    seq INTEGER NOT NULL,
+    speaker TEXT NOT NULL CHECK(speaker IN ('app', 'user')),
+    text TEXT NOT NULL,
+    version INTEGER NOT NULL DEFAULT 1,
+    created_utc TEXT NOT NULL,
+    UNIQUE(finish_id, seq)
+);
+CREATE TABLE IF NOT EXISTS experiment_summaries(
+    id TEXT PRIMARY KEY,
+    finish_id TEXT NOT NULL REFERENCES experiment_finishes(id) ON DELETE CASCADE,
+    status TEXT NOT NULL CHECK(status IN ('running', 'draft', 'saved', 'cancelled', 'failed', 'unknown', 'stale', 'withdrawn')),
+    source TEXT NOT NULL CHECK(source IN ('agent', 'user')),
+    destination_json TEXT NOT NULL DEFAULT '{}',
+    request_text TEXT NOT NULL DEFAULT '',
+    inputs_json TEXT NOT NULL DEFAULT '{}',
+    coverage_json TEXT NOT NULL DEFAULT '{}',
+    result_json TEXT NOT NULL DEFAULT '',
+    text TEXT NOT NULL DEFAULT '',
+    version INTEGER NOT NULL DEFAULT 1,
+    created_utc TEXT NOT NULL,
+    approved_utc TEXT
+);
+CREATE UNIQUE INDEX IF NOT EXISTS experiment_summaries_current ON experiment_summaries(finish_id) WHERE status = 'saved';
+CREATE INDEX IF NOT EXISTS experiment_summaries_finish ON experiment_summaries(finish_id);
+CREATE TABLE IF NOT EXISTS experiment_sources(
+    id TEXT PRIMARY KEY,
+    experiment_id TEXT NOT NULL REFERENCES experiments(id) ON DELETE CASCADE,
+    attempt_id TEXT REFERENCES experiment_attempts(id) ON DELETE CASCADE,
+    note_id TEXT REFERENCES experiment_notes(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL CHECK(kind IN ('context', 'goal', 'pattern', 'intervention', 'observation', 'turn')),
+    source_id TEXT NOT NULL,
+    source_version TEXT NOT NULL DEFAULT '',
+    role TEXT NOT NULL DEFAULT 'about' CHECK(role IN ('about', 'told', 'published')),
+    speaker TEXT NOT NULL DEFAULT 'user',
+    detail TEXT NOT NULL DEFAULT '',
+    created_utc TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS experiment_sources_experiment ON experiment_sources(experiment_id);
+CREATE INDEX IF NOT EXISTS experiment_sources_attempt ON experiment_sources(attempt_id);
+CREATE INDEX IF NOT EXISTS experiment_sources_note ON experiment_sources(note_id);
+CREATE INDEX IF NOT EXISTS experiment_sources_source ON experiment_sources(kind, source_id, source_version);
+CREATE TABLE IF NOT EXISTS experiment_offers(
+    id TEXT PRIMARY KEY,
+    session_id TEXT,
+    turn_id TEXT,
+    automatic INTEGER NOT NULL DEFAULT 0,
+    payload_json TEXT NOT NULL DEFAULT '{}',
+    marks_json TEXT NOT NULL DEFAULT '[]',
+    keys_json TEXT NOT NULL DEFAULT '[]',
+    source_kind TEXT NOT NULL DEFAULT '',
+    source_id TEXT NOT NULL DEFAULT '',
+    source_rev INTEGER,
+    state TEXT NOT NULL CHECK(state IN ('shown', 'saved', 'accepted', 'rejected', 'dismissed', 'never', 'expired')),
+    experiment_id TEXT REFERENCES experiments(id) ON DELETE SET NULL,
+    created_utc TEXT NOT NULL,
+    expires_utc TEXT,
+    decided_utc TEXT
+);
+CREATE INDEX IF NOT EXISTS experiment_offers_session ON experiment_offers(session_id);
+CREATE INDEX IF NOT EXISTS experiment_offers_state ON experiment_offers(state, created_utc);
+CREATE INDEX IF NOT EXISTS experiment_offers_experiment ON experiment_offers(experiment_id);
+CREATE TABLE IF NOT EXISTS experiment_attention(
+    offer_id TEXT PRIMARY KEY,
+    workflow TEXT NOT NULL,
+    session_id TEXT NOT NULL,
+    day TEXT NOT NULL,
+    shown_utc TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS experiment_attention_shown ON experiment_attention(shown_utc);
+CREATE TABLE IF NOT EXISTS experiment_links(
+    id TEXT PRIMARY KEY,
+    from_id TEXT NOT NULL REFERENCES experiments(id) ON DELETE CASCADE,
+    to_id TEXT NOT NULL REFERENCES experiments(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL CHECK(kind IN ('predecessor', 'related')),
+    how TEXT NOT NULL DEFAULT '' CHECK(how IN ('', 'repeat', 'factor', 'explanation', 'elsewhere', 'exception')),
+    finish_id TEXT,
+    summary_version INTEGER,
+    changed TEXT NOT NULL DEFAULT '',
+    reason TEXT NOT NULL DEFAULT '',
+    uncertainty TEXT NOT NULL DEFAULT '',
+    created_utc TEXT NOT NULL,
+    UNIQUE(from_id, to_id, kind),
+    CHECK(from_id != to_id)
+);
+CREATE INDEX IF NOT EXISTS experiment_links_to ON experiment_links(to_id);
+CREATE TABLE IF NOT EXISTS experiment_moves(
+    id TEXT PRIMARY KEY,
+    operation TEXT NOT NULL,
+    record_json TEXT NOT NULL,
+    created_utc TEXT NOT NULL,
+    undone_utc TEXT
+);
+CREATE TABLE IF NOT EXISTS experiment_discoveries(
+    id TEXT PRIMARY KEY,
+    text TEXT NOT NULL,
+    topic TEXT NOT NULL DEFAULT '',
+    scope TEXT NOT NULL DEFAULT '',
+    belief TEXT NOT NULL DEFAULT '',
+    uncertainty TEXT NOT NULL DEFAULT '',
+    date_from TEXT NOT NULL DEFAULT '',
+    date_to TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'kept' CHECK(status IN ('kept', 'disputed', 'retired')),
+    observation_id TEXT,
+    rev INTEGER NOT NULL DEFAULT 1,
+    created_utc TEXT NOT NULL,
+    updated_utc TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS experiment_discovery_revisions(
+    discovery_id TEXT NOT NULL REFERENCES experiment_discoveries(id) ON DELETE CASCADE,
+    rev INTEGER NOT NULL,
+    kind TEXT NOT NULL CHECK(kind IN ('kept', 'correction', 'change')),
+    data_json TEXT NOT NULL,
+    created_utc TEXT NOT NULL,
+    PRIMARY KEY(discovery_id, rev)
+);
+CREATE TABLE IF NOT EXISTS experiment_discovery_links(
+    discovery_id TEXT NOT NULL REFERENCES experiment_discoveries(id) ON DELETE CASCADE,
+    experiment_id TEXT NOT NULL REFERENCES experiments(id) ON DELETE CASCADE,
+    attempt_id TEXT NOT NULL DEFAULT '',
+    role TEXT NOT NULL DEFAULT 'support' CHECK(role IN ('support', 'contrary')),
+    PRIMARY KEY(discovery_id, experiment_id, attempt_id)
+);
+CREATE INDEX IF NOT EXISTS experiment_discovery_links_experiment ON experiment_discovery_links(experiment_id);
+CREATE TABLE IF NOT EXISTS experiment_uses(
+    id TEXT PRIMARY KEY,
+    kind TEXT NOT NULL CHECK(kind IN ('discovery', 'summary')),
+    item_id TEXT NOT NULL,
+    item_rev INTEGER NOT NULL,
+    purpose TEXT NOT NULL DEFAULT 'chat' CHECK(purpose IN ('chat')),
+    experiment_id TEXT NOT NULL REFERENCES experiments(id) ON DELETE CASCADE,
+    text TEXT NOT NULL,
+    contexts_json TEXT NOT NULL,
+    deps_json TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active', 'withdrawn', 'stale')),
+    created_utc TEXT NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS experiment_uses_current ON experiment_uses(kind, item_id, purpose) WHERE status = 'active';
+CREATE INDEX IF NOT EXISTS experiment_uses_experiment ON experiment_uses(experiment_id);
 """
 
 # A prepared pattern card must not outlive what it rests on, whichever part of the app changes that. So the database itself
@@ -963,8 +1271,17 @@ def _migrate_10(conn):
         conn.execute(_table_sql(name))
 
 
+EXPERIMENT_TABLES = tuple(name for name in re.findall(r"CREATE TABLE IF NOT EXISTS (\w+)\(", SCHEMA) if name.startswith("experiment"))
+
+
+def _migrate_11(conn):
+    """Life Experiments. Only new, empty tables: a strategy written down on a pattern stays there and becomes no accepted plan."""
+    for name in EXPERIMENT_TABLES:
+        conn.execute(_table_sql(name))
+
+
 MIGRATIONS = {2: _migrate_2, 3: _migrate_3, 4: _migrate_4, 5: _migrate_5, 6: _migrate_6, 7: _migrate_7,
-              8: _migrate_8, 9: _migrate_9, 10: _migrate_10}
+              8: _migrate_8, 9: _migrate_9, 10: _migrate_10, 11: _migrate_11}
 
 
 def connect(path=":memory:"):

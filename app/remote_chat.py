@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 
 from app import clock, contexts_repo, continuity, db, evidence, goals_repo, mental_repo, personal_repo, providers, recall, remote_request
 from app import retrieval, router
-from app import safety, yapping
+from app import safety, workflows, yapping
 from app import proposals as proposals_mod
 from app import sessions_repo as srepo
 from app.agents import MESSAGE_PURPOSES, PreparedHelper
@@ -61,6 +61,7 @@ class PreparedSend:
     state: dict = field(default_factory=dict)     # what the included sections looked like, checked again before sending
     found: tuple = ()                             # what the sub-agent answered, to build the request again
     cards: tuple = ()                             # the approved patterns in it (`app/pattern_repo.py`), checked again before sending
+    working: object = None                        # the approved experiment result and what a page brought back (`experiment_flow.Working`), also checked again
 
 
 @dataclass
@@ -356,7 +357,7 @@ class RemoteChatMixin:
         turn_ref = f"T-{turn_id[:12]}"
         closing = self._only_closes(text)
         web = not (danger or closing) and (yap or self.pref("web_search_reflection") == "1")
-        found, elig, cards = Matched(), None, []
+        found, elig, cards, working = Matched(), None, [], None
         if yap:
             ctx = [{**c, "refs": (f"body:{c['id']}@{c['version']}",)} for c in contexts]
             request = remote_request.build_yapping(cur.settings, flags, turn_ref, text, ctx, history)
@@ -407,17 +408,21 @@ class RemoteChatMixin:
                 goals = self._background_goals(text, contexts, included, mode, not found.notice)
             used = sum(recall.tokens(c["body"]) for c in ctx) + sum(recall.tokens(line) for _, line in [*found.recent, *found.people])
             cards = self._pattern_cards(text, elig, included, delivered, used)
+            if origin == "pc":
+                working = self._working(text, elig, included, delivered, used + sum(c.tokens for c in cards))
             request = remote_request.build(cur.settings, flags, turn_ref, text, ctx, goals, history,
                                            self._mental_excerpts(text, origin, delivered), clock.reference(), found.recent, found.people,
-                                           [(c.pattern_id, c.ref, c.text) for c in cards])
+                                           [(c.pattern_id, c.ref, c.text) for c in cards], working.sections if working else ())
             request = request.with_app(router.task_text(r, review_dot=origin == "pc"))
             app = {"route": r.to_json()}
         app.update(origin=origin, web=web)
+        if origin == "pc" and not (yap or danger or closing) and self.pref("workflow_replies") == "1":
+            app["workflow"] = workflows.PRACTICE_VERSION if self.pref("practice_offers") == "1" else workflows.VERSION
         dest = self.destination(provider_id)
         review = review or remote_request.needs_review(self.session_consent(), dest, request.sources())
         self.prepared = PreparedSend(cur, text, turn_id, provider_id, request, review, app, origin, dest, found.topics,
                                      [c["id"] for c in found.sections], found.notice, found.reasons,
-                                     self._state_now(text, origin, [c["id"] for c in found.sections]), (helper, ran), tuple(c.id for c in cards))
+                                     self._state_now(text, origin, [c["id"] for c in found.sections]), (helper, ran), tuple(c.id for c in cards), working)
         if review:
             self.listener(self._event("remote_review", cur.id, {"origin": origin}))
         else:
@@ -457,7 +462,7 @@ class RemoteChatMixin:
         p = self.prepared
         if p is None or p.session_key is not self.current:
             raise ValueError("nothing is waiting to be sent")
-        if p.state and self._state_now(p.text, p.origin, p.state) != p.state or not self._cards_hold(p):
+        if p.state and self._state_now(p.text, p.origin, p.state) != p.state or not self._cards_hold(p) or not self._working_holds(p):
             self.prepared = None
             self._continue_remote(p.text, p.origin, *p.found, review=True)
             return {"rebuilt": True}
@@ -497,6 +502,11 @@ class RemoteChatMixin:
             for i in p.request.pattern_ids():
                 if i not in request.pattern_ids():
                     self.drop_pattern_here(i)
+            for i in p.request.keys("experiment"):
+                if i not in request.keys("experiment"):
+                    self.drop_experiment_here(i)
+            for i in p.request.keys("result"):      # delivered, or taken out: once either way
+                self.drop_result(i)
         self.current.share_mental = False
         srepo.set_draft(conn, sid, "")
         self._send_remote(sid, tid)
@@ -516,10 +526,13 @@ class RemoteChatMixin:
         provider_id = outbound["provider"]
         app = outbound.get("app") or {}
         yap = app.get("mode") == "yapping"
+        version = app.get("workflow")
+        if version and version not in workflows.SCHEMAS:
+            raise ValueError("This desktop request uses an unavailable workflow version.")
         # Built at send time from the turn's own settings, so earlier sessions and retries get the current prompt.
         header = remote_request.header_for("yapping" if yap else "reflection",
                                            SessionSettings.from_json(turn["settings_json"]),
-                                           clock.reference(clock.local(turn["created_utc"])))
+                                           clock.reference(clock.local(turn["created_utc"])), workflow=version)
         state, conversation = s["provider_state"], s["provider_conversation"]
         if state == "blocked":
             raise ValueError("This session's remote conversation can't be continued.")
@@ -543,7 +556,7 @@ class RemoteChatMixin:
             # A yapping turn is plain conversation with no answer format. A retry repeats the same choices.
             with self.jobs.slots.hold(token_box[0]):
                 return adapter.send(conversation_id=cid, create=create, prompt=outbound["request"],
-                                    system=header, schema=None if yap else remote_request.REPLY_SCHEMA, cwd=cwd,
+                                    system=header, schema=None if yap else workflows.SCHEMAS.get(version, remote_request.REPLY_SCHEMA), cwd=cwd,
                                     token=token_box[0], timeout=REMOTE_TIMEOUT,
                                     on_conversation=lambda c: self.jobs.post(remember, c),
                                     web_search=app.get("web", True),
@@ -591,6 +604,7 @@ class RemoteChatMixin:
             srepo.set_turn_delivery(c, tid, "answered")
             srepo.set_turn_remote(c, tid, "sent")
             cards = self._dispatch(sid, reply_id, out, automatic=app.get("origin") == "phone")
+            self._after_reply(sid, tid, reply_id, turn["text"], result.data, app, cards)
             self.listener(self._event("reply", sid, {"turn_id": tid, "proposals": cards}))
 
         def failed(exc):

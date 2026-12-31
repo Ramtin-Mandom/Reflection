@@ -212,6 +212,25 @@ Three switches under **Settings → AI agents** are off until you turn them on:
 
 A pattern isn't a diagnosis, and a score only orders the page. Deleting a pattern keeps your notes. Deleting a note removes what rested on it alone. How good the findings of real providers are hasn't been measured.
 
+## Experiments
+
+**Explore → Experiments** is a notebook for trying something small. Write down a question and what you will try, note what happened each time, and decide yourself what it means. It works without an agent. The page counts only occasions you recorded. A total you report from memory stands beside them.
+
+- **Finishing.** Write what you think, or nothing. A summary is optional: write your own, or let the sub-agent draft one after you read the request and take out what you don't want to share. Only a summary you save is kept.
+- **Following up.** Carry on with one thing changed, compare two experiments and group them under one question. What you want to remember becomes a discovery in your own words.
+- **From a chat.** **More writing actions** starts an experiment or attaches a message to one. After opening Experiments or Patterns from a chat you can bring one text back for your next message.
+- **From a pattern or a goal.** Both can start an experiment. One recorded occasion can become a note for a pattern when you approve its exact text.
+
+Under **Settings → AI agents** three switches are off until you turn them on: an occasional suggestion, results you allowed in chats, and suggestions in replies. An experiment in a session-only chat stays in memory until you choose **Save to this device**.
+
+## Second Take
+
+Open **Explore → Practice**, choose **Practice this…** from the chat's writing actions, or ask to practice a specific conversation. Set a situation, objective and difficulty. Use a local starter or review a request to the main agent. Pause for a hint, rewind to a decision, compare attempts or try the other person's role. **Talk to a version of me** uses excerpts you choose or examples you write. A simulated response is one possibility.
+
+**Finish practice** lets you write or review a short takeaway. If you came from chat, **Return with my takeaway** restores the draft and puts a removable **Practice only** note beside it. **Ask with takeaway** opens a temporary question field. Reflection keeps the exercise and that exchange in memory. Reviewed requests go to the selected provider, whose account terms govern retention.
+
+Occasional practice invitations are off by default. Under **Settings → AI agents**, enable **Suggest Second Take occasionally** and **Let replies suggest what to do next** to allow them. Practice and experiment offers share their frequency limits. [Second Take implementation plan](docs/blueprint/second%20take%20plan.md)
+
 ## Contexts, goals and Achievements
 
 - **Contexts** are short documents about parts of your life, such as Study, Work or Family, in your own words. Pick one or more for a session from **Context (n)** above the composer; they appear as tags you can remove with ✕. A chat works fine with none. Manage them under **Contexts** in the right panel.
