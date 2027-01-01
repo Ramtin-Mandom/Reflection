@@ -1,6 +1,12 @@
 # Reflection workflows, practice and follow-up
 
-**Desktop design proposal.** The shared workflow system below connects existing features with three proposed additions. It describes intended behavior. References to current code identify where implementation can start. All examples are fictional. Timing, retention and cost limits are starting points for testing.
+**Desktop design proposal with implementation status.** The scenarios below set the direction for connecting the desktop workflows. Examples are fictional and proposed timing, retention and cost limits are starting points for testing. Use the [desktop guide](../README.md#what-you-can-do) and [roadmap](roadmap.md) for what is available and verified.
+
+| Workflow | Current desktop scope |
+| --- | --- |
+| Life Experiments | Offline notebook, reviewed optional summary, chat entry, chains and discoveries. [User guide](../README.md#experiments) |
+| Second Take and Mirror Mode | Temporary practice, rewind and comparison, reviewed requests and a takeaway linked to its originating chat. [User guide](../README.md#second-take) |
+| Proactive Assistant | For You, dated reminders, local reconciliation and weekly review, check-ins for permitted goals, and reviewed Dot drafts. Broader follow-up sources and external reads remain proposals. [Current scope](blueprint/Proactive%20Assistant%20plan.md#current-desktop-scope) |
 
 - [How chat chooses a workflow](#shared-workflows)
 - [Life Experiments](#life-experiments) — try something in ordinary life and keep the evidence.

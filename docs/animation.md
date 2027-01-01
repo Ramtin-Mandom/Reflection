@@ -34,11 +34,11 @@ Use one moving focal point per action. If the companion is visibly working, keep
 | Confirm a goal milestone | The count changes immediately and a check appears on that milestone. | Draw the check only after confirmation succeeds. A suggestion, opening the page or restoring history never triggers a celebration. |
 | Undo a saved change | Affected rows return to their previous state with a brief margin accent. | Wait for successful Undo, cancel any pending check animation and display the actual restored values. Keep errors visible if Undo fails. |
 
-### Future screens
+### Optional cues for feature workspaces
 
 For [Pattern Detective](blueprint/pattern_detective_plan.md), draw a short connector from a selected finding to its evidence and exceptions. Show all labels immediately and provide the same information as a list. Animate only deliberate exploration so the drawing order never implies causality or confidence.
 
-For [Life Experiments and Growth](future.md), highlight the newly reported observation on a stationary timeline. Leave gaps for missing attempts. In **Second Take**, a small branch marker shows where the user rewound. Keep the rehearsal label visible throughout. These cues can wait until their screens exist.
+For [Life Experiments](blueprint/life_experiment_plan.md), highlight a newly reported observation on a stationary timeline and leave gaps for missing attempts. In **Second Take**, a small branch marker can show where the user rewound. Keep the rehearsal label visible throughout. In **For You**, update only the affected question when it is postponed or resolved, and preserve the conversation's reading position when a check-in appears or closes. These are interaction targets. [Frontend verification](frontend_method.md#verify-proportionately)
 
 ## How a process ends
 

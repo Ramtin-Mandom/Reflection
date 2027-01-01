@@ -8,6 +8,8 @@ Write the user goal, starting state, event, visible result and what must stay un
 
 > Dismiss one suggestion. The card disappears. The same nearby message remains under the reader's eye. Focus moves to a sensible surviving control. The draft, selection, session list and unrelated messages stay intact. If the request fails, the card remains actionable.
 
+For a For You action, check the targeted row and its neighbors after **Later** or **Dismiss**. For a visit to a workflow page, also check the return to the originating conversation with a draft and selection already present. A startup card and a card displayed after a reply change layout at different points, so use the interaction that changed. [Desktop design](UI_design_2_plan.md#for-you-and-proactive-assistance)
+
 Use that description to evaluate the finished interaction. A working database write alone cannot tell you whether the screen jumped.
 
 ## Design with AI

@@ -58,6 +58,14 @@ Names and details are no longer replaced before a remote send (decided 2026-12-0
 
 ## Development decisions
 
+### Practice and follow-ups
+
+- **Temporary practice.** Keep Second Take and Mirror Mode in a visit owned by the desktop controller. Review each provider request. A user-selected takeaway can return to the originating chat as practice material. Real-world records require their own user action. [Architecture](architecture.md) · [Second Take plan](blueprint/second%20take%20plan.md)
+- **Follow-ups use current owner state.** Keep the reminder, scheduling preference and display history in For You. Read the current goal, milestone and explicitly linked progress note when building a view. This lets phone edits and Undo affect reminder eligibility through the existing controller and storage. Require permission for automatic check-ins and use shared attention limits with practice and experiment invitations. [Proactive Assistant architecture](architecture.md#proactive-assistant)
+- **Dot delivery remains an explicit desktop action for For You drafts.** Reuse the editable Slack card and its duplicate-send checks. Record delivery independently of any booking or completed work. Defer reading Dot replies and connecting Notion. [For You plan](blueprint/Proactive%20Assistant%20plan.md#current-desktop-scope)
+
+### Working on the repository
+
 - **Desktop-first delivery.** Use one controller for shared behavior, preserve installed clients and defer Android presentation work to an approved batch. This avoids rewriting experiments twice. The cost is visible drift, tracked in [feature parity](feature_parity.md) and reviewed against Git during [synchronization](mobile_app_synchornization.md). There is no automatic compatibility negotiation today.
 - **Focused verification.** Choose a meaningful assertion for the change and exercise each changed boundary once. Expand for newly exposed risks. Preserve distinct regression cases even when their assertion text matches. See [check selection](development.md#choose-a-check).
 - **Interaction continuity.** Preserve the reader’s position, draft and focus. Profile layout and drawing before changing caches, concurrency or toolkit. See [frontend method](frontend_method.md).

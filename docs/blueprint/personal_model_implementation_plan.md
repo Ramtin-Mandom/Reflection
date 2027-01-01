@@ -1,6 +1,6 @@
 # Personal Model implementation plan
 
-**Status** — Proposed design for review. No runtime behavior has changed. This plan builds on the [product vision](../future.md) and supersedes its Ollama-based design for this milestone. The [current architecture](../architecture.md) and [decision record](../decision.md) describe what ships today.
+**Status** — Implementation blueprint for the desktop Personal Model. Agent roles, reviewed recall, dated context history, Mental State, and reviewed End session processing are available in the app. The Context remake extends that foundation. Read this document for the original build sequence and the current references for implementation and evidence. [Architecture](../architecture.md) · [Context remake](context_remake_plan.md) · [Roadmap](../roadmap.md) · [Deep testing](../deep_testing/README.md)
 
 ## 1. What I recommend
 

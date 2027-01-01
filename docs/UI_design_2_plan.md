@@ -4,7 +4,7 @@
 
 Reflection opens in **Standard**, ready for a conversation. The reader can pull the window inward to keep a narrow chat beside their work, open it back out to investigate a pattern, then fill the screen to compare evidence. The same draft, selected text and place in the conversation travel with them.
 
-This document defines the next interface. It sets the layout, navigation, interaction and performance requirements for implementation. The [desktop guide](../README.md) and [roadmap](roadmap.md) describe current capabilities. **Planned** pages below have design specifications only. Build their first views with synthetic states and local events. Connect each workflow at its own implementation milestone.
+This document defines the design target for layout, navigation, interaction and performance. The desktop now has working versions of Life Experiments, Second Take and For You. Mockups, planned labels and acceptance criteria below describe the target, and some controls differ from the current app. [Desktop user guide](../README.md#what-you-can-do) · [Roadmap](roadmap.md)
 
 | Design decision | Direction |
 | --- | --- |
@@ -73,9 +73,8 @@ The drawings show representative states. The operating system owns the frame. Ex
 
 | Explore group | Available desktop work | Planned destinations |
 | --- | --- | --- |
-| Reflect | Mental State, Contexts, Patterns | My Mind, People as a direct view, Prediction Journal |
-| Plan | Goals, Progress, Achievements | For You, Life Experiments |
-| Practice | Appears with its first available page | Second Take, including Mirror Mode |
+| Reflect | Mental State, Contexts, Patterns, Practice (Second Take and Mirror Mode) | My Mind, People as a direct view, Prediction Journal |
+| Plan | For You, Goals, Experiments, Progress, Achievements | Additional follow-up sources and connections |
 | Review | Session summary | Growth and version history, Agent Inspector |
 
 ### Full-screen
@@ -225,7 +224,7 @@ Open Settings within the workspace. Keep a short category list and one detail pa
 | AI agents | Exactly two rows, Main agent and optional Sub-agent. Model, supported intensity, availability, **Use this model** and a synthetic **Test connection**. Explain restrictions, consent scopes, automatic context use, optional connections, three Patterns switches and reflection web search off by default. |
 | Dictation | Default or named microphone, missing device, local model status and download, CPU/GPU and language. Explain insertion and cancellation. |
 | Elder & voice · planned | Show Elder, gestures, pointer response, milestone nod, speech enablement, mute, output volume, captions and explicit sample playback. Explain local voice availability. |
-| Suggestions & follow-up · planned | Separate invitation and accountability controls, style, topics, exclusions, quiet times, reminder limits and private startup text. Link from For You. |
+| Suggestions & follow-up | Current For You settings cover accountability, startup visibility and privacy, style, chosen goals and quiet hours. Expanded sources and limits described below remain design targets. |
 | Connections | Send to Dot with PC credentials, Check and save, verified IDs, Open DM and Remove. Phone access account and server start/stop on PC. Schedule Maxing shows Disconnected. Future Notion mapping and Dot read access stay independent. |
 | Help & shortcuts | Offline help, support plan, keyboard commands and compact examples of unfamiliar workflows. Keep immediate Help directly available outside Settings. |
 

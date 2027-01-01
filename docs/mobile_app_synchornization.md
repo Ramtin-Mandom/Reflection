@@ -12,9 +12,11 @@ This is the development and release workflow. Live session updates use the PC's 
 | HTTP contract | [phone_server.py](../app/phone_server.py) | Existing `/api/...` routes have no API major or compatibility handshake |
 | Session view `version` | `Bridge` and session long poll | A change counter for `since`, scoped to the running server |
 | Context `version` | [phone_api.py](../app/phone_api.py) | An edit precondition. A stale write returns 409. Keep the draft and reconcile |
-| SQLite schema | [db.py](../app/db.py) | PC storage migrations only. Currently 5 |
+| SQLite schema | [db.py](../app/db.py) | PC storage migrations only. Schema 12 adds For You tables. |
 
 These are source declarations. The [pair ledger](feature_parity.md#verified-pairs) tracks what actually worked together. Different application numbers are expected. Matching them cannot guarantee compatibility. No stable synchronized tag has been recorded yet.
+
+For You, Second Take, Life Experiments and Pattern Detective currently live on the desktop. If an approved port affects their shared goals or sessions, preserve the older client's card, request and response behavior. Use the ledger to identify the relevant contracts. [Feature inventory](feature_parity.md#inventory)
 
 ## Contract map
 

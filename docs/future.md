@@ -1,6 +1,6 @@
 # Reflection AI — A personal assistant for everyday change
 
-**Status** — Product vision and engineering proposals for discussion. The [README](../README.md) describes current behavior and the [roadmap](roadmap.md) tracks implementation. This document proposes a direction beyond the current release. All personal stories, counts in examples and simulated runs below are fictional.
+**Status** — Product vision and engineering proposals for discussion. The current desktop app includes the Personal Model, Pattern Detective, Life Experiments, Second Take and selected Proactive Assistant workflows. Catch Me Earlier, Prediction Journal and Version History of Yourself describe future work. All personal stories, example counts and simulated runs below are fictional. [Desktop guide](../README.md#what-you-can-do) · [Roadmap](roadmap.md) · [Workflow designs and status](future_2.md)
 
 > What have I learned about myself that I keep forgetting?
 

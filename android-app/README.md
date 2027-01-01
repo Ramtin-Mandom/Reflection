@@ -29,6 +29,7 @@ Left out on purpose:
 - Settings that hold credentials or touch files: Phone access, Send to Dot, remote providers, dictation, the data folder, export, backup and restore.
 
 Not built yet:
+- **Mental State**, the desktop context history and People tools, **Patterns**, **Life Experiments**, **Second Take** and **Mirror Mode**, and the **For You** reminder and weekly review workspace. Existing phone milestone edits still update the shared goal that For You reads on the PC. [Feature parity](../docs/feature_parity.md#inventory)
 - **Write without a reply** (journal entries). The phone can show them but not write them.
 - **Retry** and **Edit message** for a message that got no reply. The phone says to retry it on the PC.
 - **What was sent** for a remote-assisted turn.

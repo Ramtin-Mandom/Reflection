@@ -6,9 +6,15 @@ For Pattern Detective, see the [benchmark](pattern_detective.md) and its [plan](
 
 For Life Experiments, see the [benchmark](life_experiment.md) and its [plan](life_experiment_testing.md).
 
-An opt-in benchmark. It runs ten fictional people through the real controller with the real agents, checks what was tagged, sent, answered and saved, and writes one numbered report. It is separate from the daily tests and never starts on its own. The design and its reasons are in the [plan](personal_model_deep_testing_implementation_plan.md).
+For Second Take and Mirror Mode, see the [benchmark](second_take.md) and its [progressive AI testing plan](second_take_testing.md).
 
-There are two versions. **[Version 2](personal_model_benchmark_v2.md) is the default** and has two live standard runs. It measures the sections the app really uses, judges saved facts one by one, names the cause of each loss and adds cases about feelings and earlier chats. `--benchmark v1` runs the first version, which is unchanged. Their points can't be compared. What changed in the app in between is in [Retrieval, continuity and events](personal_model_retrieval_v2.md).
+For You currently uses focused offline checks for goal reconciliation, temporary scope, attention limits and reviewed Dot delivery with a fake transport. [Development test map](../development.md#choose-a-check)
+
+## Personal Model benchmark versions
+
+This opt-in benchmark runs fictional people through the controller and selected real agents. It checks what was tagged, sent, answered and saved, then writes a numbered report. [Benchmark design](personal_model_deep_testing_implementation_plan.md)
+
+**[Version 2](personal_model_benchmark_v2.md) is the default** and has two live standard runs. It measures the sections the app uses, judges saved facts one by one, names the cause of each loss and adds cases about feelings and earlier chats. Use `--benchmark v1` to run the original cases. Compare scores within a benchmark version. [Retrieval, continuity and events](personal_model_retrieval_v2.md)
 
 **[Version 2.1](personal_model_benchmark_v2_1.md)** has the same cases as version 2, asks one question about each answer more precisely and has 16 more cases in the profile `extended`. It needs `--benchmark v2.1` and has one live run, of the 16 added cases. What was repaired in the app after report 6 is in [Reliability and memory integrity](personal_model_reliability_v2_1.md).
 

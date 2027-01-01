@@ -1,6 +1,6 @@
 # Second Take implementation plan
 
-**Desktop blueprint for review.** Implement [Second Take](../future_2.md#second-take), including [Mirror Mode](../future_2.md#mirror-mode), as one temporary practice visit. Follow the [shared workflow rules](../future_2.md#shared-workflows) and [desktop design](../UI_design_2_plan.md#second-take-and-mirror-mode). The phases below describe proposed work. The existing preview uses fictional data.
+**Implemented on desktop.** Second Take and Mirror Mode use temporary practice visits, reviewed requests and an optional takeaway scoped to the originating conversation. The phases below record the implementation design and its acceptance criteria. For current controls and evaluation evidence, see the [user guide](../../README.md#second-take) and [benchmark](../deep_testing/second_take.md). For the broader design, see [Shared workflows](../future_2.md#shared-workflows) and [desktop design](../UI_design_2_plan.md#second-take-and-mirror-mode).
 
 **The user should be able to try different words, see what changed and return to the exact place they left.** One selected main agent plays the counterpart and steps out of character to coach. The user decides whether one short takeaway goes back. Nothing that happens in the scene counts as something that happened in real life.
 

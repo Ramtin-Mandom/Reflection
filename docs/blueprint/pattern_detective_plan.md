@@ -1,6 +1,6 @@
 # Pattern Detective plan
 
-**Desktop blueprint for review.** This extends the [Context remake](context_remake_plan.md), [Personal Model](personal_model_implementation_plan.md) and [Pattern Detective proposal](../future.md#2-pattern-detective). The [architecture guide](../architecture.md) describes the existing application. Examples are fictional. Thresholds, weights and timings are proposals to test.
+**Implemented on desktop.** Reviewed pattern findings, the post-session review, investigations and local lookup of approved text are available. The phases below preserve the build plan. Examples are fictional, and proposed thresholds and timings should be checked against the code and recorded evaluations. [User guide](../../README.md#patterns) · [Architecture](../architecture.md) · [Benchmark](../deep_testing/pattern_detective.md)
 
 **Spend the time after End session.** Check the whole permitted pattern collection, revisit the evidence, look for exceptions, evaluate consequences and prepare a small version of each usable finding. During chat, answer just two questions locally. Does a reviewed pattern fit this moment? Would sharing it help with what the user asked?
 

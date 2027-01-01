@@ -1,6 +1,6 @@
 # Life Experiments implementation plan
 
-**Desktop blueprint for review.** This turns the [Life Experiments proposal](../future_2.md#life-experiments) into five implementation phases. It uses the [shared workflows](../future_2.md#shared-workflows) and connects to [Pattern Detective](pattern_detective_plan.md) and the [Personal Model](personal_model_implementation_plan.md). The examples are fictional. Table names, controller methods, timing limits and counting defaults are proposals to test.
+**Implemented on desktop.** The offline notebook, optional reviewed summary, chat entry, chains and discoveries are available. The five phases below preserve the build plan and proposed defaults. For current controls, outstanding provider checks and implementation details, see the [user guide](../../README.md#experiments), [roadmap](../roadmap.md) and [architecture](../architecture.md). The [Life Experiments proposal](../future_2.md#life-experiments) describes the broader design.
 
 **Start with a notebook that works offline.** Someone can ask a question, try something once, stop early and keep a useful thought without setting up an agent, goal or pattern. Acceptance records an intention. Only a real experience reported by the user can tell us what happened. The user decides separately what Reflection may bring into another conversation.
 

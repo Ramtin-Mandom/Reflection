@@ -1,16 +1,29 @@
 # Reflection
 
-Reflection is a local-first Windows app for conversations, reusable contexts and goals. The optional Android client uses the PC's saved data. Desktop development leads each milestone and Android catches up once the feature is approved.
+Reflection is a local-first Windows app for journaling, guided reflection and following through on plans. You can keep a history of what changed, look for patterns, try small experiments and rehearse conversations. Optional AI agents help with conversation and review. The Android companion connects to the running desktop app for supported features.
 
-The desktop opens in Standard. Use **Options → Window** for Compact or **F11** for Full-screen. Drag Standard to 640 px or less to enter Compact on release. Drag Compact to 760 px or more to return. Explore holds the workspaces. The writing actions beside the editor include writing without a reply, a check-in and a progress note. See the [desktop workspace guide](docs/UI%20design.md).
+[Run the app](#running-the-app) · [Privacy and providers](#where-the-words-go) · [Android](#phone-access) · [Development workflow](#development-workflow) · [Documentation](#documentation)
 
-[Run the app](#running-the-app) · [Privacy and providers](#where-the-words-go) · [Android](#phone-access) · [Development workflow](#development-workflow) · [Roadmap](docs/roadmap.md)
+## What you can do
+
+| Workspace | What it does |
+| --- | --- |
+| Chat and journal | Write offline, start a guided Formal conversation, or choose Yapping for debate, learning and exploration. Choose saved or session-only storage before starting. [Sessions](#one-session) · [Yapping](#yapping-mode) |
+| Contexts and Personal Model | Organize reusable background, dated entries, people and occasions. Review what Reflection recalls and correct what has changed. [Contexts and their history](#contexts-and-their-history) |
+| Mental State | Keep a private timeline of feelings and what helped. Choose separately whether to share selected entries with an agent. [Mental State](#mental-state) |
+| Goals and Achievements | Define milestones, record progress and confirm changes. Completed goals keep their notes and milestones in Achievements. [Goals](#contexts-goals-and-achievements) |
+| Pattern Detective | Compare occasions, look for exceptions and decide which findings to keep. [Patterns](#patterns) |
+| Life Experiments | Plan a small change, record real attempts and keep a discovery after reflecting on the results. [Experiments](#experiments) |
+| Second Take and Mirror Mode | Rehearse a conversation, rewind, compare responses or try a simulated perspective. Choose one takeaway to bring back to chat. [Second Take](#second-take) |
+| For You | Set reminders, follow up on selected goals and review the week. Prepare a scheduling request for desktop review. [For You](#for-you) · [Send to Dot](#send-to-dot) |
+
+The desktop opens in Standard. Use **Options → Window** for Compact or **F11** for Full-screen. Drag Standard to 640 px or less to enter Compact on release. Drag Compact to 760 px or more to return. **Explore → Reflect** and **Explore → Plan** group the workspaces. The editor's writing actions include writing without a reply, a check-in and a progress note. [Desktop workspace guide](docs/UI%20design.md)
 
 ## One session
 
 1. Choose **Tired**, **Deep**, and **Talk it through**, and optionally your **Study** context. The three controls are independent. Tired keeps each reply short. Deep lets you stay with one concern over several turns. You can change any control as you go.
 2. Start with “I keep putting off my practice sheet.” The model uses recent chat and the contexts and goals in view. It might ask, “What part feels hardest today?” You can pause here.
-3. Later you say, “Opening just the first question helped yesterday.” You decide to try one question for ten minutes tomorrow. Schedule Maxing is not connected.
+3. Later you say, “Opening just the first question helped yesterday.” You decide to try one question for ten minutes tomorrow. You can keep that as a Life Experiment or ask for a reminder in For You.
 4. Select **End session**. You see exactly what the sub-agent would read and allow it, or write the summary yourself. The result is saved in one step: a summary, and a dated entry in your Study context such as “Opening just the first question helped.” **Undo** is there if you don't want it.
 5. Next time, you can report “I opened the sheet but stopped there.” The Study context already holds what you learnt last time, and the end of this session adds today's part.
 
@@ -26,8 +39,8 @@ Saved chats, contexts, goals, check-ins and older reviewed memories live in your
 Choosing an agent sends nothing. A provider chosen in an earlier version is only a suggestion until you select **Use this model**. New sessions on the PC then start with **AI replies**. The menu above the message box switches a session to **Writing only**. Sessions that were local before stay writing only until you turn AI replies on. For each message:
 
 1. A local check for danger cues comes first and opens Help before anything else happens.
-2. If the session uses the sub-agent, you review its exact input: the message and the names of your selected contexts (and of goals, when it looks for a request). Allow it for the session or for one message, use all selected contexts instead, or go without background. Declining sends it nothing.
-3. The app compares the message with your own entries on this PC and combines that with what the sub-agent found, so a context can match even if the sub-agent missed it. Only contexts you selected are looked at. It then picks short, dated excerpts from the matching contexts. If you ask about earlier conversations (“Where were we?”), it can add a few entries and open questions from the last three you ended. Staying on a topic brings in a little more of its history each time, and changing the subject stops that. Goals linked to those contexts can be included. For a goal change the request can include **all goals outside Achievements**, including paused and closed ones.
+2. If the session uses the sub-agent, you review its exact input. It can include your message, context names and descriptions for matching, or goal names for request routing. Allow it for the session or for one message, use all selected contexts instead, or go without background. Declining sends it nothing.
+3. The app compares the message with eligible entries on this PC and combines that with what the sub-agent found. Use manually selected contexts or opt into automatic background for eligible contexts. The app picks short, dated excerpts from matching contexts. If you ask “Where were we?”, it can offer a few entries and open questions from recent ended sessions. Staying on one topic can bring in more of its history. Goals linked to matching contexts can be included. Requests to change a goal can use a wider goal catalog, including paused and closed goals.
 4. You review the main agent's request separately whenever its destination or any record in it is new. You can remove or edit parts. A context you remove stays out of the rest of the session. **What was sent**, **What was sent last** and **What the sub-agent received** show the exact text later.
 5. The installed client runs in an empty working folder. The app does not provide an OS-level isolation guarantee. See [the evidence and limits](docs/research/feasibility.md).
 
@@ -64,9 +77,9 @@ When a context has grown large, **End session** may offer to look at how it is o
 
 ## Mental State
 
-**Explore → Mental State** is a private timeline of how you feel. A check-in takes a few seconds: pick one or more feelings and, if you like, add a strength, your words, energy, hope, distress, what helped or a safety concern. Opposite feelings on one day are both kept. Days without an entry stay blank. You can backdate, edit and delete entries and view a day, week, month or any range up to a year. There are no scores, streaks or diagnoses.
+**Explore → Reflect → Mental State** is a private timeline of how you feel. A check-in takes a few seconds: pick one or more feelings and, if you like, add a strength, your words, energy, hope, distress, what helped or a safety concern. Opposite feelings on one day are both kept. Days without an entry stay blank. You can backdate, edit and delete entries and view a day, week, month or any range up to a year. There are no scores, streaks or diagnoses.
 
-Check-ins work offline and no agent sees them. Two switches under **From your sessions** are off until you turn them on: adding the feeling you chose for a session, and letting the sub-agent look for feelings you stated outright when a session ends. A feeling gets the time you gave (“by noon”, “this morning”), not the time you wrote about it. If you gave no time, it is kept **Without a date** below the timeline, where you can add one. Whatever it isn't sure about, and every safety concern, waits for you to confirm or delete it. If you turn on sharing there, up to three entries from the last seven days are offered when you ask about your mental state or tick them in the **Context** menu, and you review them every time. Safety concerns are never included. Ordinary exports leave the timeline out. **Export Mental State…** writes it to a separate file. Backups include it. Under **My plan for hard moments** you can write what helps and whom to reach, which then shows with Help. Nobody monitors entries, and the app can't reliably detect an emergency.
+Check-ins work offline and stay private by default. Two switches under **From your sessions** are off until you turn them on: adding the feeling you chose for a session, and letting the sub-agent look for feelings you stated outright when a session ends. A feeling gets the time you gave (“by noon”, “this morning”), not the time you wrote about it. If you gave no time, it is kept **Without a date** below the timeline, where you can add one. Whatever it isn't sure about, and every safety concern, waits for you to confirm or delete it. If you turn on sharing there, up to three entries from the last seven days are offered when you ask about your mental state or tick them in the **Context** menu, and you review them every time. Safety concerns are never included. Ordinary exports leave the timeline out. **Export Mental State…** writes it to a separate file. Backups include it. Under **My plan for hard moments** you can write what helps and whom to reach, which then shows with Help. Nobody monitors entries, and the app can't reliably detect an emergency.
 
 ## Yapping mode
 
@@ -98,7 +111,7 @@ If a new entry resembles earlier ones, or a context could get a fresh overview, 
 
 The Session summary page lists what was added and from which jobs. **Undo what was added** takes it back, except entries you changed since. Your own context text is never edited. Suggestion cards you didn't confirm in the chat are left out. If a job fails, the others are kept: try again, or save without it. You can always **Write summary myself** or **End without a summary**, also without any agent. A session-only chat asks once more, **Save to this device** or **Don't save**, because your contexts are on this device.
 
-The sub-agent can miss something or overstate it, so read the entries on the summary page. How well real providers do this hasn't been measured. See [what was measured](docs/research/personal_model_measurements.md).
+Read the summary page for missed details or unsupported claims. Synthetic provider evaluations track saved facts, dates and corrections across specific benchmark versions. [Deep testing](docs/deep_testing/README.md) · [Personal Model measurements](docs/research/personal_model_measurements.md)
 
 The session isn't closed for good: open it again and choose **Continue session** to keep talking. In a session with AI replies the same Claude or Codex conversation continues. The next **End session** covers only what came after the last one, and its summary is added after the earlier summary. If no context is selected, End session writes only the summary, and names none of your contexts or goals to the sub-agent. You can tick contexts on the review page if you want entries added.
 
@@ -202,7 +215,7 @@ Good to know:
 
 ## Patterns
 
-**Explore → Patterns** holds what keeps happening in your life. Each pattern shows how often it happened out of the comparable occasions, what it gave you, what it cost you and what isn't known. You can write down a pattern from your own notes without an agent.
+**Explore → Reflect → Patterns** holds recurring situations and responses. Each pattern shows how often it happened out of the comparable occasions, what it gave you, what it cost you and what remains uncertain. You can write down a pattern from your own notes without an agent.
 
 Three switches under **Settings → AI agents** are off until you turn them on:
 
@@ -210,11 +223,11 @@ Three switches under **Settings → AI agents** are off until you turn them on:
 - **One fitting pattern in a chat.** Only patterns you allowed one by one, in the exact text you approved, and only with automatic background. The text appears in the request, where you can remove it. If you correct a note it rests on, it is withdrawn at once.
 - **Investigations.** Ask a question such as “What tends to help when I'm stuck?”. The app compares occasions with you, step by step, and says so when there is too little to compare. Nothing of the finding is saved until you decide; an answer you choose to save as a note stays.
 
-A pattern isn't a diagnosis, and a score only orders the page. Deleting a pattern keeps your notes. Deleting a note removes what rested on it alone. How good the findings of real providers are hasn't been measured.
+A pattern is an observation to review. A score only orders the page. Deleting a pattern keeps your notes. Deleting a note removes what rested on it alone. Synthetic benchmark results and open quality checks are recorded separately. [Pattern Detective evaluation](docs/deep_testing/pattern_detective.md)
 
 ## Experiments
 
-**Explore → Experiments** is a notebook for trying something small. Write down a question and what you will try, note what happened each time, and decide yourself what it means. It works without an agent. The page counts only occasions you recorded. A total you report from memory stands beside them.
+**Explore → Plan → Experiments** is an offline notebook for trying something small. Write down a question and what you will try, note what happened each time, and decide what it means. The page counts the occasions you recorded. A total you report from memory stands beside them.
 
 - **Finishing.** Write what you think, or nothing. A summary is optional: write your own, or let the sub-agent draft one after you read the request and take out what you don't want to share. Only a summary you save is kept.
 - **Following up.** Carry on with one thing changed, compare two experiments and group them under one question. What you want to remember becomes a discovery in your own words.
@@ -225,11 +238,19 @@ Under **Settings → AI agents** three switches are off until you turn them on: 
 
 ## Second Take
 
-Open **Explore → Practice**, choose **Practice this…** from the chat's writing actions, or ask to practice a specific conversation. Set a situation, objective and difficulty. Use a local starter or review a request to the main agent. Pause for a hint, rewind to a decision, compare attempts or try the other person's role. **Talk to a version of me** uses excerpts you choose or examples you write. A simulated response is one possibility.
+Open **Explore → Reflect → Practice**, choose **Practice this…** from the chat's writing actions, or ask to practice a specific conversation. Set a situation, objective and difficulty. Use a local starter or review a request to the main agent. Pause for a hint, rewind to a decision, compare attempts or try the other person's role. Mirror Mode (**Talk to a version of me**) uses excerpts you choose or examples you write. Treat its simulated responses as possibilities.
 
 **Finish practice** lets you write or review a short takeaway. If you came from chat, **Return with my takeaway** restores the draft and puts a removable **Practice only** note beside it. **Ask with takeaway** opens a temporary question field. Reflection keeps the exercise and that exchange in memory. Reviewed requests go to the selected provider, whose account terms govern retention.
 
 Occasional practice invitations are off by default. Under **Settings → AI agents**, enable **Suggest Second Take occasionally** and **Let replies suggest what to do next** to allow them. Practice and experiment offers share their frequency limits. [Second Take implementation plan](docs/blueprint/second%20take%20plan.md)
+
+## For You
+
+On desktop, open **Explore → Plan → For You** to save a dated reminder, link it to a goal or milestone, postpone it or dismiss it. A confirmed checkmark clears its linked question. You can also link an approved progress note to answer a question about an attempt while leaving the milestone open. **Weekly review** shows the selected week's planned follow-ups and recorded outcomes.
+
+In a formal chat, type **Open For You** or a request such as **Ask me Friday whether I tested the layout**. Reflection shows the date and question for review before saving. To schedule a goal check-in, choose **Set check-in date** under **Goals and plans**. Use **For You → Settings** to enable automatic follow-ups and show **What's on today** at startup. **Ask Dot** prepares an editable desktop draft for the existing Send to Dot review.
+
+For unsolicited check-ins, choose **Off**, **Low** or **High** accountability, set quiet hours and choose which goals Reflection can ask about. Requested reminders remain available with accountability Off. For You checks confirmed goal and progress records locally before prompting. **Talk about it** lets you choose what to bring back to chat. [Proactive Assistant implementation plan](docs/blueprint/Proactive%20Assistant%20plan.md)
 
 ## Contexts, goals and Achievements
 
@@ -244,7 +265,9 @@ The app supports self-guided reflection and planning. For diagnosis or medicatio
 
 ## Current scope
 
-The 0.2 milestone is in progress. AI replies from agents you choose, reusable contexts with a history, Mental State check-ins, goals, summaries, undo and companion phone access are implemented. [Schedule Maxing remains deferred](docs/roadmap.md). The Slack integration is separate.
+The **0.2 milestone is in progress**. The desktop features above are available in the source tree. Android supports saved sessions, chat, goals and summaries through the PC. See the feature ledger for desktop-only workspaces and the status of release-pair verification. [Roadmap](docs/roadmap.md) · [Desktop and Android feature parity](docs/feature_parity.md)
+
+The product vision covers longer-term work such as **Catch Me Earlier**, a Prediction Journal and Version History of Yourself. The shared workflow proposal develops the design for Life Experiments, Second Take and the Proactive Assistant beyond the current desktop implementation. Dot reply monitoring and Notion are future integration work. Schedule Maxing remains deferred. [Product vision](docs/future.md) · [Shared workflow proposal](docs/future_2.md) · [Deferred Schedule Maxing](docs/roadmap.md#deferred-schedule-maxing-feasibility-check)
 
 The guided reflection approaches are **Talk it through** (person-centered, the default), **Examine a thought** (CBT-informed), **Reconnect with what matters** (ACT-informed), **Find a next step** (solution-focused), **Try a small activity** (behavioral activation), **Think through a change** (motivational interviewing), **Explore your story** (narrative), **Practice a skill** (DBT-informed skills), **Explore meaning and choices** (existential) and **Notice recurring patterns** (psychodynamic-informed). They shape the kind of questions you're asked. They are not therapy, and any exercise stays optional.
 
@@ -260,12 +283,22 @@ For a source checkout, follow [local setup](docs/development.md#local-setup) fir
 
 ## Development workflow
 
-We built the Windows app with Python, Tk/ttk and SQLite, then connected an Expo and React Native client through the PC's HTTP API. The PC handles storage, model calls and shared rules. For example, marking a milestone complete on Android uses the same logic as clicking it on the desktop.
+The Windows app uses Python 3.12, Tk/ttk and SQLite. The controller owns storage and shared rules. The desktop UI sends intents and renders plain text. The Expo and React Native Android client uses the PC's HTTP bridge. Workers handle slow operations and return results, errors and cancellations to the UI thread. [Architecture](docs/architecture.md)
 
-1. **Build on desktop first.** Try the feature with synthetic data, refine the interaction and run [focused checks](docs/development.md) for the behavior that changed. Reuse passing results until the relevant code or inputs change.
-2. **Keep existing phones working.** When shared behavior changes, check the affected API path against the existing client and record any Android gap in the [feature ledger](docs/feature_parity.md).
-3. **Sync at an approved milestone.** Port the settled features together, adapt them for touch and [verify the desktop and Android builds together](docs/mobile_app_synchornization.md). Record which versions worked and any remaining gaps.
+1. **Build a small desktop change.** Work from the requested milestone and the relevant guide. Run PowerShell at the repository root. Try UI changes with a disposable `REFLECTION_DATA_DIR` and fictional records. Preserve drafts, selection, focus and scroll, and update the smallest affected part of the screen. [Project instructions](AGENTS.md) · [Frontend method](docs/frontend_method.md)
+2. **Check the behavior that changed.** Run one focused test or a small file. Exercise an affected storage, provider or phone boundary with temporary data or fakes. Reuse passing results until relevant inputs change. Report what ran and any gaps. End-to-end runs require an explicit request. Live provider benchmarks are opt-in and use synthetic cases. [Development and checks](docs/development.md#choose-a-check) · [Deep testing](docs/deep_testing/README.md)
+3. **Keep installed phone clients working.** Preserve existing request and response shapes. Record shared behavior changes in the affected parity row. At an approved milestone, port the settled features, adapt them for touch and record the desktop and Android versions verified together. [Feature parity](docs/feature_parity.md) · [Android synchronization](docs/mobile_app_synchornization.md)
 
-We use AI coding assistants for implementation, debugging and UI review. The [project instructions](AGENTS.md) and [local skills](docs/README.md#project-local-skills) keep those tasks scoped. Milestone approval stays with the developer.
+Project-local skills cover plan implementation, targeted debugging, UI review, Android sync and preparing a handoff. Keep real journals, credentials, exports and diagnostic recordings out of the repository. [Project-local skills](docs/README.md#project-local-skills)
 
-**Current status.** Both apps exist. The phone API does not automatically check build compatibility, and we have yet to record the first verified release pair.
+## Documentation
+
+| Task | Guide |
+| --- | --- |
+| Find the right document | [Documentation handbook](docs/README.md) |
+| Set up, build or trace a bug | [Development and focused checks](docs/development.md) · [Debugging](docs/debugging.md) |
+| Understand decisions and current milestones | [Decision record](docs/decision.md) · [Roadmap](docs/roadmap.md) |
+| Design or review an interaction | [UI specification](docs/UI%20design.md) · [Frontend method](docs/frontend_method.md) · [Animation](docs/animation.md) · [Design proposals](docs/UI_design_2_plan.md) |
+| Read the feature implementation plans | [Personal Model](docs/blueprint/personal_model_implementation_plan.md) · [Context remake](docs/blueprint/context_remake_plan.md) · [Pattern Detective](docs/blueprint/pattern_detective_plan.md) · [Life Experiments](docs/blueprint/life_experiment_plan.md) · [Second Take](docs/blueprint/second%20take%20plan.md) · [Proactive Assistant](docs/blueprint/Proactive%20Assistant%20plan.md) |
+| Review evaluation methods and results | [Deep testing index](docs/deep_testing/README.md) · [Historical measurements](docs/README.md#historical-evidence) |
+| Set up the phone companion | [Android user guide](android-app/README.md) · [Desktop and Android feature parity](docs/feature_parity.md) |
