@@ -1,14 +1,16 @@
 """The conversation page: header, transcript, help card and composer."""
+import re
 import sqlite3
-from datetime import datetime
+from datetime import datetime, timedelta
 from time import monotonic
 import tkinter as tk
 from tkinter import ttk
 
-from app import approaches, providers, safety, yapping
+from app import approaches, clock, providers, safety, yapping
 from app.domain import Depth, Feeling
 from app.ui import remote_preview
 from app.ui.experiments_view import attach_dialog, offer_buttons, start_dialog
+from app.ui.for_you import reminder_dialog
 from app import second_take
 from app.experiment_rules import clear_answer
 from app.ui.second_take_view import followup as practice_followup
@@ -39,6 +41,7 @@ class ConversationPage:
         self._activity_start = None
         self._tight_compact = False
         self._own_blank = None         # the blank session this window opened, until the user picks how it replies
+        self._startup_followup = None
 
         # ---------------------------------------------------------------- header
         self.header = t.frame(self.frame)
@@ -244,6 +247,8 @@ class ConversationPage:
     def _build_options_menu(self):
         m = self.options_menu
         m.delete(0, "end")
+        m.add_command(label="For You", command=lambda: self.app.show_page("for_you", view="Today"))
+        m.add_separator()
         m.add_command(label="Depth", state="disabled")
         for d in Depth:
             m.add_radiobutton(label=d.label, value=d.value, variable=self.depth_var,
@@ -1619,8 +1624,11 @@ class ConversationPage:
         if not text.strip():
             self.app.announce("Write a message first")
             return
+        self.hide_startup_followup()
         if safety.danger_cue(text):    # before any question, check or call
             self.show_help()
+        elif self.ctl.current.mode == "formal" and self._followup_command(text):
+            return
         elif self._answered_practice(text):
             return
         elif self.ctl.current.mode == "formal" and (objective := second_take.direct(text)) and not safety.medical_request(text):
@@ -1644,6 +1652,79 @@ class ConversationPage:
             return
         self.refresh_status()
         self.app.pump()
+
+    def _followup_command(self, text):
+        if text.strip().casefold() in ("open for you", "show my reminders"):
+            self.consume_practice_command()
+            self.app.show_page("for_you", view="Today")
+            return True
+        match = re.fullmatch(
+            r"(?:ask|remind) me (?:on )?(\d{4}-\d{2}-\d{2}|today|tomorrow|"
+            r"monday|tuesday|wednesday|thursday|friday|saturday|sunday) (?:to |whether |if )(.+)",
+                             text.strip(), re.IGNORECASE)
+        if match:
+            when = match[1].lower()
+            today = clock.today()
+            weekdays = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+            if when in weekdays:
+                when = (today + timedelta(days=(weekdays.index(when) - today.weekday()) % 7)).isoformat()
+            elif when in ("today", "tomorrow"):
+                when = (today + timedelta(days=when == "tomorrow")).isoformat()
+            def saved():
+                self.consume_practice_command()
+                self.app.announce("Reminder saved")
+            reminder_dialog(self.app, question=match[2], day=when, done=saved)
+            return True
+        return False
+
+    def hide_startup_followup(self):
+        if self._startup_followup is not None:
+            bookmark = self.capture_reflow()
+            self._startup_followup.destroy()
+            self._startup_followup = None
+            self._restore_followup_view(bookmark)
+
+    def _restore_followup_view(self, bookmark):
+        owner = self.ctl.current
+        self.frame.after_idle(lambda: self.restore_reflow(bookmark)
+                              if self.ctl.current is owner and self.app.page_name == "conversation" else None)
+
+    def show_startup_followup(self):
+        row = self.ctl.startup_followup()
+        if row:
+            self.show_followup(row, "What's on today")
+
+    def show_followup(self, row, title):
+        self.hide_startup_followup()
+        bookmark = self.capture_reflow()
+        t = self.theme
+        box = self._startup_followup = t.frame(self.bottom, "panel")
+        box.pack(fill="x", before=self.composer_col)
+        WrapLabel(box, text=title, style="Panel.TLabel").pack(anchor="w", padx=t.s(10))
+        question = "One follow-up is available." if self.ctl.pref("proactive_private") == "1" else row["question"]
+        WrapLabel(box, text=question, style="Panel.TLabel").pack(anchor="w", padx=t.s(10))
+        holder = t.frame(box, "panel")
+        holder.pack(fill="x", padx=t.s(8))
+
+        def open_page(action=None):
+            self.hide_startup_followup()
+            self.app.show_page("for_you", view="Today", focused=row["id"])
+            if action:
+                getattr(self.app.get_page("for_you"), action)(row)
+
+        def dismiss():
+            try:
+                self.ctl.change_followup(row, "dismiss")
+            except ValueError as error:
+                self.app.announce(str(error))
+            self.hide_startup_followup()
+
+        actions = (("Open For You", open_page), ("Talk about it", lambda: open_page("talk")),
+                   ("Done", lambda: open_page("done")), ("Later", lambda: open_page("later")),
+                   ("Dismiss", dismiss),
+                   ("Start my own chat" if title == "What's on today" else "Keep chatting", self.hide_startup_followup))
+        flow_buttons(holder, [ttk.Button(holder, text=text, command=fn) for text, fn in actions], gap=t.s(5))
+        self._restore_followup_view(bookmark)
 
     def _answered_practice(self, text):
         answer = clear_answer(text)

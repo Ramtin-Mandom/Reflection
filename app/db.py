@@ -14,9 +14,9 @@ import re
 import sqlite3
 import uuid
 
-from app import clock
+from app import clock, proactive_repo
 
-SCHEMA_VERSION = 11
+SCHEMA_VERSION = 12
 
 
 class SchemaTooNew(RuntimeError):
@@ -1280,8 +1280,14 @@ def _migrate_11(conn):
         conn.execute(_table_sql(name))
 
 
+def _migrate_12(conn):
+    for statement in proactive_repo.SCHEMA:
+        conn.execute(statement)
+
+
+SCHEMA += ";\n" + ";\n".join(proactive_repo.SCHEMA) + ";\n"
 MIGRATIONS = {2: _migrate_2, 3: _migrate_3, 4: _migrate_4, 5: _migrate_5, 6: _migrate_6, 7: _migrate_7,
-              8: _migrate_8, 9: _migrate_9, 10: _migrate_10, 11: _migrate_11}
+              8: _migrate_8, 9: _migrate_9, 10: _migrate_10, 11: _migrate_11, 12: _migrate_12}
 
 
 def connect(path=":memory:"):

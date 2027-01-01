@@ -605,7 +605,7 @@ class RemoteChatMixin:
             srepo.set_turn_remote(c, tid, "sent")
             cards = self._dispatch(sid, reply_id, out, automatic=app.get("origin") == "phone")
             self._after_reply(sid, tid, reply_id, turn["text"], result.data, app, cards)
-            self.listener(self._event("reply", sid, {"turn_id": tid, "proposals": cards}))
+            self.listener(self._event("reply", sid, {"turn_id": tid, "proposals": cards, "origin": app.get("origin")}))
 
         def failed(exc):
             self.pending = None

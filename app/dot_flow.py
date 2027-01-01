@@ -19,6 +19,7 @@ logged or put in an error message.
 """
 import os
 
+from app import clock
 from app import proposals as proposals_mod
 from app import slack_dot
 
@@ -111,6 +112,11 @@ class DotMixin:
         text = (row["payload"].get("text") or "").strip()
         if not text:
             raise ValueError("There's nothing to send.")
+        followup_day = row["payload"].get("followup_day")
+        if followup_day and automatic:
+            raise ValueError("Review and send this draft on desktop.")
+        if followup_day and followup_day < clock.today().isoformat() and followup_day in text:
+            raise ValueError("The scheduling date has passed. Edit the draft with a new date before sending.")
         dest = self.dot_destination()
         if dest is None:
             if automatic:

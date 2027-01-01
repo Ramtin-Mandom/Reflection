@@ -18,7 +18,8 @@ VERSION = 1
 ACTIONS = {
     "life_experiment": {"draft": "experiments", "accept": "experiments", "open": "experiments", "record": "experiments", "finish": "experiments"},
     "pattern_detective": {"open": "patterns"},
-    "goal": {"open": "goals"}, "dot": {}, "second_take": {"practice": "second_take"}, "proactive_assistant": {}, "summary": {},
+    "goal": {"open": "goals"}, "dot": {}, "second_take": {"practice": "second_take"},
+    "proactive_assistant": {"open": "for_you"}, "summary": {},
 }
 DECIDABLE = ("life_experiment.draft", "pattern_detective.open")
 _FIELDS = {"question": 300, "activity": 400, "why": 300, "prediction": 300, "effort": 120}

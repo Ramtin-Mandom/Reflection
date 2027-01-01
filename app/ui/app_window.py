@@ -10,6 +10,7 @@ from app.phone_auth import PhoneAccount
 from app.phone_server import DEFAULT_PORT, Bridge, PhoneServer
 from app.ui.conversation import ConversationPage
 from app.ui.experiments_view import ExperimentsPage
+from app.ui.for_you import ForYouPage
 from app.ui.layout import drawer_width, panel_modes, resize_destination
 from app.ui.mental_page import MentalStatePage
 from app.ui.pages import SettingsPage
@@ -26,12 +27,12 @@ from app.ui.window_modes import NativeResize, place_client, system_animation_ena
 
 PUMP_MS = 50
 PHONE_POLL_MS = 100
-VISITS = ("patterns", "experiments")      # pages that can bring one approved text back to the conversation they were opened from
+VISITS = ("patterns", "experiments", "for_you")
 STANDARD_SIZE = (1200, 760)
 COMPACT_SIZE = (408, 720)
 PAGE_LABELS = {"goals": "Goals", "progress": "Progress", "settings": "Settings", "summary": "Session summary",
                "contexts": "Contexts", "patterns": "Patterns", "experiments": "Experiments", "achievements": "Achievements", "mental": "Mental State",
-               "second_take": "Practice"}
+               "second_take": "Practice", "for_you": "For You"}
 
 
 class WorkspacePages(dict):
@@ -110,7 +111,7 @@ class AppWindow:
         self.pages = WorkspacePages(self.center, self, {
             "goals": GoalsPage, "progress": ProgressPage, "settings": SettingsPage, "summary": ReviewPage,
             "contexts": ContextsPage, "patterns": PatternsPage, "experiments": ExperimentsPage, "achievements": AchievementsPage,
-            "mental": MentalStatePage, "second_take": SecondTakePage,
+            "mental": MentalStatePage, "second_take": SecondTakePage, "for_you": ForYouPage,
         })
         self.pages["conversation"] = self.conversation
         self._practice_bookmark = None
@@ -126,6 +127,8 @@ class AppWindow:
         self.conversation.own_blank_session()
         self.conversation.refresh()
         self.apply_layout(width)
+        if self.mode == "standard" and width >= t.s(600):
+            self.conversation.show_startup_followup()
         if self.ctl.profile("main").provider or self.ctl.profile("sub").provider:
             self.ctl.check_providers()    # only when an agent was chosen; starts each client once
         self.pump()
@@ -266,12 +269,13 @@ class AppWindow:
             if self.page_name == "patterns" and name != "second_take":
                 self.pages["patterns"].clear_practice_note()
         if self.page_name == "conversation" and name != "conversation":
+            self.conversation.hide_startup_followup()
             self.conversation.flush_draft()
             self.hide_companion()
         if self.page_name != name:
             if remember:
                 self._page_history.append(self.page_name)
-                if name in VISITS and (self.page_name == "conversation" or self.ctl.visit is not None):
+                if name in VISITS and (name == "for_you" or self.page_name == "conversation" or self.ctl.visit is not None):
                     self.ctl.begin_visit(name)
             self.pages[self.page_name].frame.place_forget()
         page = self.get_page(name)
@@ -752,6 +756,7 @@ class AppWindow:
 
     # ================================================================ intents from panels
     def new_session(self):
+        self.conversation.hide_startup_followup()
         self.conversation.flush_draft()
         self.conversation.remember_session_view()
         self._clear_visit()
@@ -763,6 +768,7 @@ class AppWindow:
         self.conversation.feeling_btn.focus_set()
 
     def open_session(self, sid):
+        self.conversation.hide_startup_followup()
         if sid == self.ctl.current.id and self.page_name == "conversation":
             self.close_drawer()
             return
@@ -996,6 +1002,12 @@ class AppWindow:
             n = event.data.get("proposals", 0)
             self.announce("Reply ready" + (f" with {n} suggestion{'s' if n != 1 else ''} to review" if n else ""))
             self.progress_panel.refresh()
+            if (event.data.get("origin") == "pc" and not n and self.page_name == "conversation"
+                    and self.mode == "standard" and not conv.help_open()
+                    and self.center.winfo_width() >= self.theme.s(460)):
+                row = self.ctl.reply_followup(event.session_id, event.data["turn_id"])
+                if row:
+                    conv.show_followup(row, "Follow-up")
         elif event.kind == "reply_failed":
             msg = event.data.get("message")
             self.announce("Reply unavailable" + (f" ({msg})" if msg and event.data.get("code") != "malformed" else "")

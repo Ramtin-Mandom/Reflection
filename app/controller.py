@@ -27,6 +27,7 @@ from app.organize_flow import OrganizeMixin
 from app.pattern_flow import PatternMixin
 from app.people_flow import PeopleMixin
 from app.planning import PlanningMixin
+from app.proactive_flow import ProactiveMixin
 from app.record_flow import RecordMixin
 from app.remote_chat import RemoteChatMixin
 from app.routing_flow import RoutingMixin
@@ -66,7 +67,8 @@ class Current:
 
 
 class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsMixin, SelectMixin, RemoteChatMixin,
-                 SessionMixin, PatternMixin, ExperimentMixin, SecondTakeMixin, RoutingMixin, DotMixin, DictationMixin):
+                 SessionMixin, PatternMixin, ExperimentMixin, SecondTakeMixin, RoutingMixin, DotMixin, DictationMixin,
+                 ProactiveMixin):
     def __init__(self, data_dir, listener=None, adapters=None, slack=None, secrets=None,
                  url_opener=None, audio=None, transcriber=None):
         os.makedirs(data_dir, exist_ok=True)
@@ -100,6 +102,7 @@ class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsM
         self.experiment_jobs, self.visit, self.visit_results = {}, None, []
         self.practice, self.practice_results, self.practice_invites = None, [], {}
         self.current = self._blank_current()
+        self._proactive_temporary_scope = db.new_id()
         self._start_experiments()
 
     def _event(self, kind, session_id=None, data=None):
@@ -163,10 +166,12 @@ class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsM
     def new_session(self, persistence=None):
         self._leave_current()
         self.current = self._blank_current(persistence)
+        self._proactive_temporary_scope = db.new_id()
         return self.current
 
     def open_session(self, session_id):
         self._leave_current()
+        self._proactive_temporary_scope = session_id
         s = srepo.get_session(self.conn_for(session_id), session_id)
         if s is None:
             raise KeyError(session_id)
@@ -194,6 +199,8 @@ class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsM
         if sid and (self.pending is None or self.pending[0] != sid):
             if srepo.discard_if_empty(self.conn_for(sid), sid):
                 self.current.id = None
+        if self.current.persistence == "session_only" and self.current.id is None:
+            self._discard_temporary_followups(self._proactive_temporary_scope)
 
     def set_persistence(self, persistence):
         """Storage can be chosen only before the session has a row."""
@@ -229,6 +236,11 @@ class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsM
             if self.current.consent:
                 srepo.set_consent(conn, sid, self.current.consent)
             self.current.id = sid
+            if conn is self.mem:
+                with conn:
+                    conn.execute("UPDATE proactive_followups SET scope = ? WHERE scope = ?",
+                                 (sid, self._proactive_temporary_scope))
+                self._proactive_temporary_scope = sid
         return self.current.id
 
     def set_draft(self, text, *, desktop_edit=False):
@@ -347,8 +359,10 @@ class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsM
         self.pending_commits.pop(session_id, None)
         self._forget_experiment_session(session_id)
         deletion.delete_session(self.store, self.conn_for(session_id), session_id, keep_derived)
+        self._discard_temporary_followups(session_id)
         if self.current.id == session_id:
             self.current = self._blank_current()
+            self._proactive_temporary_scope = db.new_id()
 
     def export(self, path, fmt):
         data = export_data.collect(self.store)
@@ -378,6 +392,7 @@ class Controller(PlanningMixin, RecordMixin, PeopleMixin, OrganizeMixin, AgentsM
         backup.replace(staged, self.db_path)
         self.store = db.connect(self.db_path)
         self.current = self._blank_current()
+        self._proactive_temporary_scope = db.new_id()
         self._start_experiments()
 
     def has_unsaved_session_only(self):

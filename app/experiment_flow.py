@@ -748,6 +748,8 @@ class ExperimentMixin:
             return
         with self.store:
             self.store.execute("BEGIN IMMEDIATE")
+            if not self.proactive_attention_available(sid):
+                return
             repo.expire_offers(self.store)
             finishes = [r[0] for r in self.store.execute("SELECT closed_utc FROM experiment_finishes WHERE closed_utc IS NOT NULL")]
             offers = [o for o in repo.offers(self.store) if o["source_kind"] != "visit"]

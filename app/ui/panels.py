@@ -31,7 +31,7 @@ class SessionsPanel:
         self.explore_btn.configure(menu=explore)
         for group, destinations in (
             ("Reflect", (("Mental State", "mental"), ("Contexts", "contexts"), ("Patterns", "patterns"), ("Practice", "second_take"))),
-            ("Plan", (("Goals", "goals"), ("Experiments", "experiments"), ("Progress", "progress"), ("Achievements", "achievements"))),
+            ("Plan", (("For You", "for_you"), ("Goals", "goals"), ("Experiments", "experiments"), ("Progress", "progress"), ("Achievements", "achievements"))),
             ("Review", (("Session summary", "summary"),)),
         ):
             explore.add_command(label=group, state="disabled")

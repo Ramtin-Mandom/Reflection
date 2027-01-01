@@ -541,6 +541,8 @@ class SecondTakeMixin:
             return False
         with self.store:
             self.store.execute("BEGIN IMMEDIATE")
+            if not self.proactive_attention_available(sid):
+                return False
             if self.store.execute("SELECT 1 FROM experiment_finishes WHERE closed_utc IS NULL AND reopened_utc IS NULL").fetchone():
                 return False
             finishes = [r[0] for r in self.store.execute("SELECT closed_utc FROM experiment_finishes WHERE closed_utc IS NOT NULL")]
